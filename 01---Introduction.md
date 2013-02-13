@@ -51,7 +51,7 @@ ds_input  = dataset.matrix(m_xor, {patternSize={1,2}})
 ds_output = dataset.matrix(m_xor, {offset={0,2}, patternSize={1,1}})
 ```
 
-The variable `m_xor` is a matrix object, loaded from the given string. `ds_input` is a `dataset.matrix` object, which traverses the matrix by rows, computing a sliding window of `patternSize={1,2}`. The desired output of the ANN is another `dataset.matrix`, but in this case computing the sliding window with size $(1,1)$ and skipping the first two columns `offset={0,2}`.
+The variable `m_xor` is a matrix object, loaded from the given string. `ds_input` is a `dataset.matrix` object, which traverses the matrix by rows, computing a sliding window of `patternSize={1,2}`. The desired output of the ANN is another `dataset.matrix`, but in this case computing the sliding window with size (1,1) and skipping the first two columns `offset={0,2}`.
 
 Finally, we need to train the ANN:
 
