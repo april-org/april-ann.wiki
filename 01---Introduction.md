@@ -18,7 +18,7 @@ thenet = ann.mlp.all_all.generate{
   bunch_size =  1 }
 ```
 
-The object `thenet` is a Multilayer Perceptron (MLP) with 2 inputs, a hidden layer with 2 neurons with logistic activation function, and 1 outpu neuron with logistic activation function. Some activation functions are available: logistic, tanh, linear, softmax. The weights of `thenet` will be initialized uniformly in the range \\([inf, sup]\\), using the given `random` object, using 1234 as seed for `random` object. It is also possible to indicate if you want to initialitze weights using fanin of each neuron, if true, the range will be $[\frac{inf}{\sqrt{fanin}}, \frac{sup}{\sqrt{fanin}]$. The `bunch_size` parameter indicates the bunch of patterns that will be learned at one training step (mini-batch).
+The object `thenet` is a Multilayer Perceptron (MLP) with 2 inputs, a hidden layer with 2 neurons with logistic activation function, and 1 outpu neuron with logistic activation function. Some activation functions are available: logistic, tanh, linear, softmax. The weights of `thenet` will be initialized uniformly in the range [inf, sup], using the given `random` object, using 1234 as seed for `random` object. It is also possible to indicate if you want to initialitze weights using fanin of each neuron, if true, the range will be [inf/sqrt{fanin}, sup/sqrt{fanin}]. The `bunch_size` parameter indicates the bunch of patterns that will be learned at one training step (mini-batch).
 
 Second, we need to configure some hyperparmeters of the ANN:
 
