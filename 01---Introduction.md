@@ -164,7 +164,7 @@ validation_data = {
 }
 ```
 
-The final snippet code train the MLP using cross-validation, following a stopping criterion which depends on the relative value between current_epoch/best_validation_epoch: when this proportion is greater than 2 the training is stopped (that is, MLP training will stop at 200 epochs if the last best validation epoch is less than 100; MLP training will stop at 400 epochs if the last best validation epoch is less than 200). Stopping criterion is selected using function helper `ann.stopping_criterions.make_max_epochs_wo_imp_relative`, and the MLP is trained using the function `ann.train_crossvalidation`. This last function receives a table which fields are self-explanatory, and follows a cross-validation algorithm, and after each epoch executes `update_function` for output facilities and other kind of computation that the user will need.
+The final snippet code train the MLP using cross-validation, following a stopping criterion which depends on the relative value between current_epoch/best_validation_epoch: when this proportion is greater than 2 the training is stopped (that is, MLP training will stop at 200 epochs if the last best validation epoch is greater than 100; MLP training will stop at 400 epochs if the last best validation epoch is greater than 200). Stopping criterion is selected using function helper `ann.stopping_criterions.make_max_epochs_wo_imp_relative`, and the MLP is trained using the function `ann.train_crossvalidation`. This last function receives a table which fields are self-explanatory, and follows a cross-validation algorithm, and after each epoch executes `update_function` for output facilities and other kind of computation that the user will need.
 
 ```Lua
 clock = util.stopwatch()
