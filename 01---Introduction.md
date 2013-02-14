@@ -166,6 +166,35 @@ validation_data = {
 
 The final snippet code train the MLP using cross-validation, following a stopping criterion which depends on the relative value between current_epoch/best_validation_epoch: when this proportion is greater than 2 the training is stopped (that is, MLP training will stop at 200 epochs if the last best validation epoch is less than 100; MLP training will stop at 400 epochs if the last best validation epoch is less than 200). Stopping criterion is selected using function helper `ann.stopping_criterions.make_max_epochs_wo_imp_relative`, and the MLP is trained using the function `ann.train_crossvalidation`. This last function receives a table which fields are self-explanatory, and follows a cross-validation algorithm, and after each epoch executes `update_function` for output facilities and other kind of computation that the user will need.
 
+```Lua
+clock = util.stopwatch()
+clock:go()
+print("# Epoch Training  Validation")
+stopping_criterion = ann.stopping_criterions.make_max_epochs_wo_imp_relative(2)
+result = ann.train_crossvalidation{ ann = thenet,
+				    training_table     = training_data,
+				    validation_table   = validation_data,
+				    max_epochs         = 1000,
+				    stopping_criterion = stopping_criterion,
+				    update_function    =
+				      function(t) printf("%4d %.6f %.6f (%4d %.6f)\n",
+							 t.current_epoch,
+							 t.train_error,
+							 t.validation_error,
+							 t.best_epoch,
+							 t.best_val_error) end }
+-- validation_function = 
+--   function(thenet, t)
+--     return thenet:validate_dataset(t)
+--   end
+clock:stop()
+cpu,wall   = clock:read()
+num_epochs = result.last_epoch
+printf("# Wall total time: %.3f    per epoch: %.3f\n", wall, wall/num_epochs)
+printf("# CPU  total time: %.3f    per epoch: %.3f\n", cpu, cpu/num_epochs)
+printf("# Validation error: %f", result.best_val_error)
+```
+
 Final remarks
 -------------
 
