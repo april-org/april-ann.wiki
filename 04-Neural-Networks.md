@@ -10,7 +10,7 @@ Building the MLP: `ann.mlp.all_all.generate`
 
 ```Lua
 -- randomly initilized, using fan-in
-thenet = ann.mlp.generate{
+thenet = ann.mlp.all_all.generate{
   topology  = "256 inputs 128 tanh 10 softmax",
   use_fanin = true,
   inf       = -0.1,
