@@ -3,6 +3,24 @@ This page describe the utilities to build and train ANNs. Three main sections ar
 The easy approach: all-all MLP
 ==============================
 
+```Lua
+-- randomly initilized, using fan-in
+thenet = ann.mlp.generate{
+  topology  = "256 inputs 128 tanh 10 softmax",
+  use_fanin = true,
+  inf       = -0.1,
+  sup       =  0.1,
+  random    = random(9876)
+}
+
+-- using a previous weights matrix
+wmatrix = matrix(.....) -- where the weights are stored
+thenet = ann.mlp.generate{
+  topology  = "256 inputs 128 tanh 10 softmax",
+  w         = wmatrix,
+}
+```
+
 The more simple kind of ANN is a Multilayer Perceptron (MLP) where each layer is fully connected with the next layer (feed-forward, all-all connections).
 
 Building the MLP: `ann.mlp.all_all.generate`
@@ -20,8 +38,25 @@ The first step is to generate the ANN using the function `ann.mlp.all_all.genera
 
 If `use_fanin=true`, the uniform distribution of weights will be: [ inf/sqrt(fanin), sup/sqrt(fanin) ]. In other case, the initial range will be [inf, sup].
 
+Load and save
+-------------
+
+```Lua
+-- saves weights using binary option and also keep weights of previous iteration (for momentum term)
+ann.mlp.all_all.save(thenet, "net_filename.net", "binary", "old")
+-- saves weights using ascii option
+ann.mlp.all_all.save(thenet, "net_filename.net", "ascii", "old")
+
+-- loads weights from a filename, second argument is bunch_size
+thenet = ann.mlp.all_all.load("net_filename.net", 32)
+```
+
 Error functions
 ---------------
+
+```Lua
+thenet:set_error_function(ann.error_functions.mse())
+```
 
 Three main error functions are implemented: mean square error (MSE), simplified form of cross-entropy, and full form of cross-entropy. However, cross-entropy like functions could be specialized for logistic or softmax output:
 
@@ -35,23 +70,14 @@ Three main error functions are implemented: mean square error (MSE), simplified 
 
 - `ann.error_functions.full_logistic_cross_entropy()` returns an instance of the full version of cross-entropy, but specialized to logistic or softmax outputs.
 
-In order to select the error function, ANN objects implements the method:
+Set and get of hyperparameters
+------------------------------
 
 ```Lua
-thenet = ann.mlp.all_all.generate(........)
-thenet:set_error_function(ann.error_functions.mse())
+thenet:set_option("learning_rate", number)
+thenet:set_option("momentum", number)
+thenet:set_option("weight_decay", number)
 ```
-
-Activation functions
---------------------
-
-linear
-
-logistic
-
-tanh
-
-softmax
 
 Training facilities and algorithms
 ==================================
@@ -62,3 +88,15 @@ training algorithms: cross-validation
 
 ANN from scratch (the hard way)
 ===============================
+
+Activation units: layers of neurons
+-----------------------------------
+
+Activation functions: how neurons activate
+------------------------------------------
+
+Connections: weights matrices (and bias vectors)
+------------------------------------------------
+
+Actions: what ANN do with units, functions, and connections
+-----------------------------------------------------------
