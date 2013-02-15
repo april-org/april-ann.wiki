@@ -1,7 +1,7 @@
 This page describe the utilities to build and train ANNs. Three main sections are written: the easy building procedure for MLPs, the training helpers, and finally the hard way to train any kind of ANN.
 
-The easy approach: all-all MLP
-==============================
+The easy way: all-all MLP
+=========================
 
 The more simple kind of ANN is a Multilayer Perceptron (MLP) where each layer is fully connected with the next layer (feed-forward, all-all connections).
 
