@@ -3,6 +3,11 @@ This page describe the utilities to build and train ANNs. Three main sections ar
 The easy approach: all-all MLP
 ==============================
 
+The more simple kind of ANN is a Multilayer Perceptron (MLP) where each layer is fully connected with the next layer (feed-forward, all-all connections).
+
+Building the MLP: `ann.mlp.all_all.generate`
+--------------------------------------------
+
 ```Lua
 -- randomly initilized, using fan-in
 thenet = ann.mlp.generate{
@@ -20,11 +25,6 @@ thenet = ann.mlp.generate{
   w         = wmatrix,
 }
 ```
-
-The more simple kind of ANN is a Multilayer Perceptron (MLP) where each layer is fully connected with the next layer (feed-forward, all-all connections).
-
-Building the MLP: `ann.mlp.all_all.generate`
---------------------------------------------
 
 The first step is to generate the ANN using the function `ann.mlp.all_all.generate(table)` which receives a table with this fields:
 
