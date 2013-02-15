@@ -38,8 +38,8 @@ The first step is to generate the ANN using the function `ann.mlp.all_all.genera
 
 If `use_fanin=true`, the uniform distribution of weights will be: [ inf/sqrt(fanin), sup/sqrt(fanin) ]. In other case, the initial range will be [inf, sup].
 
-Load and save
--------------
+Load and save: `ann.mlp.all_all.load` and `ann.mlp.all_all.save`
+----------------------------------------------------------------
 
 ```Lua
 -- saves weights using binary option and also keep weights of previous iteration (for momentum term)
@@ -51,8 +51,8 @@ ann.mlp.all_all.save(thenet, "net_filename.net", "ascii", "old")
 thenet = ann.mlp.all_all.load("net_filename.net", 32)
 ```
 
-Error functions
----------------
+Error functions: `ann.error_functions`
+--------------------------------------
 
 ```Lua
 thenet:set_error_function(ann.error_functions.mse())
@@ -70,8 +70,8 @@ Three main error functions are implemented: mean square error (MSE), simplified 
 
 - `ann.error_functions.full_logistic_cross_entropy()` returns an instance of the full version of cross-entropy, but specialized to logistic or softmax outputs.
 
-Set and get of hyperparameters
-------------------------------
+Set and get of hyperparameters: `thenet:set_option`
+---------------------------------------------------
 
 ```Lua
 thenet:set_option("learning_rate", number)
