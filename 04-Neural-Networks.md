@@ -95,15 +95,11 @@ best_net = ann.train_wo_validation{
                      output_dataset = train_output_dataset },
   percentage_stopping_criterion = 0.01, -- 1%
   update_function = function(t)
-{  current_epoch     = NUMBER,
-                               train_error       = NUMBER,
-                               train_improvement = NUMBER,
-                               train_params      = TABLE WITH PARAMS OF
-                                                   train_wo_validation FUNCTION}
-    -- A FUNCTION WHICH RECEIVES A TABLE.
-    -- USEFUL FOR UPDATE THINGS BETWEEN EPOCHS AND TO PRINT
-    -- TO DISPLAY OR DISK.
-  end
+     -- table t = { current_epoch, train_error, train_improvement, train_params }
+     printf("%d %f (%f) %d\n",
+            t.current_epoch, t.train_error, 
+            t.train_improvement, train_params.max_epochs)
+  end,
 }
 ```
 
