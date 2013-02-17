@@ -96,16 +96,81 @@ best_net = ann.train_wo_validation{
   percentage_stopping_criterion = 0.01, -- 1%
   update_function = function(t)
      -- table t = { current_epoch, train_error, train_improvement, train_params }
-     printf("%d %f (%f) %d\n",
+     printf("%d %f (%f) max epochs: %d\n",
             t.current_epoch, t.train_error, 
             t.train_improvement, train_params.max_epochs)
+     -- t.train_params is the table that you use to execute train_wo_validation function
   end,
 }
 ```
 
-stopping criterions
+- `ann.train_crossvalidation`: Trains an ANN object using a training partition and a validation partition. Training is performed during a minimum number of epochs until certain stopping criterion is accomplished over the validation partition. It recieves a table and returns another table:
 
-training algorithms: cross-validation
+```Lua
+result = ann.train_crossvalidation{
+  ann = thenet,
+  training_table     = training_data,
+  validation_table   = validation_data,
+  min_epochs         = 4,
+  max_epochs         = 1000,
+  stopping_criterion = FUNCTION EXPLAINED BELOW,
+  update_function    =
+  function(t) printf("%4d %.6f %.6f (%4d %.6f) max epochs: %d\n",
+                     t.current_epoch,
+                     t.train_error,
+                     t.validation_error,
+                     t.best_epoch,
+                     t.best_val_error,
+                     t.train_params.max_epochs)
+     -- t.train_params is the table that you use to execute train_crossvalidation function
+  end,
+  validation_function = function(thenet, val_table)
+                          -- by default is this. IT IS AN OPTIONAL FUNCTION
+                          return thenet:validate_dataset(val_table)
+                        end
+}
+print(result.best_net, result.best_val_error, result.best_epoch,
+      result.last_train_error, result.last_val_error, result.last_epoch)
+```
+
+### Stopping criterions ###
+
+For cross-validation scheme, exists two predefined stopping criterions, which are functors that return the function used as criterion:
+
+- `ann.stopping_criterions.make_max_epochs_wo_imp_absolute`: which receives a constant indicating the maximum number of epochs without improve validation. A tipical value is between 10 and 20, depending in the task.
+
+- `ann.stopping_criterions.make_max_epochs_wo_imp_relative`: which receives a constant indicating the maximum value for current_epoch/best_epoch. A tipical value for this is 2.
+
+This two criterions could be used as this:
+
+```Lua
+result = ann.train_crossvalidation{
+  ann = thenet,
+  ...
+  stopping_criterion = ann.stopping_criterions.make_max_epochs_wo_imp_relative(2),
+  ...
+}
+```
+
+Also you can create your own stopping criterion, which is a function which receives a table:
+
+```Lua
+result = ann.train_crossvalidation{
+  ann = thenet,
+  ...
+  stopping_criterion = function(t)
+    -- t contains this fields:
+    --   * current_epoch
+    --   * best_epoch
+    --   * best_val_error
+    --   * train_error
+    --   * validation_error
+    --   * train_params
+    return true IF ANY CRITERIA USING t TABLE FIELDS
+  end,
+  ...
+}
+```
 
 ANN from scratch (the hard way)
 ===============================
