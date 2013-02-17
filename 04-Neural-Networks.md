@@ -82,6 +82,31 @@ thenet:set_option("weight_decay", number)
 Training facilities and algorithms
 ==================================
 
+Two training methods are implemented:
+
+- `ann.train_wo_validation`: Trains an ANN without validation, for a minimum number of epochs and until the improvement in training was less than a given value. It receives a table and returns the BEST ann found during training:
+
+```Lua
+best_net = ann.train_wo_validation{
+  min_epochs =   10,
+  max_epochs = 1000,
+  ann        = thenet,
+  training_table = { input_dataset  = train_input_dataset,
+                     output_dataset = train_output_dataset },
+  percentage_stopping_criterion = 0.01, -- 1%
+  update_function = function(t)
+{  current_epoch     = NUMBER,
+                               train_error       = NUMBER,
+                               train_improvement = NUMBER,
+                               train_params      = TABLE WITH PARAMS OF
+                                                   train_wo_validation FUNCTION}
+    -- A FUNCTION WHICH RECEIVES A TABLE.
+    -- USEFUL FOR UPDATE THINGS BETWEEN EPOCHS AND TO PRINT
+    -- TO DISPLAY OR DISK.
+  end
+}
+```
+
 stopping criterions
 
 training algorithms: cross-validation
