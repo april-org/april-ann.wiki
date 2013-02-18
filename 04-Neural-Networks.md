@@ -185,6 +185,14 @@ ANNs are implemented over three kind of objects which define the two main operat
 
 Actions are the most important object, its order define the order of operations, and exists some function facilities implemented to ensure the correct use of actions. However, an expert ANN developer could mix them as they desire. 
 
+It is possible to access to connections of an ANN using the function:
+
+```Lua
+ann:get_layer_connections(i)
+```
+
+where `i` is the position at the connections array.
+
 Activation units: layers of neurons
 -----------------------------------
 
@@ -222,6 +230,16 @@ cnn:randomize_weights{
   sup = NUMBER,
 }
 ```
+
+Connections are stored internally at column major, but externally they are viewed as row major. Therefore, the loaded and returned weights matrices has this format:
+
+```
+w(i1,o1)  w(i2,o1)  w(i3,o1)  ...
+w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
+...       ...       ...
+```
+
+where `w(a,b)` is the weight which connects input `a` with output `b`. Be sure that your matrices has this format.
 
 Actions: what ANN do with units, functions, and connections
 -----------------------------------------------------------
