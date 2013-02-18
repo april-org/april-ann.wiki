@@ -67,12 +67,16 @@ Three main error functions are implemented: mean square error (MSE), simplified 
 
 - `ann.error_functions.full_logistic_cross_entropy()` returns an instance of the full version of cross-entropy, but specialized to logistic or softmax outputs.
 
-### Set and get of hyperparameters: `thenet:set_option` ###
+### Set and get of hyperparameters: `thenet:set_option` and `thenet:get_option`###
 
 ```Lua
 thenet:set_option("learning_rate", number)
 thenet:set_option("momentum", number)
 thenet:set_option("weight_decay", number)
+
+lr = thenet:get_option("learning_rate")
+mt = thenet:get_option("momentum")
+wd = thenet:get_option("weight_decay")
 ```
 
 Training facilities and algorithms
