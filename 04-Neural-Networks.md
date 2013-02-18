@@ -175,6 +175,16 @@ result = ann.train_crossvalidation{
 ANN from scratch (the hard way)
 ===============================
 
+ANNs are implemented over three kind of objects which define the two main operations of an ANN: forward step (compute outputs) and backward step (update weights):
+
+- Activation units: represent a layer of neurons, they C++ objects stored at the ANN object.
+
+- Connections: weights matrices and bias vectors are considered connections, and they are stored together in a determined order. Normally, for all ANNs build using April facilities, the order is always { bias1, weights1, bias2, weights2, ...}, alternating bias and weights.
+
+- Actions: are stored in an array which defines the order of execution of operations in the ANN. Exists different types of actions, to compute activation function, add bias vector to units sum, add dot product of inputs * weights for each unit sum, ...
+
+Actions are the most important object, its order define the order of operations, and exists some function facilities implemented to ensure the correct use of actions. However, an expert ANN developer could mix them as they desire. 
+
 Activation units: layers of neurons
 -----------------------------------
 
@@ -183,6 +193,35 @@ Activation functions: how neurons activate
 
 Connections: weights matrices (and bias vectors)
 ------------------------------------------------
+
+Exists two type of connections objects. They are basically pure data (with minimum logic):
+
+- Bias vectors: contain one weight for each neuron.
+
+- Weight matrices: contain INPUTSxOUTPUTS weights.
+
+Each of this objects complain the following interface:
+
+```Lua
+-- ann2 is an ANN object in Lua
+-- cnn is a connection object in Lua
+local cnn_clone = cnn:clone(ann2) -- returns a deep copy of cnn object for be used with ann2 object
+cnn:load{
+  w = weights_matrix (in row major),
+  oldw = another_weights_matrix (in row major),
+  first_pos = where is the first weight at the given matrix,
+  column_size = the size of a column in the cnn object (internally, matrixes are stored in column major)
+}
+local w,oldw,size = cnn:weights() -- copies the weights to matrices and return them
+                                  -- and the number of weights
+local size = cnn:size() -- number of weights in the object
+-- randomize_weights initialize the weights following uniform distribution at range [inf, sup]
+cnn:randomize_weights{
+  random = random(seed),
+  inf = NUMBER,
+  sup = NUMBER,
+}
+```
 
 Actions: what ANN do with units, functions, and connections
 -----------------------------------------------------------
