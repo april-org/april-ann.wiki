@@ -18,7 +18,7 @@ params_pretrain = {
   var                   = 0.00, -- variance of Gaussian noise
   salt_noise_percentage = 0.10, -- percentage of inputs which will be set to ZERO (salt noise)
   layers                = {
-    { size= 256, actf="logistic"},
+    { size= 256, actf="logistic"}, -- this is the input size and actf is used at reconstruction
     { size= 256, actf="logistic"},
     { size= 128, actf="logistic"},
     { size=  32, actf="logistic"},
