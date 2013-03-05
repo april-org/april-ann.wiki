@@ -72,7 +72,7 @@ This simple example gives you some insight about how to use April-ANN toolkit, b
 DIGITS task
 -----------
 
-The task aborded at this section is classification of handwritten digits. The code is at `EXAMPLES/digits.lua' , and could be executed following this command: `april-ann digits.lua`.
+The task aborded at this section is classification of handwritten digits. The code is at `EXAMPLES/digits.lua` , and could be executed following this command: `april-ann digits.lua`.
 This task uses as data a large PNG image with handwritten digits ordered by columns and rows. Each columns corresponds to each digit class (from 0 to 9), and each row contains 10 examples (one for each class). There are 1000 patterns (100 for each clasS). So, first the image is loaded using this code, and converted to a matrix where 0 represents white color and 1 represents black color:
 
 ```Lua
