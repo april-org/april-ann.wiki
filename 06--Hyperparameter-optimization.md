@@ -1,4 +1,54 @@
-Currently, the most widely used hyperparameter optimization technique is to do a grid search. Recently, random search is proposed as an easy method which could obtain interesting good results (competitive with grid search, even better in some tasks).
+Currently, the most widely used hyperparameter optimization technique is grid search. Recently, random search is proposed as an easy method which could obtain interesting good results (competitive with grid search, even better in some tasks).
 
 Random search hyperparameter optimization
 =========================================
+
+In April-ANN it is possible to do random search hyperparameter optimization using the script located at:
+
+`tools/trainable/random-search-hyperparemeter-optimization.lua`
+
+This scripts receives a configuration Lua file like this:
+
+```Lua
+return {
+  fixed_params = {
+    { option="-x", value=1, tag="x"  },
+    { option="-y", value=2, tag="y", hidden=true },
+  },
+  random_params = {
+    { option="-a", tag="a", sampling = "uniform", type="integer",
+      values= { { min=-5, max=10 }, { min=20, max=100, step=10 } } },
+    { option="-b", tag="b", sampling = "uniform", type="real", prec=3, values= {
+        { min=-5.0, max=10.0}, { min=20.0, max=100.0 } } },
+    { option="-c", tag="c", sampling = "uniform", values= { "n", "m", "l", "o" } },
+    { option="-d", tag="d", sampling = "gaussian", prec=3, values= { mean=5, variance=0.1 } },
+    { option="-e", tag="e", sampling = "random" },
+    { option=nil,  tag="metaparameter", sampling=ANY ...  },
+    { option=ANY, check=function(params) return true end, tag=ANY,
+      sampling=ANY ...  },
+  },
+  check=function(params) return true end
+  exec   = "echo ",
+  script = "",
+  working_dir = ".",
+  --  seed = ANY_SEED_VALUE (if not given, take "echo $RANDOM" as seed)
+  n = 100, -- number of iterations
+}
+```
+
+The configuration file returns a Lua table which contain some prior knowledge about each hyperparameter (a fully random optimization is unreliable). The table has this major fields:
+
+- `fixed_params`: a table with the hyparameters which receive a fixed value, they are not searched. Each fixed hyperparameter is identified by a `tag` string and associates the `value` of a unique `option`.
+- `random_params`: a table which describes the prior knowledge of each random searched hyperparameter. Each random hyperparemter is identified by a `tag` string, a unique `option` and an optional fields which describe different prior distributions of hyperparameters.
+- `check`: is a function which received a dictionary table which associates each `tag` with its value. This function is called just before run an experiment. It checks the validity of parameters returning true, otherwise, the experiment won't be executed.
+- `exec`: the executable file, normally an april-ann binary file, but others are possible.
+- `script`: it will be an script given as first argument of the executable.
+- `working_dir`: where to store stdout of each experiment.
+- `seed`: an optional random number generator seed.
+- `n`: the number of experiments which will be executed.
+
+The execution of the procedure follows this syntax:
+
+`april-ann tools/trainable/random-search-hyperparemeter-optimization.lua configuration-script.lua [ARGS]`
+
+### Random searched hyperparameters ###
