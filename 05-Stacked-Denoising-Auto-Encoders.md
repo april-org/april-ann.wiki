@@ -8,31 +8,45 @@ Pre-training receives as input a table with parameters of training algorithm. Fo
 
 ```Lua
 params_pretrain = {
-  -- input_dataset and distribution fields must not be together 
-  input_dataset         = train_input_dataset,
-  distribution          = { {input_dataset = ...., prob = NUMBER}, {input_dataset=..., prob=...}, ...},
-  replacement           = nil,  -- if you want random replacement sampling at each epoch
-  shuffle_random        = random(1234),
-  perturbation_random   = random(4567),
-  weights_random        = random(7890),
-  var                   = 0.00, -- variance of Gaussian noise
-  salt_noise_percentage = 0.10, -- percentage of inputs which will be set to ZERO (salt noise)
-  layers                = {
-    { size= 256, actf="logistic"}, -- this is the input size and actf is used at reconstruction
-    { size= 256, actf="logistic"},
-    { size= 128, actf="logistic"},
-    { size=  32, actf="logistic"},
-  }, 
-  bunch_size            = 64,
-  learning_rate         = 0.01,
-  momentum              = 0.02,
-  weight_decay          = 1e-05,
-  min_epochs            = 5,     -- min epochs for pre-training of each pair of layers
-  max_epochs            = 200,   -- max epochs for pre-training of each pair of layers
-  pretraining_percentage_stopping_criterion = 0.01, -- bound for percentage of improvement
-                                                    -- to stop training
-  supervised_layer      = { size = 10, actf = "softmax" }, -- pre-train supervised layer
-  output_datasets       = { train_output }, -- output_datasets for supervised pre-training
+  input_dataset         = train_input,  -- a dataset which is the input of the autoencoders
+  replacement           = nil,          -- a number (or nil) indicating a replacement size
+  shuffle_random        = random(1234), -- for shuffle durint backpropagation
+  weights_random        = random(7890), -- for weights random initialization
+  layers                = layers,       -- layers description
+  supervised_layer      = { size = 10, actf = "softmax" }, -- it is possible to pre-train supervised layer
+  output_datasets       = { train_output }, -- the output dataset
+  bunch_size            = bunch_size,       -- the size of the mini-batch
+  training_options      = { -- this table contains learning options and dataset noise filters
+    -- global options
+    global = {
+      -- pure ANN learning hyperparameters
+      ann_options = { learning_rate = 0.01,
+                      momentum      = 0.02,
+                      weight_decay  = 1e-05 },
+      -- noise filters (a pipeline of filters applied to input in order). Each one must be a dataset
+      noise_pipeline = { function(ds) return dataset.perturbation{ -- gaussian noise
+                             dataset  = ds,
+                             mean     = 0,    -- gaussian mean
+                             variance = 0.01, -- gaussian variance
+                             random   = random(8249824) } end,
+                         function(ds) return dataset.salt_noise{ -- salt noise (or mask noise)
+                             dataset  = ds,
+                             vd       = 0.10, -- percentage of values masked
+                             zero     = 0.0,  -- mask value
+                             random   = random(8249824) } end },
+      min_epochs            = 4,
+      max_epochs            = 200,
+      pretraining_percentage_stopping_criterion = 0.01,
+    },
+    -- it is possible to overwrite global values with layerwise dependent values (also noise_pipeline)
+    layerwise = { { min_epochs=50 },
+                  { min_epochs=20 },
+                  { ann_options = { learning_rate = 0.04,
+                                    momentum      = 0.02,
+                                    weight_decay  = 4e-05 },
+                    min_epochs=20 },
+                  { min_epochs=10 }, },
+  }
 }
 ```
 
@@ -67,44 +81,6 @@ The codifier is the SDAE without the supervised layer at output. Needs the same 
 ### Fine-tunning supervised deep ANN ###
 
 The supervised deep ANN could be fine-tuned using cross-validation training algorithm.
-
-### Fine-tunning of SDAE encoding ###
-
-It is also possible to fine-tuned the encoding of the SDAE deep ANN:
-
-```Lua
-sdae = ann.autoencoders.sdae_finetunning(sdae_table,
-                                         params_sdae_finetunning)
--- the codifier could be extracted from a fine-tuned SDAE
-codifier_net = ann.autoencoders.build_codifier_from_sdae(sdae,
-							 bunch_size,
-							 layers)
-```
-
-`params_sda_finetunning` is a table similar with `params_pretraining`, but includes validation partition for fine-tuned with cross-validation. This is an example:
-
-```Lua
-params_sdae_finetunning = {
-  input_dataset         = train_input,
-  - A new field, with the validation input dataset
-  val_input_dataset     = val_input,
-  replacement           = nil,
-  shuffle_random        = random(1234),
-  perturbation_random   = random(4567),
-  weights_random        = random(7890),
-  var                   = 0.02,
-  salt_noise_percentage = 0.10,
-  layers                = layers,
-  bunch_size            = bunch_size,
-  learning_rate         = 0.01,
-  momentum              = 0.02,
-  weight_decay          = 1e-05,
-  min_epochs            =   5,
-  max_epochs            = 200,
-  -- This is a new field, which is the stopping_criterion of cross-validation training algorithm
-  stopping_criterion=ann.stopping_criterions.make_max_epochs_wo_imp_relative(2),
-}
-```
 
 ### Compute encoding ###
 
