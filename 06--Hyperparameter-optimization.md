@@ -43,7 +43,7 @@ The configuration file returns a Lua table which contain some prior knowledge ab
 - `check`: is a function which received a dictionary table which associates each `tag` with its value. This function is called just before run an experiment. It checks the validity of parameters returning true, otherwise, the experiment won't be executed.
 - `exec`: the executable file, normally an april-ann binary file, but others are possible.
 - `script`: it will be an script given as first argument of the executable.
-- `working_dir`: where to store stdout of each experiment. Each experiment is stored at a filename "WORKING_DIR/output-TAG1:VALUE1_TAG2:VALUE2_TAG3:VALUE3_..._TAGM:VALUEM". Hyperparamteres marked as `hidden=true` won't be used to form this filename.
+- `working_dir`: where to store stdout of each experiment. Each experiment is stored at a filename "WORKING_DIR/output-TAG1:VALUE1_TAG2:VALUE2_TAG3:VALUE3_..._TAGM:VALUEM.log". Hyperparamteres marked as `hidden=true` won't be used to form this filename.
 - `seed`: an optional random number generator seed.
 - `n`: the number of experiments which will be executed.
 
