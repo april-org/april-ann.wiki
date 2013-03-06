@@ -5,4 +5,4 @@ Welcome to the April-ANN wiki!
 3. [Dataset](wiki/03-Dataset) description and reference
 4. [ANNs](wiki/04-Neural-Networks) description and reference
 5. [SDAE](wiki/05-Stacked-Denoising-Auto-Encoders) description and reference
-6. [Random search hyperparameter optimization](wiki/06--Hyperparameter-optimization) description and reference
+6. [Hyperparameter optimization](wiki/06--Hyperparameter-optimization) description and reference
