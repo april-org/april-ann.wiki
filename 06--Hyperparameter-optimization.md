@@ -27,7 +27,7 @@ return {
     { option=ANY, check=function(params) return true end, tag=ANY,
       sampling=ANY ...  },
   },
-  check=function(params) return true end
+  check=function(params) return true end,
   exec   = "echo ",
   script = "",
   working_dir = ".",
