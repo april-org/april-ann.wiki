@@ -51,7 +51,7 @@ The random search executes a script which receives non positional command line o
 
 An `option` field could be `nil`, indicating that this hyperparameter is not used at the script, but it is needed in `check` functions.
 
-**WARNING!!!** variable params of each check funtion always has string type, in order to ensure that the required number of precission digits is correct. So, you need to use tostring(param[TAG]) in order to compare two numbers.
+**WARNING!!!** variable params of each check funtion always has string type, in order to ensure that the required number of precission digits is correct. So, you need to use `tostring(param[TAG])` in order to compare two numbers.
 
 The execution of the procedure follows this syntax:
 
