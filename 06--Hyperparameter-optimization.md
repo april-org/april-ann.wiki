@@ -53,6 +53,14 @@ An `option` field could be `nil`, indicating that this hyperparameter is not use
 
 **WARNING!!!** variable params of each check funtion always has string type, in order to ensure that the required number of precission digits is correct. So, you need to use `tostring(param[TAG])` in order to compare two numbers.
 
+### Command line execution ###
+
 The execution of the procedure follows this syntax:
 
 `april-ann tools/trainable/random-search-hyperparemeter-optimization.lua configuration-script.lua [ARGS]`
+
+where `ARGS` follows this syntax:
+
+`ARGS : ARGS [ "all_params.TAG.option='blah'" | "global_vars.working_dir='blah'" | "global_vars.n=blah" ... ]`
+
+where `all_params` is a Lua table which contains the fixed and randomized parameters of `configuration-script.lua`, so it is possible to modify any parameter option from the command line, and `global_vars` is a Lua table which contains global parameters of `configuration-script.lua`.
