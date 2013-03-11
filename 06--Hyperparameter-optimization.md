@@ -63,4 +63,4 @@ where `ARGS` follows this syntax:
 
 `ARGS : ARGS [ "all_params.TAG.option='blah'" | "global_vars.working_dir='blah'" | "global_vars.n=blah" ... ]`
 
-where `all_params` is a Lua table which contains the fixed and randomized parameters of `configuration-script.lua`, so it is possible to modify any parameter option from the command line, and `global_vars` is a Lua table which contains global parameters of `configuration-script.lua`.
+where `all_params` is a Lua table which contains the fixed and randomized parameters of `configuration-script.lua`, so it is possible to modify any parameter option (option, value/s, sampling, prec, tag, values.min, values.max, ...) from the command line, and `global_vars` is a Lua table which contains the rest parameters of `configuration-script.lua` (seed, n, exec, script, working_dir, check).
