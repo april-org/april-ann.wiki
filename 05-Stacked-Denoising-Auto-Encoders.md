@@ -7,6 +7,12 @@ Greedy layerwise pre-training consists in train each pair of layers, from input 
 Pre-training receives as input a table with parameters of training algorithm. For example, a table like this:
 
 ```Lua
+layers = {
+  { size= 256, actf="logistic"}, -- INPUT
+  { size= 256, actf="logistic"}, -- FIRST HIDDEN LAYER
+  { size= 128, actf="logistic"}, -- SECOND HIDDEN LAYER
+  { size=  32, actf="logistic"}, -- THIRD HIDDEN LAYER
+}
 params_pretrain = {
   input_dataset         = train_input,  -- a dataset which is the input of the autoencoders
   replacement           = nil,          -- a number (or nil) indicating a replacement size
