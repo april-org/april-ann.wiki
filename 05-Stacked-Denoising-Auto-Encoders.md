@@ -45,13 +45,13 @@ params_pretrain = {
       pretraining_percentage_stopping_criterion = 0.01,
     },
     -- it is possible to overwrite global values with layerwise dependent values (also noise_pipeline)
-    layerwise = { { min_epochs=50 },
-                  { min_epochs=20 },
+    layerwise = { { min_epochs=50 },  -- first autoencoder pretraining
+                  { min_epochs=20 },  -- second autoencoder pretraining
                   { ann_options = { learning_rate = 0.04,
                                     momentum      = 0.02,
                                     weight_decay  = 4e-05 },
-                    min_epochs=20 },
-                  { min_epochs=10 }, },
+                    min_epochs=20 },    -- third autoencoder pretraining
+                  { min_epochs=10 }, }, -- supervised pretraining
   }
 }
 ```
