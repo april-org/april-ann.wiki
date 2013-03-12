@@ -86,7 +86,7 @@ The codifier is the SDAE without the supervised layer at output. Needs the same 
 
 ### Fine-tunning supervised deep ANN ###
 
-The supervised deep ANN could be fine-tuned using [cross-validation training](04-Neural-Networks) algorithm. If you pre-trained supervised layer, object `deep_classifier` is directly the whole ANN. Otherwise, you will need to add a new layer to the codificar_net, as in this example:
+The supervised deep ANN could be fine-tuned using [cross-validation training](04-Neural-Networks) algorithm. If you pre-trained supervised layer, object `deep_classifier` is directly the whole ANN. Otherwise, you will need to add a new layer to the `codificer_net`, as in this example:
 
 ```Lua
 codifier_net = ann.autoencoders.build_codifier_from_sdae_table(sdae_table,
