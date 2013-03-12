@@ -94,9 +94,10 @@ codifier_net = ann.autoencoders.build_codifier_from_sdae_table(sdae_table,
                                                                layers)
 -- We add an output layer with 10 neurons and softmax activation function
 deep_classifier = ann.mlp.add_layers{ ann = codifier_net,
-                                      new_layers = {
-                        { 10, "softmax", random = random(SEED), inf = -0.1, sup=0.1 }
-                  })
+                                      new_layers = { { 10, "softmax" } },
+                                      random = random(SEED),
+                                      inf = -0.1,
+                                      sup=0.1 }
 ```
 
 ### Compute encoding ###
