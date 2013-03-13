@@ -107,6 +107,16 @@ best_net = ann.train_wo_validation{
 - `ann.train_crossvalidation`: Trains an ANN object using a training partition and a validation partition. Training is performed during a minimum number of epochs until certain stopping criterion is accomplished over the validation partition. It recieves a table and returns another table:
 
 ```Lua
+training_data = {
+  input_dataset  = training_input_dataset,
+  output_dataset = training_output_dataset,
+  shuffle        = random(SEED), -- SEED is a number
+  replacement    = nil,          -- if needed
+}
+validation_data = {
+  input_dataset  = validation_input_dataset,
+  output_dataset = validation_output_dataset
+}
 result = ann.train_crossvalidation{
   ann = thenet,
   training_table     = training_data,
