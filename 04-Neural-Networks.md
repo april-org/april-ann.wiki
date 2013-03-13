@@ -143,6 +143,8 @@ print(result.best_net, result.best_val_error, result.best_epoch,
       result.last_train_error, result.last_val_error, result.last_epoch)
 ```
 
+**NOTE** that this functions receive an ANN prepared to train, so you must properly setup it using `set_option` functions.
+
 ### Stopping criterions ###
 
 For cross-validation scheme, exists two predefined stopping criterions, which are functors that return the function used as criterion:
