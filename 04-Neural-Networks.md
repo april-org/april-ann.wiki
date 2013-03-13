@@ -82,6 +82,8 @@ wd = thenet:get_option("weight_decay")
 Training facilities and algorithms
 ==================================
 
+**NOTE** that this functions receive an ANN prepared to train, so you must properly setup it using `set_option` functions.
+
 Two training methods are implemented:
 
 - `ann.train_wo_validation`: Trains an ANN without validation, for a minimum number of epochs and until the improvement in training was less than a given value. It receives a table and returns the BEST ann found during training:
@@ -142,8 +144,6 @@ result = ann.train_crossvalidation{
 print(result.best_net, result.best_val_error, result.best_epoch,
       result.last_train_error, result.last_val_error, result.last_epoch)
 ```
-
-**NOTE** that this functions receive an ANN prepared to train, so you must properly setup it using `set_option` functions.
 
 ### Stopping criterions ###
 
