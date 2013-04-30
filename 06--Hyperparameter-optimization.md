@@ -50,7 +50,7 @@ The random search executes a script which receives non positional command line o
 
 An `option` field could be `nil`, indicating that this hyperparameter is not used at the script, but it is needed in `filter` functions.
 
-**WARNING!!!** variable params of each filter funtion always has string type, in order to ensure that the required number of precission digits is correct. So, you need to use `tostring(hyperparam[TAG])` in order to compare two numbers, and also is recommended to modify hyperaparams using string type values.
+**WARNING!!!** variable params of each filter funtion always has string type, in order to ensure that the required number of precission digits is correct. So, you need to use `tonumber(hyperparam[TAG])` in order to compare two numbers, and also is recommended to modify hyperaparams using string type values.
 
 ### Command line execution ###
 
