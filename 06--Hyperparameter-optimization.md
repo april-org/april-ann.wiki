@@ -60,6 +60,6 @@ The execution of the procedure follows this syntax:
 
 where `ARGS` follows this syntax:
 
-`ARGS : ARGS [ "all_hyperparams.TAG.option='blah'" | "global_vars.working_dir='blah'" | "global_vars.n=blah" ... ]`
+`ARGS : ARGS [ "all_hyperparams.TAG.value='blah'" | "global_vars.working_dir='blah'" | "global_vars.n=blah" ... ]`
 
-where `all_hyperparams` is a Lua table which contains the fixed and randomized parameters of `configuration-script.lua`, so it is possible to modify any parameter field (option, value/s, sampling, prec, tag, values.min, values.max, ...) from the command line, and `global_vars` is a Lua table which contains the rest parameters of `configuration-script.lua` (seed, n, exec, script, working_dir, filter). All this command line arguments must be valid Lua code.
+where `all_hyperparams` is a Lua table (associates tag names with hyperparmeter fields) which contains the fixed and randomized parameters of `configuration-script.lua`, so it is possible to modify any parameter field (option, value/s, sampling, prec, tag, values.min, values.max, ...) from the command line, and `global_vars` is a Lua table which contains the rest parameters of `configuration-script.lua` (seed, n, exec, script, working_dir, filter). All this command line arguments must be valid Lua code.
