@@ -1,43 +1,117 @@
-This page describe the utilities to build and train ANNs. Three main sections are written: the easy building procedure for MLPs, the training helpers, and finally the hard way to train any kind of ANN.
+This page describe the utilities to build and train ANNs. Four main sections are
+written: a desciprion of ANN concepts in April-ANN, the easy building procedure
+for MLPs, the training helpers, and finally the manual way to train any kind of
+ANN.
+
+ANN components
+==============
+
+Inspired by other toolkits (as Torch 9 or pyBrain), ANNs are described as a
+composition of blocks call ANN components, so one component is a neural network
+itself. A list of all available components appears executing:
+
+```Lua
+april_help("ann.components")
+```
+
+Nevertheless, the composition procedure will be explained later. An ANN
+component is identified by a name string (which will be automatically generated
+if not given). The name must be unique. Some components contains weights in
+their core, which are estimated by gradient descent algorithm
+(backpropagation). Connection weights objects are identified by a weights name
+parameter, which could be reused. If two components has de same weights name,
+then they share the same connections object.
+
+All components has an input and output size, which defines the number of weights
+(if needed) and the fan-in/fan-out of the component. Components needs to be
+build (method build) after they are constructed. The build procedure reserves
+memory for connections and it checks that input/output sizes of components.
+
+More accurate description is at `april_help`, but don't be affraid, the next
+section presents an abstraction for train MLPs which automatically do a lot of
+this work:
+
+```Lua
+april_help("ann.components.base")
+april_help("ann.components.base.build")
+```
 
 The easy way: all-all MLP
 =========================
 
-The more simple kind of ANN is a Multilayer Perceptron (MLP) where each layer is fully connected with the next layer (feed-forward, all-all connections).
+The more simple kind of ANN is a Multilayer Perceptron (MLP) where each layer is
+fully connected with the next layer (feed-forward, all-all connections).
 
 ### Building the MLP: `ann.mlp.all_all.generate` ###
 
 ```Lua
--- randomly initilized, using fan-in
-thenet = ann.mlp.all_all.generate{
-  topology  = "256 inputs 128 tanh 10 softmax",
-  use_fanin = true,
-  inf       = -0.1,
-  sup       =  0.1,
-  random    = random(9876)
-}
+-- creates an ANN component for a MLP with the given description
+thenet = ann.mlp.all_all.generate("256 inputs 128 tanh 10 log_softmax")
 
--- using a previous weights matrix
-wmatrix = matrix(.....) -- where the weights are stored
-thenet = ann.mlp.generate{
-  topology  = "256 inputs 128 tanh 10 softmax",
-  w         = wmatrix,
+-- creates an instance of a trainer object for previous ANN component,
+-- using the multi-class cross-entropy loss function (for 10 output units),
+-- and using a bunch_size of 32.
+trainer = trainable.supervised_trainer(thenet,
+				       ann.loss.multi_class_cross_entropy(10),
+				       32)
+
+-- builds the component contained into trainer object
+trainer:build()
+
+-- initializes the weights randomly, using fan-in and fan-out
+trainer:randomize_weights{
+  random      = random(1234),
+  inf         = -0.1,
+  sup         =  0.1,
+  use_fanin   = true,
+  use_fanout  = true,
 }
 ```
 
-The first step is to generate the ANN using the function `ann.mlp.all_all.generate(table)` which receives a table with this fields:
+As said before, each component has a unique name, and if needed a weights
+name. The next code iterates over all components:
 
-- `topology`: is a string like "120 inputs 256 logistic 50 linear 100 tanh 10 softmax", where is described the size of each layer and the activation function. The first activation is always `input`, and the rest could be one of: `logistic`, `linear`, `tanh`, `softmax`. The `softmax` is restricted to be always at the output layer (which is the last layer of the description string).
+```Lua
+> for name,c in trainer:iterate_components() do print(name,c) end
+actf1	instance 0x7fc3e94850a0 of ann.components.base
+actf2	instance 0x7fc3e9485550 of ann.components.base
+b1	instance 0x7fc3e9484f80 of ann.components.base
+b2	instance 0x7fc3e9485410 of ann.components.base
+c1	instance 0x7fc3e9484a10 of ann.components.base
+layer1	instance 0x7fc3e9484e80 of ann.components.base
+layer2	instance 0x7fc3e9485310 of ann.components.base
+w1	instance 0x7fc3e9484ee0 of ann.components.base
+w2	instance 0x7fc3e9485370 of ann.components.base
+```
 
-- `bunch_size`: the bunch of patterns that will be used for update once time the weights (mini-batch).
+The MLP is composed by 9 components, two activation functions (actf1 and actf2),
+two bias components (b1 and b2), one stack component which works as a container
+(c1), two hyperplane components containing one bias and one dot_product each one
+(layer1 and layer2), and finally two dot_product components (w1 and w2) which
+contains weight matrixes.
 
-- `w` and `oldw` fields: are optional. They are matrices (`matrix` instances) with ALL weights of the MLP. The weights are ordered by neurons, and the first weight of each neuron is its bias.
+It is also possible to iterate over all weigths names:
 
-- `random`, `inf`, `sup`, and `use_fanin` fields: are needed if you don't supply `w` field. The `random` is an instance of a `random(seed)`, `inf` and `sup` are a multiplicative factors (numbers) used for define the initial range of the weights, and `use_fanin` is a boolean field which indicates if uses or not fanin in order to initilize the weights.
+```Lua
+> for name,connections in trainer:iterate_weights() do print(name,connections) end
+b1	instance 0x7f8563c11630 of ann.connections
+b2	instance 0x7f8563c120c0 of ann.connections
+w1	instance 0x7f8563c11500 of ann.connections
+w2	instance 0x7f8563c111a0 of ann.connections
+```
 
-If `use_fanin=true`, the uniform distribution of weights will be: [ inf/sqrt(fanin), sup/sqrt(fanin) ]. In other case, the initial range will be [inf, sup].
+So, our MLP contains two bias vectors (b1 and b2, corresponding with b1 and b2
+components), and two weights matrixes (w1 and w2, corresponding with w1 and w2
+components). All MLPs generated automatically assign this names to its
+components and weights.
 
-### Load and save: `ann.mlp.all_all.load` and `ann.mlp.all_all.save` ###
+### Load and save ###
+
+
+
+#### Component save and load: `ann.mlp.all_all.load` and `ann.mlp.all_all.save` ####
+
+
 
 ```Lua
 -- saves weights using binary option and also keep weights of previous iteration (for momentum term)
