@@ -105,45 +105,100 @@ components), and two weights matrixes (w1 and w2, corresponding with w1 and w2
 components). All MLPs generated automatically assign this names to its
 components and weights.
 
+
+One time the component is build by using a trainer instance, the trainer exposes
+two interesting methods `trainer:component(COMPONENT_NAME_STRING)` which returns
+the component given its name, and `trainer:weights(WEIGTHS_NAME_STRING)` which
+returns the connection weigths object given its weigths_name attribute.
+
+More info about `trainable.supervised_trainer` doing:
+
+```Lua
+april_help("trainable.supervised_trainer")
+```
+
 ### Load and save ###
 
+Two save/load schemes are implemented for all-all MLPs. The first is related to
+the component all-all (generated throught function `ann.mlp.all_all.generate`).
+The second is related to the `trainable.supervised_trainer` object, and will
+be detailed in following sections.
 
+#### All-All component save and load: `ann.mlp.all_all.load` and `ann.mlp.all_all.save` ####
 
-#### Component save and load: `ann.mlp.all_all.load` and `ann.mlp.all_all.save` ####
-
-
+This two functions can store and load from a file the component generated via
+`ann.mlp.all_all.generate` function. It only works with this kind of component.
+The save function has the precondition of a build component. The load function
+loads the weights and returns a built component.
 
 ```Lua
--- saves weights using binary option and also keep weights of previous iteration (for momentum term)
-ann.mlp.all_all.save(thenet, "net_filename.net", "binary", "old")
+-- saves weights using binary option and also keep weights
+-- of previous iteration (for momentum term)
+ann.mlp.all_all.save(thenet, "net_filename.net", "binary")
 -- saves weights using ascii option
-ann.mlp.all_all.save(thenet, "net_filename.net", "ascii", "old")
+ann.mlp.all_all.save(thenet, "net_filename.net", "ascii")
 
--- loads weights from a filename, second argument is bunch_size
-thenet = ann.mlp.all_all.load("net_filename.net", 32)
+-- loads weights from a filename, and returns a built component
+thenet = ann.mlp.all_all.load("net_filename.net")
+
+-- in any case, it is possible to instantiate a trainer, with MSE loss function
+-- asking the component for the number of output units, and with 32 bunch_size
+-- parameter
+trainer = trainable.supervised_trainer(thenet,
+                                       ann.loss.mse(thenet:get_output_size()),
+				       32)
 ```
 
-### Error functions: `ann.error_functions` ###
+### Loss functions: `ann.loss` ###
+
+The loss function is used to train the ANNs via gradient descent
+algorithm. Trainer objects needs an instance of a loss function to perform
+training, being a very useful abstraction of standard training procedures.
+
+Detailed information about loss functions is in:
 
 ```Lua
-thenet:set_error_function(ann.error_functions.mse())
+april_help("ann.loss")
 ```
 
-Three main error functions are implemented: mean square error (MSE), simplified form of cross-entropy, and full form of cross-entropy. However, cross-entropy like functions could be specialized for logistic or softmax output:
+The loss function could be set at trainer constructor, or using the method
+set_loss_function:
 
-- `ann.error_functions.mse()` returns an instance of the MSE error function.
+```Lua
+trainer:set_loss_function(ann.loss.mse())
+```
 
-- `ann.error_functions.cross_entropy()` returns an instance of the simplified version of cross-entropy.
+Three main error functions are implemented: mean square error (MSE), two class
+cross-entropy, and multi-class cross-entropy. Note that cross-entropy like
+functions are specialized for log_logistic or log_softmax output activation
+functions:
 
-- `ann.error_functions.full_cross_entropy()` returns an instance of the full version of cross-entropy.
+- `ann.loss.mse(SIZE)` returns an instance of the MSE error function for SIZE neurons.
 
-- `ann.error_functions.logistic_cross_entropy()` returns an instance of the simp. version of cross-entropy, but specialized to logistic or softmax outputs.
+- `ann.loss.cross_entropy(SIZE)` returns an instance of the two-class
+cross-entropy. It only works for `SIZE=1` (you can instantiate it with different
+sizes, but it will fail during training). It only works with `log_logistic`
+output activation function.
 
-- `ann.error_functions.full_logistic_cross_entropy()` returns an instance of the full version of cross-entropy, but specialized to logistic or softmax outputs.
+- `ann.loss.multi_class_cross_entropy(SIZE)` returns an instance of the
+multi-class cross-entropy.  The parameter must be `SIZE>2`, so for two-class
+problems only one output unit with cross-entropy is needed. It only works with
+`log_logistic` or `log_softmax` output activation function (its better to use
+`log_softmax`).
 
 ### Set and get of hyperparameters: `thenet:set_option` and `thenet:get_option`###
 
+Any component could be parametrized to use different hyperparameters. However,
+as was stated at the introduction, an ANN component is a composition of several
+components, so the parametrization of a parent component implies the same
+parametrization for the child components. It is possible to parametrize a child
+component without affect the parents. In order to parametrize a component, you
+can use `trainer:component(NAME)` to get the component which you want to modify:
+
+
 ```Lua
+-- in this case, thenet is the parent component, so the parameters are
+-- set for all child components
 thenet:set_option("learning_rate", number)
 thenet:set_option("momentum", number)
 thenet:set_option("weight_decay", number)
@@ -151,6 +206,8 @@ thenet:set_option("dropout", number)
 thenet:set_option("dropout_seed", number)
 thenet:set_option("neuron_squared_length_upper_bound", number)
 
+-- be carefull with get_option method, if you do a get from a parent component,
+-- it only returns the value of the first child component
 lr      = thenet:get_option("learning_rate")
 mt      = thenet:get_option("momentum")
 wd      = thenet:get_option("weight_decay")
@@ -162,17 +219,21 @@ squarep = thenet:get_option("neuron_squared_length_upper_bound")
 Training facilities and algorithms
 ==================================
 
-**NOTE** that this functions receive an ANN prepared to train, so you must properly setup it using `set_option` functions.
+**NOTE** that this functions receive an ANN prepared to train, so you must
+  properly setup it using `set_option` functions.
+
+The `trainable.supervised_trainer` object implements a lot of methods to
+train ANNs automatically. See `april_help("trainable.supervised_trainer")`
+for more details.
 
 Two training methods are implemented:
 
-- `ann.train_wo_validation`: Trains an ANN without validation, for a minimum number of epochs and until the improvement in training was less than a given value. It receives a table and returns the BEST ann found during training:
+- `train_wo_validation`: Trains an ANN without validation, for a minimum number of epochs and until the improvement in training was less than a given value. It receives a table and returns the BEST ann found during training:
 
 ```Lua
-best_net = ann.train_wo_validation{
+best = trainer:train_wo_validation{
   min_epochs =   10,
   max_epochs = 1000,
-  ann        = thenet,
   training_table = { input_dataset  = train_input_dataset,
                      output_dataset = train_output_dataset },
   percentage_stopping_criterion = 0.01, -- 1%
@@ -184,9 +245,13 @@ best_net = ann.train_wo_validation{
      -- t.train_params is the table that you use to execute train_wo_validation function
   end,
 }
+-- best is an instance of trainable.supervised_trainer
 ```
 
-- `ann.train_crossvalidation`: Trains an ANN object using a training partition and a validation partition. Training is performed during a minimum number of epochs until certain stopping criterion is accomplished over the validation partition. It recieves a table and returns another table:
+- `ann.train_holdout_validation`: Trains an ANN object using a training
+  partition and a validation partition. Training is performed during a minimum
+  number of epochs until certain stopping criterion is accomplished over the
+  validation partition. It recieves a table and returns another table:
 
 ```Lua
 training_data = {
@@ -199,8 +264,7 @@ validation_data = {
   input_dataset  = validation_input_dataset,
   output_dataset = validation_output_dataset
 }
-result = ann.train_crossvalidation{
-  ann = thenet,
+result = trainer:train_holdout_validation{
   training_table     = training_data,
   validation_table   = validation_data,
   min_epochs         = 4,
@@ -221,33 +285,39 @@ result = ann.train_crossvalidation{
                           return thenet:validate_dataset(val_table)
                         end
 }
-print(result.best_net, result.best_val_error, result.best_epoch,
+print(result.best, result.best_val_error, result.best_epoch,
       result.last_train_error, result.last_val_error, result.last_epoch)
+-- result.best is an instance of trainable.supervised_trainer
 ```
 
 ### Stopping criterions ###
 
-For cross-validation scheme, exists two predefined stopping criterions, which are functors that return the function used as criterion:
+For holdout-validation scheme, exists two predefined stopping criterions, which
+are functors that return the function used as criterion:
 
-- `ann.stopping_criterions.make_max_epochs_wo_imp_absolute`: which receives a constant indicating the maximum number of epochs without improve validation. A tipical value is between 10 and 20, depending in the task.
+- `trainable.stopping_criterions.make_max_epochs_wo_imp_absolute`: which
+  receives a constant indicating the maximum number of epochs without improve
+  validation. A tipical value is between 10 and 20, depending in the task.
 
-- `ann.stopping_criterions.make_max_epochs_wo_imp_relative`: which receives a constant indicating the maximum value for current_epoch/best_epoch. A tipical value for this is 2.
+- `trainable.stopping_criterions.make_max_epochs_wo_imp_relative`: which
+  receives a constant indicating the maximum value for
+  current_epoch/best_epoch. A tipical value for this is 2.
 
 This two criterions could be used as this:
 
 ```Lua
-result = ann.train_crossvalidation{
-  ann = thenet,
+result = trainer:train_holdout_validation{
   ...
-  stopping_criterion = ann.stopping_criterions.make_max_epochs_wo_imp_relative(2),
+  stopping_criterion = trainable.stopping_criterions.make_max_epochs_wo_imp_relative(2),
   ...
 }
 ```
 
-Also you can create your own stopping criterion, which is a function which receives a table:
+Also you can create your own stopping criterion, which is a function which
+receives a table:
 
 ```Lua
-result = ann.train_crossvalidation{
+result = trainer:train_holdout_validation{
   ann = thenet,
   ...
   stopping_criterion = function(t)
@@ -267,45 +337,32 @@ result = ann.train_crossvalidation{
 ANN from scratch (the hard way)
 ===============================
 
-ANNs are implemented over three kind of objects which define the two main operations of an ANN: forward step (compute outputs) and backward step (update weights):
+ANNs are implemented as a composition of components which implements define the
+three main operations of an ANN: forward step (compute outputs) and backprop
+step (gradient computation), and update step (update the weights).
+All components are child classes of `ann.components.base`.
+See `april_help("ann.components.base")` for more documentation.
 
-- Activation units: represent a layer of neurons, they C++ objects stored at the ANN object.
+Connection weigths object: weights matrices and bias vectors
+------------------------------------------------------------
 
-- Connections: weights matrices and bias vectors are considered connections, and they are stored together in a determined order. Normally, for all ANNs build using April facilities, the order is always { bias1, weights1, bias2, weights2, ...}, alternating bias and weights.
+Components which require weights has internally an `ann.connections` instance.
+This object are reserved calling the build method of the components (or using
+the build method of a trainer), and are identified by the weigths_name property,
+so components with the same weigths_name share the same connections object.
 
-- Actions: are stored in an array which defines the order of execution of operations in the ANN. Exists different types of actions, to compute activation function, add bias vector to units sum, add dot product of inputs * weights for each unit sum, ...
+This objects are basically pure data (with minimum logic), and are defined
+by an INPUTxOUTPUT size, so:
 
-Actions are the most important object, its order define the order of operations, and exists some function facilities implemented to ensure the correct use of actions. However, an expert ANN developer could mix them as they desire. 
-
-It is possible to access to connections of an ANN using the function:
-
-```Lua
-ann:get_layer_connections(i)
-```
-
-where `i` is the position at the connections array.
-
-Activation units: layers of neurons
------------------------------------
-
-Activation functions: how neurons activate
-------------------------------------------
-
-Connections: weights matrices (and bias vectors)
-------------------------------------------------
-
-Exists two type of connections objects. They are basically pure data (with minimum logic):
-
-- Bias vectors: contain one weight for each neuron.
+- Bias vectors: has INPUT=1 and OUTPUT=number of neurons.
 
 - Weight matrices: contain INPUTSxOUTPUTS weights.
 
 Each of this objects complain the following interface:
 
 ```Lua
--- ann2 is an ANN object in Lua
 -- cnn is a connection object in Lua
-local cnn_clone = cnn:clone(ann2) -- returns a deep copy of cnn object for be used with ann2 object
+local cnn_clone = cnn:clone() -- returns a deep copy of cnn object
 cnn:load{
   w = weights_matrix (in row major),
   oldw = another_weights_matrix (in row major),
@@ -315,6 +372,8 @@ cnn:load{
 local w,oldw,size = cnn:weights() -- copies the weights to matrices and return them
                                   -- and the number of weights
 local size = cnn:size() -- number of weights in the object
+local input_size = cnn:get_input_size()
+local output_size = cnn:get_output_size()
 -- randomize_weights initialize the weights following uniform distribution at range [inf, sup]
 cnn:randomize_weights{
   random = random(seed),
@@ -323,7 +382,9 @@ cnn:randomize_weights{
 }
 ```
 
-Connections are stored internally at column major, but externally they are viewed as row major. Therefore, the loaded and returned weights matrices has this format:
+Connections are stored internally at column major, but externally they are
+viewed as row major. Therefore, the loaded and returned weights matrices has
+this format:
 
 ```
 w(i1,o1)  w(i2,o1)  w(i3,o1)  ...
@@ -331,7 +392,5 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 ...       ...       ...
 ```
 
-where `w(a,b)` is the weight which connects input `a` with output `b`. Be sure that your matrices has this format.
-
-Actions: what ANN do with units, functions, and connections
------------------------------------------------------------
+where `w(a,b)` is the weight which connects input `a` with output `b`. Be sure
+that your matrices has this format.
