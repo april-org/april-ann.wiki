@@ -203,9 +203,23 @@ thenet:set_option("learning_rate", number)
 thenet:set_option("momentum", number)
 thenet:set_option("weight_decay", number)
 
--- FOLLOWING ARE NOT IMPLEMENTED YET
-thenet:set_option("dropout", number)
+-- for dropout (see dropout http://www.cs.toronto.edu/~nitish/msc_thesis.pdf)
 thenet:set_option("dropout_seed", number)
+-- dropout is a very especial option, it modifies training, but also modifies
+-- validation (or test) phase. Also it must be applied carefully to not apply
+-- dropout at the output of your model. Dropout is applied to
+-- activation_function_components. A function like this will help to not apply
+-- it to the output activation function:
+function set_dropout(trainer)
+  -- max is the number of components which has a name match with the string "actf.*"
+  local max=trainer:count_components("^actf.*$")
+  for name,component in trainer:iterate_components("^actf.*$") do
+    -- "actf"..max is the output activation function component, so we avoid it
+    if name ~= "actf"..max then component:set_option("dropout", 0.5) end
+  end
+end
+
+-- FOLLOWING ARE NOT IMPLEMENTED YET
 thenet:set_option("neuron_squared_length_upper_bound", number)
 
 -- be carefull with get_option method, if you do a get from a parent component,
@@ -215,10 +229,9 @@ mt      = thenet:get_option("momentum")
 wd      = thenet:get_option("weight_decay")
 
 -- FOLLOWING ARE NOT IMPLEMENTED YET
-dp      = thenet:get_option("dropout")
-dp_seed = thenet:get_option("dropout_seed")
 squarep = thenet:get_option("neuron_squared_length_upper_bound")
 ```
+
 
 Training facilities and algorithms
 ==================================
