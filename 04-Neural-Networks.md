@@ -202,6 +202,8 @@ can use `trainer:component(NAME)` to get the component which you want to modify:
 thenet:set_option("learning_rate", number)
 thenet:set_option("momentum", number)
 thenet:set_option("weight_decay", number)
+
+-- FOLLOWING ARE NOT IMPLEMENTED YET
 thenet:set_option("dropout", number)
 thenet:set_option("dropout_seed", number)
 thenet:set_option("neuron_squared_length_upper_bound", number)
@@ -211,6 +213,8 @@ thenet:set_option("neuron_squared_length_upper_bound", number)
 lr      = thenet:get_option("learning_rate")
 mt      = thenet:get_option("momentum")
 wd      = thenet:get_option("weight_decay")
+
+-- FOLLOWING ARE NOT IMPLEMENTED YET
 dp      = thenet:get_option("dropout")
 dp_seed = thenet:get_option("dropout_seed")
 squarep = thenet:get_option("neuron_squared_length_upper_bound")
