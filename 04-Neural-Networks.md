@@ -202,8 +202,8 @@ can use `trainer:component(NAME)` to get the component which you want to modify:
 thenet:set_option("learning_rate", number)
 thenet:set_option("momentum", number)
 thenet:set_option("weight_decay", number)
-
 -- for dropout (see dropout http://www.cs.toronto.edu/~nitish/msc_thesis.pdf)
+thenet:set_option("max_norm_penalty", number)
 thenet:set_option("dropout_seed", number)
 -- dropout is a very especial option, it modifies training, but also modifies
 -- validation (or test) phase. Also it must be applied carefully to not apply
@@ -219,17 +219,12 @@ function set_dropout(trainer)
   end
 end
 
--- FOLLOWING ARE NOT IMPLEMENTED YET
-thenet:set_option("neuron_squared_length_upper_bound", number)
-
 -- be carefull with get_option method, if you do a get from a parent component,
 -- it only returns the value of the first child component
 lr      = thenet:get_option("learning_rate")
 mt      = thenet:get_option("momentum")
 wd      = thenet:get_option("weight_decay")
-
--- FOLLOWING ARE NOT IMPLEMENTED YET
-squarep = thenet:get_option("neuron_squared_length_upper_bound")
+maxnorm = thenet:get_option("max_norm_penalty")
 ```
 
 
