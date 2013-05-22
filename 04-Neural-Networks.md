@@ -19,16 +19,16 @@ component is identified by a name string (which will be automatically generated
 if not given). The name must be unique. Some components contains weights in
 their core, which are estimated by gradient descent algorithm
 (backpropagation). Connection weights objects are identified by a weights name
-parameter, which could be reused. If two components has de same weights name,
+parameter, which could be reused. If two components have the same weights name,
 then they share the same connections object.
 
-All components has an input and output size, which defines the number of weights
-(if needed) and the fan-in/fan-out of the component. Components needs to be
-build (method build) after they are constructed. The build procedure reserves
-memory for connections and it checks that input/output sizes of components.
+All components have an input and output size, which defines the number of weights
+(if needed) and the fan-in/fan-out of the component. Components need to be
+build (build method) once they are constructed. Build procedure allocates
+memory for connections and checks input/output sizes of components.
 
-More accurate description is at `april_help`, but don't be affraid, the next
-section presents an abstraction for train MLPs which automatically do a lot of
+More accurate description is available at `april_help`, but don't be affraid, the next
+section presents an abstraction for train MLPs which automatically does a lot of
 this work:
 
 ```Lua
@@ -39,7 +39,7 @@ april_help("ann.components.base.build")
 The easy way: all-all MLP
 =========================
 
-The more simple kind of ANN is a Multilayer Perceptron (MLP) where each layer is
+The simpliest kind of ANN is a Multilayer Perceptron (MLP) where each layer is
 fully connected with the next layer (feed-forward, all-all connections).
 
 ### Building the MLP: `ann.mlp.all_all.generate` ###
