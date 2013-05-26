@@ -44,6 +44,11 @@ fully connected with the next layer (feed-forward, all-all connections).
 
 ### Building the MLP: `ann.mlp.all_all.generate` ###
 
+The method `generate` returns an special component object, which cannot be
+modified. Actually, it is a Lua table formed by an `ann.components.stack`
+instance and other information useful to load and save the MLPs, and it
+implements wrapper Lua functions to ANN component methods.
+
 ```Lua
 -- creates an ANN component for a MLP with the given description
 thenet = ann.mlp.all_all.generate("256 inputs 128 tanh 10 log_softmax")
@@ -127,7 +132,7 @@ be detailed in following sections.
 #### All-All component save and load: `ann.mlp.all_all.load` and `ann.mlp.all_all.save` ####
 
 This two functions can store and load from a file the component generated via
-`ann.mlp.all_all.generate` function. It only works with this kind of component.
+`ann.mlp.all_all.generate` function. It only works with this kind of object.
 The save function has the precondition of a build component. The load function
 loads the weights and returns a built component.
 
@@ -147,6 +152,23 @@ thenet = ann.mlp.all_all.load("net_filename.net")
 trainer = trainable.supervised_trainer(thenet,
                                        ann.loss.mse(thenet:get_output_size()),
 				       32)
+```
+
+#### Save and load via `trainable.supervised_trainer` ####
+
+Currently, only weights save and load could be done using `trainable`
+objects. The object must be at build state before save and load:
+
+```Lua
+thenet  = any ann component (even an instance of ann.mlp.all_all)
+trainer = trainable.supervised_trainer(thenet)
+trainer:build()
+
+-- save method
+trainer:save("net_filename.net", "binary")
+
+-- load method
+trainer:load("net_filename.net")
 ```
 
 ### Loss functions: `ann.loss` ###
@@ -302,25 +324,25 @@ print(result.best, result.best_val_error, result.best_epoch,
 -- result.best is an instance of trainable.supervised_trainer
 ```
 
-### Stopping criterions ###
+### Stopping criteria ###
 
-For holdout-validation scheme, exists two predefined stopping criterions, which
-are functors that return the function used as criterion:
+For holdout-validation scheme, exists two predefined stopping criteria, which
+are function builders (they return the function used as criterion):
 
-- `trainable.stopping_criterions.make_max_epochs_wo_imp_absolute`: which
+- `trainable.stopping_criteria.make_max_epochs_wo_imp_absolute`: which
   receives a constant indicating the maximum number of epochs without improve
   validation. A tipical value is between 10 and 20, depending in the task.
 
-- `trainable.stopping_criterions.make_max_epochs_wo_imp_relative`: which
+- `trainable.stopping_criteria.make_max_epochs_wo_imp_relative`: which
   receives a constant indicating the maximum value for
   current_epoch/best_epoch. A tipical value for this is 2.
 
-This two criterions could be used as this:
+This two criteria could be used as this:
 
 ```Lua
 result = trainer:train_holdout_validation{
   ...
-  stopping_criterion = trainable.stopping_criterions.make_max_epochs_wo_imp_relative(2),
+  stopping_criterion = trainable.stopping_criteria.make_max_epochs_wo_imp_relative(2),
   ...
 }
 ```
