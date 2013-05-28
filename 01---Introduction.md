@@ -253,7 +253,7 @@ training is stopped (that is, MLP training will stop at 200 epochs if the last
 best validation epoch is greater than 100; MLP training will stop at 400 epochs
 if the last best validation epoch is greater than 200). Stopping criterion is
 selected using function helper
-`trainable.stopping_criterions.make_max_epochs_wo_imp_relative`, and the MLP is
+`trainable.stopping_criteria.make_max_epochs_wo_imp_relative`, and the MLP is
 trained using the function `ann.train_holdout_validation`. This last function
 receives a table which fields are self-explanatory, and follows a
 holdout-validation algorithm, and after each epoch executes `update_function` for
@@ -263,7 +263,7 @@ output facilities and other kind of computation that the user will need.
 clock = util.stopwatch()
 clock:go()
 print("# Epoch Training  Validation")
-stopping_criterion = trainable.stopping_criterions.make_max_epochs_wo_imp_relative(2)
+stopping_criterion = trainable.stopping_criteria.make_max_epochs_wo_imp_relative(2)
 result = trainer:train_holdout_validation{ training_table     = training_data,
                                            validation_table   = validation_data,
                                            min_epochs         = 4,

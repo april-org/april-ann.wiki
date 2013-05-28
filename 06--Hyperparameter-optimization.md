@@ -14,9 +14,9 @@ return {
   hyperparams = {
     { option="--o1=",  value=10,  tag="o1", sampling="fixed", hidden=true },
     { option="--o2=",  value=20,  tag="o2", sampling="fixed" },
-    { option="--r1",   tag="r1", sampling = "uniform",
-      type="integer",
-      values= { { min=1, max=10 }, { min=20, max=100, step=10} },
+    { option="--r1",   tag="r1", sampling = "log-uniform",
+      type="real", prec=3,
+      values= { { min=0.001, max=1 }, },
       filter = function(hyperparams) hyperparams["r1"] = "200" return true end },
     { option="--r2=", tag="r2", sampling = "uniform", values= { 1, 2, 3, 4, 5 } },
     { option="--r3=", tag="r3", prec=3,
@@ -35,15 +35,54 @@ return {
   n = 50 }
 ```
 
-The configuration file returns a Lua table which contain some prior knowledge about each hyperparameter (a fully random optimization is unreliable). The table has this major fields:
+The configuration file returns a Lua table which contain some prior knowledge
+about each hyperparameter (a fully random optimization is unreliable). The table
+has this major fields:
 
-- `hyperparams`: a table which describes the prior knowledge of each random searched hyperparameter (note that some of them could be 'fixed' instead of random). Each random hyperparemter is identified by a `tag` string, a unique `option` and fields which describe different prior distributions of hyperparameters. The `sampling="fixed|uniform|gaussian|random"` field indicates if the sampling distribution will be fixed (always the same value), uniform, gaussian, or totally random (this last one is not contrained). The fixed distribution needs a `value=SOMETHING` field which contains the value of this hyperparameter.
-The uniform distribution needs a `values` field which contains a table of values (`values={1, 4, 8}`) or an array of tables with min/max/step constrains (`values={ {min=0, max=10, step=2}, {min=20, max=30, step=4} }`). The field `type="real|integer"` is only useful for min/max/step values. The field `prec=3` indicates the number of precission digits needed. All of them could be `hidden=true`, indicating that this hyperparameter won't be at the output filename string, but yes at the arguments list. Besides, the 'option' field could be `option=nil`, indicating that this hyperparameter is a metaparameter which won't be passed as argument to the script, but yes to the filter functions of each hyperparameter and the global filter function. The `filter` field is a function which returns true or false indicating if this set of hyperparameters is valid, and receives a table indexed by TAGs which contains all top hyperparameter values (it is possible to modify any value at this table).
-- `filter`: is a function which received a dictionary table which associates each `tag` with its value (a string in all cases, even for integer or real numbers). This function is called just before run an experiment. It checks the validity of hyperparameters returning true, otherwise, the experiment won't be executed, and it modifies any hyperparameter value. NOTE that is recommended to write filter functions which use 'string' type for their modified hyperparameters.
-- `exec`: the executable file, normally an april-ann binary file, but others are possible.
+- `hyperparams`: a table which describes the prior knowledge of each random
+  searched hyperparameter (note that some of them could be 'fixed' instead of
+  random). Each random hyperparemter is identified by a `tag` string, a unique
+  `option` and fields which describe different prior distributions of
+  hyperparameters. The `sampling="fixed|uniform|log-uniform|gaussian|random"`
+  field indicates if the sampling distribution will be fixed (always the same
+  value), uniform, log-uniform, gaussian, or totally random (this last one is
+  not contrained). The fixed distribution needs a `value=SOMETHING` field which
+  contains the value of this hyperparameter. The uniform distribution needs a
+  `values` field which contains a table of values (`values={1, 4, 8}`) or an
+  array of tables with min/max/step constrains (`values={ {min=0, max=10,
+  step=2}, {min=20, max=30, step=4} }`). The log-uniform distribution needs a
+  table with min/max constrains (not step). The field `type="real|integer"` is
+  only useful for min/max/step values. The field `prec=3` indicates the number
+  of precission digits needed. All of them could be `hidden=true`, indicating
+  that this hyperparameter won't be at the output filename string, but yes at
+  the arguments list. Besides, the 'option' field could be `option=nil`,
+  indicating that this hyperparameter is a metaparameter which won't be passed
+  as argument to the script, but yes to the filter functions of each
+  hyperparameter and the global filter function. The `filter` field is a
+  function which returns true or false indicating if this set of hyperparameters
+  is valid, and receives a table indexed by TAGs which contains all top
+  hyperparameter values (it is possible to modify any value at this table).
+
+- `filter`: is a function which received a dictionary table which associates
+  each `tag` with its value (a string in all cases, even for integer or real
+  numbers). This function is called just before run an experiment. It checks the
+  validity of hyperparameters returning true, otherwise, the experiment won't be
+  executed, and it modifies any hyperparameter value. NOTE that is recommended
+  to write filter functions which use 'string' type for their modified
+  hyperparameters.
+
+- `exec`: the executable file, normally an april-ann binary file, but others are
+  possible.
+
 - `script`: it will be an script given as first argument of the executable.
-- `working_dir`: where to store stdout of each experiment. Each experiment is stored at a filename "WORKING_DIR/output-TAG1:VALUE1_TAG2:VALUE2_TAG3:VALUE3_..._TAGM:VALUEM.log". Hyperparamteres marked as `hidden=true` won't be used to form this filename.
+
+- `working_dir`: where to store stdout of each experiment. Each experiment is
+  stored at a filename
+  "WORKING_DIR/output-TAG1:VALUE1_TAG2:VALUE2_TAG3:VALUE3_..._TAGM:VALUEM.log". Hyperparamteres
+  marked as `hidden=true` won't be used to form this filename.
+
 - `seed`: an optional random number generator seed.
+
 - `n`: the number of experiments which will be executed.
 
 The random search executes a script which receives non positional command line options. The `option` field indicates the string which will be concatenated as prefix of the value. So, if the script needs an option like this: `--blah=NUMBER`, the field may be: `option="--blah="`.
