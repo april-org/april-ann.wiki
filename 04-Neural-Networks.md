@@ -329,11 +329,11 @@ print(result.best, result.best_val_error, result.best_epoch,
 For holdout-validation scheme, exists two predefined stopping criteria, which
 are function builders (they return the function used as criterion):
 
-- `trainable.stopping_criteria.make_max_epochs_wo_imp_absolute`: which
+- `trainable.stopping_criterion.make_max_epochs_wo_imp_absolute`: which
   receives a constant indicating the maximum number of epochs without improve
   validation. A tipical value is between 10 and 20, depending in the task.
 
-- `trainable.stopping_criteria.make_max_epochs_wo_imp_relative`: which
+- `trainable.stopping_criterion.make_max_epochs_wo_imp_relative`: which
   receives a constant indicating the maximum value for
   current_epoch/best_epoch. A tipical value for this is 2.
 
@@ -342,7 +342,7 @@ This two criteria could be used as this:
 ```Lua
 result = trainer:train_holdout_validation{
   ...
-  stopping_criterion = trainable.stopping_criteria.make_max_epochs_wo_imp_relative(2),
+  stopping_criterion = trainable.stopping_criterion.make_max_epochs_wo_imp_relative(2),
   ...
 }
 ```
