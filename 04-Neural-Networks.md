@@ -55,7 +55,7 @@ thenet = ann.mlp.all_all.generate("256 inputs 128 tanh 10 log_softmax")
 
 -- creates an instance of a trainer object for previous ANN component,
 -- using the multi-class cross-entropy loss function (for 10 output units),
--- and using a bunch_size of 32.
+-- and using a bunch_size of 32. Loss function and bunch_size are optional.
 trainer = trainable.supervised_trainer(thenet,
 				       ann.loss.multi_class_cross_entropy(10),
 				       32)
@@ -156,19 +156,21 @@ trainer = trainable.supervised_trainer(thenet,
 
 #### Save and load via `trainable.supervised_trainer` ####
 
-Currently, only weights save and load could be done using `trainable`
-objects. The object must be at build state before save and load:
+Save and load via `trainable` writes to disk the model, weights, loss function,
+and bunch size (note that this list could be larger in the future). The object
+must be at build state before save, and load returns a built `trainable` object:
 
 ```Lua
 thenet  = any ann component (even an instance of ann.mlp.all_all)
-trainer = trainable.supervised_trainer(thenet)
+trainer = trainable.supervised_trainer(thenet, loss_function, bunch_size)
 trainer:build()
 
 -- save method
 trainer:save("net_filename.net", "binary")
 
--- load method
-trainer:load("net_filename.net")
+-- load method, loss function and bunch_size could be overwritten optionally.
+-- If not given the load method uses which objects saved at the file.
+trainer = trainable.supervised_trainer.load("net_filename.net")
 ```
 
 ### Loss functions: `ann.loss` ###
