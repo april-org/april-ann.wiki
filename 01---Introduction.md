@@ -1,4 +1,4 @@
-April-ANN is an Artificial Neural Networks toolkit, which is part of a bigger pattern recognizer, the April toolkit (A Pattern Recognizer In Lua).
+April-ANN (A Pattern Recognizer In Lua with Artificial Neural Networks) is more than an ANNs toolkit. It is pattern recognizer project.
 
 Simple Lua scripts could be implemented to run ANNs experiments. Some examples are below.
 
