@@ -77,7 +77,7 @@ item of `distribution[i].input_dataset`.
 Ths table is used passed as argument to the algorithm:
 
 ```Lua
-sdae_table,deep_classifier = ann.autoencoders.greedy_layerwise_pretraining(params_pretrain)
+sdae_table,deep_net = ann.autoencoders.greedy_layerwise_pretraining(params_pretrain)
 ```
 
 This function returns one or two tables:
@@ -85,8 +85,7 @@ This function returns one or two tables:
 - `sdae_table = { bias={ ... }, weights={ ... } }`: which contains bias and
   weights of each unsupervised pre-trained layer.
 
-- `deep_classifier`: only if you decide to pre-train supervised layer, this ANN
-  object will be returned. It could be used to fine-tuning training.
+- `deep_net`: An ANN component. It could be used to fine-tuning training. If you don't pre-train supervised layer, this component needs that you manually push the supervised layer.
 
 ### Building codifier from SDAE table ###
 
@@ -104,15 +103,14 @@ could receive a pattern as input and produces its encoding.
 
 The supervised deep ANN could be fine-tuned using [cross-validation
 training](04-Neural-Networks) algorithm. If you pre-trained supervised layer,
-object `deep_classifier` is directly the whole ANN. Otherwise, you will need to
-add a new layer to the `codificer_net`, as in this example:
+object `deep_net` is directly the whole ANN. Otherwise, you will need to
+add a new layer to the `codifier_net`, as in this example:
 
 ```Lua
-codifier_net = ann.autoencoders.build_codifier_from_sdae_table(sdae_table,
-                                                               bunch_size,
-                                                               layers)
+-- if you want, you could clone the deep_net to keep it as it is
+local codifier_net = deep_net:clone()
+codifier_net:build{ weights = deep_net:copy_weights() }
 -- We add an output layer with 10 neurons and softmax activation function
-deep_net = codifier_net:clone() -- The clone is optional
 local last_layer = ann.components.hyperplane{
   dot_product_weights="lastw",
   bias_weights="lastb",
@@ -121,15 +119,14 @@ local last_layer = ann.components.hyperplane{
 deep_net:push( last_layer )
 deep_net:push( ann.components.actf.log_softmax()
 trainer = trainable.supervised_trainer(deep_net, loss_function or nil, bunch_size or nil)
--- If you don't clone the network, weights field is not necessary
-trainer:build{ weights = codifier_net:copy_weights() }
-for wname,cnn in trainer:iterate_weights("^last[wb]$") do
-  cnn:randomize_weights{
-    random = random(SEED),
-    inf    = -0.1,
-    sup    =  0.1
-  }
-end
+-- The output size needs to be overwitten, so it needs to be given at build method
+trainer:build{ output = 10 }
+trainer:randomize_weights{
+  name_match="^last[bw]$", -- the name_match is to only randomize connections which name matches
+  inf=-0.1,
+  sup=0.1,
+  random=random(2449)
+}
 ```
 
 ### Compute encoding ###
