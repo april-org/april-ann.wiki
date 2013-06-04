@@ -120,9 +120,9 @@ local last_layer = ann.components.hyperplane{
 }
 deep_net:push( last_layer )
 deep_net:push( ann.components.actf.log_softmax()
--- If you don't clone the network, weights field is not necessary
-deep_net:build{ weights = codifier_net:copy_weights() }
 trainer = trainable.supervised_trainer(deep_net, loss_function or nil, bunch_size or nil)
+-- If you don't clone the network, weights field is not necessary
+trainer:build{ weights = codifier_net:copy_weights() }
 for wname,cnn in trainer:iterate_weights("^last[wb]$") do
   cnn:randomize_weights{
     random = random(SEED),
