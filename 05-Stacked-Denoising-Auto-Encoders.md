@@ -121,16 +121,18 @@ deep_net:push( ann.components.actf.log_softmax()
 trainer = trainable.supervised_trainer(deep_net, loss_function or nil, bunch_size or nil)
 -- The output size needs to be overwitten, so it needs to be given at build method
 trainer:build{ output = 10 }
-
 weights_random = random(SEED)
--- Now there are two ways to randomize the weights, using the trainer
+
+-- Now, EXITS TWO WAYS to randomize the weights of last_layer
+-- FIRST using the trainer
 trainer:randomize_weights{
   name_match="^last[bw]$", -- the name_match is to only randomize connections which name matches
   inf=-0.1,
   sup=0.1,
   random=weights_random
 }
--- or using the component (USE ONLY ONE OF THIS WAYS)
+-- SECOND using the component
+-- (BE CAREFUL AND USE ONLY ONE OF THIS WAYS)
 for _,cnn in pairs(last_layer:copy_weights()) do
   cnn:randomize_weights{
     inf=-0.1,
