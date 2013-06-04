@@ -112,10 +112,11 @@ codifier_net = ann.autoencoders.build_codifier_from_sdae_table(sdae_table,
                                                                bunch_size,
                                                                layers)
 -- We add an output layer with 10 neurons and softmax activation function
-deep_net = codifier_net:clone()
+deep_net = codifier_net:clone() -- The clone is optional
 local last_layer = ann.components.hyperplane{ output=10 }
 deep_net:push( last_layer )
-deep_net:push( ann.components.actf.log_softmax(10 )
+deep_net:push( ann.components.actf.log_softmax()
+-- If you don't clone the network, weights field is not necessary
 deep_net:build{ weights = codifier_net:copy_weights() }
 last_layer:randomize_weights{ random = random(SEED),
                               inf    = -0.1,
