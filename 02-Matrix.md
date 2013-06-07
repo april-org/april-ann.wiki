@@ -1,4 +1,4 @@
-# Introduction
+## Introduction
 
 A matrix is a multidimensional float container. The data could be stored following `row-major` or `col-major` orders, but from the outside there is no difference for the user. However, CUBLAS implementation of fast mathematical operations are only allowed in `col-major` order.
 
@@ -50,4 +50,8 @@ a new boolean argument with `true` value:
 # Matrix of size [1,3] in row_major [0x220c6f0 data= 0x2250d60]
 ```
 
-# Basic `matrix` methods
+## Basic `matrix` methods
+
+## Fast mathematical operations
+
+## BLAS interface
