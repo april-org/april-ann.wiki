@@ -7,6 +7,13 @@ Every dataset implements following methods:
 - `ds:getPattern(i)`, it receives a number between 1 and numPatterns(), and returns a table with the i-th pattern.
 - `ds:putPattern(i,t)`, it receives a number between 1 and numPatterns(), and a table with patternSize() numbers, and overwrites the i-th pattern with the given table.
 - `ds:patterns()`, an iterator function to use in Lua `for` statements: `for i,t in ds:patterns() do ... end`.
+- `ds:mean()`, it returns the mean per each pattern component.
+- `ds:mean_deviation()`, it returns the mean and standard deviation per each pattern component.
+- `ds:min_max()`, it returns the minimum and maximum value of the dataset.
+- `ds:normalize_mean_deviation()`, it receives two tables of patternSize length, the first with means, and the second with standard deviations, and the method normalizes the data substracting mean and dividing by
+standard deviation.
+- `ds:toMatrix()`, it returns a `matrix` object which contains all dataset patterns (numPatterns rows
+and patternSize columns).
 
 ## `dataset.matrix`
 
@@ -47,3 +54,18 @@ for i,j in b:patterns() do print(table.concat(j,",")) end
 4
 ```
 
+## `dataset.identity`
+
+## `dataset.indexed`
+
+## `dataset.join`
+
+## `dataset.union`
+
+## `dataset.slice`
+
+## `dataset.contextualizer`
+
+## `dataset.perturbation`
+
+## `dataset.salt_noise`
