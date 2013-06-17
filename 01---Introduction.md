@@ -10,6 +10,7 @@ Take note that April-ANN offers an inline help with two basic commands:
 ```Lua
 april_help()
 april_dir()
+april_list()
 ```
 
 The `april_help(string)` function takes a string as a parameter and shows
@@ -17,7 +18,9 @@ the corresponding help via standard output.
 
 The `april_dir(string)` function takes a string as a parameter and shows
 the corresponding help via standard output. It is the same as `april_help` but
-some much less verbose.
+a lot less verbose.
+
+The `april_list(table)` function takes a table and shows its content using `pairs` function. It has nothing to do with inline help, but is useful in a lot of circumstances when developing scripts.
 
 Play a little with it, so execute `april_help("ann.components")` and after
 `april_help("ann.components.base")` and see what happens ;)
