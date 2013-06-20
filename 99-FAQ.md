@@ -1,4 +1,4 @@
-#### Is it possible to use a larger `bunch_size` at validation step?
+1. Is it possible to use a larger `bunch_size` at validation step?
 
 Yes, it is. A field `bunch_size` could be defined at the table received by
 `train_dataset` and `validate_dataset` methods of `trainable.supervised_trainer`
@@ -17,3 +17,5 @@ trainer:validate_dataset{
   bunch_size     = 1024, -- VALIDATION BUNCH SIZE
 }
 ```
+
+2. MORE
