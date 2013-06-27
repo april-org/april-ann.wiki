@@ -52,6 +52,90 @@ a new boolean argument with `true` value:
 
 ## Basic `matrix` methods
 
+clone
+
+fill
+
+zeros
+
+ones
+
+rewrap
+
+slice
+
+size
+
+get
+
+set
+
+diag
+
+clamp
+
+adjust_range
+
+raw_get
+
+raw_set
+
+toString
+
+fromString
+
+toFilename
+
+fromFilename
+
+matrix.loadfile
+
+matrix.savefile
+
+toTable
+
 ## Fast mathematical operations
 
+operators +, -, *, /
+
+methods: mul, add, sub
+
 ## BLAS interface
+
+axpy
+
+gemv
+
+gemm
+
+ger
+
+norm2
+
+dot
+
+scal
+
+copy
+
+## Component-wise operations
+
+tanh
+
+log
+
+log1p
+
+exp
+
+pow
+
+sqrt
+
+min
+
+max
+
+cmul
+
+sum
