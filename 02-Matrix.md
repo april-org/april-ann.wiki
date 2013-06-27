@@ -76,6 +76,10 @@ clamp
 
 adjust_range
 
+dim
+
+stride
+
 raw_get
 
 raw_set
