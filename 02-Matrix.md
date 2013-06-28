@@ -370,7 +370,44 @@ These methods allows raw accessing of matrix components.
 
 #### `matrix.raw_get`
 
+It receives a raw position at the underlying data pointer, and returns its value.
+It is useful to combine `stride` and `offset` methods in order to compute the raw position.
+
+```Lua
+> a = matrix(3,2, {1,2,3,4,5,6})
+> print(a)
+1 2
+3 4
+5 6
+# Matrix of size [3,2] in row_major [0x144fce0 data= 0x144fd90]
+> print(a:raw_get(a:offset() + a:stride(1)*1 + a:stride(2)*0), a:get(2,1))
+3	3
+```
+
+**NOTE!* that the strides are multiplied by matrix position minus 1.
+
 #### `matrix.raw_set`
+
+It receives a raw position at the underlying data pointer and a number. The given position is
+set to given number value.
+It is useful to combine `stride` and `offset` methods in order to compute the raw position.
+
+```Lua
+> a = matrix(3,2, {1,2,3,4,5,6})
+> print(a)
+1 2
+3 4
+5 6
+# Matrix of size [3,2] in row_major [0x144fce0 data= 0x144fd90]
+> a:raw_set(a:offset() + a:stride(1)*1 + a:stride(2)*0, 10) -- equivalent to a:set(2,1, 10)
+> print(a)
+1 2
+10 4
+5 6
+# Matrix of size [3,2] in row_major [0x144fce0 data= 0x144fd90]
+```
+
+**NOTE!* that the strides are multiplied by matrix position minus 1.
 
 ## Fast mathematical operations
 
