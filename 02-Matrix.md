@@ -57,6 +57,8 @@ a new boolean argument with `true` value:
 **NOTICE**: All **in-place** matrix methods which modifies the data return the caller matrix,
 so it is possible to chain a sequence of transformations.
 
+[matrix.clone](#matrixclone)
+
 ## Basic `matrix` methods
 
 #### `matrix.clone`
