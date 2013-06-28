@@ -179,7 +179,7 @@ allowing a sequence of sets.
 
 #### `matrix.diag`
 
-This method sets the matrix diagonal components to a given value, modifiying *in-place* the callse matrix.
+This method sets the matrix diagonal components to a given value, modifiying **in-place** the callse matrix.
 For any number of dimensions, the diagonal are whose components which positions
 are equals at all dimensions.
 
@@ -206,7 +206,7 @@ are equals at all dimensions.
 
 #### `matrix.clamp`
 
-This method clamps the matrix components to a given range [min,max], modifying the matrix *in-place*.
+This method clamps the matrix components to a given range [min,max], modifying the matrix **in-place**.
 The caller matrix instance is returned.
 
 ```Lua
@@ -226,7 +226,7 @@ The caller matrix instance is returned.
 
 #### `matrix.adjust_range`
 
-This method modifies *in-place* the matrix components, interpolating the values to be in the
+This method modifies **in-place** the matrix components, interpolating the values to be in the
 given range [min,max]. The caller matrix is returned.
 
 ```Lua
@@ -350,13 +350,13 @@ This method loads a matrix from a given filename, expecting the format used by
 #### `matrix.loadfile`
 
 This method allows to store the matrix in a filename (similar to `matrix.toFilename`), but
-it supports ".gz" extensions for compressed files (if gzio package is compiled). *NOTE!* this
+it supports ".gz" extensions for compressed files (if gzio package is compiled). **NOTE!** this
 method is not useful to load *HUGE* matrices, because it first converts the matrix to a Lua string.
 
 #### `matrix.savefile`
 
 This method allows to loads the matrix from a filename (similar to `matrix.fromFilename`), but
-it supports ".gz" extensions for compressed files (if gzio package is compiled). *NOTE!* this
+it supports ".gz" extensions for compressed files (if gzio package is compiled). **NOTE!** this
 method is not useful to load *HUGE* matrices, because it first loads the matrix into a Lua string.
 
 #### `matrix.toTable`
