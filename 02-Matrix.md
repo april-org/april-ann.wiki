@@ -1,7 +1,3 @@
-## Index
-
-[matrix.clone](02-Matrix#matrixclone)
-
 ## Introduction
 
 A matrix is a multidimensional float container. The data could be stored following `row_major` or `col_major` orders, but from the outside there is no difference for the user. However, CUBLAS implementation of fast mathematical operations are only allowed in `col_major` order.
