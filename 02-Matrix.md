@@ -149,7 +149,7 @@ This method returns the number of elements in the matrix.
 12
 ```
 
-### `matrix.get`
+#### `matrix.get`
 
 This method returns the value of a given matrix position.
 ```Lua
@@ -160,7 +160,7 @@ This method returns the value of a given matrix position.
 7
 ```
 
-### `matrix.set`
+#### `matrix.set`
 
 This method sets the value of a matrix position, and returns the caller matrix,
 allowing a sequence of sets.
