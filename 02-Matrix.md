@@ -368,6 +368,19 @@ data in `row_order`, as expected by `matrix` constructors.
 
 These methods allows raw accessing of matrix components.
 
+#### `matrix.offset`
+
+It returns the offset from data first position. Only sub-matrices has an offset!=0.
+
+```Lua
+> a = matrix(2,3)
+> print(a:offset())
+0
+> b = a:slice({2,1},{1,1})
+> print(b:offset())
+3
+```
+
 #### `matrix.raw_get`
 
 It receives a raw position at the underlying data pointer, and returns its value.
