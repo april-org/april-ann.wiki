@@ -50,27 +50,126 @@ a new boolean argument with `true` value:
 # Matrix of size [1,3] in row_major [0x220c6f0 data= 0x2250d60]
 ```
 
+**NOTICE**: All **in-place** matrix methods which modifies the data return the caller matrix,
+so it is possible to chain a sequence of transformations.
+
 ## Basic `matrix` methods
 
--clonning-
+#### `matrix.clone`
 
-clone
+It allows to clone matrices (deep copy). Besides, this method allows to change major order of data (`row_major` or `col_major`):
 
-fill
+```Lua
+> a = matrix(2,3,{1,2,3, 4,5,6}) -- row major matrix
+> b = a:clone()                  -- clone (or deep copy) of a
+> c = a:clone("col_major")       -- clone of a in col major order
+```
 
-zeros
+#### `matrix.fill`
 
-ones
+This is an **in-place** method which sets all components to a given value.
 
-rewrap
+```Lua
+> a = matrix(2,3):fill(4) -- a 2x3 matrix filled with 4
+> print(a)
+4 4 4
+4 4 4
+# Matrix of size [2,3] in row_major [0x26ff9b0 data= 0x26ffa20]
+```
 
-slice
+#### `matrix.zeros`
 
-size
+This is equivalent to `m:fill(0)`
 
-get
+#### `matrix.ones`
 
-set
+This is equivalent to `m:fill(1)`
+
+#### `matrix.rewrap`
+
+This method only works if the data is contiguous in memory. The caller matrix is reinterpreted
+as if it was of another number of dimensions and sizes. A different matrix instance is returned,
+but the data pointer is shared.
+
+```Lua
+> a = matrix(2,3,{1,2,3, 4,5,6})
+> print(a)
+1 2 3
+4 5 6
+# Matrix of size [2,3] in row_major [0x2700850 data= 0x2700900]
+> b = a:rewrap(3,2)
+> print(b)
+1 2
+3 4
+5 6
+# Matrix of size [3,2] in row_major [0x2701360 data= 0x2700900]
+```
+
+#### `matrix.slice`
+
+This methods produces a sub-matrix of the caller matrix. By default, the returned sub-matrix shares
+the data pointer with the caller, but it is also possible to do a deep copy sub-matrix. The syntax is:
+
+```
+obj:slice(pos_table, size_table [, clone=false] )
+```
+
+being `pos_table` a Lua table with the position of first element (starting at 1, not 0), and `size_table` a Lua table with the size of each dimension. The last argument, `clone`, is an optional boolean (by default `false`) indicating if the resulting matrix will be a clone or not.
+
+```Lua
+> a = matrix(3,4,{1,2,3,4, 5,6,7,8, 10,11,12,13}) -- row major matrix
+> print(a)
+1 2 3 4
+5 6 7 8
+10 11 12 13
+# Matrix of size [3,4] in row_major [0x2706530 data= 0x2706b00]
+> b = a:slice({2,1},{2,2}) -- slice at position (2,1) with size 2x2
+> print(b)
+5 6
+10 11
+# Matrix of size [2,2] in row_major [0x2707cd0 data= 0x2706b00]
+> b = a:slice({2,1},{2,2}, true) -- same slice as before but making a clone (deep copy)
+> print(b)
+5 6
+10 11
+# Matrix of size [2,2] in row_major [0x2708a20 data= 0x2708ad0]
+```
+
+#### `matrix.size`
+
+This method returns the number of elements in the matrix.
+
+```Lua
+> a = matrix(3,4,{1,2,3,4, 5,6,7,8, 10,11,12,13})
+> print(a:size())
+12
+```
+
+### `matrix.get`
+
+This method returns the value of a given matrix position.
+```Lua
+> a = matrix(3,4,{1,2,3,4, 5,6,7,8, 10,11,12,13})
+> print(a:get(1,1))
+1
+> print(a:get(2,3))
+7
+```
+
+### `matrix.set`
+
+This method sets the value of a matrix position.
+
+```Lua
+> a = matrix(3,4,{1,2,3,4, 5,6,7,8, 10,11,12,13})
+> print(a)
+> a:set(2,3, 10000)
+> print(a)
+1 2 3 4
+5 6 10000 8
+10 11 12 13
+# Matrix of size [3,4] in row_major [0x27093d0 data= 0x2709960]
+```
 
 diag
 
