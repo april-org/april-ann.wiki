@@ -3,7 +3,7 @@
 A matrix is a multidimensional float container. The data could be stored following `row_major` or `col_major` orders, but from the outside there is no difference for the user. However, CUBLAS implementation of fast mathematical operations are only allowed in `col_major` order.
 
 Matrices in `col_major` are used as input and output of ANN components. **WARNING!!!** because of the
-`col_major` nature of ANNs, the your data is interpreted as transposed, which is very important
+`col_major` nature of ANNs, the data is interpreted as transposed, which is very important
 when your data matrix has more than one dimension. This issue will be discussed properly on  ANN related wiki pages.
 
 From Lua, a matrix is declared using one of the two available constructors:
@@ -397,7 +397,7 @@ It is useful to combine `stride` and `offset` methods in order to compute the ra
 3	3
 ```
 
-**NOTE!* that the strides are multiplied by matrix position minus 1.
+**NOTE!** that the strides are multiplied by matrix position minus 1.
 
 #### `matrix.raw_set`
 
@@ -420,7 +420,7 @@ It is useful to combine `stride` and `offset` methods in order to compute the ra
 # Matrix of size [3,2] in row_major [0x144fce0 data= 0x144fd90]
 ```
 
-**NOTE!* that the strides are multiplied by matrix position minus 1.
+**NOTE!** that the strides are multiplied by matrix position minus 1.
 
 ## Fast mathematical operations
 
