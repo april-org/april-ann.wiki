@@ -327,7 +327,7 @@ argument with `ascii` or `binary` (by default `ascii`).
 > a:toFilename("a.mat", "binary")
 ```
 
-#### fromFilename
+#### `matrix.fromFilename`
 
 This method loads a matrix from a given filename, expecting the format used by
 `matrix.toFilename` method.
