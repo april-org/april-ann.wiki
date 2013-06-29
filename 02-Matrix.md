@@ -1,10 +1,15 @@
 ## Introduction
 
-A matrix is a multidimensional float container. The data could be stored following `row_major` or `col_major` orders, but from the outside there is no difference for the user. However, CUBLAS implementation of fast mathematical operations are only allowed in `col_major` order.
+A matrix is a multidimensional float container. The data could be stored
+following `row_major` or `col_major` orders, but from the outside there is no
+difference for the user. However, CUBLAS implementation of fast mathematical
+operations are only allowed in `col_major` order.
 
-Matrices in `col_major` are used as input and output of ANN components. **WARNING!!!** because of the
-`col_major` nature of ANNs, the data is interpreted as transposed, which is very important
-when your data matrix has more than one dimension. This issue will be discussed properly on  ANN related wiki pages.
+Matrices in `col_major` are used as input and output of ANN
+components. **WARNING!!!** because of the `col_major` nature of ANNs, the data
+is interpreted as transposed, which is very important when your data matrix has
+more than one dimension. This issue will be discussed properly on ANN related
+wiki pages.
 
 From Lua, a matrix is declared using one of the two available constructors:
 
@@ -26,10 +31,11 @@ From Lua, a matrix is declared using one of the two available constructors:
 # Matrix of size [3,3] in col_major [0x23d62c0 data= 0x23d6630]
 ```
 
-Observe that `print` function shows the same for `m2` and `m3`, but internally the data is in different
-order. The pretty print of a matrix shows the data and a commented line with the size of the matrix
-and two memory pointers values, the first is the pointer to the C++ object related with the given matrix,
-and the second is a pointer to the C++ data object where values are stored.
+Observe that `print` function shows the same for `m2` and `m3`, but internally
+the data is in different order. The pretty print of a matrix shows the data and
+a commented line with the size of the matrix and two memory pointers values, the
+first is the pointer to the C++ object related with the given matrix, and the
+second is a pointer to the C++ data object where values are stored.
 
 The matrix and its data is separated to allow the declaration of sub-matrices:
 
@@ -40,12 +46,13 @@ The matrix and its data is separated to allow the declaration of sub-matrices:
 # Matrix of size [1,3] in row_major [0x2218a90 data= 0x23d5e90]
 ```
 
-In this case, the matrix `m4` is a slice which begins at position `{2,1}` of matrix `m2`, and has
-sizes `{1,3}` in each dimension. Note that the matrix pointer is different, but the data pointer is the
-same as for `m2` (any change to `m4` will be reflected at `m2`.)
+In this case, the matrix `m4` is a slice which begins at position `{2,1}` of
+matrix `m2`, and has sizes `{1,3}` in each dimension. Note that the matrix
+pointer is different, but the data pointer is the same as for `m2` (any change
+to `m4` will be reflected at `m2`.)
 
-Besides, it is possible to do a sub-matrix cloning the data (deep copy) if you add to `slice` method
-a new boolean argument with `true` value:
+Besides, it is possible to do a sub-matrix cloning the data (deep copy) if you
+add to `slice` method a new boolean argument with `true` value:
 
 ```
 > m5 = m2:slice({2,1},{1,3}, true)
@@ -54,99 +61,25 @@ a new boolean argument with `true` value:
 # Matrix of size [1,3] in row_major [0x220c6f0 data= 0x2250d60]
 ```
 
-**NOTICE**: All **in-place** matrix methods which modifies the data return the caller matrix,
-so it is possible to chain a sequence of transformations.
+**NOTICE**: All **in-place** matrix methods which modifies the data return the
+caller matrix, so it is possible to chain a sequence of transformations.
 
 ## Basic `matrix` methods
 
-#### `matrix.clone`
+#### `matrix.dim`
 
-It allows to clone matrices (deep copy). Besides, this method allows to change major order of data (`row_major` or `col_major`):
-
-```Lua
-> a = matrix(2,3,{1,2,3, 4,5,6}) -- row major matrix
-> b = a:clone()                  -- clone (or deep copy) of a
-> c = a:clone("col_major")       -- clone of a in col major order
-```
-
-#### `matrix.fill`
-
-This is an **in-place** method which sets all components to a given value.
+It returns the size of matrix dimensions. Without arguments, it returns a Lua
+table with the sizes. If an argument is given, it returns the size of the given
+dimension (starting at 1).
 
 ```Lua
-> a = matrix(2,3):fill(4) -- a 2x3 matrix filled with 4
-> print(a)
-4 4 4
-4 4 4
-# Matrix of size [2,3] in row_major [0x26ff9b0 data= 0x26ffa20]
-```
-
-#### `matrix.zeros`
-
-This is equivalent to `m:fill(0)`
-
-#### `matrix.ones`
-
-This is equivalent to `m:fill(1)`
-
-#### `matrix.rewrap`
-
-This method only works if the data is contiguous in memory. The caller matrix is reinterpreted
-as if it was of another number of dimensions and sizes. A different matrix instance is returned,
-but the data pointer is shared.
-
-```Lua
-> a = matrix(2,3,{1,2,3, 4,5,6})
-> print(a)
-1 2 3
-4 5 6
-# Matrix of size [2,3] in row_major [0x2700850 data= 0x2700900]
-> b = a:rewrap(3,2)
-> print(b)
-1 2
-3 4
-5 6
-# Matrix of size [3,2] in row_major [0x2701360 data= 0x2700900]
-```
-
-#### `matrix.slice`
-
-This methods produces a sub-matrix of the caller matrix. By default, the returned sub-matrix shares
-the data pointer with the caller, but it is also possible to do a deep copy sub-matrix. The syntax is:
-
-```
-obj:slice(pos_table, size_table [, clone=false] )
-```
-
-being `pos_table` a Lua table with the position of first element (starting at 1, not 0), and `size_table` a Lua table with the size of each dimension. The last argument, `clone`, is an optional boolean (by default `false`) indicating if the resulting matrix will be a clone or not.
-
-```Lua
-> a = matrix(3,4,{1,2,3,4, 5,6,7,8, 10,11,12,13}) -- row major matrix
-> print(a)
-1 2 3 4
-5 6 7 8
-10 11 12 13
-# Matrix of size [3,4] in row_major [0x2706530 data= 0x2706b00]
-> b = a:slice({2,1},{2,2}) -- slice at position (2,1) with size 2x2
-> print(b)
-5 6
-10 11
-# Matrix of size [2,2] in row_major [0x2707cd0 data= 0x2706b00]
-> b = a:slice({2,1},{2,2}, true) -- same slice as before but making a clone (deep copy)
-> print(b)
-5 6
-10 11
-# Matrix of size [2,2] in row_major [0x2708a20 data= 0x2708ad0]
-```
-
-#### `matrix.size`
-
-This method returns the number of elements in the matrix.
-
-```Lua
-> a = matrix(3,4,{1,2,3,4, 5,6,7,8, 10,11,12,13})
-> print(a:size())
-12
+> a = matrix(4,3,2)
+> print(a:dim())
+table: 0x23a4780
+> print(table.concat(a:dim(), " "))
+4 3 2
+> print(a:dim(1), a:dim(2), a:dim(3))
+4	3	2
 ```
 
 #### `matrix.get`
@@ -177,11 +110,96 @@ allowing a sequence of sets.
 # Matrix of size [3,4] in row_major [0x27093d0 data= 0x2709960]
 ```
 
+#### `matrix.clone`
+
+It allows to clone matrices (deep copy). Besides, this method allows to change
+major order of data (`row_major` or `col_major`):
+
+```Lua
+> a = matrix(2,3,{1,2,3, 4,5,6}) -- row major matrix
+> b = a:clone()                  -- clone (or deep copy) of a
+> c = a:clone("col_major")       -- clone of a in col major order
+```
+
+#### `matrix.fill`
+
+This is an **in-place** method which sets all components to a given value.
+
+```Lua
+> a = matrix(2,3):fill(4) -- a 2x3 matrix filled with 4
+> print(a)
+4 4 4
+4 4 4
+# Matrix of size [2,3] in row_major [0x26ff9b0 data= 0x26ffa20]
+```
+
+#### `matrix.zeros`
+
+This is equivalent to `m:fill(0)`
+
+#### `matrix.ones`
+
+This is equivalent to `m:fill(1)`
+
+#### `matrix.rewrap`
+
+This method only works if the data is contiguous in memory. The caller matrix is
+reinterpreted as if it was of another number of dimensions and sizes. A
+different matrix instance is returned, but the data pointer is shared.
+
+```Lua
+> a = matrix(2,3,{1,2,3, 4,5,6})
+> print(a)
+1 2 3
+4 5 6
+# Matrix of size [2,3] in row_major [0x2700850 data= 0x2700900]
+> b = a:rewrap(3,2)
+> print(b)
+1 2
+3 4
+5 6
+# Matrix of size [3,2] in row_major [0x2701360 data= 0x2700900]
+```
+
+#### `matrix.slice`
+
+This methods produces a sub-matrix of the caller matrix. By default, the
+returned sub-matrix shares the data pointer with the caller, but it is also
+possible to do a deep copy sub-matrix. The syntax is:
+
+```
+obj:slice(pos_table, size_table [, clone=false] )
+```
+
+being `pos_table` a Lua table with the position of first element (starting at 1,
+not 0), and `size_table` a Lua table with the size of each dimension. The last
+argument, `clone`, is an optional boolean (by default `false`) indicating if the
+resulting matrix will be a clone or not.
+
+```Lua
+> a = matrix(3,4,{1,2,3,4, 5,6,7,8, 10,11,12,13}) -- row major matrix
+> print(a)
+1 2 3 4
+5 6 7 8
+10 11 12 13
+# Matrix of size [3,4] in row_major [0x2706530 data= 0x2706b00]
+> b = a:slice({2,1},{2,2}) -- slice at position (2,1) with size 2x2
+> print(b)
+5 6
+10 11
+# Matrix of size [2,2] in row_major [0x2707cd0 data= 0x2706b00]
+> b = a:slice({2,1},{2,2}, true) -- same slice as before but making a clone (deep copy)
+> print(b)
+5 6
+10 11
+# Matrix of size [2,2] in row_major [0x2708a20 data= 0x2708ad0]
+```
+
 #### `matrix.diag`
 
-This method sets the matrix diagonal components to a given value, modifiying **in-place** the callse matrix.
-For any number of dimensions, the diagonal are whose components which positions
-are equals at all dimensions.
+This method sets the matrix diagonal components to a given value, modifiying
+**in-place** the callse matrix.  For any number of dimensions, the diagonal are
+whose components which positions are equals at all dimensions.
 
 ```Lua
 > a = matrix(3,3,3):ones():diag(5)
@@ -206,8 +224,8 @@ are equals at all dimensions.
 
 #### `matrix.clamp`
 
-This method clamps the matrix components to a given range [min,max], modifying the matrix **in-place**.
-The caller matrix instance is returned.
+This method clamps the matrix components to a given range [min,max], modifying
+the matrix **in-place**.  The caller matrix instance is returned.
 
 ```Lua
 > a = matrix(3,3,{1,2,3,4,5,6,7,8,9})
@@ -226,8 +244,8 @@ The caller matrix instance is returned.
 
 #### `matrix.adjust_range`
 
-This method modifies **in-place** the matrix components, interpolating the values to be in the
-given range [min,max]. The caller matrix is returned.
+This method modifies **in-place** the matrix components, interpolating the
+values to be in the given range [min,max]. The caller matrix is returned.
 
 ```Lua
 > a = matrix(3,3,{1,2,3,4,5,6,7,8,9})
@@ -249,43 +267,13 @@ given range [min,max]. The caller matrix is returned.
 # Matrix of size [3,3] in row_major [0x25cca30 data= 0x25ccf40]
 ```
 
-#### `matrix.dim`
-
-It returns the size of matrix dimensions. Without arguments, it returns a Lua table with the
-sizes. If an argument is given, it returns the size of the given dimension (starting at 1).
-
-```Lua
-> a = matrix(4,3,2)
-> print(a:dim())
-table: 0x23a4780
-> print(table.concat(a:dim(), " "))
-4 3 2
-> print(a:dim(1), a:dim(2), a:dim(3))
-4	3	2
-```
-
-#### `matrix.stride`
-
-This method is similar to `matrix.dim`, but returning the stride of the dimension (the offset
-between elements at each dimension)
-
-```Lua
-> a = matrix(4,3,2)
-> print(a:stride())
-table: 0x23a5fe0
-> print(table.concat(a:stride(), " "))
-6 2 1
-> print(a:stride(1), a:stride(2), a:stride(3))
-6	2	1
-> a = matrix.col_major(4,3,2)
-> print(a:stride(1), a:stride(2), a:stride(3))
-1	4	12
-```
+## Matrix serialization
 
 #### `matrix.toString`
 
-This method returns a Lua string which represents the caller matrix. It receives an optional
-argument indicating if the matrix data will be stored in `ascii` or `binary` format (by default `ascii`).
+This method returns a Lua string which represents the caller matrix. It receives
+an optional argument indicating if the matrix data will be stored in `ascii` or
+`binary` format (by default `ascii`).
 
 ```Lua
 > a = matrix(3,5):ones()
@@ -331,7 +319,8 @@ This method loads a matrix from a Lua string generated by method `matrix.toStrin
 
 #### `matrix.toFilename`
 
-This method stores a matrix in a given filename. It also receives an optional argument with `ascii` or `binary` (by default `ascii`).
+This method stores a matrix in a given filename. It also receives an optional
+argument with `ascii` or `binary` (by default `ascii`).
 
 ```Lua
 > a = matrix(3,3)
@@ -349,9 +338,10 @@ This method loads a matrix from a given filename, expecting the format used by
 
 #### `matrix.savefile`
 
-This method allows to loads the matrix from a filename (similar to `matrix.toFilename`), but
-it supports ".gz" extensions for compressed files (if gzio package is compiled). **NOTE!** this
-method is not useful to load *HUGE* matrices, because it first loads the matrix into a Lua string.
+This method allows to loads the matrix from a filename (similar to
+`matrix.toFilename`), but it supports ".gz" extensions for compressed files (if
+gzio package is compiled). **NOTE!** this method is not useful to load *HUGE*
+matrices, because it first loads the matrix into a Lua string.
 
 ```Lua
 > matrix.savefile(a, "a.mat.gz", "binary")
@@ -388,6 +378,34 @@ data in `row_order`, as expected by `matrix` constructors.
 
 These methods allows raw accessing of matrix components.
 
+#### `matrix.size`
+
+This method returns the number of elements in the matrix.
+
+```Lua
+> a = matrix(3,4,{1,2,3,4, 5,6,7,8, 10,11,12,13})
+> print(a:size())
+12
+```
+
+#### `matrix.stride`
+
+This method is similar to `matrix.dim`, but returning the stride of the
+dimension (the offset between elements at each dimension)
+
+```Lua
+> a = matrix(4,3,2)
+> print(a:stride())
+table: 0x23a5fe0
+> print(table.concat(a:stride(), " "))
+6 2 1
+> print(a:stride(1), a:stride(2), a:stride(3))
+6	2	1
+> a = matrix.col_major(4,3,2)
+> print(a:stride(1), a:stride(2), a:stride(3))
+1	4	12
+```
+
 #### `matrix.offset`
 
 It returns the offset from data first position. Only sub-matrices has an offset!=0.
@@ -403,8 +421,9 @@ It returns the offset from data first position. Only sub-matrices has an offset!
 
 #### `matrix.raw_get`
 
-It receives a raw position at the underlying data pointer, and returns its value.
-It is useful to combine `stride` and `offset` methods in order to compute the raw position.
+It receives a raw position at the underlying data pointer, and returns its
+value.  It is useful to combine `stride` and `offset` methods in order to
+compute the raw position.
 
 ```Lua
 > a = matrix(3,2, {1,2,3,4,5,6})
@@ -421,9 +440,9 @@ It is useful to combine `stride` and `offset` methods in order to compute the ra
 
 #### `matrix.raw_set`
 
-It receives a raw position at the underlying data pointer and a number. The given position is
-set to given number value.
-It is useful to combine `stride` and `offset` methods in order to compute the raw position.
+It receives a raw position at the underlying data pointer and a number. The
+given position is set to given number value.  It is useful to combine `stride`
+and `offset` methods in order to compute the raw position.
 
 ```Lua
 > a = matrix(3,2, {1,2,3,4,5,6})
