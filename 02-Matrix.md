@@ -347,22 +347,42 @@ This method loads a matrix from a given filename, expecting the format used by
 > a = matrix.fromFilename("a.mat")
 ```
 
+#### `matrix.savefile`
+
+This method allows to loads the matrix from a filename (similar to `matrix.toFilename`), but
+it supports ".gz" extensions for compressed files (if gzio package is compiled). **NOTE!** this
+method is not useful to load *HUGE* matrices, because it first loads the matrix into a Lua string.
+
+```Lua
+> matrix.savefile(a, "a.mat.gz", "binary")
+```
+
 #### `matrix.loadfile`
 
-This method allows to store the matrix in a filename (similar to `matrix.toFilename`), but
+This method allows to store the matrix in a filename (similar to `matrix.fromFilename`), but
 it supports ".gz" extensions for compressed files (if gzio package is compiled). **NOTE!** this
 method is not useful to load *HUGE* matrices, because it first converts the matrix to a Lua string.
 
-#### `matrix.savefile`
-
-This method allows to loads the matrix from a filename (similar to `matrix.fromFilename`), but
-it supports ".gz" extensions for compressed files (if gzio package is compiled). **NOTE!** this
-method is not useful to load *HUGE* matrices, because it first loads the matrix into a Lua string.
+```Lua
+> a = matrix.loadfile("a.mat.gz")
+```
 
 #### `matrix.toTable`
 
 This method returns a plain Lua table (one-dimensional table) which contains the matrix
 data in `row_order`, as expected by `matrix` constructors.
+
+```Lua
+> a = matrix(3,2,{1,2,3,4,5,6})
+> print(a)
+1 2
+3 4
+5 6
+# Matrix of size [3,2] in row_major [0x9ddce0 data= 0x9ddd30]
+> t = a:toTable()
+> print(table.concat(t, " "))
+1 2 3 4 5 6
+```
 
 ## Low-level matrix access
 
