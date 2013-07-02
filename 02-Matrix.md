@@ -463,46 +463,390 @@ and `offset` methods in order to compute the raw position.
 
 ## Fast mathematical operations
 
-operators +, -, *, /
+This operations uses standard Lua math operators for friendly user interaction,
+but they work with BLAS API for best performance. However, all this operations
+return a new instantiated matrix, for best performance it is recommended to use
+directly the BLAS interface.
 
-methods: mul, add, sub
+The operators binary +, -, *, /, and unary operators -, ^, are implemented as
+algebraic operations. The + and - operators only work when the matrices
+has the same sizes:
+
+```Lua
+> a= matrix(3,3,3,{1,2,3,4,5,6,7,8,9,
+                   10,11,12,13,14,15,16,17,18,
+                   19,20,21,22,23,24,25,26,27})
+> print(a+a)
+
+# pos [1,1,1]
+2 4 6
+8 10 12
+14 16 18
+
+# pos [2,1,1]
+20 22 24
+26 28 30
+32 34 36
+
+# pos [3,1,1]
+38 40 42
+44 46 48
+50 52 54
+# Matrix of size [3,3,3] in row_major [0x1196d90 data= 0x1196e40]
+> print(a-a)
+
+# pos [1,1,1]
+0 0 0
+0 0 0
+0 0 0
+
+# pos [2,1,1]
+0 0 0
+0 0 0
+0 0 0
+
+# pos [3,1,1]
+0 0 0
+0 0 0
+0 0 0
+# Matrix of size [3,3,3] in row_major [0x1198d80 data= 0x1198a50]
+```
+
+The operator * only works with vectors or bi-dimensional matrices. If needed,
+you can `rewrap` the matrix data before the operation. Depending on the
+dimension of the two matrices, the multiplication could be:
+
+- A **dot product** between two vectors: when the two matrices are
+  unidimensional vectors, or matrices with only one row:
+
+```Lua
+> a, b = matrix(4,{1,2,3,4}), matrix(4,{5,6,7,8})
+> print(a*b)
+70
+# Matrix of size [1] in row_major [0xfa9230 data= 0xfc2300]
+> a, b = matrix(1,4,{1,2,3,4}), matrix(1,4,{5,6,7,8})
+> print(a*b)
+70
+# Matrix of size [1] in row_major [0xfbeff0 data= 0x10b52b0]
+```
+
+- An **outter product** between two vectors: when the first matrix is a column
+  vector, and the second matrix is a unidimensional matrix or a bi-dimensional
+  matrix (row or column vector).
+
+```Lua
+> a = matrix(4,{1,2,3,4})
+> b = matrix(4,1,{5,6,7,8})
+> print(b*a)
+5 10 15 20
+6 12 18 24
+7 14 21 28
+8 16 24 32
+# Matrix of size [4,4] in row_major [0x1001940 data= 0x1176a80]
+```
+
+- A **matrix-vector product** when the first matrix is a bi-dimensional matrix
+  and the second is a vector. The output has the same number of dimensions as
+  the given vector.
+
+```Lua
+> a = matrix(2,2,{1,2,3,4})
+> b = matrix(2,{5,6})
+> print(a*b)
+17 39
+# Matrix of size [2] in row_major [0x105baa0 data= 0xfe80f0]
+> b = matrix(1,2,{5,6})
+> print(a*b)
+17
+39
+# Matrix of size [2,1] in row_major [0x107e3c0 data= 0x107fb30]
+> b = matrix(2,1,{5,6})
+> print(a*b)
+17
+39
+# Matrix of size [2,1] in row_major [0x10c4700 data= 0x10c6890]
+```
+
+- A **matrix-matrix product** when the two matrices are bi-dimensional and
+  not vectors.
+
+```Lua
+> a=matrix(3,2,{1,2,3,4,5,6})
+> b=matrix(2,4,{1,2,3,4,5,6,7,8})
+> print(a*b)
+11 14 17 20
+23 30 37 44
+35 46 57 68
+# Matrix of size [3,4] in row_major [0x1114270 data= 0x11165d0]
+```
+
+A multiplication by a scalar is also possible, if you multiply one matrix by
+one number.
+
+```Lua
+> a=matrix(3,2,{1,2,3,4,5,6})
+> print(a*5)
+5 10
+15 20
+25 30
+# Matrix of size [3,2] in row_major [0x10f2160 data= 0x10d14e0]
+```
+
+The operator / is allowed only with scalars, and is the same as multiply by the
+inverted scalar.
+
+The operator ^ is also allowed only with scalars.
+
+The unary operator - is equivalent to multiply by -1.
 
 ## BLAS interface
 
-axpy
+The most efficient way to do operations if using the BLAS interface directly.
+All the methods are prepared to adjust the BLAS operations to the given
+matrices, so you don't need to be worried about strides and sizes.
 
-gemv
+All of this methods are **in-place**, so they modify the caller object,
+and returns it to allow operation sequences.
 
-gemm
+#### `matrix.axpy`
 
-ger
+The AXPY operation computes addition of vectors:
 
-norm2
+`Y = alpha * X + Y`
 
-dot
+The method receives two positional parameters: the alpha scalar and the matrix X. The X
+and Y matrix sizes must be equals, and the number of dimensions is not a
+problem. This method interprets all the data as a sequence, calling several
+times to AXPY BLAS function if necessary:
 
-scal
+```Lua
+> a = matrix(4,{1,2,3,4})
+> b = matrix(4,{5,6,7,8})
+> a:axpy(2.0, b)
+> print(a)
+11 14 17 20
+# Matrix of size [4] in row_major [0x107e3c0 data= 0x1110970]
+> a = matrix(2,2,2,{1,2,3,4,5,6,7,8})
+> b = matrix(2,2,2,{9,10,11,12,13,14,15,16})
+> a:axpy(1.0, b)
+> print(a)
 
-copy
+# pos [1,1,1]
+10 12
+14 16
+
+# pos [2,1,1]
+18 20
+22 24
+# Matrix of size [2,2,2] in row_major [0xfb1f40 data= 0x1056f00]
+```
+
+#### `matrix.gemv`
+
+The GEMV operation computes matrix-vector multiplication:
+
+`Y = beta * Y + alpha * op(A) * X`
+
+being Y the caller matrix (a vector), A another matrix, and X a vector
+(unidimensional matrix, or bi-dimensional with one row (or one column)), and
+beta and alpha are scalars. The op(A) is transposition operation.
+
+The method receives a table with:
+
+- `A` field, the other matrix.
+
+- `X` field, the vector.
+
+- `alpha` field, the scalar
+
+- `beta` field, the other scalar.
+
+- `trans_A` field, a boolean which indicates if the A matrix will be transposed
+  or not. It is optional, by default is `false`.
+
+```Lua
+> a = matrix(3,2,{1,2, 3,4, 5,6})
+> b = matrix(2,{7,8})
+> c = matrix(3)
+> c:gemv{ A=a, X=b, alpha=2, beta=0 }
+> print(c)
+46 106 166
+# Matrix of size [3] in row_major [0xfbeff0 data= 0xfaf640]
+```
+
+#### `matrix.gemm`
+
+The GEMM operation computes matrix-matrix multiplication:
+
+`Y = beta * Y + alpha * op(A) * op(B)`
+
+being Y the caller matrix (a vector), A another matrix, and B a matrix, and beta
+and alpha are scalars. The op(A) and op(B) are transposition operations.
+
+The method receives a table with:
+
+- `A` field, the other matrix.
+
+- `B` field, the vector.
+
+- `alpha` field, the scalar
+
+- `beta` field, the other scalar.
+
+- `trans_A` field, a boolean which indicates if the A matrix will be transposed
+  or not. It is optional, by default is `false`.
+
+- `trans_B` field, a boolean which indicates if the B matrix will be transposed
+  or not. It is optional, by default is `false`.
+
+```Lua
+> a = matrix(3,2,{1,2, 3,4, 5,6})
+> b = matrix(4,2,{7,8, 9,10, 11,12, 13,14})
+> c = matrix(3,4):ones()
+> c:gemm{ A=a, B=b, alpha=1, beta=1, trans_B=true}
+> print(c)
+24 30 36 42
+54 68 82 96
+84 106 128 150
+# Matrix of size [3,4] in row_major [0x1452a20 data= 0x144cbf0]
+```
+
+#### `matrix.ger`
+
+The GER operation computes outter product of vectors:
+
+`Z = Z + alpha * X * Y'`
+
+being Z the caller matrix (a squared matrix), X and Y two vectors, and beta
+and alpha are scalars. The Y vector is transposed.
+
+```Lua
+> a = matrix(3,{1,2,3})
+> b = matrix(3,{4,5,6})
+> c = matrix(3,3):zeros()
+> c:ger{ X=a, Y=b, alpha=2 }
+> print(c)
+8 10 12
+16 20 24
+24 30 36
+# Matrix of size [3,3] in row_major [0x1f06b20 data= 0x1f18080]
+```
+
+#### `matrix.norm2`
+
+The NORM2 operation computes the euclidean norm of the caller matrix.
+It returns a number.
+
+```Lua
+> a = matrix(2,2,2,{1,2,3,4,5,6,7,8})
+> print(a:norm2())
+14.282856941223
+```
+
+#### `matrix.dot`
+
+The DOT operation computes the dot-product of two vectors, the caller matrix and
+a given matrix.  It returns a number.
+
+```Lua
+> a = matrix(3,{1,2,3})
+> b = matrix(3,{4,5,6})
+> print(a*b)
+32
+# Matrix of size [1] in row_major [0x1f4ffe0 data= 0x2076e20]
+```
+
+#### `matrix.scal`
+
+The SCAL operation computes the multiplication of a matrix by a scalar.
+
+```Lua
+> a = matrix(3,{1,2,3})
+> a:scal(4)
+> print(a)
+4 8 12
+# Matrix of size [3] in row_major [0x1f3b230 data= 0x201e9a0]
+```
+
+#### `matrix.copy`
+
+The COPY operation copies the content of a given matrix in the caller matrix
+object.
+
+```Lua
+> a = matrix(3,3,{1,2,3,4,5,6,7,8,9})
+> b = matrix(3,3):fill(5)
+> a:copy(b)
+> print(a)
+5 5 5
+5 5 5
+5 5 5
+# Matrix of size [3,3] in row_major [0x1f7e870 data= 0x1f49ef0]
+> a = matrix(3,3,{1,2,3,4,5,6,7,8,9})
+> b = matrix(2,2,{1,2,3,4})
+> c = a:slice({2,1},{2,2})
+> c:copy(b)
+> print(a)
+1 2 3
+1 2 6
+3 4 9
+# Matrix of size [3,3] in row_major [0x1fb64e0 data= 0x1fbd600]
+```
 
 ## Component-wise operations
 
-tanh
+This operations are applied **in-place** and over all the components of
+the caller matrix. If it is possible, the caller matrix is returned.
 
-log
+#### `matrix.tanh`
 
-log1p
+Computes the TANH function of all the components.
 
-exp
+#### `matrix.log`
 
-pow
+Computes the LOG function of all the components.
 
-sqrt
+#### `matrix.log1p`
 
-min
+Computes the LOG1P function of all the components.
 
-max
+#### `matrix.exp`
 
-cmul
+Computes the EXP function of all the components.
 
-sum
+#### `matrix.pow`
+
+Computes the POWER of all the components by a given scalar.
+
+#### `matrix.sqrt`
+
+Computes the SQRT function of all the components.
+
+#### `matrix.min`
+
+Returns the minimum and its position in the matrix.
+
+```Lua
+> a = matrix(3,4,{1,2,3,4,5,6,7,12,9,10,11,8})
+> print(a:min())
+1	1
+```
+
+#### `matrix.max`
+
+Returns the maximum and its position in the matrix.
+
+```Lua
+> a = matrix(3,4,{1,2,3,4,5,6,7,12,9,10,11,8})
+> print(a:max())
+12	8
+```
+
+#### `matrix.cmul`
+
+Computes a component-wise multiplication between the caller and a given matrix.
+
+#### `matrix.sum`
+
+Computes the sum of all the components of the caller matrix, and returns its
+value.
