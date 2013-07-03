@@ -326,7 +326,7 @@ print(result.best, result.best_val_error, result.best_epoch,
 -- result.best is an instance of trainable.supervised_trainer
 ```
 
-### Custom training and validate functions
+### Custom training and validation functions
 
 Previous methods allow the definition of custom training and validation functions.
 The parameters table allows the definition of fields:
