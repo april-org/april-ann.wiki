@@ -338,7 +338,7 @@ By default, the training and validation functions are `trainable.supervised_trai
 `trainable.supervised_trainer.validate_dataset` respectively. The next example show how to develop sequential trainining and validation functions over datasets.
 
 ```Lua
-train_function = function(trainer, tr_table)
+training_function = function(trainer, tr_table)
   -- ANNs work over dataset.token, we need a wrapper to convert dataset.matrix into dataset.token
   local input_dataset  = dataset.token.wrapper(tr_table.input_dataset)
   local output_dataset = dataset.token.wrapper(tr_table.output_dataset)
@@ -358,14 +358,14 @@ train_function = function(trainer, tr_table)
     if i%100 == 0 then collectgarbage("collect") end -- It is better to collectgarbage every K patterns
   end
   collectgarbage("collect")
-  return trainer.loss_function:get_accum_loss()
+  return trainer.loss_function:get_accum_loss() -- it is important to return the LOSS of the epoch
 end
 
-validation_function = function(trainer, tr_table)
+validation_function = function(trainer, va_table)
   -- ANNs work over dataset.token, we need a wrapper to convert dataset.matrix into dataset.token
-  local input_dataset  = dataset.token.wrapper(tr_table.input_dataset)
-  local output_dataset = dataset.token.wrapper(tr_table.output_dataset)
-  local bunch_size     = tr_table.bunch_size or trainer.bunch_size or 32
+  local input_dataset  = dataset.token.wrapper(va_table.input_dataset)
+  local output_dataset = dataset.token.wrapper(va_table.output_dataset)
+  local bunch_size     = va_table.bunch_size or trainer.bunch_size or 32
   local nump           = input_dataset:numPatterns()
   self.loss_function:reset()
   for i=1,input_dataset:numPatterns(),bunch_size do
@@ -377,17 +377,40 @@ validation_function = function(trainer, tr_table)
     local input_bunch  = input_dataset:getPatternBunch(bunch_indexes)
     local output_bunch = output_dataset:getPatternBunch(bunch_indexes)
     -- we use the trainer method validate_step
-    self:train_step(input_bunch, output_bunch)
+    self:validate_step(input_bunch, output_bunch)
     if i%100 == 1 then collectgarbage("collect") end -- It is better to collectgarbage every K patterns
   end
   collectgarbage("collect")
-  return trainer.loss_function:get_accum_loss()
+  return trainer.loss_function:get_accum_loss() -- it is important to return the LOSS of the epoch
 end
+
+result = trainer:train_holdout_validation{
+  ...
+  training_function = training_function,
+  validation_function = validation_function,
+  ...
+}
 ```
 
 More sophisticated functions could be developed if you change `train_step` and `validate_step` by
 your own functions. Please, if you want to do custom development, first read carefully
 the ANNs from scratch documentation and the `packages/ann/trainable/trainable.lua` script.
+
+One easy possibility is to use different loss function in validation, as for example compute
+classification error, using method `use_dataset`:
+
+```Lua
+validation_function = function(trainer, va_table)
+  local hyp_dataset = trainer:use_dataset{ input_dataset = va_table.input_dataset }
+  local num_errors = 0
+  for ipat,pat in hyp_dataset:patterns() do
+    local _,hyp = table.max(pat)
+    local _,tgt = table.max( va_table.output_dataset:getPattern(ipat) )
+    if hyp ~= tgt then num_errors = num_errors + 1 end
+  end
+  return num_errors / va_table.input_dataset:numPatterns()
+end
+```
 
 ### Stopping criteria ###
 
