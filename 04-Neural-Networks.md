@@ -354,7 +354,7 @@ training_function = function(trainer, tr_table)
     local input_bunch  = input_dataset:getPatternBunch(bunch_indexes)
     local output_bunch = output_dataset:getPatternBunch(bunch_indexes)
     -- we use the trainer method train_step
-    self:train_step(input_bunch, output_bunch)
+    trainer:train_step(input_bunch, output_bunch)
     if i%100 == 0 then collectgarbage("collect") end -- It is better to collectgarbage every K patterns
   end
   collectgarbage("collect")
@@ -377,7 +377,7 @@ validation_function = function(trainer, va_table)
     local input_bunch  = input_dataset:getPatternBunch(bunch_indexes)
     local output_bunch = output_dataset:getPatternBunch(bunch_indexes)
     -- we use the trainer method validate_step
-    self:validate_step(input_bunch, output_bunch)
+    trainer:validate_step(input_bunch, output_bunch)
     if i%100 == 1 then collectgarbage("collect") end -- It is better to collectgarbage every K patterns
   end
   collectgarbage("collect")
