@@ -326,6 +326,69 @@ print(result.best, result.best_val_error, result.best_epoch,
 -- result.best is an instance of trainable.supervised_trainer
 ```
 
+### Custom training and validate functions
+
+Previous methods allow the definition of custom training and validation functions.
+The parameters table allows the definition of fields:
+
+- `training_function`: it is a Lua function which receives as parameter the trainer and the field `training_table`.
+- `validation_function`: it is a Lua function which receives as parameter the trainer and the field `validation_table`.
+
+By default, the training and validation functions are `trainable.supervised_trainer.train_dataset` and
+`trainable.supervised_trainer.validate_dataset` respectively. The next example show how to develop sequential trainining and validation functions over datasets.
+
+```Lua
+train_function = function(trainer, tr_table)
+  -- ANNs work over dataset.token, we need a wrapper to convert dataset.matrix into dataset.token
+  local input_dataset  = dataset.token.wrapper(tr_table.input_dataset)
+  local output_dataset = dataset.token.wrapper(tr_table.output_dataset)
+  local bunch_size     = tr_table.bunch_size or trainer.bunch_size or 32
+  local nump           = input_dataset:numPatterns()
+  self.loss_function:reset()
+  for i=1,input_dataset:numPatterns(),bunch_size do
+    local last = math.min(i+bunch_size-1, nump)
+    local bunch_indexes = {}
+    -- WARNING, we use j-1 because in getPatternBunch the indexes begins in 0 (it is a C++ function)
+    for j=i,last do table.insert(bunch_indexes, j-1) end
+    -- two bunches of patterns
+    local input_bunch  = input_dataset:getPatternBunch(bunch_indexes)
+    local output_bunch = output_dataset:getPatternBunch(bunch_indexes)
+    -- we use the trainer method train_step
+    self:train_step(input_bunch, output_bunch)
+    if i%100 == 0 then collectgarbage("collect") end -- It is better to collectgarbage every K patterns
+  end
+  collectgarbage("collect")
+  return trainer.loss_function:get_accum_loss()
+end
+
+validation_function = function(trainer, tr_table)
+  -- ANNs work over dataset.token, we need a wrapper to convert dataset.matrix into dataset.token
+  local input_dataset  = dataset.token.wrapper(tr_table.input_dataset)
+  local output_dataset = dataset.token.wrapper(tr_table.output_dataset)
+  local bunch_size     = tr_table.bunch_size or trainer.bunch_size or 32
+  local nump           = input_dataset:numPatterns()
+  self.loss_function:reset()
+  for i=1,input_dataset:numPatterns(),bunch_size do
+    local last = math.min(i+bunch_size-1, nump)
+    local bunch_indexes = {}
+    -- WARNING, we use j-1 because in getPatternBunch the indexes begins in 0 (it is a C++ function)
+    for j=i,last do table.insert(bunch_indexes, j-1) end
+    -- two bunches of patterns
+    local input_bunch  = input_dataset:getPatternBunch(bunch_indexes)
+    local output_bunch = output_dataset:getPatternBunch(bunch_indexes)
+    -- we use the trainer method validate_step
+    self:train_step(input_bunch, output_bunch)
+    if i%100 == 1 then collectgarbage("collect") end -- It is better to collectgarbage every K patterns
+  end
+  collectgarbage("collect")
+  return trainer.loss_function:get_accum_loss()
+end
+```
+
+More sophisticated functions could be developed if you change `train_step` and `validate_step` by
+your own functions. Please, if you want to do custom development, first read carefully
+the ANNs from scratch documentation and the `packages/ann/trainable/trainable.lua` script.
+
 ### Stopping criteria ###
 
 For holdout-validation scheme, exists two predefined stopping criteria, which
@@ -369,6 +432,8 @@ result = trainer:train_holdout_validation{
   ...
 }
 ```
+
+
 
 ANN from scratch (the hard way)
 ===============================
