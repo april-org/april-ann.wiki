@@ -822,6 +822,14 @@ Computes the POWER of all the components by a given scalar.
 
 Computes the SQRT function of all the components.
 
+#### `matrix.cmul`
+
+Computes a component-wise multiplication between the caller and a given matrix.
+
+## Matrix level operations
+
+This operations are applied taking into account all the data at the matrix.
+
 #### `matrix.min`
 
 Returns the minimum and its position in the matrix.
@@ -841,10 +849,6 @@ Returns the maximum and its position in the matrix.
 > print(a:max())
 12	8
 ```
-
-#### `matrix.cmul`
-
-Computes a component-wise multiplication between the caller and a given matrix.
 
 #### `matrix.sum`
 
