@@ -661,6 +661,28 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 where `w(a,b)` is the weight which connects input `a` with output `b`. Be sure
 that your matrices has this format.
 
+### Save and load of components
+
+The best way to save a component is by using an instance of `trainable.supervised_trained`. However
+it is possible to save the components *by hand* using the method `c:to_lua_string()`, which returns
+a Lua string with the composition necessary to construct the component, and the method `c:copy_weights()`
+which returns the same weights_table as the `build` method. The Lua string and the weights could be
+stored at a file, and loaded after.
+
+```Lua
+function save(c, filename)
+  io.open(filename, "w"):
+  write(string.format("return %s:build{ weights_table={ %s } }",
+                      c:to_lua_string(),
+                      table.concat(table.map2(function(k,v)
+    return string.format("[%s] = %s", v:to_lua_string()
+                                              end), " ")))
+end
+
+-- The load is simple using dofile function
+c = dofile("ann.net")
+```
+
 ## Components list
 
 ### Basic components
