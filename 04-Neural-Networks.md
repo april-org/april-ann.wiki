@@ -614,6 +614,19 @@ by an INPUTxOUTPUT size, so:
 Each of this objects complain the following interface:
 
 ```Lua
+-- previous linear component example
+c = ann.components.hyperplane{ input=2, output=1 }
+weights_table = c:build()
+rnd = random(1234) -- for weights random initialization
+for _,cnn in pairs(weights_table) do
+  cnn:randomize_weights{
+    random = rnd,
+    inf = -0.1,
+    sup =  0.1,
+  }
+end
+
+-- OTHER METHODS
 -- cnn is a connection object in Lua
 local cnn_clone = cnn:clone() -- returns a deep copy of cnn object
 cnn:load{
@@ -628,11 +641,7 @@ local size = cnn:size() -- number of weights in the object
 local input_size = cnn:get_input_size()
 local output_size = cnn:get_output_size()
 -- randomize_weights initialize the weights following uniform distribution at range [inf, sup]
-cnn:randomize_weights{
-  random = random(seed),
-  inf = NUMBER,
-  sup = NUMBER,
-}
+
 local w,oldw = cnn:matrix() -- returns a reference to the internal matrices (in col_major)
 -- of the connections object. BE CAREFUL, any change in this matrices modifies directly the
 -- weights of your ANN components
