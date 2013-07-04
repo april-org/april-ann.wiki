@@ -693,7 +693,7 @@ Code snippets for manual training of ANN components
 function my_train_function(ann_component,
                            input_dataset_matrix, output_dataset_matrix,
                            rnd, bunch_size,
-                           loss)with_dataset_pair
+                           loss)
   local input_dataset_token  = dataset.token.wrapper(input_dataset_matrix)
   local output_dataset_token = dataset.token.wrapper(output_dataset_matrix)
   -- generates a shuffled array of pattern indexes
