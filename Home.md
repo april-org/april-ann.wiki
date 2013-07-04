@@ -6,4 +6,5 @@ Welcome to the April-ANN wiki!
 4. [ANNs](wiki/04-Neural-Networks) description and reference
 5. [SDAE](wiki/05-Stacked-Denoising-Auto-Encoders) description and reference
 6. [Hyperparameter optimization](wiki/06--Hyperparameter-optimization) description and reference
+20. [Lua utilities](wiki/20-utils) description and reference
 99. [FAQ](wiki/99-FAQ)
