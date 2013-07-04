@@ -463,10 +463,135 @@ ANNs are implemented as a composition of components which implements define the
 three main operations of an ANN: forward step (compute outputs) and backprop
 step (gradient computation), and update step (update the weights).
 All components are child classes of `ann.components.base`.
-See `april_help("ann.components.base")` for more documentation.
+See `april_help("ann.components.base")` for on-line documentation.
 
-Connection weigths object: weights matrices and bias vectors
-------------------------------------------------------------
+Two main remarks before continue following sections. The components has two special properties:
+
+- name: is a string which identifies the component in a unique manner, is forbidden that two
+components sharing the same name.
+- weights_name: is a string which identifies the connections (weights or biases) of the component.
+This name could be share by different components, which means that they share the same connections
+object.
+
+## Tokens and matrices
+
+The components are integrated in Lua via the abstract class `token`, which has two specializations
+for ANNs:
+
+- `tokens.matrix` is a token which contains a `matrix` instance.
+
+- `tokens.vector.sparse` is a token which represents an sparse array.
+
+Here we present the `tokens.matrix` abstraction, which could be constructed as follows:
+
+```Lua
+> m = matrix.col_major(2,2,{1,2,3,4})
+> t = tokens.matrix(m)
+> print(t)
+instance 0xc218b0 of tokens.matrix
+```
+
+For simplicity, any token instance has the method `get_matrix()` defined, which returns
+the underlying matrix or `nil` in case of a the given token is not a `tokens.matrix` instance.
+
+**NOTE** that ANN components work with `col_major` matrices.
+
+## Components basis
+
+All components has defined the following basic properties, which are tokens: input, output,
+error_input, and error_output. Four are the basic methods to train the components:
+
+- `build`: this method reserves memory for weights and prepares the component to work with.
+- `reset`: it releases all the tokens internally allocated (or given by Lua).
+- `forward`: it receives an input token and returns the output token.
+- `backprop`: it receives an error input token (gradient), and returns the output error token (gradient).
+- `update`: updates internal weights and parameters of the component using the tokens given and produced
+at `forward` and `backprop` methods.
+
+Combining this methods with loss functions a component could be trained following basic this example.
+By default the weights are not initialized, so they contains memory trash.
+
+```Lua
+> l = ann.loss.mse(1) -- MSE loss function
+> c = ann.components.hyperplane{ input=2, output=1 } -- an hyperplane component (explained later)
+> c:build()                          -- allocates memory for weights, and checks components integrity
+> c:set_option("learning_rate", 0.1) -- this is important, if not given it won't train
+> l:reset() -- set to zero all the things
+> c:reset() -- set to zero all the things
+> output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})), true) -- the true indicates training
+> print(output_token:get_matrix())
+-6.61649e-31
+# Matrix of size [1,1] in col_major [0xb01050 data= 0xad4a80]
+> -- gradient with desired output 1
+> output_error=c:backprop(l:gradient(output_token, tokens.matrix(matrix.col_major(1,1,{1}))))> print(output_error:get_matrix())
+6.61649e-31 -4.5566e-41
+# Matrix of size [1,2] in col_major [0xb01630 data= 0xad7bc0]
+> c:update() -- update the weights
+> output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})))
+> print(output_token:get_matrix()) -- observes how the output is near to 1
+0.2
+# Matrix of size [1,1] in col_major [0xb01ce0 data= 0xad97d0]
+```
+
+### Methods common to all the components
+
+**Note** that all matrices must be in `col_major` and normally with two dimensions.
+All computations are done in bunch mode (using mini-batches) and the number of rows of the given
+matrix is the number of patterns contained. The number of columns must be equals to the input size
+of the component. *It is possible to use matrices of only one dimension and they will be reinterpreted
+as two dimensional matrices with only one row, but better if you work always with two-dimensional
+matrices*.
+
+#### Back-propagation computation methods
+
+- `token = c:forward( token [, boolean] )` receives a token and an optional boolean (by default false).
+The boolean indicates if this forward is during training or not, because some components has an
+special behavior during training. It returns a token with the output computation of the caller component.
+- `token = c:backprop( token )` receives a token with the input error (gradient of each output
+neuron), and returns another token with the output error (gradient of each input neuron).
+- `c:update()` performs weight updates using the tokens used at `forward` and `backprop` methods. The
+`update` method only works after call `forward` and  `backprop` (in this order).
+- `c:reset()` releases the retained tokens in `forward` and `backprop` steps.
+
+#### Hyper-parameter get and set
+
+- `c:set_option( name, value )`  sets the option given its name string to the given value. Different
+components has different options, but the most important are: learning_rate, momentum, weight_decay,
+max_norm_penalty, dropout_factor, dropout_seed. Not all components implements all of this options.
+- `value = c:get_option( name )` returns the value assigned to the given option name.
+- `boolean = c:has_option( name )` asks to a component if it has implemented the given option name.
+
+#### Retrained tokens getters
+
+During `forward` and `backprop` steps the components compute outputs and error outputs (gradients),
+and retain the input and error input (gradients) tokens. Before call `reset` method, you could
+ask the component for its retained tokens:
+
+- `token = c:get_input()` returns the token given as input at `forward` method.
+- `token = c:get_output()` returns the token computed as output by `forward` method.
+- `token = c:get_error_input()` retruns the token given as error input at `backprop` method.
+- `token = c:get_error_output()` returns the token computed as error output by `backprop` method.
+
+### Building procedure
+
+Before doing anything, components could be composed together to build larger components.
+This procedure needs to call `build` method at the end, to check the input/output sizes
+and reserve memory for weights and biases.
+
+The `c:build()` call executes recursively the build method of all the components composition.
+This method returns two tables:
+
+```Lua
+> weights_table, components_table = c:build()
+```
+
+The `weights_table` is indexed by each weigth_name and contains a connections object (explained latter), which is useful to initialize the value of the weights.
+
+The `components_table` is indexed by each name (component name) and contains a reference to the
+component instance, which is useful to initialize hyper-parameter and other stuff in a component-wise
+manner.
+
+### Connection weigths object: weights matrices and bias vectors
 
 Components which require weights has internally an `ann.connections` instance.
 This object are reserved calling the build method of the components (or using
@@ -491,7 +616,7 @@ cnn:load{
   first_pos = where is the first weight at the given matrix,
   column_size = the size of a column in the cnn object (internally, matrixes are stored in column major)
 }
-local w,oldw,size = cnn:weights() -- copies the weights to matrices and return them
+local w,oldw,size = cnn:copy_to() -- copies the weights to matrices and return them
                                   -- and the number of weights
 local size = cnn:size() -- number of weights in the object
 local input_size = cnn:get_input_size()
@@ -502,6 +627,8 @@ cnn:randomize_weights{
   inf = NUMBER,
   sup = NUMBER,
 }
+local w,oldw = cnn:matrix() -- returns a reference to the internal matrices of the connections object
+-- BE CAREFUL, any change in this matrices modifies directly the weights of your ANN components
 ```
 
 Connections are stored internally at column major, but externally they are
@@ -516,3 +643,29 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 
 where `w(a,b)` is the weight which connects input `a` with output `b`. Be sure
 that your matrices has this format.
+
+## Components list
+
+### Basic components
+
+#### `ann.components.base`
+
+#### `ann.components.bias`
+
+#### `ann.components.dot_product`
+
+#### `ann.components.hyplerplane`
+
+### Container components
+
+#### `ann.components.join`
+
+#### `ann.components.salt_and_pepper`
+
+### Other components
+
+### `ann.components.copy`
+
+### `ann.components.gaussian_noise`
+
+### `ann.components.stack`
