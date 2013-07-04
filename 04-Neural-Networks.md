@@ -523,7 +523,8 @@ By default the weights are not initialized, so they contains memory trash.
 -6.61649e-31
 # Matrix of size [1,1] in col_major [0xb01050 data= 0xad4a80]
 > -- gradient with desired output 1
-> output_error=c:backprop(l:gradient(output_token, tokens.matrix(matrix.col_major(1,1,{1}))))> print(output_error:get_matrix())
+> output_error=c:backprop(l:gradient(output_token, tokens.matrix(matrix.col_major(1,1,{1}))))
+> print(output_error:get_matrix())
 6.61649e-31 -4.5566e-41
 # Matrix of size [1,2] in col_major [0xb01630 data= 0xad7bc0]
 > c:update() -- update the weights
@@ -627,8 +628,9 @@ cnn:randomize_weights{
   inf = NUMBER,
   sup = NUMBER,
 }
-local w,oldw = cnn:matrix() -- returns a reference to the internal matrices of the connections object
--- BE CAREFUL, any change in this matrices modifies directly the weights of your ANN components
+local w,oldw = cnn:matrix() -- returns a reference to the internal matrices (in col_major)
+-- of the connections object. BE CAREFUL, any change in this matrices modifies directly the
+-- weights of your ANN components
 ```
 
 Connections are stored internally at column major, but externally they are
