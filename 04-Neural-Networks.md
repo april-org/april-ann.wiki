@@ -567,7 +567,7 @@ max_norm_penalty, dropout_factor, dropout_seed. Not all components implements al
 - `value = c:get_option( name )` returns the value assigned to the given option name.
 - `boolean = c:has_option( name )` asks to a component if it has implemented the given option name.
 
-#### Retrained tokens getters
+#### Getters of produced and retained tokens
 
 During `forward` and `backprop` steps the components compute outputs and error outputs (gradients),
 and retain the input and error input (gradients) tokens. Before call `reset` method, you could
