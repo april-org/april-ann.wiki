@@ -251,9 +251,10 @@ wd      = thenet:get_option("weight_decay")
 maxnorm = thenet:get_option("max_norm_penalty")
 ```
 
+Supervised trainer description
+==============================
 
-Training facilities and algorithms
-==================================
+## Training facilities and algorithms
 
 **NOTE** that this functions receive an ANN prepared to train, so you must
   properly setup it using `set_option` functions.
@@ -685,6 +686,10 @@ that your matrices has this format.
 #### `ann.components.gaussian_noise`
 
 #### `ann.components.salt_and_pepper`
+
+Loss functions description
+==========================
+
 
 Code snippets for manual training of ANN components
 ===================================================
