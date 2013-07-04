@@ -489,6 +489,10 @@ Here we present the `tokens.matrix` abstraction, which could be constructed as f
 > t = tokens.matrix(m)
 > print(t)
 instance 0xc218b0 of tokens.matrix
+> print(t:get_matrix())
+1 2
+3 4
+# Matrix of size [2,2] in col_major [0x1450440 data= 0x13ebdb0]
 ```
 
 For simplicity, any token instance has the method `get_matrix()` defined, which returns
