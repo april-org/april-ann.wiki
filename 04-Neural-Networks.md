@@ -348,8 +348,7 @@ training_function = function(trainer, tr_table)
   for i=1,input_dataset:numPatterns(),bunch_size do
     local last = math.min(i+bunch_size-1, nump)
     local bunch_indexes = {}
-    -- WARNING, we use j-1 because in getPatternBunch the indexes begins in 0 (it is a C++ function)
-    for j=i,last do table.insert(bunch_indexes, j-1) end
+    for j=i,last do table.insert(bunch_indexes, j) end
     -- two bunches of patterns
     local input_bunch  = input_dataset:getPatternBunch(bunch_indexes)
     local output_bunch = output_dataset:getPatternBunch(bunch_indexes)
@@ -371,8 +370,7 @@ validation_function = function(trainer, va_table)
   for i=1,input_dataset:numPatterns(),bunch_size do
     local last = math.min(i+bunch_size-1, nump)
     local bunch_indexes = {}
-    -- WARNING, we use j-1 because in getPatternBunch the indexes begins in 0 (it is a C++ function)
-    for j=i,last do table.insert(bunch_indexes, j-1) end
+    for j=i,last do table.insert(bunch_indexes, j) end
     -- two bunches of patterns
     local input_bunch  = input_dataset:getPatternBunch(bunch_indexes)
     local output_bunch = output_dataset:getPatternBunch(bunch_indexes)
