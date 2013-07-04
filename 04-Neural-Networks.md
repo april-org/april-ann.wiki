@@ -676,7 +676,7 @@ function save(c, filename)
                       c:to_lua_string(),
                       table.concat(table.map2(function(k,v)
     return string.format("[%s] = %s", v:to_lua_string()
-                                              end), " ")))
+                                              end), ",")))
 end
 
 -- The load is simple using dofile function
