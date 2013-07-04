@@ -676,12 +676,12 @@ that your matrices has this format.
 
 #### `ann.components.join`
 
-#### `ann.components.salt_and_pepper`
+#### `ann.components.stack`
 
 ### Other components
 
-### `ann.components.copy`
+#### `ann.components.copy`
 
-### `ann.components.gaussian_noise`
+#### `ann.components.gaussian_noise`
 
-### `ann.components.stack`
+#### `ann.components.salt_and_pepper`
