@@ -512,7 +512,8 @@ error_input, and error_output. Four are the basic methods to train the component
 - `update`: updates internal weights and parameters of the component using the tokens given and produced
 at `forward` and `backprop` methods.
 
-Combining this methods with loss functions a component could be trained following basic this example.
+Combining this methods with loss functions a component could be trained following this basic example.
+A linear component is trained to follow OR function, for input=[0,1] and target output=[1].
 By default the weights are not initialized, so they contains memory trash.
 
 ```Lua
@@ -533,7 +534,7 @@ By default the weights are not initialized, so they contains memory trash.
 # Matrix of size [1,2] in col_major [0xb01630 data= 0xad7bc0]
 > c:update() -- update the weights
 > output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})))
-> print(output_token:get_matrix()) -- observes how the output is near to 1
+> print(output_token:get_matrix()) -- the output is closer to 1
 0.2
 # Matrix of size [1,1] in col_major [0xb01ce0 data= 0xad97d0]
 ```
