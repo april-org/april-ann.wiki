@@ -84,6 +84,8 @@ List of utilities added to Lua for scripting purposes.
 
 #### `table = table.deep_copy(table)`
 
+#### `table = table.linearize(table)`
+
 #### `string = table.tostring(table)`
 
 #### `number,index = table.max(table)`
