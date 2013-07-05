@@ -589,7 +589,7 @@ The `c:build()` call executes recursively the build method of all the components
 This method returns two tables:
 
 ```Lua
-> weights_table, components_table = c:build()
+> weights_table, components_table, caller_component = c:build()
 ```
 
 The `weights_table` is indexed by each weigth_name and contains a connections object (explained latter), which is useful to initialize the value of the weights.
@@ -597,6 +597,8 @@ The `weights_table` is indexed by each weigth_name and contains a connections ob
 The `components_table` is indexed by each name (component name) and contains a reference to the
 component instance, which is useful to initialize hyper-parameter and other stuff in a component-wise
 manner.
+
+The `caller_component` is the component `c` in this case, but this argument could be ignored.
 
 ### Connection weigths object: weights matrices and bias vectors
 
@@ -679,16 +681,26 @@ stored at a file, and loaded after.
 
 ```Lua
 function save(c, filename)
-  io.open(filename, "w"):
-  write(string.format("return %s:build{ weights_table={ %s } }",
-                      c:to_lua_string(),
-                      table.concat(table.map2(function(k,v)
-    return string.format("[%s] = %s", v:to_lua_string()
-                                              end), ",")))
+  local f =  io.open(filename, "w")
+  f:write(string.format("return %s:build{ weights={\n %s\n}\n}\n",
+			c:to_lua_string(),
+			table.concat(table.linearize(table.map2(c:copy_weights(),
+								function(k,v)
+								  return string.format("[%q] = %s",
+										       k,
+										       v:to_lua_string())
+								end)), ",\n")))
+  f:close()
 end
 
--- The load is simple using dofile function
-c = dofile("ann.net")
+c = ann.components.hyperplane{ input=10, output=10 }
+c:build()
+save(c, "jaja.net")
+
+-- The load is simple using dofile function. Note that the jaja.net file returns build method
+-- outputs, which are three things: a table with connections, a table with components, the caller component
+_,_,c = dofile("jaja.net")
+print(c)
 ```
 
 ## Components list
