@@ -663,9 +663,17 @@ that your matrices has this format.
 
 ### Save and load of components
 
-The best way to save a component is by using an instance of `trainable.supervised_trained`. However
-it is possible to save the components *by hand* using the method `c:to_lua_string()`, which returns
-a Lua string with the composition necessary to construct the component, and the method `c:copy_weights()`
+The best way to save a component is by using an instance of `trainable.supervised_trained`:
+
+```Lua
+> trainer = trainable.supervised_trainer(c)
+> trainer:save("ann.net", "binary")
+> trainer = trainable.supervised_trainer.load("ann.net")
+```
+
+However
+it is possible to save the components *by hand* using the methods `to_lua_string()`, which return
+a Lua string with the composition necessary to construct the objects, and the method `c:copy_weights()`
 which returns the same weights_table as the `build` method. The Lua string and the weights could be
 stored at a file, and loaded after.
 
