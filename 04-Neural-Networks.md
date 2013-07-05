@@ -606,11 +606,11 @@ the build method of a trainer), and are identified by the weigths_name property,
 so components with the same weigths_name share the same connections object.
 
 This objects are basically pure data (with minimum logic), and are defined
-by an INPUTxOUTPUT size, so:
+by an OUTPUTxINPUT size (output rows, input columns), so:
 
 - Bias vectors: has INPUT=1 and OUTPUT=number of neurons.
 
-- Weight matrices: contain INPUTSxOUTPUTS weights.
+- Weight matrices: contain OUTPUTSxINPUTS weights.
 
 Each of this objects complain the following interface:
 
