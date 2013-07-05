@@ -668,9 +668,8 @@ that your matrices has this format.
 The best way to save a component is by using an instance of `trainable.supervised_trained`:
 
 ```Lua
-> trainer = trainable.supervised_trainer(c)
-> trainer:save("ann.net", "binary")
-> trainer = trainable.supervised_trainer.load("ann.net")
+> trainer = trainable.supervised_trainer(c):save("ann.net", "binary")
+> c = trainable.supervised_trainer.load("ann.net"):get_component()
 ```
 
 However
