@@ -736,8 +736,8 @@ Loss functions description
 ==========================
 
 
-Code snippets for manual training of ANN components
-===================================================
+Code snippets for hand manipulation of ANN components
+=====================================================
 
 ```Lua
 function my_train_function(ann_component,
