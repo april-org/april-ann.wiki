@@ -648,6 +648,10 @@ local output_size = cnn:get_output_size()
 local w,oldw = cnn:matrix() -- returns a reference to the internal matrices (in col_major)
 -- of the connections object. BE CAREFUL, any change in this matrices modifies directly the
 -- weights of your ANN components
+
+-- method to_lua_string() returns a string which contains Lua instruction necessary to
+-- construct the caller connections object
+print(cnn:to_lua_string())
 ```
 
 Connections are stored internally at column major, but externally they are
