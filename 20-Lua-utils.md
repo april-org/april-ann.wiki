@@ -2,17 +2,60 @@ List of utilities added to Lua for scripting purposes.
 
 #### `april_list(table)`
 
+This function is this piece of code: `for i,v in pairs(table) do print(i,v) end`
+
 #### `april_help(string)`
 
-#### `class(classname, parentclass)`
-
-#### `table = class_instance(obj, class, nil_safe)`
-
-#### `boolean isa( object_instance, base_class_table )`
+Shows the documentation of the class, method, function, or table, given its Lua string name.
 
 #### `april_dir(string)`
 
-#### `april_print_script_header(arg,file)`
+This is a the same has `april_help`, but less verbose.
+
+#### `class(classname [, parentclass ] )`
+
+This method recieves a Lua string name (with dots if you want), and an optional parentclass table,
+and crates the given table associated with classname string generating metatable and indexes for
+interpret the given classname as a OO-class:
+
+```Lua
+> class("mytable.myclass") -- mytable.myclass is now a Class
+> function mytable:__call() return class_instance({}, self) end -- this is the constructor of myclass
+> myobject = mytable.myclass() -- an instance of previous class
+```
+
+#### `table = class_instance(table, class_table [, nil_safe ])`
+
+This function receives a table, a class table, and an optional nil_safe boolean, and
+sets the metatable of the given table to be an instance of the given class_table.
+
+```Lua
+> obj = class_instance(obj, mytable.myclass)
+```
+
+#### `boolean isa( object_instance_table, base_class_table )`
+
+This function returns true if the given object_instance_table is a actually an instance of
+base_class_table.
+
+```Lua
+> print( isa( obj, mytable.myclass ))
+true
+> print( isa( {}, mytable.myclass ))
+false
+```
+
+#### `april_print_script_header(arg, file=stdout)`
+
+This function writes at the given file (or stdout if not given) the given arg table (normally the arg received by the script), besides information about the HOST where the script is executed and the
+current DATETIME:
+
+```Lua
+> april_print_script_header({ [0]="hello" })
+# HOST:	 django
+# DATE:	 dv jul  5 14:16:53 CEST 2013
+# CMD: 	 hello 
+```
 
 #### `table = map(func, iterator_func, ...)`
 
