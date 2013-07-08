@@ -268,6 +268,21 @@ values to be in the given range [min,max]. The caller matrix is returned.
 # Matrix of size [3,3] in row_major [0x25cca30 data= 0x25ccf40]
 ```
 
+#### `matrix.uniformf`
+
+This method initializes the matrix with *float* random values taken
+uniformly from the given range of values:
+
+```Lua
+> m = matrix(2,2):uniformf(-10, 10, random(1234))
+> print(m)
+-6.16961 -0.0467267
+2.44218 6.35677
+# Matrix of size [2,2] in row_major [0x1000e90 data= 0xe47410]
+```
+
+The random object is optional, but to ensure reproducibility it is recommended.
+
 ## Matrix serialization
 
 #### `matrix.toString`
@@ -461,6 +476,57 @@ and `offset` methods in order to compute the raw position.
 ```
 
 **NOTE!** that the strides are multiplied by matrix position minus 1.
+
+## Sliding window iterator
+
+For fast and easy matrix traversal, an sliding window object C++ is binded to Lua.
+It works similarly to `dataset.matrix`, but circularity and out-of-matrix default values are not
+supported. The object is constructed using the method `sliding_window` of `matrix`:
+
+```Lua
+> m = matrix(4,2,3):uniformf(-10,10,random(1234)) -- randomly initialized matrix
+> for submat in m:sliding_window():iterate() do print(submat) end
+
+# pos [1,1,1]
+-6.16961 -0.0467267 2.44218
+6.35677 -1.24545 2.24224
+# Matrix of size [1,2,3] in row_major [0x253f160 data= 0x253dec0]
+
+# pos [1,1,1]
+5.70717 5.4272 5.59952
+7.2134 -4.54815 -6.98726
+# Matrix of size [1,2,3] in row_major [0x253fa40 data= 0x253dec0]
+
+# pos [1,1,1]
+-4.47071 -6.02962 6.03744
+6.30326 9.16279 -6.82369
+# Matrix of size [1,2,3] in row_major [0x2540230 data= 0x253dec0]
+
+# pos [1,1,1]
+7.51865 -7.67724 -2.84365
+-9.74185 0.0199025 -0.263331
+# Matrix of size [1,2,3] in row_major [0x25409c0 data= 0x253dec0]
+```
+
+It is possible to modify the default behavior giving this parameters to `sliding_window` method:
+
+- `offset`: a Lua table with the initial position of each coordinate.
+- `size`: a Lua table with the window size for each coordinate.
+- `step`: a Lua table with the step size at each coordinate.
+- `numSteps`: a Lua table with the number of steps in each coordinate.
+- `orderStep`: a Lua table with the traversal order of coordinates.
+
+```Lua
+> m = matrix(4,2,3):uniformf(-10,10,random(1234))
+> for w in m:sliding_window{ step={2,1,1}, size={1,1,2} }:iterate() do print(w) end
+# pos [1,1,1]
+-6.16961 -0.0467267
+# Matrix of size [1,1,2] in row_major [0x9fdb90 data= 0x9cf2d0]
+
+# pos [1,1,1]
+-4.47071 -6.02962
+# Matrix of size [1,1,2] in row_major [0x9fe0f0 data= 0x9cf2d0]
+```
 
 ## Fast mathematical operations
 
