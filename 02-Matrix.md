@@ -732,17 +732,6 @@ and alpha are scalars. The Y vector is transposed.
 # Matrix of size [3,3] in row_major [0x1f06b20 data= 0x1f18080]
 ```
 
-#### `matrix.norm2`
-
-The NORM2 operation computes the euclidean norm of the caller matrix.
-It returns a number.
-
-```Lua
-> a = matrix(2,2,2,{1,2,3,4,5,6,7,8})
-> print(a:norm2())
-14.282856941223
-```
-
 #### `matrix.dot`
 
 The DOT operation computes the dot-product of two vectors, the caller matrix and
@@ -854,3 +843,14 @@ Returns the maximum and its position in the matrix.
 
 Computes the sum of all the components of the caller matrix, and returns its
 value.
+
+#### `matrix.norm2`
+
+The NORM2 operation computes the euclidean norm of the caller matrix.
+It returns a number.
+
+```Lua
+> a = matrix(2,2,2,{1,2,3,4,5,6,7,8})
+> print(a:norm2())
+14.282856941223
+```
