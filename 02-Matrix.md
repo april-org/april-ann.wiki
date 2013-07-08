@@ -268,9 +268,24 @@ values to be in the given range [min,max]. The caller matrix is returned.
 # Matrix of size [3,3] in row_major [0x25cca30 data= 0x25ccf40]
 ```
 
+#### `matrix.uniform`
+
+This method initializes the matrix with random *positive integers* (>=0) taken
+uniformly from the given range of values:
+
+```Lua
+> m = matrix(10):uniform(0,10,random(1234))
+> print(m)
+3 6 5 4 8 9 1 7 9 10
+# Matrix of size [10] in row_major [0x2716b10 data= 0x2716490]
+```
+
+The random object is optional, but to ensure reproducibility it is recommended.
+
+
 #### `matrix.uniformf`
 
-This method initializes the matrix with *float* random values taken
+This method initializes the matrix with random *floats* taken
 uniformly from the given range of values:
 
 ```Lua
