@@ -526,11 +526,11 @@ be iterated using its method `iterate()`:
 
 It is possible to modify the default behavior giving this parameters to `sliding_window` method:
 
-- `offset`: a Lua table with the initial position of each coordinate.
+- `offset`: a Lua table with offset applied to the window in each coordinate (starting at 0).
 - `size`: a Lua table with the window size for each coordinate.
-- `step`: a Lua table with the step size at each coordinate.
-- `numSteps`: a Lua table with the number of steps in each coordinate.
-- `orderStep`: a Lua table with the traversal order of coordinates.
+- `step`: a Lua table with the step size at each coordinate (each value must be >= 1).
+- `numSteps`: a Lua table with the number of steps in each coordinate (each value must be >= 1).
+- `orderStep`: a Lua table with the traversal order of coordinates (starting at 1).
 
 ```Lua
 > m = matrix(4,2,3):uniformf(-10,10,random(1234))
