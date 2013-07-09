@@ -62,8 +62,8 @@ add to `slice` method a new boolean argument with `true` value:
 # Matrix of size [1,3] in row_major [0x220c6f0 data= 0x2250d60]
 ```
 
-**NOTICE**: All **in-place** matrix methods which modifies the data return the
-caller matrix, so it is possible to chain a sequence of transformations.
+**NOTICE**: Almost all matrix methods returns the
+caller matrix (when it is possible), allowing to chain transformation sequences.
 
 ## Basic `matrix` methods
 
