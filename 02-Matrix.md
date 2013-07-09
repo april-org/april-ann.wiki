@@ -191,12 +191,11 @@ different matrix instance is returned, but the data pointer is shared.
 # Matrix of size [3,2] in row_major [0x2701360 data= 0x2700900]
 ```
 
-#### `matrix = matrix.select(dimension, index, clone=false)`
+#### `matrix = matrix.select(dimension, index)`
 
 This methods returns a matrix with one less dimension, resulting of select
 at the caller matrix the indicated dimension at the given index. The resulting matrix
-references the internal data of original matrix, or could be a clone if the third argument
-is given with true value.
+references the internal data of original matrix.
 
 ```Lua
 > m = matrix.col_major(4,3):zeros()
