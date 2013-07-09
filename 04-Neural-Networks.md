@@ -508,7 +508,7 @@ error_input, and error_output. Four are the basic methods to train the component
 
 - `table,table,component = build()`: this method reserves memory for weights and prepares the component to work with.
 - `reset()`: it releases all the tokens internally allocated (or given by Lua).
-- `token=forward(token)`: it receives an input token and returns the output token.
+- `token=forward(token[, boolean])`: it receives an input token and returns the output token.
 - `token=backprop(token)`: it receives an error input token (gradient), and returns the output error token (gradient).
 - `update()`: updates internal weights and parameters of the component using the tokens given and produced
 at `forward` and `backprop` methods.
@@ -552,6 +552,27 @@ work with multidimensional matrices.
 as two dimensional matrices with only one row, but better if you work always with two-dimensional
 matrices*.
 
+#### Building procedure
+
+Before doing anything, components could be composed together to build larger components.
+This procedure needs to call `build` method at the end, to check the input/output sizes
+and reserve memory for weights and biases.
+
+The `c:build()` call executes recursively the build method of all the components composition.
+This method returns two tables:
+
+```Lua
+> weights_table, components_table, caller_component = c:build()
+```
+
+The `weights_table` is indexed by each weigth_name and contains a connections object (explained latter), which is useful to initialize the value of the weights.
+
+The `components_table` is indexed by each name (component name) and contains a reference to the
+component instance, which is useful to initialize hyper-parameter and other stuff in a component-wise
+manner.
+
+The `caller_component` is the component `c` in this case, but this argument could be ignored.
+
 #### Back-propagation computation methods
 
 - `token = c:forward( token [, boolean] )` receives a token and an optional boolean (by default false).
@@ -581,27 +602,6 @@ ask the component for its retained tokens:
 - `token = c:get_output()` returns the token computed as output by `forward` method.
 - `token = c:get_error_input()` retruns the token given as error input at `backprop` method.
 - `token = c:get_error_output()` returns the token computed as error output by `backprop` method.
-
-### Building procedure
-
-Before doing anything, components could be composed together to build larger components.
-This procedure needs to call `build` method at the end, to check the input/output sizes
-and reserve memory for weights and biases.
-
-The `c:build()` call executes recursively the build method of all the components composition.
-This method returns two tables:
-
-```Lua
-> weights_table, components_table, caller_component = c:build()
-```
-
-The `weights_table` is indexed by each weigth_name and contains a connections object (explained latter), which is useful to initialize the value of the weights.
-
-The `components_table` is indexed by each name (component name) and contains a reference to the
-component instance, which is useful to initialize hyper-parameter and other stuff in a component-wise
-manner.
-
-The `caller_component` is the component `c` in this case, but this argument could be ignored.
 
 ### Connection weigths object: weights matrices and bias vectors
 
