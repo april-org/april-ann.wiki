@@ -506,11 +506,11 @@ the underlying matrix or `nil` in case of a the given token is not a `tokens.mat
 All components has defined the following basic properties, which are tokens: input, output,
 error_input, and error_output. Four are the basic methods to train the components:
 
-- `build`: this method reserves memory for weights and prepares the component to work with.
-- `reset`: it releases all the tokens internally allocated (or given by Lua).
-- `forward`: it receives an input token and returns the output token.
-- `backprop`: it receives an error input token (gradient), and returns the output error token (gradient).
-- `update`: updates internal weights and parameters of the component using the tokens given and produced
+- `table,table,component = build()`: this method reserves memory for weights and prepares the component to work with.
+- `reset()`: it releases all the tokens internally allocated (or given by Lua).
+- `token=forward(token)`: it receives an input token and returns the output token.
+- `token=backprop(token)`: it receives an error input token (gradient), and returns the output error token (gradient).
+- `update()`: updates internal weights and parameters of the component using the tokens given and produced
 at `forward` and `backprop` methods.
 
 Combining this methods with loss functions a component could be trained following this basic example.
