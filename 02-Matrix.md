@@ -226,7 +226,7 @@ returned sub-matrix shares the data pointer with the caller, but it is also
 possible to do a deep copy sub-matrix. The syntax is:
 
 ```
-obj:slice(pos_table, size_table [, clone=false] )
+obj:slice(pos_table, size_table, clone=false)
 ```
 
 being `pos_table` a Lua table with the position of first element (starting at 1,
@@ -340,7 +340,7 @@ uniformly from the given range of values:
 The random object is optional, but to ensure reproducibility it is recommended.
 
 
-#### `matrix = matrix.uniformf( [lower [, upper [, random] ] ] )`
+#### `matrix = matrix.uniformf(lower=0, upper=1 [, random] )`
 
 This method initializes the matrix with random *floats* taken
 uniformly from the given range of values:
