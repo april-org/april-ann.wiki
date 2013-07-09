@@ -542,10 +542,13 @@ By default the weights are not initialized, so they contains memory trash.
 
 ### Methods common to all the components
 
-**Note** that all matrices must be in `col_major` and normally with two dimensions.
-All computations are done in bunch mode (using mini-batches) and the number of rows of the given
-matrix is the number of patterns contained. The number of columns must be equals to the input size
-of the component. *It is possible to use matrices of only one dimension and they will be reinterpreted
+**Note** that all matrices must be in `col_major` and with at least two dimensions.
+All computations are done in bunch mode (using mini-batches) and the first dimension size
+is the number of patterns contained by the bunch.
+The rest of dimensions must complain the input constrains of the component. A lot of components
+work with linear inputs, so the input matrix will be bi-dimensional, but some components
+work with multidimensional matrices.
+*It is possible to use matrices of only one dimension and they will be reinterpreted
 as two dimensional matrices with only one row, but better if you work always with two-dimensional
 matrices*.
 
