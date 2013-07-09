@@ -188,56 +188,6 @@ references the internal data of original matrix.
 4 4 4
 0 9 0
 # Matrix of size [4,3] in col_major [0x23dcab0 data= 0x23727e0]
-> m = matrix(2,3,4,2):linear()
-> print(m)
-# pos [1,1,1,1]
-0 1
-2 3
-4 5
-6 7
-
-# pos [1,2,1,1]
-8 9
-10 11
-12 13
-14 15
-
-# pos [1,3,1,1]
-16 17
-18 19
-20 21
-22 23
-
-# pos [2,1,1,1]
-24 25
-26 27
-28 29
-30 31
-
-# pos [2,2,1,1]
-32 33
-34 35
-36 37
-38 39
-
-# pos [2,3,1,1]
-40 41
-42 43
-44 45
-46 47
-# Matrix of size [2,3,4,2] in row_major [0x23de1f0 data= 0x23c0c00]
-> m2 = m:select(3,2)
-> print(m2)
-# pos [1,1,1]
-2 3
-10 11
-18 19
-
-# pos [2,1,1]
-26 27
-34 35
-42 43
-# Matrix of size [2,3,2] in row_major [0x23e04d0 data= 0x23c0c00]
 ```
 
 #### `matrix.slice`
