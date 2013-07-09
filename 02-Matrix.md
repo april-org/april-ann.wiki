@@ -162,6 +162,84 @@ different matrix instance is returned, but the data pointer is shared.
 # Matrix of size [3,2] in row_major [0x2701360 data= 0x2700900]
 ```
 
+#### `matrix.select`
+
+This methods returns a matrix with one less dimension, resulting of select
+at the caller matrix the indicated dimension at the given index. The resulting matrix
+references the internal data of original matrix.
+
+```Lua
+> m = matrix.col_major(4,3):zeros()
+> print(m)
+0 0 0
+0 0 0
+0 0 0
+0 0 0
+# Matrix of size [4,3] in col_major [0x23dcab0 data= 0x23727e0]
+> print(m:select(2,2):fill(9))
+9 9 9 9
+# Matrix of size [4] in col_major [0x23dd330 data= 0x23727e0]
+> print(m:select(1,3):fill(4))
+4 4 4
+# Matrix of size [3] in col_major [0x23dd790 data= 0x23727e0]
+> print(m)
+0 9 0
+0 9 0
+4 4 4
+0 9 0
+# Matrix of size [4,3] in col_major [0x23dcab0 data= 0x23727e0]
+> m = matrix(2,3,4,2):linear()
+> print(m)
+# pos [1,1,1,1]
+0 1
+2 3
+4 5
+6 7
+
+# pos [1,2,1,1]
+8 9
+10 11
+12 13
+14 15
+
+# pos [1,3,1,1]
+16 17
+18 19
+20 21
+22 23
+
+# pos [2,1,1,1]
+24 25
+26 27
+28 29
+30 31
+
+# pos [2,2,1,1]
+32 33
+34 35
+36 37
+38 39
+
+# pos [2,3,1,1]
+40 41
+42 43
+44 45
+46 47
+# Matrix of size [2,3,4,2] in row_major [0x23de1f0 data= 0x23c0c00]
+> m2 = m:select(3,2)
+> print(m2)
+# pos [1,1,1]
+2 3
+10 11
+18 19
+
+# pos [2,1,1]
+26 27
+34 35
+42 43
+# Matrix of size [2,3,2] in row_major [0x23e04d0 data= 0x23c0c00]
+```
+
 #### `matrix.slice`
 
 This methods produces a sub-matrix of the caller matrix. By default, the
