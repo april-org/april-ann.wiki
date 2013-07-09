@@ -142,6 +142,11 @@ This is equivalent to `m:fill(0)`
 
 This is equivalent to `m:fill(1)`
 
+#### `matrix.linear(start=0, step=1)`
+
+Initializes the matrix starting at the given index and using the given step.
+The index and the step is optional.
+
 #### `matrix.rewrap`
 
 This method only works if the data is contiguous in memory. The caller matrix is
