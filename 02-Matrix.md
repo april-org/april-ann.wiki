@@ -171,6 +171,10 @@ The index and the step is optional.
 
 ```
 
+#### `boolean = matrix.is_contiguous`
+
+Indicates if the matrix internal data is contiguous at memory.
+
 #### `matrix = matrix.rewrap(size1, size2, ...)`
 
 This method only works if the data is contiguous in memory. The caller matrix is
@@ -757,6 +761,11 @@ inverted scalar.
 The operator ^ is also allowed only with scalars.
 
 The unary operator - is equivalent to multiply by -1.
+
+#### `matrix = matrix.scalar_add(number)`
+
+Adds to all the components, **in-place**, the given scalar number. Returns
+the caller matrix object.
 
 ## BLAS interface
 
