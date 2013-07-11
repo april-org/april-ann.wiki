@@ -75,6 +75,10 @@ current DATETIME:
 
 #### `range(inf,sup,step)`
 
+#### `util.omp_set_num_threads(number)`
+
+#### `number = util.omp_get_num_threads()`
+
 #### `number = math.round(number)`
 
 #### `number = math.clamp(value,lower,upper)`
@@ -113,7 +117,7 @@ current DATETIME:
 
 #### `key = table.search_key_from_value(table,value)`
 
-#### `table = table.reduce(table,function,initial_value)`
+#### `whatever = table.reduce(table,function,initial_value)`
 
 #### `table = table.imap(table,function)`
 
