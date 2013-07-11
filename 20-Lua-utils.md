@@ -113,6 +113,8 @@ current DATETIME:
 
 #### `key = table.search_key_from_value(table,value)`
 
+#### `table = table.reduce(table,function,initial_value)`
+
 #### `table = table.imap(table,function)`
 
 #### `table = table.map(table,function)`
