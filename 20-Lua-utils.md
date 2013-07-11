@@ -33,7 +33,7 @@ sets the metatable of the given table to be an instance of the given class_table
 > obj = class_instance(obj, mytable.myclass)
 ```
 
-#### `boolean isa( object_instance_table, base_class_table )`
+#### `boolean = isa( object_instance_table, base_class_table )`
 
 This function returns true if the given object_instance_table is a actually an instance of
 base_class_table.
