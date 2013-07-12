@@ -87,7 +87,7 @@ current DATETIME:
 
 #### `stddev,total = math.std(t, ini=1, fin=#t)`
 
-#### `string = string.truncate(str, columns, prefix)
+#### `string = string.truncate(str, columns, prefix)`
 
 #### `string = string.basename(path)`
 
