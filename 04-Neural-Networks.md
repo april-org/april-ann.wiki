@@ -680,10 +680,17 @@ The best way to save a component is by using an instance of `trainable.supervise
 ```
 
 However
-it is possible to save the components *by hand* using the methods `to_lua_string()`, which return
+it is possible to save the components *in their own* using the methods `to_lua_string()`, which return
 a Lua string with the composition necessary to construct the objects, and the method `c:copy_weights()`
 which returns the same weights_table as the `build` method. The Lua string and the weights could be
 stored at a file, and loaded after.
+
+The following functions implement this functionality:
+
+- `ann.save(component, filename)`
+- `component = ann.load(filename)`
+
+Basically this two functions are like the following code:
 
 ```Lua
 function save(c, filename)
