@@ -250,7 +250,8 @@ resulting matrix will be a clone or not.
 5 6
 10 11
 # Matrix of size [2,2] in row_major [0x2707cd0 data= 0x2706b00]
-> b = a:slice({2,1},{2,2}, true) -- same slice as before but making a clone (deep copy)
+> -- same slice as before but making a clone (deep copy)
+> b = a:slice({2,1},{2,2}, true)
 > print(b)
 5 6
 10 11
@@ -543,7 +544,8 @@ and `offset` methods in order to compute the raw position.
 3 4
 5 6
 # Matrix of size [3,2] in row_major [0x144fce0 data= 0x144fd90]
-> a:raw_set(a:offset() + a:stride(1)*1 + a:stride(2)*0, 10) -- equivalent to a:set(2,1, 10)
+> -- equivalent to a:set(2,1, 10)
+> a:raw_set(a:offset() + a:stride(1)*1 + a:stride(2)*0, 10)
 > print(a)
 1 2
 10 4
@@ -809,7 +811,7 @@ times to AXPY BLAS function if necessary:
 # Matrix of size [2,2,2] in row_major [0xfb1f40 data= 0x1056f00]
 ```
 
-#### `matrix = matrix.gemv{ beta=number, alpha=number, Y=matrix, X=matrix, trans_A=false}`
+#### `matrix = matrix.gemv{ beta=N, alpha=N, Y=M, X=M, trans_A=B}`
 
 The GEMV operation computes matrix-vector multiplication:
 
@@ -842,7 +844,7 @@ The method receives a table with:
 # Matrix of size [3] in row_major [0xfbeff0 data= 0xfaf640]
 ```
 
-#### `matrix = matrix.gemm{ beta=number, alpha=number, A=matrix, B=matrix, trans_A=false, trans_B=false }`
+#### `matrix = matrix.gemm{ beta=N, alpha=N, A=M, B=M, ... }`
 
 The GEMM operation computes matrix-matrix multiplication:
 
