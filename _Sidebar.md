@@ -1,5 +1,6 @@
 1. [Intro](/pakozm/april-ann/wiki/01-Intro)
 2. [Matrix](/pakozm/april-ann/wiki/02-Matrix)
+  1. [Introduction](/pakozm/april-ann/wiki/02-Matrix#introduction)
 3. [Dataset](/pakozm/april-ann/wiki/03-Dataset)
 4. [ANNs](/pakozm/april-ann/wiki/04-Neural-Networks)
 5. [SDAE](/pakozm/april-ann/wiki/05-SDAE)
