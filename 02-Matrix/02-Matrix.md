@@ -171,7 +171,7 @@ The index and the step is optional.
 
 ```
 
-#### `boolean = matrix.is_contiguous`
+#### `boolean = matrix.is_contiguous()`
 
 Indicates if the matrix internal data is contiguous at memory.
 
