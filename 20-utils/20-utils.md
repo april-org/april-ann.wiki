@@ -57,11 +57,11 @@ current DATETIME:
 # CMD: 	 hello 
 ```
 
-#### `whatever = reduce(function, initial_value, iterator_func, ...)`
+#### `whatever = reduce(function, initial_value, iterator_func)`
 
-#### `table = map(func, iterator_func, ...)`
+#### `table = map(func, iterator_func)`
 
-#### `table = map2(func, iterator_func, ...)`
+#### `table = map2(func, iterator_func)`
 
 #### `table = glob(...)`
 
