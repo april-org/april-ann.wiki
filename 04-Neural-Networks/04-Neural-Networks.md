@@ -853,6 +853,16 @@ as output a feature vector of INPUT PLANES size.
 
 - `name` as usual.
 
+#### `ann.components.flatten`
+
+This components converts an input matrix formed by N patterns of any dimensionality to an output
+bidimensional matrix with N rows and M columns, where M is the product of all input
+matrix dimensions (except the first one which is the number of patterns).
+
+```Lua
+> c = ann.components.flatten{ name="flatten" }
+```
+
 ### Other components
 
 #### `ann.components.copy`
