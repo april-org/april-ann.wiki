@@ -736,6 +736,64 @@ print(c)
 
 ### Convolutional components
 
+This components are used to build Convolutional Neural Networks. This components work
+with input matrices at `col_major` order. If you use `dataset.matrix`, your patterns
+will be flattened at converted into a one dimensional matrix. This forces to add
+a `rewrap` components at the beginning of your ANN. Besides, the dimensions ordering is
+backwards, so if your `dataset.matrix` is working with images of 20x30 pixels, your need
+to rewrap the images to 1x30x20 pixels (the first dimension is the number of planes). If you
+have a RGB color image, be sure that your `row_major` matrix is of 20x30x3, so
+your ANN rewraps it to 3x30x20 (having 3 input planes). Follows an example of a FULL CNN
+for MNIST task (28x28 pixels, images of digits):
+
+```Lua
+-- tables for the CNN configuration
+ishape  = {1, 28, 28} -- for input matrix rewrapping
+conv1   = {1, 5, 5} nconv1=20
+maxp1   = {1, 2, 2}
+conv2   = {nconv1, 5, 5,} nconv2=50
+maxp2   = {1, 2, 2}
+hidden  = 500
+
+-- sizes of each convolution component output
+sz1 = { ishape[2] - conv1[2] + 1,    ishape[3] - conv1[3] + 1 }
+sz2 = { math.floor(sz1_1/maxp1[2]),  math.floor(sz2_1/maxp1[3]) }
+sz3 = { sz1_2 - conv2[2] + 1,        sz2_2 - conv2[3] + 1 }
+sz4 = { math.floor(sz1_3/maxp2[2]),  math.floor(sz2_3/maxp2[3]) }
+
+thenet = ann.components.stack{ name="stack" }:
+push( ann.components.rewrap{ size=ishape } ):
+push( ann.components.convolution{ kernel=conv1, n=nconv1,
+                                  name="conv-W1", weights="W1" } ):
+push( ann.components.convolution_bias{ n=nconv1, ndims=#conv1,
+                                       name="conv-B1", weights="B1" } ):
+push( ann.components.actf.tanh{ name="actf-1" } ):
+push( ann.components.max_pooling{ kernel=maxp1,
+                                  name="pool-1" } ):
+push( ann.components.convolution{ kernel=conv2, n=nconv2,
+                                  name="conv-W2", weights="W2" } ):
+push( ann.components.convolution_bias{ n=nconv2, ndims=#conv2,
+                                       name="conv-B2", weights="B2" } ):
+push( ann.components.actf.tanh{ name="actf-2" } ):
+push( ann.components.max_pooling{ kernel=maxp2,
+                                  name="pool-2" } ):
+push( ann.components.flatten{ name="flatten" } ):
+push( ann.components.hyperplane{ input=sz4[1]*sz4[2]*nconv2, output=hidden,
+                                 name="hyp-1",
+                                 bias_name="B3",
+                                 dot_product_name="W3",
+                                 bias_weights="B3",
+                                 dot_product_weights="W3" } ):
+push( ann.components.actf.tanh{ name="actf-3" } ):
+push( ann.components.hyperplane{ input=hidden, output= 10,
+                                 name="hyp-2",
+                                 bias_name="B4",
+                                 dot_product_name="W4",
+                                 bias_weights="B4",
+                                 dot_product_weights="W4" } ):
+push( ann.components.actf.log_softmax{ name="actf-4" } )
+```
+
 #### `ann.components.convolution`
 
 A convolutional component could be created as:
