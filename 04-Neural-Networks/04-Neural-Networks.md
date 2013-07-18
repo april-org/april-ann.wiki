@@ -761,37 +761,21 @@ sz2 = { math.floor(sz1_1/maxp1[2]),  math.floor(sz2_1/maxp1[3]) }
 sz3 = { sz1_2 - conv2[2] + 1,        sz2_2 - conv2[3] + 1 }
 sz4 = { math.floor(sz1_3/maxp2[2]),  math.floor(sz2_3/maxp2[3]) }
 
-thenet = ann.components.stack{ name="stack" }:
+thenet = ann.components.stack():
 push( ann.components.rewrap{ size=ishape } ):
-push( ann.components.convolution{ kernel=conv1, n=nconv1,
-                                  name="conv-W1", weights="W1" } ):
-push( ann.components.convolution_bias{ n=nconv1, ndims=#conv1,
-                                       name="conv-B1", weights="B1" } ):
-push( ann.components.actf.tanh{ name="actf-1" } ):
-push( ann.components.max_pooling{ kernel=maxp1,
-                                  name="pool-1" } ):
-push( ann.components.convolution{ kernel=conv2, n=nconv2,
-                                  name="conv-W2", weights="W2" } ):
-push( ann.components.convolution_bias{ n=nconv2, ndims=#conv2,
-                                       name="conv-B2", weights="B2" } ):
-push( ann.components.actf.tanh{ name="actf-2" } ):
-push( ann.components.max_pooling{ kernel=maxp2,
-                                  name="pool-2" } ):
-push( ann.components.flatten{ name="flatten" } ):
-push( ann.components.hyperplane{ input=sz4[1]*sz4[2]*nconv2, output=hidden,
-                                 name="hyp-1",
-                                 bias_name="B3",
-                                 dot_product_name="W3",
-                                 bias_weights="B3",
-                                 dot_product_weights="W3" } ):
-push( ann.components.actf.tanh{ name="actf-3" } ):
-push( ann.components.hyperplane{ input=hidden, output= 10,
-                                 name="hyp-2",
-                                 bias_name="B4",
-                                 dot_product_name="W4",
-                                 bias_weights="B4",
-                                 dot_product_weights="W4" } ):
-push( ann.components.actf.log_softmax{ name="actf-4" } )
+push( ann.components.convolution{ kernel=conv1, n=nconv1 } ):
+push( ann.components.convolution_bias{ n=nconv1, ndims=#conv1 } ):
+push( ann.components.actf.tanh() ):
+push( ann.components.max_pooling{ kernel=maxp1,} ):
+push( ann.components.convolution{ kernel=conv2, n=nconv2 } ):
+push( ann.components.convolution_bias{ n=nconv2, ndims=#conv2 } ):
+push( ann.components.actf.tanh() ):
+push( ann.components.max_pooling{ kernel=maxp2 } ):
+push( ann.components.flatten() ):
+push( ann.components.hyperplane{ input=sz4[1]*sz4[2]*nconv2, output=hidden } ):
+push( ann.components.actf.tanh() ):
+push( ann.components.hyperplane{ input=hidden, output= 10 } ):
+push( ann.components.actf.log_softmax() )
 ```
 
 #### `ann.components.convolution`
