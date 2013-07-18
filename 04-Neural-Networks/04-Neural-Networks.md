@@ -6,7 +6,7 @@ ANN.
 ANN components
 ==============
 
-Inspired by other toolkits (as Torch 9 or pyBrain), ANNs are described as a
+Inspired by other toolkits (as Torch 7 or pyBrain), ANNs are described as a
 composition of blocks call ANN components, so one component is a neural network
 itself. A list of all available components appears executing:
 
@@ -733,6 +733,67 @@ print(c)
 #### `ann.components.join`
 
 #### `ann.components.stack`
+
+### Convolutional components
+
+#### `ann.components.convolution`
+
+A convolutional component could be created as:
+
+```Lua
+> c = ann.components.convolution{ kernel={3, 5, 5}, step={1, 1, 1}, n=10,
+                                  name="conv-W1", weights="W1" }
+```
+
+This component executes a convolution using the given `kernel` sizes, moving the convolution window
+following `step` table, and using `n` different kernels. This module has a dynamic input/output size,
+the convolution is performed over all the input following the indicated parameters.
+
+- `kernel` is a table which describes the size of each kernel. The first element of this table
+is always the number of PLANES at the input matrix. Therefore, a kernel over a 1-dim signal
+will be like `kernel={1, 5}`, for a 2D image will be `kernel={1, 5, 5}`, for a 2D image with RGB color
+will be `kernel={3, 5, 5}`, for a RGB video sequence the kernel will be `kernel={3, 5, 5, 5}`, and so on.
+
+- `step` is a table which indicates how to move the kernel. The number of steps at each dimension
+will be `(input_dim[i] - kernel[i])/step[i] + 1`. The first element of this table is forced to be `1`, so
+that is the number of planes at input matrix. It is **optional**, by default has all its elements
+assigned to `1`.
+
+- `n` is the number of kernels to be applied. It is the number of output planes produced by this
+component (number of neurons).
+
+- `name` and `weights` are the strings with for search components and connection objects.
+
+
+where the first element must be always `1`, and the rest is the
+
+#### `ann.components.convolution_bias`
+
+```Lua
+> c = ann.components.convolution_bias{ n=10, ndims=3,
+                                       name="conv-B1", weights="B1" }
+```
+
+- `n` is the number of planes at the input (the first dimension size of the input matrix).
+
+- `ndims` is the number of dimensions expected at the input matrix.
+
+- `name` and `weights` as usual
+
+#### `ann.components.max_pooling`
+
+```Lua
+> c = ann.components.max_pooling{ kernel={1, 2, 2}, name="pool-2" }
+```
+
+- `kernel` is a table with the sizes of the kernel applied to the input matrix. Depending on this
+the behavior of the max-pooling could be to do a down-sampling of an input matrix (as in the example), or
+to convert the input in a fixed size feature vector (`kernel = {1, 0, 0}`). The `0` value at one
+component means to fit this dimension with the same dimension of input matrix. So, the last example
+`{1, 0, 0}` will be a max-pooling computed over all positions for each input plane, producing
+as output a feature vector of INPUT PLANES size.
+
+- `name` as usual.
 
 ### Other components
 
