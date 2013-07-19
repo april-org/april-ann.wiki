@@ -1,0 +1,9 @@
+#!/bin/bash
+list=`for i in ??-*; do ls $i/??-*md; done`
+echo $list
+pandoc \
+    --toc \
+    -V documentclass=report \
+    -V geometry:margin=1in \
+    pdfhead.md $list license.md \
+    -o WIKI.pdf

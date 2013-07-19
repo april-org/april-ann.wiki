@@ -1,5 +1,9 @@
 List of utilities added to Lua for scripting purposes.
 
+## Functions
+
+### Basic functions
+
 #### `april_list(table)`
 
 This function is this piece of code: `for i,v in pairs(table) do print(i,v) end`
@@ -79,6 +83,8 @@ current DATETIME:
 
 #### `number = util.omp_get_num_threads()`
 
+### Math table extensions
+
 #### `number = math.round(number)`
 
 #### `number = math.clamp(value,lower,upper)`
@@ -86,6 +92,8 @@ current DATETIME:
 #### `mean,total = math.mean(t, ini=1, fin=#t)`
 
 #### `stddev,total = math.std(t, ini=1, fin=#t)`
+
+### String table extensions
 
 #### `string = string.truncate(str, columns, prefix)`
 
@@ -106,6 +114,8 @@ current DATETIME:
 #### `table = string.tokenize_width(str,width=1)`
 
 #### `string.join = table.concat`
+
+### Table table extensions
 
 #### `table.clear(table)`
 
@@ -146,5 +156,7 @@ current DATETIME:
 #### `index = table.argmax(table)`
 
 #### `index = table.argmin(table)`
+
+### Io table extensions
 
 #### `iterator = io.uncommented_lines(filename)`

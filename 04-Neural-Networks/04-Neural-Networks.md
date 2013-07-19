@@ -3,8 +3,8 @@ written: a desciprion of ANN concepts in April-ANN, the easy building procedure
 for MLPs, the training helpers, and finally the manual way to train any kind of
 ANN.
 
-ANN components
-==============
+## ANN components
+
 
 Inspired by other toolkits (as Torch 7 or pyBrain), ANNs are described as a
 composition of blocks call ANN components, so one component is a neural network
@@ -36,8 +36,8 @@ april_help("ann.components.base")
 april_help("ann.components.base.build")
 ```
 
-The easy way: all-all MLP
-=========================
+## The easy way: all-all MLP
+
 
 The simpliest kind of ANN is a Multilayer Perceptron (MLP) where each layer is
 fully connected with the next layer (feed-forward, all-all connections).
@@ -251,10 +251,10 @@ wd      = thenet:get_option("weight_decay")
 maxnorm = thenet:get_option("max_norm_penalty")
 ```
 
-Supervised trainer description
-==============================
+## Supervised trainer description
 
-## Training facilities and algorithms
+
+### Training facilities and algorithms
 
 **NOTE** that this functions receive an ANN prepared to train, so you must
   properly setup it using `set_option` functions.
@@ -457,8 +457,8 @@ result = trainer:train_holdout_validation{
 
 
 
-ANN from scratch (the hard way)
-===============================
+## ANN from scratch (the hard way)
+
 
 ANNs are implemented as a composition of components which implements define the
 three main operations of an ANN: forward step (compute outputs) and backprop
@@ -855,12 +855,12 @@ matrix dimensions (except the first one which is the number of patterns).
 
 #### `ann.components.salt_and_pepper`
 
-Loss functions description
-==========================
+## Loss functions description
 
 
-Code snippets for hand manipulation of ANN components
-=====================================================
+
+## Code snippets for hand manipulation of ANN components
+
 
 ```Lua
 function my_train_function(ann_component,

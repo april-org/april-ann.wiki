@@ -1,7 +1,7 @@
 Stacked Denoising Auto-Encoders (SDAE) are a kind of deep neural network which is pre-trained following greedy layerwise algorithm but introducing at noise input of each layerwise auto-encoder. Some function facilities are implemented to help with the training of SDAE.
 
-Greedy layerwise pre-training of SDAE
-=====================================
+## Greedy layerwise pre-training of SDAE
+
 
 Greedy layerwise pre-training consists in train each pair of layers, from input
 to output, in a greedy way (see [Paper SDAE, 2010, Vincent Pascal et

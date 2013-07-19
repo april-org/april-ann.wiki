@@ -2,8 +2,7 @@ April-ANN (A Pattern Recognizer In Lua with Artificial Neural Networks) is more 
 
 Simple Lua scripts could be implemented to run ANNs experiments. Some examples are below.
 
-Inline help
-----------
+## Inline help
 
 Take note that April-ANN offers an inline help with two basic commands:
 
@@ -25,8 +24,8 @@ The `april_list(table)` function takes a table and shows its content using `pair
 Play a little with it, so execute `april_help("ann.components")` and after
 `april_help("ann.components.base")` and see what happens ;)
 
-XOR problem
------------
+## XOR problem
+
 
 The code described here is at the repo path `EXAMPLES/xor.lua`. First, we need to create an ANN
 component object which will be trained:
@@ -118,8 +117,8 @@ This simple example gives you some insight about how to use April-ANN toolkit,
 but it is not useful in a bit more complicated problems. Next section will
 explain DIGITS problem, which trains an ANN to classify handwritten digits.
 
-DIGITS task
------------
+## DIGITS task
+
 
 The task aborded at this section is classification of handwritten digits. The
 code is at `EXAMPLES/digits.lua` , and could be executed following this command:
@@ -291,8 +290,8 @@ printf("# CPU  total time: %.3f    per epoch: %.3f\n", cpu, cpu/num_epochs)
 printf("# Validation error: %f", result.best_val_error)
 ```
 
-Final remarks
--------------
+## Final remarks
+
 
 This introduction explains you the basic steps to write and execute scripts for
 pattern recognition using ANNs and the toolkit April-ANN. Please, feel free to

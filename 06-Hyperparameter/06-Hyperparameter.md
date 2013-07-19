@@ -1,7 +1,6 @@
 Currently, the most widely used hyperparameter optimization technique is grid search. Recently, random search is proposed as an easy method which could obtain interesting good results (competitive with grid search, even better in some tasks) [2012 Bergstra and Bengio](http://jmlr.csail.mit.edu/papers/volume13/bergstra12a/bergstra12a.pdf).
 
-Random search hyperparameter optimization
-=========================================
+## Random search hyperparameter optimization
 
 In April-ANN it is possible to do random search hyperparameter optimization using the script located at:
 
