@@ -8,3 +8,10 @@ pandoc \
     -V geometry:margin=1in \
     pdfhead.md $list license.md \
     -o WIKI.pdf
+
+pandoc \
+    --toc \
+    --number-sections \
+    --standalone \
+    pdfhead.md $list license.md \
+    -o WIKI.html

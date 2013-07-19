@@ -1,4 +1,5 @@
-Welcome to the April-ANN wiki! Available in [PDF format](wiki/WIKI.pdf).
+Welcome to the April-ANN wiki! Available in [PDF format](wiki/WIKI.pdf), and in
+[HTML one-page](wiki/WIKI.html).
 
 1. [Introduction to April-ANN](wiki/01-Intro)
 2. [Matrix](wiki/02-Matrix) description and reference
