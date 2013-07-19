@@ -1,5 +1,5 @@
-Welcome to the April-ANN wiki! Available in [PDF format](https://raw.github.com/wiki/pakozm/april-ann/WIKI.pdf), and in
-[HTML one-page](https://raw.github.com/wiki/pakozm/april-ann/WIKI.html).
+Welcome to the April-ANN wiki! Available in [PDF format](https://github.com/pakozm/april-ann/wiki/WIKI.pdf), and in
+[HTML one-page](https://github.com/pakozm/april-ann/wiki/WIKI.html).
 
 1. [Introduction to April-ANN](wiki/01-Intro)
 2. [Matrix](wiki/02-Matrix) description and reference
