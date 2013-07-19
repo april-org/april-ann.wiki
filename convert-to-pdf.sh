@@ -3,6 +3,7 @@ list=`for i in ??-*; do ls $i/??-*md; done`
 echo $list
 pandoc \
     --toc \
+    --number-sections \
     -V documentclass=report \
     -V geometry:margin=1in \
     pdfhead.md $list license.md \
