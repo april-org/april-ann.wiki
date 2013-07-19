@@ -11,6 +11,7 @@ pandoc \
 
 pandoc \
     --toc \
+    --self-contained \
     --number-sections \
     --standalone \
     pdfhead.md $list license.md \
