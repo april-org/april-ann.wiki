@@ -265,7 +265,9 @@ for more details.
 
 Two training methods are implemented:
 
-- `train_wo_validation`: Trains an ANN without validation, for a minimum number of epochs and until the improvement in training was less than a given value. It receives a table and returns the BEST ann found during training:
+- `train_wo_validation`: Trains an ANN without validation, for a minimum number
+  of epochs and until the improvement in training was less than a given
+  value. It receives a table and returns the BEST ann found during training:
 
 ```Lua
 best = trainer:train_wo_validation{
@@ -279,7 +281,8 @@ best = trainer:train_wo_validation{
      printf("%d %f (%f) max epochs: %d\n",
             t.current_epoch, t.train_error, 
             t.train_improvement, train_params.max_epochs)
-     -- t.train_params is the table that you use to execute train_wo_validation function
+     -- t.train_params is the table that you use to execute train_wo_validation
+     -- function
   end,
 }
 -- best is an instance of trainable.supervised_trainer
@@ -315,7 +318,8 @@ result = trainer:train_holdout_validation{
                      t.best_epoch,
                      t.best_val_error,
                      t.train_params.max_epochs)
-     -- t.train_params is the table that you use to execute train_crossvalidation function
+     -- t.train_params is the table that you use to execute train_crossvalidation
+     -- function
   end,
   validation_function = function(thenet, val_table)
                           -- by default is this. IT IS AN OPTIONAL FUNCTION
@@ -340,7 +344,8 @@ By default, the training and validation functions are `trainable.supervised_trai
 
 ```Lua
 training_function = function(trainer, tr_table)
-  -- ANNs work over dataset.token, we need a wrapper to convert dataset.matrix into dataset.token
+  -- ANNs work over dataset.token, we need a wrapper to convert dataset.matrix
+  -- into dataset.token
   local input_dataset  = dataset.token.wrapper(tr_table.input_dataset)
   local output_dataset = dataset.token.wrapper(tr_table.output_dataset)
   local bunch_size     = tr_table.bunch_size or trainer.bunch_size or 32
@@ -355,14 +360,17 @@ training_function = function(trainer, tr_table)
     local output_bunch = output_dataset:getPatternBunch(bunch_indexes)
     -- we use the trainer method train_step
     trainer:train_step(input_bunch, output_bunch)
-    if i%100 == 0 then collectgarbage("collect") end -- It is better to collectgarbage every K patterns
+    -- It is better to collectgarbage every K patterns
+    if i%100 == 0 then collectgarbage("collect") end
   end
   collectgarbage("collect")
-  return trainer.loss_function:get_accum_loss() -- it is important to return the LOSS of the epoch
+  -- it is important to return the LOSS of the epoch
+  return trainer.loss_function:get_accum_loss()
 end
 
 validation_function = function(trainer, va_table)
-  -- ANNs work over dataset.token, we need a wrapper to convert dataset.matrix into dataset.token
+  -- ANNs work over dataset.token, we need a wrapper to convert dataset.matrix
+  -- into dataset.token
   local input_dataset  = dataset.token.wrapper(va_table.input_dataset)
   local output_dataset = dataset.token.wrapper(va_table.output_dataset)
   local bunch_size     = va_table.bunch_size or trainer.bunch_size or 32
@@ -377,10 +385,12 @@ validation_function = function(trainer, va_table)
     local output_bunch = output_dataset:getPatternBunch(bunch_indexes)
     -- we use the trainer method validate_step
     trainer:validate_step(input_bunch, output_bunch)
-    if i%100 == 1 then collectgarbage("collect") end -- It is better to collectgarbage every K patterns
+     -- It is better to collectgarbage every K patterns
+    if i%100 == 1 then collectgarbage("collect") end
   end
   collectgarbage("collect")
-  return trainer.loss_function:get_accum_loss() -- it is important to return the LOSS of the epoch
+   -- it is important to return the LOSS of the epoch
+  return trainer.loss_function:get_accum_loss()
 end
 
 result = trainer:train_holdout_validation{
@@ -391,12 +401,13 @@ result = trainer:train_holdout_validation{
 }
 ```
 
-More sophisticated functions could be developed if you change `train_step` and `validate_step` by
-your own functions. Please, if you want to do custom development, first read carefully
-the ANNs from scratch documentation and the `packages/ann/trainable/trainable.lua` script.
+More sophisticated functions could be developed if you change `train_step` and
+`validate_step` by your own functions. Please, if you want to do custom
+development, first read carefully the ANNs from scratch documentation and the
+`packages/ann/trainable/trainable.lua` script.
 
-One easy possibility is to use different loss function in validation, as for example compute
-classification error, using method `use_dataset`:
+One easy possibility is to use different loss function in validation, as for
+example compute classification error, using method `use_dataset`:
 
 ```Lua
 validation_function = function(trainer, va_table)
@@ -519,17 +530,20 @@ By default the weights are not initialized, so they contains memory trash.
 
 ```Lua
 > l = ann.loss.mse(1) -- MSE loss function
-> c = ann.components.hyperplane{ input=2, output=1 } -- an hyperplane component (explained later)
-> c:build()                          -- allocates memory for weights, and checks components integrity
+> -- an hyperplane component (explained later)
+> c = ann.components.hyperplane{ input=2, output=1 }
+> c:build() -- allocates memory for weights, and checks components integrity
 > c:set_option("learning_rate", 0.1) -- this is important, if not given it won't train
 > l:reset() -- set to zero all the things
 > c:reset() -- set to zero all the things
-> output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})), true) -- the true indicates training
+> -- the true indicates training
+> output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})), true)
 > print(output_token:get_matrix())
 -6.61649e-31
 # Matrix of size [1,1] in col_major [0xb01050 data= 0xad4a80]
 > -- gradient with desired output 1
-> output_error=c:backprop(l:gradient(output_token, tokens.matrix(matrix.col_major(1,1,{1}))))
+> output_error=c:backprop(l:gradient(output_token,
+>>                        tokens.matrix(matrix.col_major(1,1,{1}))))
 > print(output_error:get_matrix())
 6.61649e-31 -4.5566e-41
 # Matrix of size [1,2] in col_major [0xb01630 data= 0xad7bc0]
@@ -625,7 +639,8 @@ c = ann.components.hyperplane{ input=2, output=1 }
 weights_table = c:build()
 rnd = random(1234) -- for weights random initialization
 for _,cnn in pairs(weights_table) do
-  -- randomize_weights initialize the weights following uniform distribution at range [inf, sup]
+  -- randomize_weights initialize the weights following uniform distribution
+  -- at range [inf, sup]
   cnn:randomize_weights{
     random = rnd,
     inf = -0.1,
@@ -697,12 +712,13 @@ function save(c, filename)
   local f =  io.open(filename, "w")
   f:write(string.format("return %s:build{ weights={\n %s\n}\n}\n",
 			c:to_lua_string(),
-			table.concat(table.linearize(table.map2(c:copy_weights(),
-								function(k,v)
-								  return string.format("[%q] = %s",
-										       k,
-										       v:to_lua_string())
-								end)), ",\n")))
+			table.concat(
+                          table.linearize(
+                            table.map2(c:copy_weights(),
+				       function(k,v)
+				         return string.format("[%q] = %s",
+                                                              k,v:to_lua_string())
+				       end)), ",\n")))
   f:close()
 end
 
@@ -710,8 +726,9 @@ c = ann.components.hyperplane{ input=10, output=10 }
 c:build()
 save(c, "jaja.net")
 
--- The load is simple using dofile function. Note that the jaja.net file returns build method
--- outputs, which are three things: a table with connections, a table with components, the caller component
+-- The load is simple using dofile function. Note that the jaja.net file returns
+-- build method outputs, which are three things: a table with connections, a
+-- table with components, the caller component
 _,_,c = dofile("jaja.net")
 print(c)
 ```
@@ -816,7 +833,8 @@ where the first element must be always `1`, and the rest is the
                                        name="conv-B1", weights="B1" }
 ```
 
-- `n` is the number of planes at the input (the first dimension size of the input matrix).
+- `n` is the number of planes at the input (the first dimension size of the
+  input matrix).
 
 - `ndims` is the number of dimensions expected at the input matrix.
 
@@ -828,20 +846,23 @@ where the first element must be always `1`, and the rest is the
 > c = ann.components.max_pooling{ kernel={1, 2, 2}, name="pool-2" }
 ```
 
-- `kernel` is a table with the sizes of the kernel applied to the input matrix. Depending on this
-the behavior of the max-pooling could be to do a down-sampling of an input matrix (as in the example), or
-to convert the input in a fixed size feature vector (`kernel = {1, 0, 0}`). The `0` value at one
-component means to fit this dimension with the same dimension of input matrix. So, the last example
-`{1, 0, 0}` will be a max-pooling computed over all positions for each input plane, producing
-as output a feature vector of INPUT PLANES size.
+- `kernel` is a table with the sizes of the kernel applied to the input
+matrix. Depending on this the behavior of the max-pooling could be to do a
+down-sampling of an input matrix (as in the example), or to convert the input in
+a fixed size feature vector (`kernel = {1, 0, 0}`). The `0` value at one
+component means to fit this dimension with the same dimension of input
+matrix. So, the last example `{1, 0, 0}` will be a max-pooling computed over all
+positions for each input plane, producing as output a feature vector of INPUT
+PLANES size.
 
 - `name` as usual.
 
 #### `ann.components.flatten`
 
-This components converts an input matrix formed by N patterns of any dimensionality to an output
-bidimensional matrix with N rows and M columns, where M is the product of all input
-matrix dimensions (except the first one which is the number of patterns).
+This components converts an input matrix formed by N patterns of any
+dimensionality to an output bidimensional matrix with N rows and M columns,
+where M is the product of all input matrix dimensions (except the first one
+which is the number of patterns).
 
 ```Lua
 > c = ann.components.flatten{ name="flatten" }
@@ -875,14 +896,17 @@ function my_train_function(ann_component,
   loss:reset()
   for i=1,#indexes,bunch_size do
     -- the current bunch slice
-    local bunch = table.slice(indexes, i, math.min(i+bunch_size-1, input_dataset_token:numPatterns())
+    local bunch = table.slice(indexes,
+                              i, math.min(i+bunch_size-1,
+                                          input_dataset_token:numPatterns())
     -- get pattern bunch from input and output datasets
     local input_bunch  = input_dataset_token:getPatternBunch(bunch)
     local target_bunch = output_dataset_token:getPatternBunch(bunch)
     -- release component tokens
     ann_component:reset()
     -- forward and backprop at the same instruction line
-    ann_component:backprop( loss:gradient( ann_component:forward(input_bunch), target_bunch) )
+    ann_component:backprop( loss:gradient( ann_component:forward(input_bunch),
+                                           target_bunch ) )
     ann_component:update()
     -- add loss to the loss function accumulator
     loss:loss(output, target_bunch)

@@ -47,7 +47,7 @@ a row-major order traversal. For a vector, it is the traversal of all its elemen
 5,6,7,8
 > a = matrix(4,{1,2,3,4})
 > b = dataset.matrix(a)
-for i,j in b:patterns() do print(table.concat(j,",")) end
+> for i,j in b:patterns() do print(table.concat(j,",")) end
 1
 2
 3

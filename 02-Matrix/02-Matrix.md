@@ -40,7 +40,7 @@ second is a pointer to the C++ data object where values are stored.
 
 The matrix and its data is separated to allow the declaration of sub-matrices:
 
-```
+```Lua
 > m4 = m2:slice({2,1},{1,3})
 > print(m4)
 4 5 6
@@ -55,7 +55,7 @@ to `m4` will be reflected at `m2`.)
 Besides, it is possible to do a sub-matrix cloning the data (deep copy) if you
 add to `slice` method a new boolean argument with `true` value:
 
-```
+```Lua
 > m5 = m2:slice({2,1},{1,3}, true)
 > print(m5)
 4 5 6
@@ -229,7 +229,7 @@ This methods produces a sub-matrix of the caller matrix. By default, the
 returned sub-matrix shares the data pointer with the caller, but it is also
 possible to do a deep copy sub-matrix. The syntax is:
 
-```
+```Lua
 obj:slice(pos_table, size_table, clone=false)
 ```
 
