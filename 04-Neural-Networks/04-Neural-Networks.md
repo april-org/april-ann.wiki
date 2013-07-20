@@ -801,21 +801,26 @@ A convolutional component could be created as:
 
 ```Lua
 > c = ann.components.convolution{ kernel={3, 5, 5}, step={1, 1, 1}, n=10,
-                                  name="conv-W1", weights="W1" }
+                                  name="conv-W1", weights="W1",
+                                  input_planes_dim=1 }
 ```
 
 This component executes a convolution using the given `kernel` sizes, moving the convolution window
 following `step` table, and using `n` different kernels. This module has a dynamic input/output size,
 the convolution is performed over all the input following the indicated parameters.
 
-- `kernel` is a table which describes the size of each kernel. The first element of this table
+- `input_planes_dim` is a number (**optional**, by default is 1) which indicates
+  the dimension **K** at input matrix where are located the input planes.
+
+- `kernel` is a table which describes the size of each kernel. The **K** element of this table
 is always the number of PLANES at the input matrix. Therefore, a kernel over a 1-dim signal
-will be like `kernel={1, 5}`, for a 2D image will be `kernel={1, 5, 5}`, for a 2D image with RGB color
-will be `kernel={3, 5, 5}`, for a RGB video sequence the kernel will be `kernel={3, 5, 5, 5}`, and so on.
+will be like `kernel={1, 5}` being **K=1**. For a 2D image will be `kernel={1, 5, 5}`, for a 2D image with RGB color
+will be `kernel={3, 5, 5}` if **K=1**, otherwise it could be `kernel={5, 3, 5}` if **K=2** or `kernel={5, 5, 3}` if **K=3**.
+For a RGB video sequence the kernel will be `kernel={3, 5, 5, 5}` for **K=1**, and so on.
 
 - `step` is a table which indicates how to move the kernel. The number of steps at each dimension
-will be `(input_dim[i] - kernel[i])/step[i] + 1`. The first element of this table is forced to be `1`, so
-that is the number of planes at input matrix. It is **optional**, by default has all its elements
+will be `(input_dim[i] - kernel[i])/step[i] + 1`. The **K** element of this table is forced to be `1`, so
+that is the number of planes at input matrix. The `step` is **optional**, by default has all its elements
 assigned to `1`.
 
 - `n` is the number of kernels to be applied. It is the number of output planes produced by this
@@ -823,8 +828,20 @@ component (number of neurons).
 
 - `name` and `weights` are the strings with for search components and connection objects.
 
+The output produced by this component will be of:
 
-where the first element must be always `1`, and the rest is the
+- output_size[1]=`n`
+
+- output_size[i+1]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between 1 and `input_planes_dim`-1
+
+- output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between `input_planes_dim`+1 and `#kernel`
+
+By default, `input_planes_dim=1`, so the output size will be simplified as:
+
+- output_size[1]=`n`
+
+- output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between 2 and `#kernel`
+
 
 #### `ann.components.convolution_bias`
 

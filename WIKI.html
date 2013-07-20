@@ -1538,15 +1538,27 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <h4 id="ann.components.convolution"><a href="#ann.components.convolution"><span class="header-section-number">4.5.3.1</span> <code>ann.components.convolution</code></a></h4>
 <p>A convolutional component could be created as:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>convolution<span class="ot">{</span> <span class="kw">kernel</span><span class="ot">={</span><span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">5</span><span class="ot">}</span>, <span class="kw">step</span><span class="ot">={</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span><span class="ot">}</span>, <span class="kw">n</span><span class="ot">=</span><span class="dv">10</span>,
-                                  <span class="kw">name</span><span class="ot">=</span><span class="st">&quot;conv-W1&quot;</span>, <span class="kw">weights</span><span class="ot">=</span><span class="st">&quot;W1&quot;</span> <span class="ot">}</span></code></pre>
+                                  <span class="kw">name</span><span class="ot">=</span><span class="st">&quot;conv-W1&quot;</span>, <span class="kw">weights</span><span class="ot">=</span><span class="st">&quot;W1&quot;</span>,
+                                  <span class="kw">input_planes_dim</span><span class="ot">=</span><span class="dv">1</span> <span class="ot">}</span></code></pre>
 <p>This component executes a convolution using the given <code>kernel</code> sizes, moving the convolution window following <code>step</code> table, and using <code>n</code> different kernels. This module has a dynamic input/output size, the convolution is performed over all the input following the indicated parameters.</p>
 <ul>
-<li><p><code>kernel</code> is a table which describes the size of each kernel. The first element of this table is always the number of PLANES at the input matrix. Therefore, a kernel over a 1-dim signal will be like <code>kernel={1, 5}</code>, for a 2D image will be <code>kernel={1, 5, 5}</code>, for a 2D image with RGB color will be <code>kernel={3, 5, 5}</code>, for a RGB video sequence the kernel will be <code>kernel={3, 5, 5, 5}</code>, and so on.</p></li>
-<li><p><code>step</code> is a table which indicates how to move the kernel. The number of steps at each dimension will be <code>(input_dim[i] - kernel[i])/step[i] + 1</code>. The first element of this table is forced to be <code>1</code>, so that is the number of planes at input matrix. It is <strong>optional</strong>, by default has all its elements assigned to <code>1</code>.</p></li>
+<li><p><code>input_planes_dim</code> is a number (<strong>optional</strong>, by default is 1) which indicates the dimension <strong>K</strong> at input matrix where are located the input planes.</p></li>
+<li><p><code>kernel</code> is a table which describes the size of each kernel. The <strong>K</strong> element of this table is always the number of PLANES at the input matrix. Therefore, a kernel over a 1-dim signal will be like <code>kernel={1, 5}</code> being <strong>K=1</strong>. For a 2D image will be <code>kernel={1, 5, 5}</code>, for a 2D image with RGB color will be <code>kernel={3, 5, 5}</code> if <strong>K=1</strong>, otherwise it could be <code>kernel={5, 3, 5}</code> if <strong>K=2</strong> or <code>kernel={5, 5, 3}</code> if <strong>K=3</strong>. For a RGB video sequence the kernel will be <code>kernel={3, 5, 5, 5}</code> for <strong>K=1</strong>, and so on.</p></li>
+<li><p><code>step</code> is a table which indicates how to move the kernel. The number of steps at each dimension will be <code>(input_dim[i] - kernel[i])/step[i] + 1</code>. The <strong>K</strong> element of this table is forced to be <code>1</code>, so that is the number of planes at input matrix. The <code>step</code> is <strong>optional</strong>, by default has all its elements assigned to <code>1</code>.</p></li>
 <li><p><code>n</code> is the number of kernels to be applied. It is the number of output planes produced by this component (number of neurons).</p></li>
 <li><p><code>name</code> and <code>weights</code> are the strings with for search components and connection objects.</p></li>
 </ul>
-<p>where the first element must be always <code>1</code>, and the rest is the</p>
+<p>The output produced by this component will be of:</p>
+<ul>
+<li><p>output_size[1]=<code>n</code></p></li>
+<li><p>output_size[i+1]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between 1 and <code>input_planes_dim</code>-1</p></li>
+<li><p>output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between <code>input_planes_dim</code>+1 and <code>#kernel</code></p></li>
+</ul>
+<p>By default, <code>input_planes_dim=1</code>, so the output size will be simplified as:</p>
+<ul>
+<li><p>output_size[1]=<code>n</code></p></li>
+<li><p>output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between 2 and <code>#kernel</code></p></li>
+</ul>
 <h4 id="ann.components.convolution_bias"><a href="#ann.components.convolution_bias"><span class="header-section-number">4.5.3.2</span> <code>ann.components.convolution_bias</code></a></h4>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>convolution_bias<span class="ot">{</span> <span class="kw">n</span><span class="ot">=</span><span class="dv">10</span>, <span class="kw">ndims</span><span class="ot">=</span><span class="dv">3</span>,
                                        <span class="kw">name</span><span class="ot">=</span><span class="st">&quot;conv-B1&quot;</span>, <span class="kw">weights</span><span class="ot">=</span><span class="st">&quot;B1&quot;</span> <span class="ot">}</span></code></pre>
