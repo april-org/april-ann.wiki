@@ -832,15 +832,15 @@ The output produced by this component will be of:
 
 - output_size[1]=`n`
 
-- output_size[i+1]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between 1 and `input_planes_dim`-1
+- output_size[i+1]=(input_size[i] - kernel[i])/step[i] + 1, FOR i=1,...,`input_planes_dim`-1
 
-- output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between `input_planes_dim`+1 and `#kernel`
+- output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i=`input_planes_dim`+1,...,`#kernel`
 
 By default, `input_planes_dim=1`, so the output size will be simplified as:
 
 - output_size[1]=`n`
 
-- output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between 2 and `#kernel`
+- output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i=2,...,`#kernel`
 
 
 #### `ann.components.convolution_bias`

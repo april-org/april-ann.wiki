@@ -1551,13 +1551,13 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p>The output produced by this component will be of:</p>
 <ul>
 <li><p>output_size[1]=<code>n</code></p></li>
-<li><p>output_size[i+1]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between 1 and <code>input_planes_dim</code>-1</p></li>
-<li><p>output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between <code>input_planes_dim</code>+1 and <code>#kernel</code></p></li>
+<li><p>output_size[i+1]=(input_size[i] - kernel[i])/step[i] + 1, FOR i=1,...,<code>input_planes_dim</code>-1</p></li>
+<li><p>output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i=<code>input_planes_dim</code>+1,...,<code>#kernel</code></p></li>
 </ul>
 <p>By default, <code>input_planes_dim=1</code>, so the output size will be simplified as:</p>
 <ul>
 <li><p>output_size[1]=<code>n</code></p></li>
-<li><p>output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i between 2 and <code>#kernel</code></p></li>
+<li><p>output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i=2,...,<code>#kernel</code></p></li>
 </ul>
 <h4 id="ann.components.convolution_bias"><a href="#ann.components.convolution_bias"><span class="header-section-number">4.5.3.2</span> <code>ann.components.convolution_bias</code></a></h4>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>convolution_bias<span class="ot">{</span> <span class="kw">n</span><span class="ot">=</span><span class="dv">10</span>, <span class="kw">ndims</span><span class="ot">=</span><span class="dv">3</span>,
