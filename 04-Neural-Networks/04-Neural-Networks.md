@@ -485,7 +485,7 @@ components sharing the same name.
 This name could be share by different components, which means that they share the same connections
 object.
 
-## Tokens and matrices
+### Tokens and matrices
 
 The components are integrated in Lua via the abstract class `token`, which has two specializations
 for ANNs:
@@ -512,7 +512,7 @@ the underlying matrix or `nil` in case of a the given token is not a `tokens.mat
 
 **NOTE** that ANN components work with `col_major` matrices.
 
-## Components basis
+### Components basis
 
 All components has defined the following basic properties, which are tokens: input, output,
 error_input, and error_output. Four are the basic methods to train the components:

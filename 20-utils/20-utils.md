@@ -160,3 +160,13 @@ current DATETIME:
 ### Io table extensions
 
 #### `iterator = io.uncommented_lines(filename)`
+
+## Classes
+
+### `util.stopwatch`
+
+### `stats.mean_var`
+
+### `stats.mean_var`
+
+### `stats.confusion_matrix`

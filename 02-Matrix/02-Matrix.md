@@ -67,7 +67,7 @@ caller matrix (when it is possible), allowing to chain transformation sequences.
 
 ## Basic `matrix` methods
 
-#### `table = matrix.dim()`
+### `table = matrix.dim()`
 
 It returns the size of matrix dimensions. Without arguments, it returns a Lua
 table with the sizes. If an argument is given, it returns the size of the given
@@ -83,7 +83,7 @@ table: 0x23a4780
 4	3	2
 ```
 
-#### `number = matrix.get(p1, p2, ...)`
+### `number = matrix.get(p1, p2, ...)`
 
 This method returns the value of a given matrix position.
 ```Lua
@@ -94,7 +94,7 @@ This method returns the value of a given matrix position.
 7
 ```
 
-#### `matrix = matrix.set(p1, p2, ..., value)`
+### `matrix = matrix.set(p1, p2, ..., value)`
 
 This method sets the value of a matrix position, and returns the caller matrix,
 allowing a sequence of sets.
@@ -111,7 +111,7 @@ allowing a sequence of sets.
 # Matrix of size [3,4] in row_major [0x27093d0 data= 0x2709960]
 ```
 
-#### `matrix = matrix.clone()`
+### `matrix = matrix.clone()`
 
 It allows to clone matrices (deep copy). Besides, this method allows to change
 major order of data (`row_major` or `col_major`):
@@ -122,7 +122,7 @@ major order of data (`row_major` or `col_major`):
 > c = a:clone("col_major")       -- clone of a in col major order
 ```
 
-#### `matrix = matrix.fill(number)`
+### `matrix = matrix.fill(number)`
 
 This is an **in-place** method which sets all components to a given value.
 
@@ -134,15 +134,15 @@ This is an **in-place** method which sets all components to a given value.
 # Matrix of size [2,3] in row_major [0x26ff9b0 data= 0x26ffa20]
 ```
 
-#### `matrix = matrix.zeros()`
+### `matrix = matrix.zeros()`
 
 This is equivalent to `m:fill(0)`
 
-#### `matrix = matrix.ones()`
+### `matrix = matrix.ones()`
 
 This is equivalent to `m:fill(1)`
 
-#### `matrix = matrix.linear(start=0, step=1)`
+### `matrix = matrix.linear(start=0, step=1)`
 
 Initializes the matrix starting at the given index and using the given step.
 The index and the step is optional.
@@ -171,11 +171,11 @@ The index and the step is optional.
 
 ```
 
-#### `boolean = matrix.is_contiguous()`
+### `boolean = matrix.is_contiguous()`
 
 Indicates if the matrix internal data is contiguous at memory.
 
-#### `matrix = matrix.rewrap(size1, size2, ...)`
+### `matrix = matrix.rewrap(size1, size2, ...)`
 
 This method only works if the data is contiguous in memory. The caller matrix is
 reinterpreted as if it was of another number of dimensions and sizes. A
@@ -195,7 +195,7 @@ different matrix instance is returned, but the data pointer is shared.
 # Matrix of size [3,2] in row_major [0x2701360 data= 0x2700900]
 ```
 
-#### `matrix = matrix.select(dimension, index)`
+### `matrix = matrix.select(dimension, index)`
 
 This methods returns a matrix with one less dimension, resulting of select
 at the caller matrix the indicated dimension at the given index. The resulting matrix
@@ -223,7 +223,7 @@ references the internal data of original matrix.
 # Matrix of size [4,3] in col_major [0x23dcab0 data= 0x23727e0]
 ```
 
-#### `matrix = matrix.slice(position, size)`
+### `matrix = matrix.slice(position, size)`
 
 This methods produces a sub-matrix of the caller matrix. By default, the
 returned sub-matrix shares the data pointer with the caller, but it is also
@@ -258,7 +258,7 @@ resulting matrix will be a clone or not.
 # Matrix of size [2,2] in row_major [0x2708a20 data= 0x2708ad0]
 ```
 
-#### `matrix = matrix.diag(number)`
+### `matrix = matrix.diag(number)`
 
 This method sets the matrix diagonal components to a given value, modifiying
 **in-place** the callse matrix.  For any number of dimensions, the diagonal are
@@ -285,7 +285,7 @@ whose components which positions are equals at all dimensions.
 # Matrix of size [3,3,3] in row_major [0x1718f10 data= 0x1718d50]
 ```
 
-#### `matrix = matrix.clamp(lower, upper)`
+### `matrix = matrix.clamp(lower, upper)`
 
 This method clamps the matrix components to a given range [min,max], modifying
 the matrix **in-place**.  The caller matrix instance is returned.
@@ -305,7 +305,7 @@ the matrix **in-place**.  The caller matrix instance is returned.
 # Matrix of size [3,3] in row_major [0xe56a30 data= 0xe56f40]
 ```
 
-#### `matrix = matrix.adjust_range(min, max)`
+### `matrix = matrix.adjust_range(min, max)`
 
 This method modifies **in-place** the matrix components, interpolating the
 values to be in the given range [min,max]. The caller matrix is returned.
@@ -330,7 +330,7 @@ values to be in the given range [min,max]. The caller matrix is returned.
 # Matrix of size [3,3] in row_major [0x25cca30 data= 0x25ccf40]
 ```
 
-#### `matrix = matrix.uniform(lower, upper [, random] )`
+### `matrix = matrix.uniform(lower, upper [, random] )`
 
 This method initializes the matrix with random *positive integers* (>=0) taken
 uniformly from the given range of values:
@@ -345,7 +345,7 @@ uniformly from the given range of values:
 The random object is optional, but to ensure reproducibility it is recommended.
 
 
-#### `matrix = matrix.uniformf(lower=0, upper=1 [, random] )`
+### `matrix = matrix.uniformf(lower=0, upper=1 [, random] )`
 
 This method initializes the matrix with random *floats* taken
 uniformly from the given range of values:
@@ -362,7 +362,7 @@ The random object is optional, but to ensure reproducibility it is recommended.
 
 ## Matrix serialization
 
-#### `string = matrix.toString( mode='ascii' )`
+### `string = matrix.toString( mode='ascii' )`
 
 This method returns a Lua string which represents the caller matrix. It receives
 an optional argument indicating if the matrix data will be stored in `ascii` or
@@ -393,7 +393,7 @@ binary row_major
 8Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe9
 ```
 
-#### `matrix = matrix.fromString(filename)`
+### `matrix = matrix.fromString(filename)`
 
 This method loads a matrix from a Lua string generated by method `matrix.toString`.
 
@@ -410,7 +410,7 @@ This method loads a matrix from a Lua string generated by method `matrix.toStrin
 # Matrix of size [3,5] in row_major [0xd983b0 data= 0xdfe5c0]
 ```
 
-#### `matrix.toFilename(filename, mode='ascii')`
+### `matrix.toFilename(filename, mode='ascii')`
 
 This method stores a matrix in a given filename. It also receives an optional
 argument with `ascii` or `binary` (by default `ascii`).
@@ -420,7 +420,7 @@ argument with `ascii` or `binary` (by default `ascii`).
 > a:toFilename("a.mat", "binary")
 ```
 
-#### `matrix = matrix.fromFilename(filename)`
+### `matrix = matrix.fromFilename(filename)`
 
 This method loads a matrix from a given filename, expecting the format used by
 `matrix.toFilename` method.
@@ -429,7 +429,7 @@ This method loads a matrix from a given filename, expecting the format used by
 > a = matrix.fromFilename("a.mat")
 ```
 
-#### `matrix.savefile(matrix, filename, mode='ascii')`
+### `matrix.savefile(matrix, filename, mode='ascii')`
 
 This method allows to loads the matrix from a filename (similar to
 `matrix.toFilename`), but it supports ".gz" extensions for compressed files (if
@@ -440,7 +440,7 @@ matrices, because it first loads the matrix into a Lua string.
 > matrix.savefile(a, "a.mat.gz", "binary")
 ```
 
-#### `matrix = matrix.loadfile(filename)`
+### `matrix = matrix.loadfile(filename)`
 
 This method allows to store the matrix in a filename (similar to `matrix.fromFilename`), but
 it supports ".gz" extensions for compressed files (if gzio package is compiled). **NOTE!** this
@@ -450,7 +450,7 @@ method is not useful to load *HUGE* matrices, because it first converts the matr
 > a = matrix.loadfile("a.mat.gz")
 ```
 
-#### `table = matrix.toTable()`
+### `table = matrix.toTable()`
 
 This method returns a plain Lua table (one-dimensional table) which contains the matrix
 data in `row_order`, as expected by `matrix` constructors.
@@ -471,7 +471,7 @@ data in `row_order`, as expected by `matrix` constructors.
 
 These methods allows raw accessing of matrix components.
 
-#### `number = matrix.size()`
+### `number = matrix.size()`
 
 This method returns the number of elements in the matrix.
 
@@ -481,7 +481,7 @@ This method returns the number of elements in the matrix.
 12
 ```
 
-#### `table = matrix.stride()`
+### `table = matrix.stride()`
 
 This method is similar to `matrix.dim`, but returning the stride of the
 dimension (the offset between elements at each dimension)
@@ -499,7 +499,7 @@ table: 0x23a5fe0
 1	4	12
 ```
 
-#### `number = matrix.offset()`
+### `number = matrix.offset()`
 
 It returns the offset from data first position. Only sub-matrices has an offset!=0.
 
@@ -512,7 +512,7 @@ It returns the offset from data first position. Only sub-matrices has an offset!
 3
 ```
 
-#### `number = matrix.raw_get(pos)`
+### `number = matrix.raw_get(pos)`
 
 It receives a raw position at the underlying data pointer, and returns its
 value.  It is useful to combine `stride` and `offset` methods in order to
@@ -531,7 +531,7 @@ compute the raw position.
 
 **NOTE!** that the strides are multiplied by matrix position minus 1.
 
-#### `matrix.raw_set(pos, value)`
+### `matrix.raw_set(pos, value)`
 
 It receives a raw position at the underlying data pointer and a number. The
 given position is set to given number value.  It is useful to combine `stride`
@@ -764,7 +764,7 @@ The operator ^ is also allowed only with scalars.
 
 The unary operator - is equivalent to multiply by -1.
 
-#### `matrix = matrix.scalar_add(number)`
+### `matrix = matrix.scalar_add(number)`
 
 Adds to all the components, **in-place**, the given scalar number. Returns
 the caller matrix object.
@@ -778,7 +778,7 @@ matrices, so you don't need to be worried about strides and sizes.
 All of this methods are **in-place**, so they modify the caller object,
 and returns it to allow operation sequences.
 
-#### `matrix = matrix.axpy(alpha, X)`
+### `matrix = matrix.axpy(alpha, X)`
 
 The AXPY operation computes addition of vectors:
 
@@ -811,7 +811,7 @@ times to AXPY BLAS function if necessary:
 # Matrix of size [2,2,2] in row_major [0xfb1f40 data= 0x1056f00]
 ```
 
-#### `matrix = matrix.gemv{ beta=N, alpha=N, Y=M, X=M, trans_A=B}`
+### `matrix = matrix.gemv{ beta=N, alpha=N, Y=M, X=M, trans_A=B}`
 
 The GEMV operation computes matrix-vector multiplication:
 
@@ -844,7 +844,7 @@ The method receives a table with:
 # Matrix of size [3] in row_major [0xfbeff0 data= 0xfaf640]
 ```
 
-#### `matrix = matrix.gemm{ beta=N, alpha=N, A=M, B=M, ... }`
+### `matrix = matrix.gemm{ beta=N, alpha=N, A=M, B=M, ... }`
 
 The GEMM operation computes matrix-matrix multiplication:
 
@@ -881,7 +881,7 @@ The method receives a table with:
 # Matrix of size [3,4] in row_major [0x1452a20 data= 0x144cbf0]
 ```
 
-#### `matrix = matrix.ger{ X=matrix, Y=matrix, alpha=number }`
+### `matrix = matrix.ger{ X=matrix, Y=matrix, alpha=number }`
 
 The GER operation computes outter product of vectors:
 
@@ -902,7 +902,7 @@ and alpha are scalars. The Y vector is transposed.
 # Matrix of size [3,3] in row_major [0x1f06b20 data= 0x1f18080]
 ```
 
-#### `number = matrix.dot(matrix)`
+### `number = matrix.dot(matrix)`
 
 The DOT operation computes the dot-product of two vectors, the caller matrix and
 a given matrix.  It returns a number.
@@ -915,7 +915,7 @@ a given matrix.  It returns a number.
 # Matrix of size [1] in row_major [0x1f4ffe0 data= 0x2076e20]
 ```
 
-#### `matrix = matrix.scal(number)`
+### `matrix = matrix.scal(number)`
 
 The SCAL operation computes the multiplication of a matrix by a scalar.
 
@@ -927,7 +927,7 @@ The SCAL operation computes the multiplication of a matrix by a scalar.
 # Matrix of size [3] in row_major [0x1f3b230 data= 0x201e9a0]
 ```
 
-#### `matrix = matrix.copy(matrix)`
+### `matrix = matrix.copy(matrix)`
 
 The COPY operation copies the content of a given matrix in the caller matrix
 object.
@@ -957,31 +957,31 @@ object.
 This operations are applied **in-place** and over all the components of
 the caller matrix. If it is possible, the caller matrix is returned.
 
-#### `matrix = matrix.tanh()`
+### `matrix = matrix.tanh()`
 
 Computes the TANH function of all the components.
 
-#### `matrix = matrix.log()`
+### `matrix = matrix.log()`
 
 Computes the LOG function of all the components.
 
-#### `matrix = matrix.log1p()`
+### `matrix = matrix.log1p()`
 
 Computes the LOG1P function of all the components.
 
-#### `matrix = matrix.exp()`
+### `matrix = matrix.exp()`
 
 Computes the EXP function of all the components.
 
-#### `matrix = matrix.pow()`
+### `matrix = matrix.pow()`
 
 Computes the POWER of all the components by a given scalar.
 
-#### `matrix = matrix.sqrt()`
+### `matrix = matrix.sqrt()`
 
 Computes the SQRT function of all the components.
 
-#### `matrix = matrix.cmul()`
+### `matrix = matrix.cmul()`
 
 Computes a component-wise multiplication between the caller and a given matrix.
 
@@ -989,7 +989,7 @@ Computes a component-wise multiplication between the caller and a given matrix.
 
 This operations are applied taking into account all the data at the matrix.
 
-#### `min,argmin = matrix.min()`
+### `min,argmin = matrix.min()`
 
 Returns the minimum and its position in the matrix.
 
@@ -999,7 +999,7 @@ Returns the minimum and its position in the matrix.
 1	1
 ```
 
-#### `max,argmax = matrix.max()`
+### `max,argmax = matrix.max()`
 
 Returns the maximum and its position in the matrix.
 
@@ -1009,12 +1009,12 @@ Returns the maximum and its position in the matrix.
 12	8
 ```
 
-#### `number = matrix.sum()`
+### `number = matrix.sum()`
 
 Computes the sum of all the components of the caller matrix, and returns its
 value.
 
-#### `number = matrix.norm2()`
+### `number = matrix.norm2()`
 
 The NORM2 operation computes the euclidean norm of the caller matrix.
 It returns a number.
