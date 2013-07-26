@@ -63,9 +63,35 @@ current DATETIME:
 
 #### `whatever = reduce(function, initial_value, iterator_func)`
 
+```Lua
+> value = reduce(math.min, INFINITY, ipairs({4, 2, 1, 10}))
+> print(value)
+1
+> value = reduce(function(acc,v) return acc*2 + v end, 0, string.gmatch("01101", "." ))
+> print(value)
+13
+```
+
 #### `table = map(func, iterator_func)`
 
+Returns a table which is the result of apply the given function over
+all the items of the given iterator function.
+
+```Lua
+> tmapped = map(function(v) return v*2 end, ipairs({1, 2, 3, 4}))
+> print(table.concat(tmapped, " "))
+2 4 6 8
+```
+
 #### `table = map2(func, iterator_func)`
+
+The same as the previous, but given the function the pair key,value.
+
+```Lua
+> tmapped = map2(function(k,v) return k+v*2 end, ipairs({1, 2, 3, 4}))
+> print(table.concat(tmapped, " "))
+3 6 9 12
+```
 
 #### `table = glob(...)`
 
@@ -131,11 +157,19 @@ current DATETIME:
 
 #### `table = table.imap(table,function)`
 
+Equivalent to `map(function, ipairs(table))`.
+
 #### `table = table.map(table,function)`
+
+Equivalent to `map(function, pairs(table))`.
 
 #### `table = table.imap2(table,function)`
 
+Equivalent to `map2(function, ipairs(table))`.
+
 #### `table = function table.map2(table,function)`
+
+Equivalent to `map2(function, pairs(table))`.
 
 #### `table = table.ifilter(table,function)`
 
