@@ -67,7 +67,7 @@ current DATETIME:
 > value = reduce(math.min, INFINITY, ipairs({4, 2, 1, 10}))
 > print(value)
 1
-> value = reduce(function(acc,v) return acc*2 + v end, 0, string.gmatch("01101", "." ))
+> value = reduce(function(acc,v) return acc*2+v end, 0, string.gmatch("01101", "." ))
 > print(value)
 13
 ```
