@@ -159,7 +159,20 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#command-line-execution"><span class="toc-section-number">6.1.1</span> Command line execution</a></li>
 </ul></li>
 </ul></li>
-<li><a href="#mat-file-loader"><span class="toc-section-number">7</span> Mat file loader</a></li>
+<li><a href="#mat-file-loader"><span class="toc-section-number">7</span> MAT file loader</a><ul>
+<li><a href="#test-files"><span class="toc-section-number">7.1</span> Test files</a><ul>
+<li><a href="#test-1"><span class="toc-section-number">7.1.1</span> test 1</a></li>
+<li><a href="#test-2"><span class="toc-section-number">7.1.2</span> test 2</a></li>
+<li><a href="#test-3"><span class="toc-section-number">7.1.3</span> test 3</a></li>
+</ul></li>
+<li><a href="#basic-operations"><span class="toc-section-number">7.2</span> Basic operations</a></li>
+<li><a href="#loading-matrices"><span class="toc-section-number">7.3</span> Loading matrices</a><ul>
+<li><a href="#matrixint32"><span class="toc-section-number">7.3.1</span> <code>matrixInt32</code></a></li>
+<li><a href="#matrixchar"><span class="toc-section-number">7.3.2</span> <code>matrixChar</code></a></li>
+</ul></li>
+<li><a href="#loading-cell-arrays"><span class="toc-section-number">7.4</span> Loading <em>Cell Arrays</em></a></li>
+<li><a href="#loading-structures"><span class="toc-section-number">7.5</span> Loading <em>Structures</em></a></li>
+</ul></li>
 <li><a href="#lua-utils"><span class="toc-section-number">8</span> Lua Utils</a><ul>
 <li><a href="#functions"><span class="toc-section-number">8.1</span> Functions</a><ul>
 <li><a href="#basic-functions"><span class="toc-section-number">8.1.1</span> Basic functions</a></li>
@@ -1767,8 +1780,120 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p>where <code>ARGS</code> follows this syntax:</p>
 <p><code>ARGS : ARGS [ &quot;all_hyperparams.TAG.value='blah'&quot; | &quot;global_vars.working_dir='blah'&quot; | &quot;global_vars.n=blah&quot; ... ]</code></p>
 <p>where <code>all_hyperparams</code> is a Lua table (associates tag names with hyperparmeter fields) which contains the fixed and randomized parameters of <code>configuration-script.lua</code>, so it is possible to modify any parameter field (option, value/s, sampling, prec, tag, values.min, values.max, ...) from the command line, and <code>global_vars</code> is a Lua table which contains the rest parameters of <code>configuration-script.lua</code> (seed, n, exec, script, working_dir, filter). All this command line arguments must be valid Lua code.</p>
-<h1 id="mat-file-loader"><a href="#mat-file-loader"><span class="header-section-number">7</span> Mat file loader</a></h1>
-<p>Package <code>matlab</code></p>
+<h1 id="mat-file-loader"><a href="#mat-file-loader"><span class="header-section-number">7</span> MAT file loader</a></h1>
+<p>The <em>MAT file format</em> belongs to Matlab software. We follow this <a href="http://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf">documentation</a> to implement this loader. Saving is not available.</p>
+<p>Currently, only <strong>Cell Arrays</strong>, <strong>Structures</strong>, and <strong>Numeric Matrices</strong> could be loaded, all of them only in <strong>binary</strong> format. Compression is allowed. All the data must follow the guidelines described at the documentation.</p>
+<h2 id="test-files"><a href="#test-files"><span class="header-section-number">7.1</span> Test files</a></h2>
+<p>We use three test files (test1.mat, test2.mat, and test3.mat) produced by the following Matlab commands:</p>
+<h3 id="test-1"><a href="#test-1"><span class="header-section-number">7.1.1</span> test 1</a></h3>
+<pre><code>&gt; x = [ -1.34187  -1.77726  -1.73478  ...
+&gt; -0.932328  0.59467  0.332692 ...
+&gt; ...
+&gt; ];
+&gt; save(&quot;test1.mat&quot;, &quot;x&quot;)</code></pre>
+<h3 id="test-2"><a href="#test-2"><span class="header-section-number">7.1.2</span> test 2</a></h3>
+<pre><code>&gt; A = [ 1 2 3; 4 5 6 ];
+&gt; B = [ 7 8 9; 10 11 12 ];
+&gt; C = { A, B };
+&gt; save(&quot;test2.mat&quot;, &quot;C&quot;)</code></pre>
+<h3 id="test-3"><a href="#test-3"><span class="header-section-number">7.1.3</span> test 3</a></h3>
+<pre><code>&gt; X.w = 1
+&gt; X.y = 2
+&gt; X.z = 3
+&gt; save(&quot;test3.mat&quot;, &quot;X&quot;)</code></pre>
+<h2 id="basic-operations"><a href="#basic-operations"><span class="header-section-number">7.2</span> Basic operations</a></h2>
+<p>The <em>MAT file</em> could be loaded using the function <code>matlab.read</code>. This function shows at the screen commented lines which indicates the kind of data loaded and the name of the variables. All the Matlab variables will be allocated at a Lua table, indexed by the name of the variable.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a_table</span> <span class="ot">=</span> <span class="kw">matlab</span><span class="ot">.</span>read<span class="ot">(</span><span class="st">&quot;test1.mat&quot;</span>, <span class="kw">false</span><span class="ot">)</span> <span class="co">-- the false is optional</span>
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">matrix</span> <span class="kw">float</span> <span class="kw">element</span>:     <span class="kw">x</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a_table</span><span class="ot">.</span><span class="kw">x</span><span class="ot">)</span>
+ <span class="dv">1.34187</span>    <span class="ot">-</span><span class="dv">1.77726</span>    <span class="ot">-</span><span class="dv">1.73478</span>    <span class="ot">...</span>
+<span class="ot">-</span><span class="dv">0.932328</span>    <span class="dv">0.59467</span>     <span class="dv">0.332692</span>   <span class="ot">...</span>
+<span class="ot">-</span><span class="dv">0.254006</span>   <span class="ot">-</span><span class="dv">2.86238</span>     <span class="dv">0.877438</span>   <span class="ot">...</span>
+ <span class="ot">...</span>         <span class="ot">...</span>         <span class="ot">...</span>        <span class="ot">...</span></code></pre>
+<p>It is possible to add an <strong>optional boolean second argument</strong> to <code>matlab.read</code> indicating that the matrices (only float matrices) must be loaded in <code>col_major</code> order. If not given, it is taken as <code>false</code>.</p>
+<p>It is also possible to print all the info contained at the table using the <code>print</code> or <code>tostring</code> functions. The following example shows the <code>print</code> function for a <em>Cell Array</em>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a_table</span> <span class="ot">=</span> <span class="kw">matlab</span><span class="ot">.</span>read<span class="ot">(</span><span class="st">&quot;test2.mat&quot;</span><span class="ot">)</span>
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">cell</span> <span class="kw">array</span> <span class="kw">element</span>:   <span class="kw">C</span>   <span class="kw">instance</span> <span class="dv">0x2774c60</span> <span class="kw">of</span> <span class="kw">matlab</span><span class="ot">.</span><span class="kw">cell_array</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a_table</span><span class="ot">)</span>
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">matrix</span> <span class="kw">float</span> <span class="kw">element</span>:     
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">matrix</span> <span class="kw">float</span> <span class="kw">element</span>:     
+<span class="ot">#</span> <span class="kw">name</span><span class="ot">=</span> <span class="st">'C'</span>, <span class="fu">type</span><span class="ot">=</span> <span class="kw">table</span>
+<span class="ot">#</span> <span class="kw">C</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">]={</span>
+<span class="ot">#</span> <span class="kw">name</span><span class="ot">=</span> <span class="kw">nil</span>, <span class="fu">type</span><span class="ot">=</span> <span class="kw">matrix</span>
+ <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>         
+ <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x27a0340</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x26cf9c0</span><span class="ot">]</span>
+<span class="ot">#</span> <span class="ot">}</span>
+<span class="ot">#</span> <span class="kw">C</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">2</span><span class="ot">]={</span>
+<span class="ot">#</span> <span class="kw">name</span><span class="ot">=</span> <span class="kw">nil</span>, <span class="fu">type</span><span class="ot">=</span> <span class="kw">matrix</span>
+ <span class="dv">7</span>           <span class="dv">8</span>           <span class="dv">9</span>         
+ <span class="dv">10</span>          <span class="dv">11</span>          <span class="dv">12</span>        
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x283c6a0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x26e4a40</span><span class="ot">]</span>
+<span class="ot">#</span> <span class="ot">}</span></code></pre>
+<h2 id="loading-matrices"><a href="#loading-matrices"><span class="header-section-number">7.3</span> Loading matrices</a></h2>
+<p>When a <em>MAT-file</em> with MAT-matrix variables is loaded, every MAT-matrix is converted to <em>April-ANN</em> <code>matrix</code> objects. Two special kind of matrices are available for <strong>int32</strong> and <strong>char</strong> MAT-matrices.</p>
+<h3 id="matrixint32"><a href="#matrixint32"><span class="header-section-number">7.3.1</span> <code>matrixInt32</code></a></h3>
+<p><code>matrixInt32</code> is the type of matrices for integer data loaded from MAT-files. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
+<p>It is also possible to convert this matrix in an standard float <code>matrix</code> using the method <code>to_float([false])</code>, which returns the same matrix but casting the data to float. It receives an <strong>optional boolean argument</strong>, which indicates if the resulting matrix will be in <code>col_major</code>. If not given, it is taken as <code>false</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrixInt32<span class="ot">(</span><span class="dv">2</span>,<span class="dv">3</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span><span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+          <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>
+          <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>
+<span class="ot">#</span> <span class="kw">MatrixInt32</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="ot">[</span><span class="dv">0x2512c70</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x251ad70</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span>:to_float<span class="ot">(</span><span class="kw">true</span><span class="ot">))</span>
+ <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>         
+ <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x25142b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x251adf0</span><span class="ot">]</span></code></pre>
+<h3 id="matrixchar"><a href="#matrixchar"><span class="header-section-number">7.3.2</span> <code>matrixChar</code></a></h3>
+<p><code>matrixInt32</code> is the type of matrices for char data loaded from MAT-files. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
+<p>Exists an special method, <code>to_string_table()</code>, which converts the matrix in a table of strings, concatenating the chars in <code>row_major</code> order.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrixChar<span class="ot">(</span><span class="dv">2</span>,<span class="dv">2</span>, <span class="ot">{</span> <span class="st">&quot;h&quot;</span>,<span class="st">&quot;ola&quot;</span> <span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+<span class="ot">[</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">]</span> <span class="ot">=</span> <span class="kw">h</span>
+<span class="ot">[</span><span class="dv">1</span>,<span class="dv">2</span><span class="ot">]</span> <span class="ot">=</span> <span class="kw">o</span>
+<span class="ot">[</span><span class="dv">2</span>,<span class="dv">1</span><span class="ot">]</span> <span class="ot">=</span> <span class="kw">l</span>
+<span class="ot">[</span><span class="dv">2</span>,<span class="dv">2</span><span class="ot">]</span> <span class="ot">=</span> <span class="kw">a</span>
+<span class="ot">#</span> <span class="kw">MatrixChar</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">2</span><span class="ot">]</span> <span class="ot">[</span><span class="dv">0x12c3310</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x12c3410</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">unpack</span><span class="ot">(</span><span class="kw">m</span>:to_string_table<span class="ot">()))</span>
+<span class="kw">ho</span>  <span class="kw">la</span></code></pre>
+<h2 id="loading-cell-arrays"><a href="#loading-cell-arrays"><span class="header-section-number">7.4</span> Loading <em>Cell Arrays</em></a></h2>
+<p>If any of the variables is a <em>Cell Array</em>, it becomes a Lua object (a table with methamethods) which has the following methods:</p>
+<ul>
+<li><p><code>table = c:dim()</code> returns a table with the size of each dimension of the array.</p></li>
+<li><p><code>number = c:dim(number)</code> returns the size of the given dimension (starging in 1)</p></li>
+<li><p><code>element = c:get(p1,p2,...,pn)</code> returns the element at the position (p1,p2,...,pn), where element could be a <code>matrix</code>, <code>matrixChar</code>, <code>matrixInt32</code>, <code>cell_array</code>, or <code>structure</code>, depending on the class of data.</p></li>
+<li><p><code>number = c:size()</code> returns the number of elements at the array.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a_table</span> <span class="ot">=</span> <span class="kw">matlab</span><span class="ot">.</span>read<span class="ot">(</span><span class="st">&quot;test2.mat&quot;</span><span class="ot">)</span>
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">cell</span> <span class="kw">array</span> <span class="kw">element</span>:   <span class="kw">C</span>   <span class="kw">instance</span> <span class="dv">0x2774c60</span> <span class="kw">of</span> <span class="kw">matlab</span><span class="ot">.</span><span class="kw">cell_array</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a_table</span><span class="ot">.</span><span class="kw">C</span>:get<span class="ot">(</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">))</span>
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">matrix</span> <span class="kw">float</span> <span class="kw">element</span>:     
+ <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>         
+ <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x27a0340</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x26cf9c0</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a_table</span><span class="ot">.</span><span class="kw">C</span>:get<span class="ot">(</span><span class="dv">1</span>,<span class="dv">2</span><span class="ot">))</span>
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">matrix</span> <span class="kw">float</span> <span class="kw">element</span>:     
+ <span class="dv">7</span>           <span class="dv">8</span>           <span class="dv">9</span>         
+ <span class="dv">10</span>          <span class="dv">11</span>          <span class="dv">12</span>        
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x283c6a0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x26e4a40</span><span class="ot">]</span></code></pre>
+<h2 id="loading-structures"><a href="#loading-structures"><span class="header-section-number">7.5</span> Loading <em>Structures</em></a></h2>
+<p>The <em>Structures</em> are transformed in Lua tables (as dictionaries), indexed by the name of the fields, and as values the corresponding elements. As before, the elements could be any kind of <code>matrix</code>, <code>cell_array</code>, or <code>structure</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a_table</span> <span class="ot">=</span> <span class="kw">matlab</span><span class="ot">.</span>read<span class="ot">(</span><span class="st">&quot;test3.mat&quot;</span><span class="ot">)</span>
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">structure</span> <span class="kw">element</span>:    <span class="kw">X</span>   <span class="kw">y</span>   <span class="kw">instance</span> <span class="dv">0xd99700</span> <span class="kw">of</span> <span class="kw">matlab</span><span class="ot">.</span><span class="kw">tagged_element</span>
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">matrix</span> <span class="kw">float</span> <span class="kw">element</span>:     
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">structure</span> <span class="kw">element</span>:    <span class="kw">X</span>   <span class="kw">w</span>   <span class="kw">instance</span> <span class="dv">0xd99660</span> <span class="kw">of</span> <span class="kw">matlab</span><span class="ot">.</span><span class="kw">tagged_element</span>
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">matrix</span> <span class="kw">float</span> <span class="kw">element</span>:     
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">structure</span> <span class="kw">element</span>:    <span class="kw">X</span>   <span class="kw">z</span>   <span class="kw">instance</span> <span class="dv">0xd99780</span> <span class="kw">of</span> <span class="kw">matlab</span><span class="ot">.</span><span class="kw">tagged_element</span>
+<span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">matrix</span> <span class="kw">float</span> <span class="kw">element</span>:     
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a_table</span><span class="ot">.</span><span class="kw">X</span><span class="ot">.</span><span class="kw">y</span><span class="ot">)</span>
+ <span class="dv">2</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xd999c0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xd99690</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a_table</span><span class="ot">.</span><span class="kw">X</span><span class="ot">.</span><span class="kw">w</span><span class="ot">)</span>
+ <span class="dv">1</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xd99b60</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xd99c20</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a_table</span><span class="ot">.</span><span class="kw">X</span><span class="ot">.</span><span class="kw">z</span><span class="ot">)</span>
+ <span class="dv">3</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xd99d30</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xd99df0</span><span class="ot">]</span></code></pre>
 <h1 id="lua-utils"><a href="#lua-utils"><span class="header-section-number">8</span> Lua Utils</a></h1>
 <p>List of utilities added to Lua for scripting purposes.</p>
 <h2 id="functions"><a href="#functions"><span class="header-section-number">8.1</span> Functions</a></h2>

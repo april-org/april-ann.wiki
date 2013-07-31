@@ -7,6 +7,6 @@ Welcome to the April-ANN wiki! Available in [PDF format](https://rawgithub.com/w
 4. [ANNs](wiki/04-Neural-Networks) description and reference
 5. [SDAE](wiki/05-SDAE) description and reference
 6. [Hyperparameter optimization](wiki/06-Hyperparameter) description and reference
-10. [Mat file loader](wiki/10-Mat-file-loader) description and reference
+10. [MAT file loader](wiki/10-Mat-file-loader) description and reference
 20. [Lua utilities](wiki/20-utils) description and reference
 99. [FAQ](wiki/99-FAQ)
