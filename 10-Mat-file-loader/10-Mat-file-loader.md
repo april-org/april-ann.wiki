@@ -1,4 +1,4 @@
-The *MAT file format* belongs to Matlab software. We follow this
+The *MAT-file format* belongs to Matlab software. We follow this
 [documentation](http://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf)
 to implement this loader. Saving is not available.
 
@@ -41,7 +41,7 @@ the following Matlab commands:
 
 ## Basic operations
 
-The *MAT file* could be loaded using the function `matlab.read`. This function
+The *MAT-file* could be loaded using the function `matlab.read`. This function
 shows at the screen commented lines which indicates the kind of data loaded and
 the name of the variables. All the Matlab variables will be allocated at a Lua
 table, indexed by the name of the variable.

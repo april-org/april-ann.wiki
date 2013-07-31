@@ -159,7 +159,7 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#command-line-execution"><span class="toc-section-number">6.1.1</span> Command line execution</a></li>
 </ul></li>
 </ul></li>
-<li><a href="#mat-file-loader"><span class="toc-section-number">7</span> MAT file loader</a><ul>
+<li><a href="#mat-file-loader"><span class="toc-section-number">7</span> MAT-file loader</a><ul>
 <li><a href="#test-files"><span class="toc-section-number">7.1</span> Test files</a><ul>
 <li><a href="#test-1"><span class="toc-section-number">7.1.1</span> test 1</a></li>
 <li><a href="#test-2"><span class="toc-section-number">7.1.2</span> test 2</a></li>
@@ -1780,8 +1780,8 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p>where <code>ARGS</code> follows this syntax:</p>
 <p><code>ARGS : ARGS [ &quot;all_hyperparams.TAG.value='blah'&quot; | &quot;global_vars.working_dir='blah'&quot; | &quot;global_vars.n=blah&quot; ... ]</code></p>
 <p>where <code>all_hyperparams</code> is a Lua table (associates tag names with hyperparmeter fields) which contains the fixed and randomized parameters of <code>configuration-script.lua</code>, so it is possible to modify any parameter field (option, value/s, sampling, prec, tag, values.min, values.max, ...) from the command line, and <code>global_vars</code> is a Lua table which contains the rest parameters of <code>configuration-script.lua</code> (seed, n, exec, script, working_dir, filter). All this command line arguments must be valid Lua code.</p>
-<h1 id="mat-file-loader"><a href="#mat-file-loader"><span class="header-section-number">7</span> MAT file loader</a></h1>
-<p>The <em>MAT file format</em> belongs to Matlab software. We follow this <a href="http://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf">documentation</a> to implement this loader. Saving is not available.</p>
+<h1 id="mat-file-loader"><a href="#mat-file-loader"><span class="header-section-number">7</span> MAT-file loader</a></h1>
+<p>The <em>MAT-file format</em> belongs to Matlab software. We follow this <a href="http://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf">documentation</a> to implement this loader. Saving is not available.</p>
 <p>Currently, only <strong>Cell Arrays</strong>, <strong>Structures</strong>, and <strong>Numeric Matrices</strong> could be loaded, all of them only in <strong>binary</strong> format. Compression is allowed. All the data must follow the guidelines described at the documentation.</p>
 <h2 id="test-files"><a href="#test-files"><span class="header-section-number">7.1</span> Test files</a></h2>
 <p>We use three test files (test1.mat, test2.mat, and test3.mat) produced by the following Matlab commands:</p>
@@ -1802,7 +1802,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 &gt; X.z = 3
 &gt; save(&quot;test3.mat&quot;, &quot;X&quot;)</code></pre>
 <h2 id="basic-operations"><a href="#basic-operations"><span class="header-section-number">7.2</span> Basic operations</a></h2>
-<p>The <em>MAT file</em> could be loaded using the function <code>matlab.read</code>. This function shows at the screen commented lines which indicates the kind of data loaded and the name of the variables. All the Matlab variables will be allocated at a Lua table, indexed by the name of the variable.</p>
+<p>The <em>MAT-file</em> could be loaded using the function <code>matlab.read</code>. This function shows at the screen commented lines which indicates the kind of data loaded and the name of the variables. All the Matlab variables will be allocated at a Lua table, indexed by the name of the variable.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a_table</span> <span class="ot">=</span> <span class="kw">matlab</span><span class="ot">.</span>read<span class="ot">(</span><span class="st">&quot;test1.mat&quot;</span>, <span class="kw">false</span><span class="ot">)</span> <span class="co">-- the false is optional</span>
 <span class="ot">#</span> <span class="kw">Loading</span> <span class="kw">matrix</span> <span class="kw">float</span> <span class="kw">element</span>:     <span class="kw">x</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a_table</span><span class="ot">.</span><span class="kw">x</span><span class="ot">)</span>
