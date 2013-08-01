@@ -167,8 +167,9 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#basic-operations"><span class="toc-section-number">7.2</span> Basic operations</a></li>
 <li><a href="#loading-matrices"><span class="toc-section-number">7.3</span> Loading matrices</a><ul>
-<li><a href="#matrixint32"><span class="toc-section-number">7.3.1</span> <code>matrixInt32</code></a></li>
-<li><a href="#matrixchar"><span class="toc-section-number">7.3.2</span> <code>matrixChar</code></a></li>
+<li><a href="#matrixdouble"><span class="toc-section-number">7.3.1</span> <code>matrixDouble</code></a></li>
+<li><a href="#matrixint32"><span class="toc-section-number">7.3.2</span> <code>matrixInt32</code></a></li>
+<li><a href="#matrixchar"><span class="toc-section-number">7.3.3</span> <code>matrixChar</code></a></li>
 </ul></li>
 <li><a href="#loading-cell-arrays"><span class="toc-section-number">7.4</span> Loading <em>Cell Arrays</em></a></li>
 <li><a href="#loading-structures"><span class="toc-section-number">7.5</span> Loading <em>Structures</em></a></li>
@@ -1831,8 +1832,20 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x283c6a0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x26e4a40</span><span class="ot">]</span>
 <span class="ot">#</span> <span class="ot">}</span></code></pre>
 <h2 id="loading-matrices"><a href="#loading-matrices"><span class="header-section-number">7.3</span> Loading matrices</a></h2>
-<p>When a <em>MAT-file</em> with MAT-matrix variables is loaded, every MAT-matrix is converted to <em>April-ANN</em> <code>matrix</code> objects. Two special kind of matrices are available for <strong>int32</strong> and <strong>char</strong> MAT-matrices.</p>
-<h3 id="matrixint32"><a href="#matrixint32"><span class="header-section-number">7.3.1</span> <code>matrixInt32</code></a></h3>
+<p>When a <em>MAT-file</em> with MAT-matrix variables is loaded, every MAT-matrix is converted to <em>April-ANN</em> <code>matrix</code> objects. Three special kind of matrices are available for <strong>double</strong>, <strong>int32</strong> and <strong>char</strong> MAT-matrices.</p>
+<h3 id="matrixdouble"><a href="#matrixdouble"><span class="header-section-number">7.3.1</span> <code>matrixDouble</code></a></h3>
+<p><code>matrixDouble</code> is the type of matrices for double data loaded from MAT-files. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
+<p>It is also possible to convert this matrix in an standard float <code>matrix</code> using the method <code>to_float([false])</code>, which returns the same matrix but casting the data to float. It receives an <strong>optional boolean argument</strong>, which indicates if the resulting matrix will be in <code>col_major</code>. If not given, it is taken as <code>false</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrixDouble<span class="ot">(</span><span class="dv">2</span>,<span class="dv">3</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span><span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+          <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>
+          <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>
+<span class="ot">#</span> <span class="kw">MatrixDouble</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="ot">[</span><span class="dv">0x2512c70</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x251ad70</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span>:to_float<span class="ot">(</span><span class="kw">true</span><span class="ot">))</span>
+ <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>         
+ <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x25142b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x251adf0</span><span class="ot">]</span></code></pre>
+<h3 id="matrixint32"><a href="#matrixint32"><span class="header-section-number">7.3.2</span> <code>matrixInt32</code></a></h3>
 <p><code>matrixInt32</code> is the type of matrices for integer data loaded from MAT-files. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
 <p>It is also possible to convert this matrix in an standard float <code>matrix</code> using the method <code>to_float([false])</code>, which returns the same matrix but casting the data to float. It receives an <strong>optional boolean argument</strong>, which indicates if the resulting matrix will be in <code>col_major</code>. If not given, it is taken as <code>false</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrixInt32<span class="ot">(</span><span class="dv">2</span>,<span class="dv">3</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span><span class="ot">})</span>
@@ -1844,7 +1857,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
  <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>         
  <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x25142b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x251adf0</span><span class="ot">]</span></code></pre>
-<h3 id="matrixchar"><a href="#matrixchar"><span class="header-section-number">7.3.2</span> <code>matrixChar</code></a></h3>
+<h3 id="matrixchar"><a href="#matrixchar"><span class="header-section-number">7.3.3</span> <code>matrixChar</code></a></h3>
 <p><code>matrixInt32</code> is the type of matrices for char data loaded from MAT-files. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
 <p>Exists an special method, <code>to_string_table()</code>, which converts the matrix in a table of strings, concatenating the chars in <code>row_major</code> order.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrixChar<span class="ot">(</span><span class="dv">2</span>,<span class="dv">2</span>, <span class="ot">{</span> <span class="st">&quot;h&quot;</span>,<span class="st">&quot;ola&quot;</span> <span class="ot">})</span>
