@@ -88,8 +88,32 @@ the `print` function for a *Cell Array*.
 ## Loading matrices
 
 When a *MAT-file* with MAT-matrix variables is loaded, every MAT-matrix is
-converted to *April-ANN* `matrix` objects. Two special kind of matrices
-are available for **int32** and **char** MAT-matrices.
+converted to *April-ANN* `matrix` objects. Three special kind of matrices
+are available for **double**, **int32** and **char** MAT-matrices.
+
+### `matrixDouble`
+
+`matrixDouble` is the type of matrices for double data loaded from MAT-files.
+This kind of matrices don't accept mathematical operations, but yes structural
+operations as `select`, `slice`, etc.
+
+It is also possible to convert this matrix in an standard float `matrix` using
+the method `to_float([false])`, which returns the same matrix but casting the
+data to float. It receives an **optional boolean argument**, which indicates if
+the resulting matrix will be in `col_major`. If not given, it is taken as
+`false`.
+
+```Lua
+> m = matrixDouble(2,3,{1,2,3,4,5,6})
+> print(m)
+          1           2           3
+          4           5           6
+# MatrixDouble of size [2,3] [0x2512c70 data= 0x251ad70]
+> print(m:to_float(true))
+ 1           2           3         
+ 4           5           6         
+# Matrix of size [2,3] in col_major [0x25142b0 data= 0x251adf0]
+```
 
 ### `matrixInt32`
 
