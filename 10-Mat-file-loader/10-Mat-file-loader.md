@@ -150,7 +150,6 @@ methamethods) which has the following methods:
   (p1,p2,...,pn), where element could be a `matrix`, `matrixChar`,
   `matrixInt32`, `cell_array`, or `structure`, depending on the class of data.
 
-- `number = c:size()` returns the number of elements at the array.
 
 ```Lua
 > a_table = matlab.read("test2.mat")
@@ -165,6 +164,34 @@ methamethods) which has the following methods:
  7           8           9         
  10          11          12        
 # Matrix of size [2,3] in row_major [0x283c6a0 data= 0x26e4a40]
+```
+
+The following methods are for low-level access, which could be useful to do a loop over all the elements:
+
+- `number = c:size()` returns the number of elements at the array.
+
+- `element = c:raw_get(number)` returns the element at `row_major` sorted position `number`, being
+number between `0` and `c:size()-1`. The number is the position of the element if all elements where
+sorted as a continuous array.
+
+- `table = c:compute_coords(number)` returns the coordinate position of a given raw position number.
+As previous method, the number must be between `0` and `c:size()-1`.
+
+```Lua
+> a_table = matlab.read("test2.mat")
+# Loading cell array element:  	C   instance 0x2774c60 of matlab.cell_array
+> C = a_table.C
+> for i=0,C:size()-1 do e = C:raw_get(i) print("COORDS",unpack(C:compute_coords(i))) print(e) end
+# Loading matrix float element: 	
+COORDS         1	1
+ 1           2           3         
+ 4           5           6         
+# Matrix of size [2,3] in row_major [0x1904b20 data= 0x18c90f0]
+# Loading matrix float element: 	
+COORDS         1	2
+ 7           8           9         
+ 10          11          12        
+# Matrix of size [2,3] in row_major [0x19054e0 data= 0x18caed0]
 ```
 
 ## Loading *Structures*
