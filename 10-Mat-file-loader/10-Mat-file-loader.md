@@ -181,7 +181,7 @@ As previous method, the number must be between `0` and `c:size()-1`.
 > a_table = matlab.read("test2.mat")
 # Loading cell array element:  	C   instance 0x2774c60 of matlab.cell_array
 > C = a_table.C
-> for i=0,C:size()-1 do e = C:raw_get(i) print("COORDS",unpack(C:compute_coords(i))) print(e) end
+> for i=0,C:size()-1 do e=C:raw_get(i)print("COORDS",unpack(C:compute_coords(i)))print(e)end
 # Loading matrix float element: 	
 COORDS         1	1
  1           2           3         
