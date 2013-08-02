@@ -143,13 +143,32 @@ Idem, but for the C `fpritnf` function.
 This function returns an iterator which starts at `inf`, ends at `sup`, and performs steps
 of the given `step` size.
 
+```
+> for i in range(10,20,2) do print(i) end
+10
+12
+14
+16
+18
+20
+```
+
 #### `util.omp_set_num_threads(number)`
 
 Modifies the number of threads for OMP.
 
+```
+> util.omp_set_num_threads(8)
+```
+
 #### `number = util.omp_get_num_threads()`
 
 Returns the number of threads used by OMP.
+
+```
+> print(util.omp_get_num_threads())
+8
+```
 
 ### Math table extensions
 
@@ -161,6 +180,11 @@ Returns the rounding integer number for the given real number.
 
 Clamp the given value to be between [lower,upper], if it is out of the range, it is forced to
 be at the limit.
+
+```Lua
+> print(math.clamp(15,3,6), math.clamp(0,3,6), math.clamp(4,3,6))
+6        3        4
+```
 
 #### `mean,total = math.mean(t, ini=1, fin=#t)`
 
