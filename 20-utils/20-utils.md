@@ -72,6 +72,21 @@ current DATETIME:
 13
 ```
 
+### `apply(func, iterator_func)`
+
+Applies a function to all the elements returned by the iterator function. The function
+is called passing the pair key,value returned by the iterator. If only one of them is present,
+the other will be `nil`.
+
+```Lua
+> t = { "a", "c", 3, 2 }
+> apply(function(i,v) print(i,v) end, ipairs(t))
+1	a
+2	c
+3	3
+4	2
+```
+
 #### `table = map(func, iterator_func)`
 
 Returns a table which is the result of apply the given function over
