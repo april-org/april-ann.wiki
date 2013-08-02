@@ -197,7 +197,13 @@ Equivalent to `map2(function, pairs(table))`.
 
 ## Classes
 
+### `random`
+
 ### `util.stopwatch`
+
+### `util.vector_uint`
+
+### `util.vector_float`
 
 ### `stats.mean_var`
 
