@@ -178,16 +178,20 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#lua-utils"><span class="toc-section-number">8</span> Lua Utils</a><ul>
 <li><a href="#functions"><span class="toc-section-number">8.1</span> Functions</a><ul>
 <li><a href="#basic-functions"><span class="toc-section-number">8.1.1</span> Basic functions</a></li>
-<li><a href="#math-table-extensions"><span class="toc-section-number">8.1.2</span> Math table extensions</a></li>
-<li><a href="#string-table-extensions"><span class="toc-section-number">8.1.3</span> String table extensions</a></li>
-<li><a href="#table-table-extensions"><span class="toc-section-number">8.1.4</span> Table table extensions</a></li>
-<li><a href="#io-table-extensions"><span class="toc-section-number">8.1.5</span> Io table extensions</a></li>
+<li><a href="#applyfunc-iterator_func"><span class="toc-section-number">8.1.2</span> <code>apply(func, iterator_func)</code></a></li>
+<li><a href="#math-table-extensions"><span class="toc-section-number">8.1.3</span> Math table extensions</a></li>
+<li><a href="#string-table-extensions"><span class="toc-section-number">8.1.4</span> String table extensions</a></li>
+<li><a href="#table-table-extensions"><span class="toc-section-number">8.1.5</span> Table table extensions</a></li>
+<li><a href="#io-table-extensions"><span class="toc-section-number">8.1.6</span> Io table extensions</a></li>
 </ul></li>
 <li><a href="#classes"><span class="toc-section-number">8.2</span> Classes</a><ul>
-<li><a href="#util.stopwatch"><span class="toc-section-number">8.2.1</span> <code>util.stopwatch</code></a></li>
-<li><a href="#stats.mean_var"><span class="toc-section-number">8.2.2</span> <code>stats.mean_var</code></a></li>
-<li><a href="#stats.mean_var-1"><span class="toc-section-number">8.2.3</span> <code>stats.mean_var</code></a></li>
-<li><a href="#stats.confusion_matrix"><span class="toc-section-number">8.2.4</span> <code>stats.confusion_matrix</code></a></li>
+<li><a href="#random"><span class="toc-section-number">8.2.1</span> <code>random</code></a></li>
+<li><a href="#util.stopwatch"><span class="toc-section-number">8.2.2</span> <code>util.stopwatch</code></a></li>
+<li><a href="#util.vector_uint"><span class="toc-section-number">8.2.3</span> <code>util.vector_uint</code></a></li>
+<li><a href="#util.vector_float"><span class="toc-section-number">8.2.4</span> <code>util.vector_float</code></a></li>
+<li><a href="#stats.mean_var"><span class="toc-section-number">8.2.5</span> <code>stats.mean_var</code></a></li>
+<li><a href="#stats.mean_var-1"><span class="toc-section-number">8.2.6</span> <code>stats.mean_var</code></a></li>
+<li><a href="#stats.confusion_matrix"><span class="toc-section-number">8.2.7</span> <code>stats.confusion_matrix</code></a></li>
 </ul></li>
 </ul></li>
 <li><a href="#faq"><span class="toc-section-number">9</span> FAQ</a></li>
@@ -2071,72 +2075,83 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="ot">&gt;</span> <span class="kw">value</span> <span class="ot">=</span> reduce<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">acc</span>,<span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">acc</span><span class="ot">*</span><span class="dv">2</span><span class="ot">+</span><span class="kw">v</span> <span class="kw">end</span>, <span class="dv">0</span>, <span class="kw">string</span><span class="ot">.</span>gmatch<span class="ot">(</span><span class="st">&quot;01101&quot;</span>, <span class="st">&quot;.&quot;</span> <span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">value</span><span class="ot">)</span>
 <span class="dv">13</span></code></pre>
-<h4 id="table-mapfunc-iterator_func"><a href="#table-mapfunc-iterator_func"><span class="header-section-number">8.1.1.9</span> <code>table = map(func, iterator_func)</code></a></h4>
+<h3 id="applyfunc-iterator_func"><a href="#applyfunc-iterator_func"><span class="header-section-number">8.1.2</span> <code>apply(func, iterator_func)</code></a></h3>
+<p>Applies a function to all the elements returned by the iterator function. The function is called passing the pair key,value returned by the iterator. If only one of them is present, the other will be <code>nil</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;a&quot;</span>, <span class="st">&quot;c&quot;</span>, <span class="dv">3</span>, <span class="dv">2</span> <span class="ot">}</span>
+<span class="ot">&gt;</span> apply<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">i</span>,<span class="kw">v</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span>,<span class="kw">v</span><span class="ot">)</span> <span class="kw">end</span>, <span class="fu">ipairs</span><span class="ot">(</span><span class="kw">t</span><span class="ot">))</span>
+<span class="dv">1</span>   <span class="kw">a</span>
+<span class="dv">2</span>   <span class="kw">c</span>
+<span class="dv">3</span>   <span class="dv">3</span>
+<span class="dv">4</span>   <span class="dv">2</span></code></pre>
+<h4 id="table-mapfunc-iterator_func"><a href="#table-mapfunc-iterator_func"><span class="header-section-number">8.1.2.1</span> <code>table = map(func, iterator_func)</code></a></h4>
 <p>Returns a table which is the result of apply the given function over all the items of the given iterator function.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">tmapped</span> <span class="ot">=</span> map<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">v</span><span class="ot">*</span><span class="dv">2</span> <span class="kw">end</span>, <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span><span class="ot">}))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span><span class="kw">tmapped</span>, <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">2</span> <span class="dv">4</span> <span class="dv">6</span> <span class="dv">8</span></code></pre>
-<h4 id="table-map2func-iterator_func"><a href="#table-map2func-iterator_func"><span class="header-section-number">8.1.1.10</span> <code>table = map2(func, iterator_func)</code></a></h4>
+<h4 id="table-map2func-iterator_func"><a href="#table-map2func-iterator_func"><span class="header-section-number">8.1.2.2</span> <code>table = map2(func, iterator_func)</code></a></h4>
 <p>The same as the previous, but given the function the pair key,value.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">tmapped</span> <span class="ot">=</span> map2<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">k</span>,<span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">k</span><span class="ot">+</span><span class="kw">v</span><span class="ot">*</span><span class="dv">2</span> <span class="kw">end</span>, <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span><span class="ot">}))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span><span class="kw">tmapped</span>, <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">3</span> <span class="dv">6</span> <span class="dv">9</span> <span class="dv">12</span></code></pre>
-<h4 id="table-glob..."><a href="#table-glob..."><span class="header-section-number">8.1.1.11</span> <code>table = glob(...)</code></a></h4>
-<h4 id="parallel_foreachnum_processes-list-func"><a href="#parallel_foreachnum_processes-list-func"><span class="header-section-number">8.1.1.12</span> <code>parallel_foreach(num_processes, list, func)</code></a></h4>
-<h4 id="clrscr"><a href="#clrscr"><span class="header-section-number">8.1.1.13</span> <code>clrscr()</code></a></h4>
-<h4 id="printf..."><a href="#printf..."><span class="header-section-number">8.1.1.14</span> <code>printf(...)</code></a></h4>
-<h4 id="fprintffile..."><a href="#fprintffile..."><span class="header-section-number">8.1.1.15</span> <code>fprintf(file,...)</code></a></h4>
-<h4 id="rangeinfsupstep"><a href="#rangeinfsupstep"><span class="header-section-number">8.1.1.16</span> <code>range(inf,sup,step)</code></a></h4>
-<h4 id="util.omp_set_num_threadsnumber"><a href="#util.omp_set_num_threadsnumber"><span class="header-section-number">8.1.1.17</span> <code>util.omp_set_num_threads(number)</code></a></h4>
-<h4 id="number-util.omp_get_num_threads"><a href="#number-util.omp_get_num_threads"><span class="header-section-number">8.1.1.18</span> <code>number = util.omp_get_num_threads()</code></a></h4>
-<h3 id="math-table-extensions"><a href="#math-table-extensions"><span class="header-section-number">8.1.2</span> Math table extensions</a></h3>
-<h4 id="number-math.roundnumber"><a href="#number-math.roundnumber"><span class="header-section-number">8.1.2.1</span> <code>number = math.round(number)</code></a></h4>
-<h4 id="number-math.clampvaluelowerupper"><a href="#number-math.clampvaluelowerupper"><span class="header-section-number">8.1.2.2</span> <code>number = math.clamp(value,lower,upper)</code></a></h4>
-<h4 id="meantotal-math.meant-ini1-fint"><a href="#meantotal-math.meant-ini1-fint"><span class="header-section-number">8.1.2.3</span> <code>mean,total = math.mean(t, ini=1, fin=#t)</code></a></h4>
-<h4 id="stddevtotal-math.stdt-ini1-fint"><a href="#stddevtotal-math.stdt-ini1-fint"><span class="header-section-number">8.1.2.4</span> <code>stddev,total = math.std(t, ini=1, fin=#t)</code></a></h4>
-<h3 id="string-table-extensions"><a href="#string-table-extensions"><span class="header-section-number">8.1.3</span> String table extensions</a></h3>
-<h4 id="string-string.truncatestr-columns-prefix"><a href="#string-string.truncatestr-columns-prefix"><span class="header-section-number">8.1.3.1</span> <code>string = string.truncate(str, columns, prefix)</code></a></h4>
-<h4 id="string-string.basenamepath"><a href="#string-string.basenamepath"><span class="header-section-number">8.1.3.2</span> <code>string = string.basename(path)</code></a></h4>
-<h4 id="string-string.remove_extensionpath"><a href="#string-string.remove_extensionpath"><span class="header-section-number">8.1.3.3</span> <code>string = string.remove_extension(path)</code></a></h4>
-<h4 id="string-string.get_extensionpath"><a href="#string-string.get_extensionpath"><span class="header-section-number">8.1.3.4</span> <code>string = string.get_extension(path)</code></a></h4>
-<h4 id="string-string.get_pathpath_with_filename-sep"><a href="#string-string.get_pathpath_with_filename-sep"><span class="header-section-number">8.1.3.5</span> <code>string = string.get_path(path_with_filename, sep)</code></a></h4>
-<h4 id="string-string.lines_ofstring"><a href="#string-string.lines_ofstring"><span class="header-section-number">8.1.3.6</span> <code>string = string.lines_of(string)</code></a></h4>
-<h4 id="iterator-string.chars_ofs"><a href="#iterator-string.chars_ofs"><span class="header-section-number">8.1.3.7</span> <code>iterator = string.chars_of(s)</code></a></h4>
-<h4 id="table-string.tokenizestrsep-t"><a href="#table-string.tokenizestrsep-t"><span class="header-section-number">8.1.3.8</span> <code>table = string.tokenize(str,sep=' \t')</code></a></h4>
-<h4 id="table-string.tokenize_widthstrwidth1"><a href="#table-string.tokenize_widthstrwidth1"><span class="header-section-number">8.1.3.9</span> <code>table = string.tokenize_width(str,width=1)</code></a></h4>
-<h4 id="string.join-table.concat"><a href="#string.join-table.concat"><span class="header-section-number">8.1.3.10</span> <code>string.join = table.concat</code></a></h4>
-<h3 id="table-table-extensions"><a href="#table-table-extensions"><span class="header-section-number">8.1.4</span> Table table extensions</a></h3>
-<h4 id="table.cleartable"><a href="#table.cleartable"><span class="header-section-number">8.1.4.1</span> <code>table.clear(table)</code></a></h4>
-<h4 id="table.unpack_ontable-dest_table"><a href="#table.unpack_ontable-dest_table"><span class="header-section-number">8.1.4.2</span> <code>table.unpack_on(table, dest_table)</code></a></h4>
-<h4 id="table-table.inverttable"><a href="#table-table.inverttable"><span class="header-section-number">8.1.4.3</span> <code>table = table.invert(table)</code></a></h4>
-<h4 id="table-table.slicet-ini-fin"><a href="#table-table.slicet-ini-fin"><span class="header-section-number">8.1.4.4</span> <code>table = table.slice(t, ini, fin)</code></a></h4>
-<h4 id="key-table.search_key_from_valuetablevalue"><a href="#key-table.search_key_from_valuetablevalue"><span class="header-section-number">8.1.4.5</span> <code>key = table.search_key_from_value(table,value)</code></a></h4>
-<h4 id="whatever-table.reducetablefunctioninitial_value"><a href="#whatever-table.reducetablefunctioninitial_value"><span class="header-section-number">8.1.4.6</span> <code>whatever = table.reduce(table,function,initial_value)</code></a></h4>
-<h4 id="table-table.imaptablefunction"><a href="#table-table.imaptablefunction"><span class="header-section-number">8.1.4.7</span> <code>table = table.imap(table,function)</code></a></h4>
+<h4 id="table-glob..."><a href="#table-glob..."><span class="header-section-number">8.1.2.3</span> <code>table = glob(...)</code></a></h4>
+<h4 id="parallel_foreachnum_processes-list-func"><a href="#parallel_foreachnum_processes-list-func"><span class="header-section-number">8.1.2.4</span> <code>parallel_foreach(num_processes, list, func)</code></a></h4>
+<h4 id="clrscr"><a href="#clrscr"><span class="header-section-number">8.1.2.5</span> <code>clrscr()</code></a></h4>
+<h4 id="printf..."><a href="#printf..."><span class="header-section-number">8.1.2.6</span> <code>printf(...)</code></a></h4>
+<h4 id="fprintffile..."><a href="#fprintffile..."><span class="header-section-number">8.1.2.7</span> <code>fprintf(file,...)</code></a></h4>
+<h4 id="rangeinfsupstep"><a href="#rangeinfsupstep"><span class="header-section-number">8.1.2.8</span> <code>range(inf,sup,step)</code></a></h4>
+<h4 id="util.omp_set_num_threadsnumber"><a href="#util.omp_set_num_threadsnumber"><span class="header-section-number">8.1.2.9</span> <code>util.omp_set_num_threads(number)</code></a></h4>
+<h4 id="number-util.omp_get_num_threads"><a href="#number-util.omp_get_num_threads"><span class="header-section-number">8.1.2.10</span> <code>number = util.omp_get_num_threads()</code></a></h4>
+<h3 id="math-table-extensions"><a href="#math-table-extensions"><span class="header-section-number">8.1.3</span> Math table extensions</a></h3>
+<h4 id="number-math.roundnumber"><a href="#number-math.roundnumber"><span class="header-section-number">8.1.3.1</span> <code>number = math.round(number)</code></a></h4>
+<h4 id="number-math.clampvaluelowerupper"><a href="#number-math.clampvaluelowerupper"><span class="header-section-number">8.1.3.2</span> <code>number = math.clamp(value,lower,upper)</code></a></h4>
+<h4 id="meantotal-math.meant-ini1-fint"><a href="#meantotal-math.meant-ini1-fint"><span class="header-section-number">8.1.3.3</span> <code>mean,total = math.mean(t, ini=1, fin=#t)</code></a></h4>
+<h4 id="stddevtotal-math.stdt-ini1-fint"><a href="#stddevtotal-math.stdt-ini1-fint"><span class="header-section-number">8.1.3.4</span> <code>stddev,total = math.std(t, ini=1, fin=#t)</code></a></h4>
+<h3 id="string-table-extensions"><a href="#string-table-extensions"><span class="header-section-number">8.1.4</span> String table extensions</a></h3>
+<h4 id="string-string.truncatestr-columns-prefix"><a href="#string-string.truncatestr-columns-prefix"><span class="header-section-number">8.1.4.1</span> <code>string = string.truncate(str, columns, prefix)</code></a></h4>
+<h4 id="string-string.basenamepath"><a href="#string-string.basenamepath"><span class="header-section-number">8.1.4.2</span> <code>string = string.basename(path)</code></a></h4>
+<h4 id="string-string.remove_extensionpath"><a href="#string-string.remove_extensionpath"><span class="header-section-number">8.1.4.3</span> <code>string = string.remove_extension(path)</code></a></h4>
+<h4 id="string-string.get_extensionpath"><a href="#string-string.get_extensionpath"><span class="header-section-number">8.1.4.4</span> <code>string = string.get_extension(path)</code></a></h4>
+<h4 id="string-string.get_pathpath_with_filename-sep"><a href="#string-string.get_pathpath_with_filename-sep"><span class="header-section-number">8.1.4.5</span> <code>string = string.get_path(path_with_filename, sep)</code></a></h4>
+<h4 id="string-string.lines_ofstring"><a href="#string-string.lines_ofstring"><span class="header-section-number">8.1.4.6</span> <code>string = string.lines_of(string)</code></a></h4>
+<h4 id="iterator-string.chars_ofs"><a href="#iterator-string.chars_ofs"><span class="header-section-number">8.1.4.7</span> <code>iterator = string.chars_of(s)</code></a></h4>
+<h4 id="table-string.tokenizestrsep-t"><a href="#table-string.tokenizestrsep-t"><span class="header-section-number">8.1.4.8</span> <code>table = string.tokenize(str,sep=' \t')</code></a></h4>
+<h4 id="table-string.tokenize_widthstrwidth1"><a href="#table-string.tokenize_widthstrwidth1"><span class="header-section-number">8.1.4.9</span> <code>table = string.tokenize_width(str,width=1)</code></a></h4>
+<h4 id="string.join-table.concat"><a href="#string.join-table.concat"><span class="header-section-number">8.1.4.10</span> <code>string.join = table.concat</code></a></h4>
+<h3 id="table-table-extensions"><a href="#table-table-extensions"><span class="header-section-number">8.1.5</span> Table table extensions</a></h3>
+<h4 id="table.cleartable"><a href="#table.cleartable"><span class="header-section-number">8.1.5.1</span> <code>table.clear(table)</code></a></h4>
+<h4 id="table.unpack_ontable-dest_table"><a href="#table.unpack_ontable-dest_table"><span class="header-section-number">8.1.5.2</span> <code>table.unpack_on(table, dest_table)</code></a></h4>
+<h4 id="table-table.inverttable"><a href="#table-table.inverttable"><span class="header-section-number">8.1.5.3</span> <code>table = table.invert(table)</code></a></h4>
+<h4 id="table-table.slicet-ini-fin"><a href="#table-table.slicet-ini-fin"><span class="header-section-number">8.1.5.4</span> <code>table = table.slice(t, ini, fin)</code></a></h4>
+<h4 id="key-table.search_key_from_valuetablevalue"><a href="#key-table.search_key_from_valuetablevalue"><span class="header-section-number">8.1.5.5</span> <code>key = table.search_key_from_value(table,value)</code></a></h4>
+<h4 id="whatever-table.reducetablefunctioninitial_value"><a href="#whatever-table.reducetablefunctioninitial_value"><span class="header-section-number">8.1.5.6</span> <code>whatever = table.reduce(table,function,initial_value)</code></a></h4>
+<h4 id="table-table.imaptablefunction"><a href="#table-table.imaptablefunction"><span class="header-section-number">8.1.5.7</span> <code>table = table.imap(table,function)</code></a></h4>
 <p>Equivalent to <code>map(function, ipairs(table))</code>.</p>
-<h4 id="table-table.maptablefunction"><a href="#table-table.maptablefunction"><span class="header-section-number">8.1.4.8</span> <code>table = table.map(table,function)</code></a></h4>
+<h4 id="table-table.maptablefunction"><a href="#table-table.maptablefunction"><span class="header-section-number">8.1.5.8</span> <code>table = table.map(table,function)</code></a></h4>
 <p>Equivalent to <code>map(function, pairs(table))</code>.</p>
-<h4 id="table-table.imap2tablefunction"><a href="#table-table.imap2tablefunction"><span class="header-section-number">8.1.4.9</span> <code>table = table.imap2(table,function)</code></a></h4>
+<h4 id="table-table.imap2tablefunction"><a href="#table-table.imap2tablefunction"><span class="header-section-number">8.1.5.9</span> <code>table = table.imap2(table,function)</code></a></h4>
 <p>Equivalent to <code>map2(function, ipairs(table))</code>.</p>
-<h4 id="table-function-table.map2tablefunction"><a href="#table-function-table.map2tablefunction"><span class="header-section-number">8.1.4.10</span> <code>table = function table.map2(table,function)</code></a></h4>
+<h4 id="table-function-table.map2tablefunction"><a href="#table-function-table.map2tablefunction"><span class="header-section-number">8.1.5.10</span> <code>table = function table.map2(table,function)</code></a></h4>
 <p>Equivalent to <code>map2(function, pairs(table))</code>.</p>
-<h4 id="table-table.ifiltertablefunction"><a href="#table-table.ifiltertablefunction"><span class="header-section-number">8.1.4.11</span> <code>table = table.ifilter(table,function)</code></a></h4>
-<h4 id="table-function-table.filtertablefunction"><a href="#table-function-table.filtertablefunction"><span class="header-section-number">8.1.4.12</span> <code>table = function table.filter(table,function)</code></a></h4>
-<h4 id="table-table.joint1t2"><a href="#table-table.joint1t2"><span class="header-section-number">8.1.4.13</span> <code>table = table.join(t1,t2)</code></a></h4>
-<h4 id="table-table.deep_copytable"><a href="#table-table.deep_copytable"><span class="header-section-number">8.1.4.14</span> <code>table = table.deep_copy(table)</code></a></h4>
-<h4 id="table-table.linearizetable"><a href="#table-table.linearizetable"><span class="header-section-number">8.1.4.15</span> <code>table = table.linearize(table)</code></a></h4>
-<h4 id="string-table.tostringtable"><a href="#string-table.tostringtable"><span class="header-section-number">8.1.4.16</span> <code>string = table.tostring(table)</code></a></h4>
-<h4 id="numberindex-table.maxtable"><a href="#numberindex-table.maxtable"><span class="header-section-number">8.1.4.17</span> <code>number,index = table.max(table)</code></a></h4>
-<h4 id="numberindex-table.mintable"><a href="#numberindex-table.mintable"><span class="header-section-number">8.1.4.18</span> <code>number,index = table.min(table)</code></a></h4>
-<h4 id="index-table.argmaxtable"><a href="#index-table.argmaxtable"><span class="header-section-number">8.1.4.19</span> <code>index = table.argmax(table)</code></a></h4>
-<h4 id="index-table.argmintable"><a href="#index-table.argmintable"><span class="header-section-number">8.1.4.20</span> <code>index = table.argmin(table)</code></a></h4>
-<h3 id="io-table-extensions"><a href="#io-table-extensions"><span class="header-section-number">8.1.5</span> Io table extensions</a></h3>
-<h4 id="iterator-io.uncommented_linesfilename"><a href="#iterator-io.uncommented_linesfilename"><span class="header-section-number">8.1.5.1</span> <code>iterator = io.uncommented_lines(filename)</code></a></h4>
+<h4 id="table-table.ifiltertablefunction"><a href="#table-table.ifiltertablefunction"><span class="header-section-number">8.1.5.11</span> <code>table = table.ifilter(table,function)</code></a></h4>
+<h4 id="table-function-table.filtertablefunction"><a href="#table-function-table.filtertablefunction"><span class="header-section-number">8.1.5.12</span> <code>table = function table.filter(table,function)</code></a></h4>
+<h4 id="table-table.joint1t2"><a href="#table-table.joint1t2"><span class="header-section-number">8.1.5.13</span> <code>table = table.join(t1,t2)</code></a></h4>
+<h4 id="table-table.deep_copytable"><a href="#table-table.deep_copytable"><span class="header-section-number">8.1.5.14</span> <code>table = table.deep_copy(table)</code></a></h4>
+<h4 id="table-table.linearizetable"><a href="#table-table.linearizetable"><span class="header-section-number">8.1.5.15</span> <code>table = table.linearize(table)</code></a></h4>
+<h4 id="string-table.tostringtable"><a href="#string-table.tostringtable"><span class="header-section-number">8.1.5.16</span> <code>string = table.tostring(table)</code></a></h4>
+<h4 id="numberindex-table.maxtable"><a href="#numberindex-table.maxtable"><span class="header-section-number">8.1.5.17</span> <code>number,index = table.max(table)</code></a></h4>
+<h4 id="numberindex-table.mintable"><a href="#numberindex-table.mintable"><span class="header-section-number">8.1.5.18</span> <code>number,index = table.min(table)</code></a></h4>
+<h4 id="index-table.argmaxtable"><a href="#index-table.argmaxtable"><span class="header-section-number">8.1.5.19</span> <code>index = table.argmax(table)</code></a></h4>
+<h4 id="index-table.argmintable"><a href="#index-table.argmintable"><span class="header-section-number">8.1.5.20</span> <code>index = table.argmin(table)</code></a></h4>
+<h3 id="io-table-extensions"><a href="#io-table-extensions"><span class="header-section-number">8.1.6</span> Io table extensions</a></h3>
+<h4 id="iterator-io.uncommented_linesfilename"><a href="#iterator-io.uncommented_linesfilename"><span class="header-section-number">8.1.6.1</span> <code>iterator = io.uncommented_lines(filename)</code></a></h4>
 <h2 id="classes"><a href="#classes"><span class="header-section-number">8.2</span> Classes</a></h2>
-<h3 id="util.stopwatch"><a href="#util.stopwatch"><span class="header-section-number">8.2.1</span> <code>util.stopwatch</code></a></h3>
-<h3 id="stats.mean_var"><a href="#stats.mean_var"><span class="header-section-number">8.2.2</span> <code>stats.mean_var</code></a></h3>
-<h3 id="stats.mean_var-1"><a href="#stats.mean_var-1"><span class="header-section-number">8.2.3</span> <code>stats.mean_var</code></a></h3>
-<h3 id="stats.confusion_matrix"><a href="#stats.confusion_matrix"><span class="header-section-number">8.2.4</span> <code>stats.confusion_matrix</code></a></h3>
+<h3 id="random"><a href="#random"><span class="header-section-number">8.2.1</span> <code>random</code></a></h3>
+<h3 id="util.stopwatch"><a href="#util.stopwatch"><span class="header-section-number">8.2.2</span> <code>util.stopwatch</code></a></h3>
+<h3 id="util.vector_uint"><a href="#util.vector_uint"><span class="header-section-number">8.2.3</span> <code>util.vector_uint</code></a></h3>
+<h3 id="util.vector_float"><a href="#util.vector_float"><span class="header-section-number">8.2.4</span> <code>util.vector_float</code></a></h3>
+<h3 id="stats.mean_var"><a href="#stats.mean_var"><span class="header-section-number">8.2.5</span> <code>stats.mean_var</code></a></h3>
+<h3 id="stats.mean_var-1"><a href="#stats.mean_var-1"><span class="header-section-number">8.2.6</span> <code>stats.mean_var</code></a></h3>
+<h3 id="stats.confusion_matrix"><a href="#stats.confusion_matrix"><span class="header-section-number">8.2.7</span> <code>stats.confusion_matrix</code></a></h3>
 <h1 id="faq"><a href="#faq"><span class="header-section-number">9</span> FAQ</a></h1>
 <ol style="list-style-type: decimal">
 <li><a href="99-FAQ#is-it-possible-to-use-a-larger-bunch_size-at-validation-step">Is it possible to use a larger bunch_size at validation step?</a></li>
