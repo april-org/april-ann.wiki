@@ -146,7 +146,6 @@ is `1.0`).
  0           0           1           0           0
  0           0           0           1           0
  0           0           0           0           1
- 0           0           0           0           0
 # Matrix of size [5,5] in row_major [0x1418bd0 data= 0x1418cd0]
 ```
 
