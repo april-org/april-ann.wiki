@@ -73,7 +73,7 @@ current DATETIME:
 13
 ```
 
-### `apply(func, iterator_func)`
+#### `apply(func, iterator_func)`
 
 Applies a function to all the elements returned by the iterator function. The function
 is called passing the pair key,value returned by the iterator. If only one of them is present,
