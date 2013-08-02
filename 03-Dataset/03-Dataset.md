@@ -135,9 +135,51 @@ ds_input,ds_output = dataset_pair(m_xor,2,1)
 
 ## `dataset.indexed`
 
+The `dataset.indexed` allows to map indexes with patterns. It is useful to specify the output of
+a classification task, in which case the underlying `dataset` will be the association of ANN output
+for each of the classes. Another possibility is to use `dataset.indexed` to select a random set of
+patterns from the underlying `dataset`.
+
+The constructor receives 2 arguments, the first is the base `dataset`. The second is a table array with
+as many `dataset` objects as `patternSize()` of the base `dataset`, acting every one of this as a
+dictionary. The `patternSize()` of the resulting `dataset.indexed` object is equals to the sum of the
+`patternSize()` of all the dictionaries.
+
+Following code is an example for a classification task ANN output:
+
+```Lua
+> dict = dataset.identity(10)
+> -- a random matrix with integers [1,10]
+> m_base = matrix(100):uniform(1,10,random(1234))
+> ds_base = dataset.matrix(m_base)
+> indexed_ds = dataset.indexed( ds_base, { dict })
+```
+
+The following is code for a random subset of patterns from a given `dataset`:
+
+```Lua
+-- a matrix with 100 patterns with real numbers in [-1,1]
+> m_dict = matrix(100, 10):uniformf(-1,1,random(1234))
+> dict = dataset.matrix(m_dict)
+> -- a random matrix with 10 integers in range [1,100], a selection of patterns
+> m_base = matrix(10):uniform(1,100,random(1234))
+> ds_base = dataset.matrix(m_base)
+> indexed_ds = dataset.indexed( ds_base, { dict })
+```
+
 ## `dataset.join`
 
 ## `dataset.union`
+
+This `dataset` allows to convert several `dataset` objects with the same `patternSize` as they were
+one unique `dataset` which its `numPatterns` is equals to the sum of all the `numPatterns` of every
+given dataset. It receives only one argument, a table with the `dataset` which will be unionized.
+
+```Lua
+> -- ds1, ds2 and ds3 are datasets with the same patternSize
+> union_ds = dataset.union{ ds1, ds2, ds3 }
+```
+
 
 ## `dataset.slice`
 
