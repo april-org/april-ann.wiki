@@ -12,8 +12,8 @@ Every dataset implements following methods:
 - `ds:min_max()`, it returns the minimum and maximum value of the dataset.
 - `ds:normalize_mean_deviation()`, it receives two tables of patternSize length, the first with means, and the second with standard deviations, and the method normalizes the data substracting mean and dividing by
 standard deviation.
-- `ds:toMatrix()`, it returns a `matrix` object which contains all dataset patterns (numPatterns rows
-and patternSize columns).
+- `ds:toMatrix()`, it returns a new allocated bi-dimensional `matrix` object which contains all dataset
+patterns (numPatterns rows and patternSize columns).
 
 ## `dataset.matrix`
 
@@ -52,6 +52,83 @@ a row-major order traversal. For a vector, it is the traversal of all its elemen
 2
 3
 4
+```
+
+Until this point, none benefit of `dataset` over `matrix` is presented. We are going to show
+that for the same given `matrix`, we could generate several different `dataset` modifying some
+parameters which has been taken by default until now.
+
+When we instantiate a `dataset.matrix`, the first argument is a **K**-dimensional `matrix` with
+size `n1 X n2 x ... x nK`.
+The second argument could be a Lua table with the following fields:
+
+- `patternSize`, a table array with **K** positive integers. It indicates the size of each
+pattern taken from the underlying `matrix`. By default it is `patternSize={ 1, n2, n3, ..., nK }`.
+
+- `offset`, a table array with **K** signed integers. It indicates the offset of the first pattern.
+A negative value is useful to compute a pattern which traverses the `matrix` limits. The first initial
+position is `0`. Its default value is `offset={ 0, 0, ..., 0 }`.
+
+- `numSteps`, a table with **K** estrict positive integers (> 0). It indicates the number of steps used
+for each dimension to generate all the possible patterns. Its default value is `numSteps={ n1, 1, ..., 1 }`.
+The total `numPatterns()` method returns the product of all `numSteps` components.
+
+- `stepSize`, a table with **K** signed integers. It indicates the number of coodinates which
+are slided for each dimension with every pattern. Its default value is `stepSize={ 1, ..., 1 }`.
+Obviusly, in every `i` dimension where `numSteps[i]=1`, the `stepSize[i]` is not important.
+Depending on the values of `stepSize` and `patternSize`, the `matrix` will be traversed with
+overlapping between patterns or not.
+
+- `orderStep`, a table with a permutation of the **K** dimensions, indicating the order for
+`matrix` traversal. By default, the `matrix` is traversed in `row_major` order, so its value is
+`orderStep={ K-1, K-2, ..., 2, 1, 0 }`. Varying the order of this numbers, it is possible to produce
+a different order traversal, as for example a `col_major` order.
+
+- `defaultValue` is a number (not necesarily an integer), used to fill the pattern positions which
+are out of the `matrix` limits. By default its value is `defaultValue=0`.
+
+- `circular` is a table with **K** booleans (true or false) which indicate for every `matrix` dimension
+if it is circular or not. By default it is false in all dimensions `circular={ false, false, ..., false }`.
+When a dimension is not circular, the pattern positions out of the `matrix` limits are
+filled with `defaultValue`. When a dimension is circular, the pattern positions out of the `matrix`
+are re-interpreted starting  at the first position of this dimension in the matrix.
+For example, a bi-dimensional `matrix` whith one circular dimension seems cilindrical. If the two
+dimensions are circular, it seems thyroidal (like a donut).
+
+Look a short example of this parameters. We want to generate a dataset with binary XOR patterns using
+only one `matrix:`
+
+```Lua
+> m_xor = matrix.fromString[[
+4 3
+ascii
+0 0 0
+0 1 1
+1 0 1
+1 1 0
+]]
+> ds_input  = dataset.matrix(m_xor,{patternSize={1,2}})
+> ds_output = dataset.matrix(m_xor,{offset={0,2},patternSize={1,1}})
+> for i=1,ds_input:numPatterns() do
+>> printf("%d -> Input: %s Output: %s\n",i,
+>> table.concat(ds_input:getPattern(i),","),table.concat(ds_output:getPattern(i),","))
+>> end
+1 -> Input: 0,0 Output: 0
+2 -> Input: 0,1 Output: 1
+3 -> Input: 1,0 Output: 1
+4 -> Input: 1,1 Output: 0
+```
+
+We could implement the following function:
+
+```Lua
+function dataset_pair(m,sizein,sizeout)
+  local d_in  = dataset.matrix(m,{patternSize = {1,sizein}})
+  local d_out = dataset.matrix(m,{offset={0,sizein},patternSize = {1,sizeout}})
+  return d_in,d_out
+end
+-- which could be used as this
+ds_input,ds_output = dataset_pair(m_xor,2,1)
 ```
 
 ## `dataset.identity`
