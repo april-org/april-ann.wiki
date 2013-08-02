@@ -111,29 +111,64 @@ The same as the previous, but given the function the pair key,value.
 
 #### `table = glob(...)`
 
-#### `parallel_foreach(num_processes, list, func)`
+Returns a list of filenames which match all the wildcard arguments received by the function.
+
+```Lua
+> -- prints the name of all the files which have .lua or .h extensions
+> for i,filename in ipairs(glob("*.lua", "*.h")) do print(filename) end
+```
+
+#### `parallel_foreach(num_processes, array, func)`
+
+Executes a function over the given array table, but forking the calling process in
+`num_processes`, improving the performance of the operation. **NOTE** that the parallelization
+is performed forking the caller process, so all child processes could access to the memory variables
+assigned and allocated before the fork, but they **don't share** the memory. This function is useful
+to execute works which produces its results to a external storage (not in memory).
 
 #### `clrscr()`
 
+Clears the screen.
+
 #### `printf(...)`
+
+Equivalent to C `printf` function.
 
 #### `fprintf(file,...)`
 
-#### `range(inf,sup,step)`
+Idem, but for the C `fpritnf` function.
+
+#### `range(inf,sup, step=1 )`
+
+This function returns an iterator which starts at `inf`, ends at `sup`, and performs steps
+of the given `step` size.
 
 #### `util.omp_set_num_threads(number)`
 
+Modifies the number of threads for OMP.
+
 #### `number = util.omp_get_num_threads()`
+
+Returns the number of threads used by OMP.
 
 ### Math table extensions
 
 #### `number = math.round(number)`
 
+Returns the rounding integer number for the given real number.
+
 #### `number = math.clamp(value,lower,upper)`
+
+Clamp the given value to be between [lower,upper], if it is out of the range, it is forced to
+be at the limit.
 
 #### `mean,total = math.mean(t, ini=1, fin=#t)`
 
+Computes the mean, and returns the mean and the sum of all the elements of the given table `t`.
+
 #### `stddev,total = math.std(t, ini=1, fin=#t)`
+
+Computes the stddev, and returns the stddev and the sum of all the elements of the given table `t`.
 
 ### String table extensions
 
@@ -141,35 +176,143 @@ The same as the previous, but given the function the pair key,value.
 
 #### `string = string.basename(path)`
 
-#### `string = string.remove_extension(path)`
+Returns the basename (the last filename) of a given path.
+
+```Lua
+> print(string.basename("/a/path/to/my/file.txt"))
+file.txt
+```
+
+#### `string,string = string.remove_extension(path)`
+
+Removes the extension of the filename in the given path, and returns the path without the extension
+and the extension string.
+
+```Lua
+> print(string.remove_extension("/a/path/to/my/file.txt"))
+/a/path/to/my/file	txt
+```
 
 #### `string = string.get_extension(path)`
 
+Returns only the extension of the given path string.
+
+```Lua
+> print(string.get_extension("/a/path/to/my/file.txt"))
+txt
+```
+
 #### `string = string.get_path(path_with_filename, sep)`
+
+Returns the path, removing the basename.
+
+```Lua
+> print(string.get_path("/a/path/to/my/file.txt"))
+/a/path/to/my/
+```
 
 #### `string = string.lines_of(string)`
 
+Returns an iterator function which traverses the given string splited by newline character.
+
+```Lua
+> for line in string.lines_of("one\ntwo") do print(line) end
+one
+two
+```
+
 #### `iterator = string.chars_of(s)`
 
+Returns an iterator function which traverses the given string splited by chars.
+
+```Lua
+> for i,ch in string.chars_of("one two") do print(i,ch) end
+1	o
+2	n
+3	e
+4	 
+5	t
+6	w
+7	o
+```
+
 #### `table = string.tokenize(str,sep=' \t')`
+
+Returns a table with the string tokenized using the given `sep` set of characters.
+
+```Lua
+> for i,token in ipairs(string.tokenize(" one\ntwo\tthree four", "\t\n ")) do print(i,token) end
+1	one
+2	two
+3	three
+4	four
+> for i,token in ipairs(string.tokenize(" one\ntwo\tthree four", "\n ")) do print(i,token) end
+1	one
+2	two	three
+3	four
+```
 
 #### `table = string.tokenize_width(str,width=1)`
 
 #### `string.join = table.concat`
 
+The `string.join` function is equivalent to Lua `table.concat` function.
+
 ### Table table extensions
 
 #### `table.clear(table)`
 
+Removes all the elements of a table, but it doesn't forces Lua to deallocate the memory. This
+function is useful if you want to reuse a table variable several times inside a loop, it is better
+to clear the table than to allocate a new one table.
+
+```Lua
+> t = {}
+> for i=1,1000 do table.clear(t) STUFF USING t end
+```
+
 #### `table.unpack_on(table, dest_table)`
+
+This function puts the fields of the given table at the table `dest_table`. It is useful to put
+table fields on the global scope of Lua.
+
+```Lua
+> print(a, b, c)
+nil	nil	nil
+> t = { a=1, b=2, c=3 }
+> table.unpack_on(t, _G)
+> print(a, b, c)
+1	2	3
+```
 
 #### `table = table.invert(table)`
 
+Returns the table resulting from the inversion of key,value pairs of the given table argument.
+
+```Lua
+> t = { "a", "b", "c" }
+> t_inv = table.invert(t)
+> for i,v in pairs(t_inv) do print(i,v) end
+a	1
+c	3
+b	2
+```
+
 #### `table = table.slice(t, ini, fin)`
+
+Returns from the given table the slice of elements starting at `ini` and finishing at `fin`.
+
+```Lua
+> t = { 1, 2, 3, 4, 5, 6, 7, 8, 9 }
+> print(unpack(table.slice(t, 2, 4)))
+2	3	4
+```
 
 #### `key = table.search_key_from_value(table,value)`
 
 #### `whatever = table.reduce(table,function,initial_value)`
+
+Equivalent to `reduce(function, initial_value, pairs(table))`.
 
 #### `table = table.imap(table,function)`
 
@@ -209,7 +352,14 @@ Equivalent to `map2(function, pairs(table))`.
 
 ### Io table extensions
 
-#### `iterator = io.uncommented_lines(filename)`
+#### `iterator = io.uncommented_lines( [filename] )`
+
+Returns a function iterator which traverses the given filename (if not given, it uses `io.stdin`),
+removing the lines which begins with `#` symbol.
+
+```Lua
+> for line io.uncommented_lines() do STUFF end
+```
 
 ## Classes
 
