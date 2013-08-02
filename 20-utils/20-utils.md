@@ -24,7 +24,8 @@ interpret the given classname as a OO-class:
 
 ```Lua
 > class("mytable.myclass") -- mytable.myclass is now a Class
-> function mytable:__call() return class_instance({}, self) end -- this is the constructor of myclass
+> -- this is the constructor of myclass
+> function mytable.myclass:__call() return class_instance({}, self) end
 > myobject = mytable.myclass() -- an instance of previous class
 ```
 
