@@ -111,12 +111,13 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#dataset.matrix"><span class="toc-section-number">3.1</span> <code>dataset.matrix</code></a></li>
 <li><a href="#dataset.identity"><span class="toc-section-number">3.2</span> <code>dataset.identity</code></a></li>
 <li><a href="#dataset.indexed"><span class="toc-section-number">3.3</span> <code>dataset.indexed</code></a></li>
-<li><a href="#dataset.join"><span class="toc-section-number">3.4</span> <code>dataset.join</code></a></li>
-<li><a href="#dataset.union"><span class="toc-section-number">3.5</span> <code>dataset.union</code></a></li>
-<li><a href="#dataset.slice"><span class="toc-section-number">3.6</span> <code>dataset.slice</code></a></li>
-<li><a href="#dataset.contextualizer"><span class="toc-section-number">3.7</span> <code>dataset.contextualizer</code></a></li>
-<li><a href="#dataset.perturbation"><span class="toc-section-number">3.8</span> <code>dataset.perturbation</code></a></li>
-<li><a href="#dataset.salt_noise"><span class="toc-section-number">3.9</span> <code>dataset.salt_noise</code></a></li>
+<li><a href="#dataset.index_filter"><span class="toc-section-number">3.4</span> <code>dataset.index_filter</code></a></li>
+<li><a href="#dataset.join"><span class="toc-section-number">3.5</span> <code>dataset.join</code></a></li>
+<li><a href="#dataset.union"><span class="toc-section-number">3.6</span> <code>dataset.union</code></a></li>
+<li><a href="#dataset.slice"><span class="toc-section-number">3.7</span> <code>dataset.slice</code></a></li>
+<li><a href="#dataset.contextualizer"><span class="toc-section-number">3.8</span> <code>dataset.contextualizer</code></a></li>
+<li><a href="#dataset.perturbation"><span class="toc-section-number">3.9</span> <code>dataset.perturbation</code></a></li>
+<li><a href="#dataset.salt_noise"><span class="toc-section-number">3.10</span> <code>dataset.salt_noise</code></a></li>
 </ul></li>
 <li><a href="#neural-networks"><span class="toc-section-number">4</span> Neural Networks</a><ul>
 <li><a href="#ann-components"><span class="toc-section-number">4.1</span> ANN components</a></li>
@@ -1008,7 +1009,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <li><code>ds:mean_deviation()</code>, it returns the mean and standard deviation per each pattern component.</li>
 <li><code>ds:min_max()</code>, it returns the minimum and maximum value of the dataset.</li>
 <li><code>ds:normalize_mean_deviation()</code>, it receives two tables of patternSize length, the first with means, and the second with standard deviations, and the method normalizes the data substracting mean and dividing by standard deviation.</li>
-<li><code>ds:toMatrix()</code>, it returns a <code>matrix</code> object which contains all dataset patterns (numPatterns rows and patternSize columns).</li>
+<li><code>ds:toMatrix()</code>, it returns a new allocated bi-dimensional <code>matrix</code> object which contains all dataset patterns (numPatterns rows and patternSize columns).</li>
 </ul>
 <h2 id="dataset.matrix"><a href="#dataset.matrix"><span class="header-section-number">3.1</span> <code>dataset.matrix</code></a></h2>
 <p>This is the most important kind of dataset, allowing to create patterns moving a multi-dimensional window through a <code>matrix</code> object:</p>
@@ -1038,14 +1039,121 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">2</span>
 <span class="dv">3</span>
 <span class="dv">4</span></code></pre>
+<p>Until this point, none benefit of <code>dataset</code> over <code>matrix</code> is presented. We are going to show that for the same given <code>matrix</code>, we could generate several different <code>dataset</code> modifying some parameters which has been taken by default until now.</p>
+<p>When we instantiate a <code>dataset.matrix</code>, the first argument is a <strong>K</strong>-dimensional <code>matrix</code> with size <code>n1 X n2 x ... x nK</code>. The second argument could be a Lua table with the following fields:</p>
+<ul>
+<li><p><code>patternSize</code>, a table array with <strong>K</strong> positive integers. It indicates the size of each pattern taken from the underlying <code>matrix</code>. By default it is <code>patternSize={ 1, n2, n3, ..., nK }</code>.</p></li>
+<li><p><code>offset</code>, a table array with <strong>K</strong> signed integers. It indicates the offset of the first pattern. A negative value is useful to compute a pattern which traverses the <code>matrix</code> limits. The first initial position is <code>0</code>. Its default value is <code>offset={ 0, 0, ..., 0 }</code>.</p></li>
+<li><p><code>numSteps</code>, a table with <strong>K</strong> estrict positive integers (&gt; 0). It indicates the number of steps used for each dimension to generate all the possible patterns. Its default value is <code>numSteps={ n1, 1, ..., 1 }</code>. The total <code>numPatterns()</code> method returns the product of all <code>numSteps</code> components.</p></li>
+<li><p><code>stepSize</code>, a table with <strong>K</strong> signed integers. It indicates the number of coodinates which are slided for each dimension with every pattern. Its default value is <code>stepSize={ 1, ..., 1 }</code>. Obviusly, in every <code>i</code> dimension where <code>numSteps[i]=1</code>, the <code>stepSize[i]</code> is not important. Depending on the values of <code>stepSize</code> and <code>patternSize</code>, the <code>matrix</code> will be traversed with overlapping between patterns or not.</p></li>
+<li><p><code>orderStep</code>, a table with a permutation of the <strong>K</strong> dimensions, indicating the order for <code>matrix</code> traversal. By default, the <code>matrix</code> is traversed in <code>row_major</code> order, so its value is <code>orderStep={ K-1, K-2, ..., 2, 1, 0 }</code>. Varying the order of this numbers, it is possible to produce a different order traversal, as for example a <code>col_major</code> order.</p></li>
+<li><p><code>defaultValue</code> is a number (not necesarily an integer), used to fill the pattern positions which are out of the <code>matrix</code> limits. By default its value is <code>defaultValue=0</code>.</p></li>
+<li><p><code>circular</code> is a table with <strong>K</strong> booleans (true or false) which indicate for every <code>matrix</code> dimension if it is circular or not. By default it is false in all dimensions <code>circular={ false, false, ..., false }</code>. When a dimension is not circular, the pattern positions out of the <code>matrix</code> limits are filled with <code>defaultValue</code>. When a dimension is circular, the pattern positions out of the <code>matrix</code> are re-interpreted starting at the first position of this dimension in the matrix. For example, a bi-dimensional <code>matrix</code> whith one circular dimension seems cilindrical. If the two dimensions are circular, it seems thyroidal (like a donut).</p></li>
+</ul>
+<p>Look a short example of this parameters. We want to generate a dataset with binary XOR patterns using only one <code>matrix:</code></p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m_xor</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromString<span class="st">[[</span>
+<span class="st">4 3</span>
+<span class="st">ascii</span>
+<span class="st">0 0 0</span>
+<span class="st">0 1 1</span>
+<span class="st">1 0 1</span>
+<span class="st">1 1 0</span>
+<span class="st">]]</span>
+<span class="ot">&gt;</span> <span class="kw">ds_input</span>  <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m_xor</span>,<span class="ot">{</span><span class="kw">patternSize</span><span class="ot">={</span><span class="dv">1</span>,<span class="dv">2</span><span class="ot">}})</span>
+<span class="ot">&gt;</span> <span class="kw">ds_output</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m_xor</span>,<span class="ot">{</span><span class="kw">offset</span><span class="ot">={</span><span class="dv">0</span>,<span class="dv">2</span><span class="ot">}</span>,<span class="kw">patternSize</span><span class="ot">={</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">}})</span>
+<span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span>,<span class="kw">ds_input</span>:numPatterns<span class="ot">()</span> <span class="kw">do</span>
+<span class="ot">&gt;&gt;</span> printf<span class="ot">(</span><span class="st">&quot;%d -&gt; Input: %s Output: %s</span><span class="ot">\n</span><span class="st">&quot;</span>,<span class="kw">i</span>,
+<span class="ot">&gt;&gt;</span> <span class="fu">table.concat</span><span class="ot">(</span><span class="kw">ds_input</span>:getPattern<span class="ot">(</span><span class="kw">i</span><span class="ot">)</span>,<span class="st">&quot;,&quot;</span><span class="ot">)</span>,<span class="fu">table.concat</span><span class="ot">(</span><span class="kw">ds_output</span>:getPattern<span class="ot">(</span><span class="kw">i</span><span class="ot">)</span>,<span class="st">&quot;,&quot;</span><span class="ot">))</span>
+<span class="ot">&gt;&gt;</span> <span class="kw">end</span>
+<span class="dv">1</span> <span class="ot">-&gt;</span> <span class="kw">Input</span>: <span class="dv">0</span>,<span class="dv">0</span> <span class="kw">Output</span>: <span class="dv">0</span>
+<span class="dv">2</span> <span class="ot">-&gt;</span> <span class="kw">Input</span>: <span class="dv">0</span>,<span class="dv">1</span> <span class="kw">Output</span>: <span class="dv">1</span>
+<span class="dv">3</span> <span class="ot">-&gt;</span> <span class="kw">Input</span>: <span class="dv">1</span>,<span class="dv">0</span> <span class="kw">Output</span>: <span class="dv">1</span>
+<span class="dv">4</span> <span class="ot">-&gt;</span> <span class="kw">Input</span>: <span class="dv">1</span>,<span class="dv">1</span> <span class="kw">Output</span>: <span class="dv">0</span></code></pre>
+<p>We could implement the following function:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">function</span> dataset_pair<span class="ot">(</span><span class="kw">m</span>,<span class="kw">sizein</span>,<span class="kw">sizeout</span><span class="ot">)</span>
+  <span class="kw">local</span> <span class="kw">d_in</span>  <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m</span>,<span class="ot">{</span><span class="kw">patternSize</span> <span class="ot">=</span> <span class="ot">{</span><span class="dv">1</span>,<span class="kw">sizein</span><span class="ot">}})</span>
+  <span class="kw">local</span> <span class="kw">d_out</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m</span>,<span class="ot">{</span><span class="kw">offset</span><span class="ot">={</span><span class="dv">0</span>,<span class="kw">sizein</span><span class="ot">}</span>,<span class="kw">patternSize</span> <span class="ot">=</span> <span class="ot">{</span><span class="dv">1</span>,<span class="kw">sizeout</span><span class="ot">}})</span>
+  <span class="kw">return</span> <span class="kw">d_in</span>,<span class="kw">d_out</span>
+<span class="kw">end</span>
+<span class="co">-- which could be used as this</span>
+<span class="kw">ds_input</span>,<span class="kw">ds_output</span> <span class="ot">=</span> dataset_pair<span class="ot">(</span><span class="kw">m_xor</span>,<span class="dv">2</span>,<span class="dv">1</span><span class="ot">)</span></code></pre>
 <h2 id="dataset.identity"><a href="#dataset.identity"><span class="header-section-number">3.2</span> <code>dataset.identity</code></a></h2>
+<p>This <code>dataset</code> represents the traversing of an identity <code>matrix</code>. It receives as first argument the number of patterns (which is at the same time the patternSize), a second <strong>optional</strong> argument which is the value of zero (by default is <code>0.0</code>), and a third <strong>optional</strong> argument with the value of one (default is <code>1.0</code>).</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">ds_eye</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>identity<span class="ot">(</span><span class="dv">5</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">ds_eye</span>:toMatrix<span class="ot">())</span>
+ <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>
+ <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>
+ <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">0</span>
+ <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">0</span>
+ <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>
+ <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span>,<span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1418bd0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1418cd0</span><span class="ot">]</span></code></pre>
+<p>The <code>dataset.identity</code> is equivalent to following code, but is more efficient:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">ds_eye</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span>matrix<span class="ot">(</span><span class="dv">5</span>,<span class="dv">5</span><span class="ot">)</span>:zeros<span class="ot">()</span>:diag<span class="ot">(</span><span class="dv">1</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">ds_eye</span>:toMatrix<span class="ot">())</span>
+ <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>         
+ <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>         
+ <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">0</span>         
+ <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">0</span>         
+ <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span>,<span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x129f930</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x12fb470</span><span class="ot">]</span></code></pre>
 <h2 id="dataset.indexed"><a href="#dataset.indexed"><span class="header-section-number">3.3</span> <code>dataset.indexed</code></a></h2>
-<h2 id="dataset.join"><a href="#dataset.join"><span class="header-section-number">3.4</span> <code>dataset.join</code></a></h2>
-<h2 id="dataset.union"><a href="#dataset.union"><span class="header-section-number">3.5</span> <code>dataset.union</code></a></h2>
-<h2 id="dataset.slice"><a href="#dataset.slice"><span class="header-section-number">3.6</span> <code>dataset.slice</code></a></h2>
-<h2 id="dataset.contextualizer"><a href="#dataset.contextualizer"><span class="header-section-number">3.7</span> <code>dataset.contextualizer</code></a></h2>
-<h2 id="dataset.perturbation"><a href="#dataset.perturbation"><span class="header-section-number">3.8</span> <code>dataset.perturbation</code></a></h2>
-<h2 id="dataset.salt_noise"><a href="#dataset.salt_noise"><span class="header-section-number">3.9</span> <code>dataset.salt_noise</code></a></h2>
+<p>The <code>dataset.indexed</code> allows to map indexes with patterns. It is useful to specify the output of a classification task, in which case the underlying <code>dataset</code> will be the association of ANN output for each of the classes. Another possibility is to use <code>dataset.indexed</code> to select a random set of patterns from the underlying <code>dataset</code>. <strong>NOTE</strong> that <code>dataset.indexed</code> uses float numbers to represent the indices, so the maximum integer number which could be indexed is <code>16777216</code>. If you need more resolution, use <code>dataset.index_filter</code> (which is less general than this).</p>
+<p>The constructor receives 2 arguments, the first is the base <code>dataset</code>. The second is a table array with as many <code>dataset</code> objects as <code>patternSize()</code> of the base <code>dataset</code>, acting every one of this as a dictionary. The <code>patternSize()</code> of the resulting <code>dataset.indexed</code> object is equals to the sum of the <code>patternSize()</code> of all the dictionaries.</p>
+<p>Following code is an example for a classification task ANN output:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">dict</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>identity<span class="ot">(</span><span class="dv">10</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- a random matrix with integers [1,10]</span>
+<span class="ot">&gt;</span> <span class="kw">m_base</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">100</span><span class="ot">)</span>:uniform<span class="ot">(</span><span class="dv">1</span>,<span class="dv">10</span>,<span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="kw">ds_base</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m_base</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">indexed_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>indexed<span class="ot">(</span> <span class="kw">ds_base</span>, <span class="ot">{</span> <span class="kw">dict</span> <span class="ot">})</span></code></pre>
+<p>The following is code for a random subset of patterns from a given <code>dataset</code>:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- a matrix with 100 patterns with real numbers in [-1,1]</span>
+<span class="ot">&gt;</span> <span class="kw">m_dict</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">100</span>, <span class="dv">10</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">1</span>,<span class="dv">1</span>,<span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="kw">dict</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m_dict</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- a random matrix with 10 integers in range [1,100], a selection of patterns</span>
+<span class="ot">&gt;</span> <span class="kw">m_base</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">)</span>:uniform<span class="ot">(</span><span class="dv">1</span>,<span class="dv">100</span>,<span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="kw">ds_base</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m_base</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">indexed_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>indexed<span class="ot">(</span> <span class="kw">ds_base</span>, <span class="ot">{</span> <span class="kw">dict</span> <span class="ot">})</span></code></pre>
+<h2 id="dataset.index_filter"><a href="#dataset.index_filter"><span class="header-section-number">3.4</span> <code>dataset.index_filter</code></a></h2>
+<p>The <code>dataset.index_filter</code> is like <code>dataset.indexed</code> but only for the case of indexing a random subset of patterns from a given base <code>dataset</code>, which receives as first argument. As second argument, a vector of unsigned integers (<code>util.vector_uint</code>) is expected.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- a dataset with 100 patterns of size 5, randomized at range [0,1]</span>
+<span class="ot">&gt;</span> <span class="kw">base_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span>matrix<span class="ot">(</span><span class="dv">100</span>,<span class="dv">5</span><span class="ot">)</span>:uniformf<span class="ot">())</span>
+<span class="ot">&gt;</span> <span class="kw">uint_vector</span> <span class="ot">=</span> <span class="kw">util</span><span class="ot">.</span>vector_uint<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">rnd</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- a subset of 10 patterns from indices at range [1,100]</span>
+<span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span>,<span class="dv">10</span> <span class="kw">do</span> <span class="kw">uint_vector</span>:push_back<span class="ot">(</span> <span class="kw">rnd</span>:randInt<span class="ot">(</span><span class="dv">1</span>,<span class="dv">100</span><span class="ot">)</span> <span class="ot">)</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">uint_vector</span><span class="ot">)</span>
+      <span class="dv">48</span>       <span class="dv">84</span>       <span class="dv">39</span>       <span class="dv">54</span>       <span class="dv">77</span>       <span class="dv">25</span>       <span class="dv">16</span>       <span class="dv">50</span> 
+      <span class="dv">24</span>       <span class="dv">27</span> 
+<span class="ot">#</span> <span class="kw">vector_uint</span> <span class="kw">of</span> <span class="kw">size</span> <span class="dv">10</span>
+<span class="ot">&gt;</span> <span class="kw">index_filter_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>index_filter<span class="ot">(</span><span class="kw">base_ds</span>, <span class="kw">uint_vector</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">index_filter_ds</span>:toMatrix<span class="ot">())</span>
+ <span class="dv">0.528819</span>    <span class="dv">0.915766</span>    <span class="dv">0.220549</span>    <span class="dv">0.828223</span>    <span class="dv">0.28173</span>   
+ <span class="dv">0.73919</span>     <span class="dv">0.424762</span>    <span class="dv">0.354582</span>    <span class="dv">0.368474</span>    <span class="dv">0.0355779</span> 
+ <span class="dv">0.512678</span>    <span class="dv">0.494687</span>    <span class="dv">0.731773</span>    <span class="dv">0.672073</span>    <span class="dv">0.411915</span>  
+ <span class="dv">0.575729</span>    <span class="dv">0.169612</span>    <span class="dv">0.346667</span>    <span class="dv">0.925921</span>    <span class="dv">0.332662</span>  
+ <span class="dv">0.298257</span>    <span class="dv">0.460495</span>    <span class="dv">0.179573</span>    <span class="dv">0.32725</span>     <span class="dv">0.610076</span>  
+ <span class="dv">0.219746</span>    <span class="dv">0.15807</span>     <span class="dv">0.581498</span>    <span class="dv">0.531874</span>    <span class="dv">0.200707</span>  
+ <span class="dv">0.00641197</span>  <span class="dv">0.86275</span>     <span class="dv">0.407079</span>    <span class="dv">0.279832</span>    <span class="dv">0.602674</span>  
+ <span class="dv">0.456097</span>    <span class="dv">0.463612</span>    <span class="dv">0.521626</span>    <span class="dv">0.951389</span>    <span class="dv">0.659111</span>  
+ <span class="dv">0.4136</span>      <span class="dv">0.734821</span>    <span class="dv">0.212726</span>    <span class="dv">0.314356</span>    <span class="dv">0.50499</span>   
+ <span class="dv">0.662668</span>    <span class="dv">0.584882</span>    <span class="dv">0.457253</span>    <span class="dv">0.325801</span>    <span class="dv">0.217475</span>  
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span>,<span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x12a2710</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x13eaa10</span><span class="ot">]</span></code></pre>
+<h2 id="dataset.join"><a href="#dataset.join"><span class="header-section-number">3.5</span> <code>dataset.join</code></a></h2>
+<p>The <code>dataset.join</code> object <em>joins</em> the outputs from several <code>dataset</code> objects which has the same <code>numPatterns</code>. The <code>patternSize</code> of the resulting <code>dataset</code> is equals to the sum of every <code>patternSize</code> of its components. It requieres as argument a table with the <code>datasets</code> which you want to join.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- ds1, ds2 and ds3 are three datasets with the same numPatterns</span>
+<span class="ot">&gt;</span> <span class="kw">join_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>join<span class="ot">{</span> <span class="kw">ds1</span>, <span class="kw">ds2</span>, <span class="kw">ds3</span> <span class="ot">}</span></code></pre>
+<h2 id="dataset.union"><a href="#dataset.union"><span class="header-section-number">3.6</span> <code>dataset.union</code></a></h2>
+<p>This <code>dataset</code> allows to convert several <code>dataset</code> objects with the same <code>patternSize</code> as they were one unique <code>dataset</code> which its <code>numPatterns</code> is equals to the sum of all the <code>numPatterns</code> of every given dataset. It receives only one argument, a table with the <code>dataset</code> which will be unionized.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- ds1, ds2 and ds3 are datasets with the same patternSize</span>
+<span class="ot">&gt;</span> <span class="kw">union_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>union<span class="ot">{</span> <span class="kw">ds1</span>, <span class="kw">ds2</span>, <span class="kw">ds3</span> <span class="ot">}</span></code></pre>
+<h2 id="dataset.slice"><a href="#dataset.slice"><span class="header-section-number">3.7</span> <code>dataset.slice</code></a></h2>
+<p>The <code>dataset.slice</code> is useful to extract a contiguous subset of patterns from a given <code>dataset</code> (for more general subsets use <code>dataset.indexed</code> or <code>dataset.index_filter</code>). It requieres 3 arguments. The first is the base <code>dataset</code>. The second and third arguments are the initial and final indices of the patterns which form the subset (first valid index is 1, and last valid index is numPatterns() of base <code>dataset</code>).</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- slice with 100 patterns, from 101 to 200</span>
+<span class="ot">&gt;</span> <span class="kw">slice_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>slice<span class="ot">(</span><span class="kw">base_ds</span>, <span class="dv">101</span>, <span class="dv">200</span><span class="ot">)</span></code></pre>
+<h2 id="dataset.contextualizer"><a href="#dataset.contextualizer"><span class="header-section-number">3.8</span> <code>dataset.contextualizer</code></a></h2>
+<h2 id="dataset.perturbation"><a href="#dataset.perturbation"><span class="header-section-number">3.9</span> <code>dataset.perturbation</code></a></h2>
+<h2 id="dataset.salt_noise"><a href="#dataset.salt_noise"><span class="header-section-number">3.10</span> <code>dataset.salt_noise</code></a></h2>
 <h1 id="neural-networks"><a href="#neural-networks"><span class="header-section-number">4</span> Neural Networks</a></h1>
 <p>This page describe the utilities to build and train ANNs. Four main sections are written: a desciprion of ANN concepts in April-ANN, the easy building procedure for MLPs, the training helpers, and finally the manual way to train any kind of ANN.</p>
 <h2 id="ann-components"><a href="#ann-components"><span class="header-section-number">4.1</span> ANN components</a></h2>
@@ -1241,8 +1349,8 @@ april_help<span class="ot">(</span><span class="st">&quot;ann.components.base.bu
 <h3 id="custom-training-and-validation-functions"><a href="#custom-training-and-validation-functions"><span class="header-section-number">4.3.2</span> Custom training and validation functions</a></h3>
 <p>Previous methods allow the definition of custom training and validation functions. The parameters table allows the definition of fields:</p>
 <ul>
-<li><code>training_function</code>: it is a Lua function which receives as parameter the trainer and the field <code>training_table</code>.</li>
-<li><code>validation_function</code>: it is a Lua function which receives as parameter the trainer and the field <code>validation_table</code>.</li>
+<li><code>training_function(trainer,training_table)</code>: it is a Lua function which receives as parameter the trainer and the field <code>training_table</code>. Nevertheless, you could simply ignore the function parameters implementing a closure which uses your own training data (it is recomended to not ignore the trainer parameter).</li>
+<li><code>validation_function(trainer, validation_table)</code>: it is a Lua function which receives as parameter the trainer and the field <code>validation_table</code>. As before, you coudl implement a closure and use your own validation data, but it is better to not ignore the trainer parameter.</li>
 </ul>
 <p>By default, the training and validation functions are <code>trainable.supervised_trainer.train_dataset</code> and <code>trainable.supervised_trainer.validate_dataset</code> respectively. The next example show how to develop sequential trainining and validation functions over datasets.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">training_function</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">trainer</span>, <span class="kw">tr_table</span><span class="ot">)</span>
