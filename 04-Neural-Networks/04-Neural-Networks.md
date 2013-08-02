@@ -336,8 +336,13 @@ print(result.best, result.best_val_error, result.best_epoch,
 Previous methods allow the definition of custom training and validation functions.
 The parameters table allows the definition of fields:
 
-- `training_function`: it is a Lua function which receives as parameter the trainer and the field `training_table`.
-- `validation_function`: it is a Lua function which receives as parameter the trainer and the field `validation_table`.
+- `training_function(trainer,training_table)`: it is a Lua function which receives as parameter
+the trainer and the field `training_table`. Nevertheless, you could simply ignore the function parameters
+implementing a closure which uses your own training data (it is recomended to not ignore
+the trainer parameter).
+- `validation_function(trainer, validation_table)`: it is a Lua function which receives as parameter
+the trainer and the field `validation_table`. As before, you coudl implement a closure and use your
+own validation data, but it is better to not ignore the trainer parameter.
 
 By default, the training and validation functions are `trainable.supervised_trainer.train_dataset` and
 `trainable.supervised_trainer.validate_dataset` respectively. The next example show how to develop sequential trainining and validation functions over datasets.
