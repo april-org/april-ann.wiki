@@ -4,6 +4,6 @@
 4. [ANNs](/pakozm/april-ann/wiki/04-Neural-Networks)
 5. [SDAE](/pakozm/april-ann/wiki/05-SDAE)
 6. [Optimization](/pakozm/april-ann/wiki/06-Hyperparameter)
-10. [MAT-file](wiki/10-Mat-file-loader)
+10. [MAT-file](/pakozm/april-ann/wiki/10-Mat-file-loader)
 20. [Utils](/pakozm/april-ann/wiki/20-utils)
 99. [FAQ](/pakozm/april-ann/wiki/99-FAQ)
