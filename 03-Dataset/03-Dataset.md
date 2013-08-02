@@ -133,12 +133,44 @@ ds_input,ds_output = dataset_pair(m_xor,2,1)
 
 ## `dataset.identity`
 
+This `dataset` represents the traversing of an identity `matrix`. It receives as first argument
+the number of patterns (which is at the same time the patternSize), a second **optional** argument which is 
+the value of zero (by default is `0.0`), and a third **optional** argument with the value of one (default
+is `1.0`).
+
+```Lua
+> ds_eye = dataset.identity(5)
+> print(ds_eye:toMatrix())
+ 1           0           0           0           0
+ 0           1           0           0           0
+ 0           0           1           0           0
+ 0           0           0           1           0
+ 0           0           0           0           1
+ 0           0           0           0           0
+# Matrix of size [5,5] in row_major [0x1418bd0 data= 0x1418cd0]
+```
+
+The `dataset.identity` is equivalent to following code, but is more efficient:
+
+```Lua
+> ds_eye = dataset.matrix(matrix(5,5):zeros():diag(1))
+> print(ds_eye:toMatrix())
+ 1           0           0           0           0         
+ 0           1           0           0           0         
+ 0           0           1           0           0         
+ 0           0           0           1           0         
+ 0           0           0           0           1         
+# Matrix of size [5,5] in row_major [0x129f930 data= 0x12fb470]
+```
+
 ## `dataset.indexed`
 
 The `dataset.indexed` allows to map indexes with patterns. It is useful to specify the output of
 a classification task, in which case the underlying `dataset` will be the association of ANN output
 for each of the classes. Another possibility is to use `dataset.indexed` to select a random set of
-patterns from the underlying `dataset`.
+patterns from the underlying `dataset`. **NOTE** that `dataset.indexed` uses float numbers to represent
+the indices, so the maximum integer number which could be indexed is `16777216`. If you need more
+resolution, use `dataset.index_filter` (which is less general than this).
 
 The constructor receives 2 arguments, the first is the base `dataset`. The second is a table array with
 as many `dataset` objects as `patternSize()` of the base `dataset`, acting every one of this as a
@@ -167,7 +199,48 @@ The following is code for a random subset of patterns from a given `dataset`:
 > indexed_ds = dataset.indexed( ds_base, { dict })
 ```
 
+## `dataset.index_filter`
+
+The `dataset.index_filter` is like `dataset.indexed` but only for the case of indexing a random
+subset of patterns from a given base `dataset`, which receives as first argument.
+As second argument, a vector of unsigned integers (`util.vector_uint`) is expected.
+
+```Lua
+> -- a dataset with 100 patterns of size 5, randomized at range [0,1]
+> base_ds = dataset.matrix(matrix(100,5):uniformf())
+> uint_vector = util.vector_uint()
+> rnd = random(1234)
+> -- a subset of 10 patterns from indices at range [1,100]
+> for i=1,10 do uint_vector:push_back( rnd:randInt(1,100) ) end
+> print(uint_vector)
+      48       84       39       54       77       25       16       50 
+      24       27 
+# vector_uint of size 10
+> index_filter_ds = dataset.index_filter(base_ds, uint_vector)
+> print(index_filter_ds:toMatrix())
+ 0.528819    0.915766    0.220549    0.828223    0.28173   
+ 0.73919     0.424762    0.354582    0.368474    0.0355779 
+ 0.512678    0.494687    0.731773    0.672073    0.411915  
+ 0.575729    0.169612    0.346667    0.925921    0.332662  
+ 0.298257    0.460495    0.179573    0.32725     0.610076  
+ 0.219746    0.15807     0.581498    0.531874    0.200707  
+ 0.00641197  0.86275     0.407079    0.279832    0.602674  
+ 0.456097    0.463612    0.521626    0.951389    0.659111  
+ 0.4136      0.734821    0.212726    0.314356    0.50499   
+ 0.662668    0.584882    0.457253    0.325801    0.217475  
+# Matrix of size [10,5] in row_major [0x12a2710 data= 0x13eaa10]
+```
+
 ## `dataset.join`
+
+The `dataset.join` object *joins* the outputs from several `dataset` objects which has the same
+`numPatterns`. The `patternSize` of the resulting `dataset` is equals to the sum of every `patternSize`
+of its components. It requieres as argument a table with the `datasets` which you want to join.
+
+```Lua
+-- ds1, ds2 and ds3 are three datasets with the same numPatterns
+> join_ds = dataset.join{ ds1, ds2, ds3 }
+```
 
 ## `dataset.union`
 
@@ -180,8 +253,18 @@ given dataset. It receives only one argument, a table with the `dataset` which w
 > union_ds = dataset.union{ ds1, ds2, ds3 }
 ```
 
-
 ## `dataset.slice`
+
+The `dataset.slice` is useful to extract a contiguous subset of patterns from a given `dataset` (for
+more general subsets use `dataset.indexed` or `dataset.index_filter`). It requieres 3 arguments.
+The first is the base `dataset`. The second and third arguments are the initial and final indices of
+the patterns which form the subset (first valid index is 1, and last valid index is numPatterns() of
+base `dataset`).
+
+```Lua
+> -- slice with 100 patterns, from 101 to 200
+> slice_ds = dataset.slice(base_ds, 101, 200)
+```
 
 ## `dataset.contextualizer`
 
