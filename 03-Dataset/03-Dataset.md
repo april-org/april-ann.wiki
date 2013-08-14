@@ -265,6 +265,23 @@ base `dataset`).
 > slice_ds = dataset.slice(base_ds, 101, 200)
 ```
 
+## `dataset.deriv`
+
+The `dataset.deriv` receives a dataset and outputs the original data, the first derivative, or the second derivative, depending on the parameters received. It receives a table with a maximum of four fields:
+
+- `dataset`: the base dataset, which contains data for derivative computation.
+- `deriv0`: an **optinal** boolean, by default is `true`, which indicates if the output of the
+dataset will contain the *original pattern*, without derivative.
+- `deriv1`: an **optinal** boolean, by default is `true`, which indicates if the output of the
+dataset will contain the *first derivative*.
+- `deriv2`: an **optinal** boolean, by default is `true`, which indicates if the output of the
+dataset will contain the *second derivative*.
+
+```Lua
+> -- ds is the base dataset
+> only_first_deriv_ds = dataset.deriv{ dataset=ds, deriv0=false, deriv1=true, deriv2=false }
+```
+
 ## `dataset.contextualizer`
 
 ## `dataset.perturbation`
