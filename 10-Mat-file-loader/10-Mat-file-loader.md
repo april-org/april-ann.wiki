@@ -90,8 +90,8 @@ the `print` function for a *Cell Array*.
 When a *MAT-file* with MAT-matrix variables is loaded, every MAT-matrix is
 converted to *April-ANN* matrix objects. Five matrices are available,
 depending on the MAT-matrix data-type: `matrix` for **float**,
-`matrixDouble` for **double**, `matrixInt32` for **int32**, and
-`matrixChar` for **char**.
+`matrixDouble` for **double**, `matrixInt32` for **int32**, `matrixComplex` for
+**float complex** numbers, and `matrixChar` for **char**.
 
 ## Loading *Cell Arrays*
 
