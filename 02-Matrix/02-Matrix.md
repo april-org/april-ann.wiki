@@ -1068,6 +1068,18 @@ A complex number uses float single precission resolution for real and imaginary 
 # MatrixComplex of size [2,2] in row_major [0x24d6550 data= 0x24d6650]
 ```
 
+Besides the standard `matrix` methods, the `matrixComplex` implements the following:
+
+- `caller = m:conj()` computes the conjugate **in-place**, modifying the caller matrix, and returning
+the caller matrix instance.
+- `matrix = m:real()`  returns the real part of the caller `matrixComplex`.
+- `matrix = m:img()` returns the imaginary part of the caller `matrixComplex`.
+- `matrix = m:to_float()` converts the caller matrix in a `matrix` object which has one additional
+dimension. This additional dimension has always size 2, and keeps the real and imaginary parts of the
+caller `matrixComplex`. If the caller matrix is ordered in `row_major`, then the additional dimension
+will be the last, otherwise (`col_major` order), the additional dimension will be the first.
+
+
 ### `matrixDouble`
 
 `matrixDouble` is the type of matrices for double data.
