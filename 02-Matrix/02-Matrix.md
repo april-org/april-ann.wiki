@@ -1018,10 +1018,15 @@ Returns the maximum and its position in the matrix.
 12	8
 ```
 
-### `number = matrix.sum()`
+### `number = matrix.sum( )`
 
 Computes the sum of all the components of the caller matrix, and returns its
 value.
+
+### `matrix = matrix.sum( number )`
+
+Receives a number indicating the dimension where the sum must be run, and returns
+a matrix with each possible sum of the given dimension.
 
 ### `number = matrix.norm2()`
 
