@@ -93,18 +93,21 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#component-wise-operations"><span class="toc-section-number">2.8</span> Component-wise operations</a><ul>
 <li><a href="#matrix-matrix.tanh"><span class="toc-section-number">2.8.1</span> <code>matrix = matrix.tanh()</code></a></li>
-<li><a href="#matrix-matrix.log"><span class="toc-section-number">2.8.2</span> <code>matrix = matrix.log()</code></a></li>
-<li><a href="#matrix-matrix.log1p"><span class="toc-section-number">2.8.3</span> <code>matrix = matrix.log1p()</code></a></li>
-<li><a href="#matrix-matrix.exp"><span class="toc-section-number">2.8.4</span> <code>matrix = matrix.exp()</code></a></li>
-<li><a href="#matrix-matrix.pow"><span class="toc-section-number">2.8.5</span> <code>matrix = matrix.pow()</code></a></li>
-<li><a href="#matrix-matrix.sqrt"><span class="toc-section-number">2.8.6</span> <code>matrix = matrix.sqrt()</code></a></li>
-<li><a href="#matrix-matrix.cmul"><span class="toc-section-number">2.8.7</span> <code>matrix = matrix.cmul()</code></a></li>
+<li><a href="#matrix-matrix.sin"><span class="toc-section-number">2.8.2</span> <code>matrix = matrix.sin()</code></a></li>
+<li><a href="#matrix-matrix.cos"><span class="toc-section-number">2.8.3</span> <code>matrix = matrix.cos()</code></a></li>
+<li><a href="#matrix-matrix.log"><span class="toc-section-number">2.8.4</span> <code>matrix = matrix.log()</code></a></li>
+<li><a href="#matrix-matrix.log1p"><span class="toc-section-number">2.8.5</span> <code>matrix = matrix.log1p()</code></a></li>
+<li><a href="#matrix-matrix.exp"><span class="toc-section-number">2.8.6</span> <code>matrix = matrix.exp()</code></a></li>
+<li><a href="#matrix-matrix.pow"><span class="toc-section-number">2.8.7</span> <code>matrix = matrix.pow()</code></a></li>
+<li><a href="#matrix-matrix.sqrt"><span class="toc-section-number">2.8.8</span> <code>matrix = matrix.sqrt()</code></a></li>
+<li><a href="#matrix-matrix.cmul"><span class="toc-section-number">2.8.9</span> <code>matrix = matrix.cmul()</code></a></li>
 </ul></li>
 <li><a href="#matrix-level-operations"><span class="toc-section-number">2.9</span> Matrix level operations</a><ul>
 <li><a href="#minargmin-matrix.min"><span class="toc-section-number">2.9.1</span> <code>min,argmin = matrix.min()</code></a></li>
 <li><a href="#maxargmax-matrix.max"><span class="toc-section-number">2.9.2</span> <code>max,argmax = matrix.max()</code></a></li>
-<li><a href="#number-matrix.sum"><span class="toc-section-number">2.9.3</span> <code>number = matrix.sum()</code></a></li>
-<li><a href="#number-matrix.norm2"><span class="toc-section-number">2.9.4</span> <code>number = matrix.norm2()</code></a></li>
+<li><a href="#number-matrix.sum"><span class="toc-section-number">2.9.3</span> <code>number = matrix.sum( )</code></a></li>
+<li><a href="#matrix-matrix.sum-number"><span class="toc-section-number">2.9.4</span> <code>matrix = matrix.sum( number )</code></a></li>
+<li><a href="#number-matrix.norm2"><span class="toc-section-number">2.9.5</span> <code>number = matrix.norm2()</code></a></li>
 </ul></li>
 <li><a href="#other-kind-of-matrices"><span class="toc-section-number">2.10</span> Other kind of matrices</a><ul>
 <li><a href="#matrixcomplex"><span class="toc-section-number">2.10.1</span> <code>matrixComplex</code></a></li>
@@ -976,17 +979,21 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <p>This operations are applied <strong>in-place</strong> and over all the components of the caller matrix. If it is possible, the caller matrix is returned.</p>
 <h3 id="matrix-matrix.tanh"><a href="#matrix-matrix.tanh"><span class="header-section-number">2.8.1</span> <code>matrix = matrix.tanh()</code></a></h3>
 <p>Computes the TANH function of all the components.</p>
-<h3 id="matrix-matrix.log"><a href="#matrix-matrix.log"><span class="header-section-number">2.8.2</span> <code>matrix = matrix.log()</code></a></h3>
+<h3 id="matrix-matrix.sin"><a href="#matrix-matrix.sin"><span class="header-section-number">2.8.2</span> <code>matrix = matrix.sin()</code></a></h3>
+<p>Computes the SIN function of all the components.</p>
+<h3 id="matrix-matrix.cos"><a href="#matrix-matrix.cos"><span class="header-section-number">2.8.3</span> <code>matrix = matrix.cos()</code></a></h3>
+<p>Computes the COS function of all the components.</p>
+<h3 id="matrix-matrix.log"><a href="#matrix-matrix.log"><span class="header-section-number">2.8.4</span> <code>matrix = matrix.log()</code></a></h3>
 <p>Computes the LOG function of all the components.</p>
-<h3 id="matrix-matrix.log1p"><a href="#matrix-matrix.log1p"><span class="header-section-number">2.8.3</span> <code>matrix = matrix.log1p()</code></a></h3>
+<h3 id="matrix-matrix.log1p"><a href="#matrix-matrix.log1p"><span class="header-section-number">2.8.5</span> <code>matrix = matrix.log1p()</code></a></h3>
 <p>Computes the LOG1P function of all the components.</p>
-<h3 id="matrix-matrix.exp"><a href="#matrix-matrix.exp"><span class="header-section-number">2.8.4</span> <code>matrix = matrix.exp()</code></a></h3>
+<h3 id="matrix-matrix.exp"><a href="#matrix-matrix.exp"><span class="header-section-number">2.8.6</span> <code>matrix = matrix.exp()</code></a></h3>
 <p>Computes the EXP function of all the components.</p>
-<h3 id="matrix-matrix.pow"><a href="#matrix-matrix.pow"><span class="header-section-number">2.8.5</span> <code>matrix = matrix.pow()</code></a></h3>
+<h3 id="matrix-matrix.pow"><a href="#matrix-matrix.pow"><span class="header-section-number">2.8.7</span> <code>matrix = matrix.pow()</code></a></h3>
 <p>Computes the POWER of all the components by a given scalar.</p>
-<h3 id="matrix-matrix.sqrt"><a href="#matrix-matrix.sqrt"><span class="header-section-number">2.8.6</span> <code>matrix = matrix.sqrt()</code></a></h3>
+<h3 id="matrix-matrix.sqrt"><a href="#matrix-matrix.sqrt"><span class="header-section-number">2.8.8</span> <code>matrix = matrix.sqrt()</code></a></h3>
 <p>Computes the SQRT function of all the components.</p>
-<h3 id="matrix-matrix.cmul"><a href="#matrix-matrix.cmul"><span class="header-section-number">2.8.7</span> <code>matrix = matrix.cmul()</code></a></h3>
+<h3 id="matrix-matrix.cmul"><a href="#matrix-matrix.cmul"><span class="header-section-number">2.8.9</span> <code>matrix = matrix.cmul()</code></a></h3>
 <p>Computes a component-wise multiplication between the caller and a given matrix.</p>
 <h2 id="matrix-level-operations"><a href="#matrix-level-operations"><span class="header-section-number">2.9</span> Matrix level operations</a></h2>
 <p>This operations are applied taking into account all the data at the matrix.</p>
@@ -1000,9 +1007,19 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">4</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">12</span>,<span class="dv">9</span>,<span class="dv">10</span>,<span class="dv">11</span>,<span class="dv">8</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:<span class="fu">max</span><span class="ot">())</span>
 <span class="dv">12</span>  <span class="dv">8</span></code></pre>
-<h3 id="number-matrix.sum"><a href="#number-matrix.sum"><span class="header-section-number">2.9.3</span> <code>number = matrix.sum()</code></a></h3>
+<h3 id="number-matrix.sum"><a href="#number-matrix.sum"><span class="header-section-number">2.9.3</span> <code>number = matrix.sum( )</code></a></h3>
 <p>Computes the sum of all the components of the caller matrix, and returns its value.</p>
-<h3 id="number-matrix.norm2"><a href="#number-matrix.norm2"><span class="header-section-number">2.9.4</span> <code>number = matrix.norm2()</code></a></h3>
+<h3 id="matrix-matrix.sum-number"><a href="#matrix-matrix.sum-number"><span class="header-section-number">2.9.4</span> <code>matrix = matrix.sum( number )</code></a></h3>
+<p>Receives a number indicating the dimension where the sum must be run, and returns a matrix with each possible sum of the given dimension.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span>,<span class="dv">2</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span><span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span>:sum<span class="ot">(</span><span class="dv">1</span><span class="ot">))</span>
+ <span class="dv">4</span>           <span class="dv">6</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x19e0620</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x19d2480</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span>:sum<span class="ot">(</span><span class="dv">2</span><span class="ot">))</span>
+ <span class="dv">3</span>         
+ <span class="dv">7</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x19e0a40</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x19d3b90</span><span class="ot">]</span></code></pre>
+<h3 id="number-matrix.norm2"><a href="#number-matrix.norm2"><span class="header-section-number">2.9.5</span> <code>number = matrix.norm2()</code></a></h3>
 <p>The NORM2 operation computes the euclidean norm of the caller matrix. It returns a number.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">2</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">8</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:norm2<span class="ot">())</span>
@@ -1031,8 +1048,17 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
         <span class="dv">1</span><span class="ot">+</span>1i         <span class="dv">2</span><span class="ot">+</span>2i
         <span class="dv">3</span><span class="ot">+</span>2i         <span class="dv">4</span><span class="ot">+</span>1i
 <span class="ot">#</span> <span class="kw">MatrixComplex</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x24d6550</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x24d6650</span><span class="ot">]</span></code></pre>
+<p>Besides the standard <code>matrix</code> methods, the <code>matrixComplex</code> implements the following:</p>
+<ul>
+<li><code>caller = m:conj()</code> computes the conjugate <strong>in-place</strong>, modifying the caller matrix, and returning the caller matrix instance.</li>
+<li><code>matrix = m:real()</code> returns the real part of the caller <code>matrixComplex</code>.</li>
+<li><code>matrix = m:img()</code> returns the imaginary part of the caller <code>matrixComplex</code>.</li>
+<li><code>matrix = m:abs()</code> returns the modulus of the polar form of <code>matrixComplex</code>.</li>
+<li><code>matrix = m:angle()</code> returns the angle of the polar form of <code>matrixComplex</code>.</li>
+<li><code>matrix = m:to_float()</code> converts the caller matrix in a <code>matrix</code> object which has one additional dimension. This additional dimension has always size 2, and keeps the real and imaginary parts of the caller <code>matrixComplex</code>. If the caller matrix is ordered in <code>row_major</code>, then the additional dimension will be the last, otherwise (<code>col_major</code> order), the additional dimension will be the first.</li>
+</ul>
 <h3 id="matrixdouble"><a href="#matrixdouble"><span class="header-section-number">2.10.2</span> <code>matrixDouble</code></a></h3>
-<p><code>matrixDouble</code> is the type of matrices for double data loaded from MAT-files. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
+<p><code>matrixDouble</code> is the type of matrices for double data. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
 <p>It is also possible to convert this matrix in an standard float <code>matrix</code> using the method <code>to_float([false])</code>, which returns the same matrix but casting the data to float. It receives an <strong>optional boolean argument</strong>, which indicates if the resulting matrix will be in <code>col_major</code>. If not given, it is taken as <code>false</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrixDouble<span class="ot">(</span><span class="dv">2</span>,<span class="dv">3</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
@@ -1044,7 +1070,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x25142b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x251adf0</span><span class="ot">]</span></code></pre>
 <h3 id="matrixint32"><a href="#matrixint32"><span class="header-section-number">2.10.3</span> <code>matrixInt32</code></a></h3>
-<p><code>matrixInt32</code> is the type of matrices for integer data loaded from MAT-files. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
+<p><code>matrixInt32</code> is the type of matrices for integer data. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
 <p>It is also possible to convert this matrix in an standard float <code>matrix</code> using the method <code>to_float([false])</code>, which returns the same matrix but casting the data to float. It receives an <strong>optional boolean argument</strong>, which indicates if the resulting matrix will be in <code>col_major</code>. If not given, it is taken as <code>false</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrixInt32<span class="ot">(</span><span class="dv">2</span>,<span class="dv">3</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
@@ -1056,7 +1082,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x25142b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x251adf0</span><span class="ot">]</span></code></pre>
 <h3 id="matrixchar"><a href="#matrixchar"><span class="header-section-number">2.10.4</span> <code>matrixChar</code></a></h3>
-<p><code>matrixInt32</code> is the type of matrices for char data loaded from MAT-files. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
+<p><code>matrixChar</code> is the type of matrices for char data. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
 <p>Exists an special method, <code>to_string_table()</code>, which converts the matrix in a table of strings, concatenating the chars in <code>row_major</code> order.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrixChar<span class="ot">(</span><span class="dv">2</span>,<span class="dv">2</span>, <span class="ot">{</span> <span class="st">&quot;h&quot;</span>,<span class="st">&quot;ola&quot;</span> <span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
@@ -2020,7 +2046,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x283c6a0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x26e4a40</span><span class="ot">]</span>
 <span class="ot">#</span> <span class="ot">}</span></code></pre>
 <h2 id="loading-matrices"><a href="#loading-matrices"><span class="header-section-number">7.3</span> Loading matrices</a></h2>
-<p>When a <em>MAT-file</em> with MAT-matrix variables is loaded, every MAT-matrix is converted to <em>April-ANN</em> matrix objects. Five matrices are available, depending on the MAT-matrix data-type: <code>matrix</code> for <strong>float</strong>, <code>matrixDouble</code> for <strong>double</strong>, <code>matrixInt32</code> for <strong>int32</strong>, and <code>matrixChar</code> for <strong>char</strong>.</p>
+<p>When a <em>MAT-file</em> with MAT-matrix variables is loaded, every MAT-matrix is converted to <em>April-ANN</em> matrix objects. Five matrices are available, depending on the MAT-matrix data-type: <code>matrix</code> for <strong>float</strong>, <code>matrixDouble</code> for <strong>double</strong>, <code>matrixInt32</code> for <strong>int32</strong>, <code>matrixComplex</code> for <strong>float complex</strong> numbers, and <code>matrixChar</code> for <strong>char</strong>.</p>
 <h2 id="loading-cell-arrays"><a href="#loading-cell-arrays"><span class="header-section-number">7.4</span> Loading <em>Cell Arrays</em></a></h2>
 <p>If any of the variables is a <em>Cell Array</em>, it becomes a Lua object (a table with methamethods) which has the following methods:</p>
 <ul>
