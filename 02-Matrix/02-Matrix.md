@@ -1028,6 +1028,17 @@ value.
 Receives a number indicating the dimension where the sum must be run, and returns
 a matrix with each possible sum of the given dimension.
 
+```Lua
+> m = matrix(2,2,{1,2,3,4})
+> print(m:sum(1))
+ 4           6         
+# Matrix of size [1,2] in row_major [0x19e0620 data= 0x19d2480]
+> print(m:sum(2))
+ 3         
+ 7         
+# Matrix of size [2,1] in row_major [0x19e0a40 data= 0x19d3b90]
+```
+
 ### `number = matrix.norm2()`
 
 The NORM2 operation computes the euclidean norm of the caller matrix.
