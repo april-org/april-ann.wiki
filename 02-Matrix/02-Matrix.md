@@ -1046,3 +1046,24 @@ Currently is possible to use complex, double, int32 and char matrices:
 In all cases, you could use `april_help` to ask which methods are available.
 Complex, Double and Int32 matrices implements a method `to_float()` which converts the given object to
 a standard `matrix` with float numeric precission. The matrixChar type implements a method `to_string_table`.
+
+### `matrixComplex`
+
+The constructor of a `matrixComplex` receives a table with complex numbers (see utils section).
+A complex number uses float single precission resolution for real and imaginary part:
+
+```Lua
+> -- using strings which are converted to complex numbers (slow performance)
+> m = matrixComplex(2,2, { "1+1i", "2+2i", "3+2i", "4+1i" })
+> print(m)
+        1+1i         2+2i
+        3+2i         4+1i
+# MatrixComplex of size [2,2] in row_major [0x24d52c0 data= 0x24d4a00]
+>
+> -- using directly complex numbers
+> m = matrixComplex(2,2, { complex(1,1), complex(2,2), complex(3,2), complex(4,1) })
+> print(m)
+        1+1i         2+2i
+        3+2i         4+1i
+# MatrixComplex of size [2,2] in row_major [0x24d6550 data= 0x24d6650]
+```

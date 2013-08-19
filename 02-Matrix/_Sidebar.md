@@ -45,6 +45,8 @@
         7. [copy()](/pakozm/april-ann/wiki/02-Matrix#matrix--matrixcopymatrix)
     8. [Component-wise](/pakozm/april-ann/wiki/02-Matrix#component-wise-operations)
     9. [Matrix level](/pakozm/april-ann/wiki/02-Matrix#matrix-level-operations)
+    10. [Other matrices](/pakozm/april-ann/wiki/02-Matrix#other-kind-of-matrices)
+        1. [matrixComplex](/pakozm/april-ann/wiki/02-Matrix#matrixComplex)
 3. [Dataset](/pakozm/april-ann/wiki/03-Dataset)
 4. [ANNs](/pakozm/april-ann/wiki/04-Neural-Networks)
 5. [SDAE](/pakozm/april-ann/wiki/05-SDAE)
