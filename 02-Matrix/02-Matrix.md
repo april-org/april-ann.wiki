@@ -1070,7 +1070,7 @@ A complex number uses float single precission resolution for real and imaginary 
 
 ### `matrixDouble`
 
-`matrixDouble` is the type of matrices for double data loaded from MAT-files.
+`matrixDouble` is the type of matrices for double data.
 This kind of matrices don't accept mathematical operations, but yes structural
 operations as `select`, `slice`, etc.
 
@@ -1094,7 +1094,7 @@ the resulting matrix will be in `col_major`. If not given, it is taken as
 
 ### `matrixInt32`
 
-`matrixInt32` is the type of matrices for integer data loaded from MAT-files.
+`matrixInt32` is the type of matrices for integer data.
 This kind of matrices don't accept mathematical operations, but yes structural
 operations as `select`, `slice`, etc.
 
@@ -1118,7 +1118,7 @@ the resulting matrix will be in `col_major`. If not given, it is taken as
 
 ### `matrixChar`
 
-`matrixInt32` is the type of matrices for char data loaded from MAT-files.
+`matrixChar` is the type of matrices for char data.
 This kind of matrices don't accept mathematical operations, but yes structural
 operations as `select`, `slice`, etc.
 
