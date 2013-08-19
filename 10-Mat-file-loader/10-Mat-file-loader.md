@@ -88,77 +88,10 @@ the `print` function for a *Cell Array*.
 ## Loading matrices
 
 When a *MAT-file* with MAT-matrix variables is loaded, every MAT-matrix is
-converted to *April-ANN* `matrix` objects. Three special kind of matrices
-are available for **double**, **int32** and **char** MAT-matrices.
-
-### `matrixDouble`
-
-`matrixDouble` is the type of matrices for double data loaded from MAT-files.
-This kind of matrices don't accept mathematical operations, but yes structural
-operations as `select`, `slice`, etc.
-
-It is also possible to convert this matrix in an standard float `matrix` using
-the method `to_float([false])`, which returns the same matrix but casting the
-data to float. It receives an **optional boolean argument**, which indicates if
-the resulting matrix will be in `col_major`. If not given, it is taken as
-`false`.
-
-```Lua
-> m = matrixDouble(2,3,{1,2,3,4,5,6})
-> print(m)
-          1           2           3
-          4           5           6
-# MatrixDouble of size [2,3] [0x2512c70 data= 0x251ad70]
-> print(m:to_float(true))
- 1           2           3         
- 4           5           6         
-# Matrix of size [2,3] in col_major [0x25142b0 data= 0x251adf0]
-```
-
-### `matrixInt32`
-
-`matrixInt32` is the type of matrices for integer data loaded from MAT-files.
-This kind of matrices don't accept mathematical operations, but yes structural
-operations as `select`, `slice`, etc.
-
-It is also possible to convert this matrix in an standard float `matrix` using
-the method `to_float([false])`, which returns the same matrix but casting the
-data to float. It receives an **optional boolean argument**, which indicates if
-the resulting matrix will be in `col_major`. If not given, it is taken as
-`false`.
-
-```Lua
-> m = matrixInt32(2,3,{1,2,3,4,5,6})
-> print(m)
-          1           2           3
-          4           5           6
-# MatrixInt32 of size [2,3] [0x2512c70 data= 0x251ad70]
-> print(m:to_float(true))
- 1           2           3         
- 4           5           6         
-# Matrix of size [2,3] in col_major [0x25142b0 data= 0x251adf0]
-```
-
-### `matrixChar`
-
-`matrixInt32` is the type of matrices for char data loaded from MAT-files.
-This kind of matrices don't accept mathematical operations, but yes structural
-operations as `select`, `slice`, etc.
-
-Exists an special method, `to_string_table()`, which converts the matrix
-in a table of strings, concatenating the chars in `row_major` order.
-
-```Lua
-> m = matrixChar(2,2, { "h","ola" })
-> print(m)
-[1,1] = h
-[1,2] = o
-[2,1] = l
-[2,2] = a
-# MatrixChar of size [2,2] [0x12c3310 data= 0x12c3410]
-> print(unpack(m:to_string_table()))
-ho	la
-```
+converted to *April-ANN* matrix objects. Five matrices are available,
+depending on the MAT-matrix data-type: `matrix` for **float**,
+`matrixDouble` for **double**, `matrixInt32` for **int32**, and
+`matrixChar` for **char**.
 
 ## Loading *Cell Arrays*
 
