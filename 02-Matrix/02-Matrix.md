@@ -970,6 +970,14 @@ the caller matrix. If it is possible, the caller matrix is returned.
 
 Computes the TANH function of all the components.
 
+### `matrix = matrix.sin()`
+
+Computes the SIN function of all the components.
+
+### `matrix = matrix.cos()`
+
+Computes the COS function of all the components.
+
 ### `matrix = matrix.log()`
 
 Computes the LOG function of all the components.
