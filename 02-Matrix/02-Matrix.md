@@ -1033,3 +1033,16 @@ It returns a number.
 > print(a:norm2())
 14.282856941223
 ```
+
+## Other kind of matrices
+
+Currently is possible to use complex, double, int32 and char matrices:
+
+- `matrixComplex`: fully working matrix type, with almost all the methods described above.
+- `matrixDouble`: partial working matrix type, only allow structural methods (explained at MatFormat section).
+- `matrixInt32`: partial working matrix type, only allow structural methods (explained at MatFormat section).
+- `matrixChar`: partial working matrix type, only allow structural methods (explained at MatFormat section).
+
+In all cases, you could use `april_help` to ask which methods are available.
+Complex, Double and Int32 matrices implements a method `to_float()` which converts the given object to
+a standard `matrix` with float numeric precission. The matrixChar type implements a method `to_string_table`.
