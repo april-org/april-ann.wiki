@@ -1098,6 +1098,8 @@ Besides the standard `matrix` methods, the `matrixComplex` implements the follow
 the caller matrix instance.
 - `matrix = m:real()`  returns the real part of the caller `matrixComplex`.
 - `matrix = m:img()` returns the imaginary part of the caller `matrixComplex`.
+- `matrix = m:abs()` returns the modulus of the polar form of `matrixComplex`.
+- `matrix = m:angle()` returns the angle of the polar form of `matrixComplex`.
 - `matrix = m:to_float()` converts the caller matrix in a `matrix` object which has one additional
 dimension. This additional dimension has always size 2, and keeps the real and imaginary parts of the
 caller `matrixComplex`. If the caller matrix is ordered in `row_major`, then the additional dimension
