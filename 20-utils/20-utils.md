@@ -16,7 +16,9 @@ Exists two possible constructors:
 > c = complex(2,-1) -- 2 is real part, -1 is imaginary part
 > print(c)
  2-1i
-> c = complex("2+4i") -- the string is parsed in C++, worst performance than previous constructor
+>
+> -- the string is parsed in C++, worst performance than previous constructor
+> c = complex("2+4i")
 > print(c)
  2+4i
 ```
