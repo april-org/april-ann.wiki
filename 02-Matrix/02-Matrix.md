@@ -1060,7 +1060,8 @@ It returns a number.
 
 ## Other kind of matrices
 
-Currently is possible to use complex, double, int32 and char matrices:
+Currently is possible to use complex, double, int32 and char matrices, supporting load and save,
+matrix structural methods, and some of them also support mathematical operations:
 
 - `matrixComplex`: fully working matrix type, with almost all the methods described above.
 - `matrixDouble`: partial working matrix type, only allow structural methods (explained at MatFormat section).
