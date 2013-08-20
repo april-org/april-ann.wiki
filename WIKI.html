@@ -97,10 +97,11 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#matrix-matrix.cos"><span class="toc-section-number">2.8.3</span> <code>matrix = matrix.cos()</code></a></li>
 <li><a href="#matrix-matrix.log"><span class="toc-section-number">2.8.4</span> <code>matrix = matrix.log()</code></a></li>
 <li><a href="#matrix-matrix.log1p"><span class="toc-section-number">2.8.5</span> <code>matrix = matrix.log1p()</code></a></li>
-<li><a href="#matrix-matrix.exp"><span class="toc-section-number">2.8.6</span> <code>matrix = matrix.exp()</code></a></li>
-<li><a href="#matrix-matrix.pow"><span class="toc-section-number">2.8.7</span> <code>matrix = matrix.pow()</code></a></li>
-<li><a href="#matrix-matrix.sqrt"><span class="toc-section-number">2.8.8</span> <code>matrix = matrix.sqrt()</code></a></li>
-<li><a href="#matrix-matrix.cmul"><span class="toc-section-number">2.8.9</span> <code>matrix = matrix.cmul()</code></a></li>
+<li><a href="#matrix-matrix.plogp"><span class="toc-section-number">2.8.6</span> <code>matrix = matrix.plogp()</code></a></li>
+<li><a href="#matrix-matrix.exp"><span class="toc-section-number">2.8.7</span> <code>matrix = matrix.exp()</code></a></li>
+<li><a href="#matrix-matrix.pow"><span class="toc-section-number">2.8.8</span> <code>matrix = matrix.pow()</code></a></li>
+<li><a href="#matrix-matrix.sqrt"><span class="toc-section-number">2.8.9</span> <code>matrix = matrix.sqrt()</code></a></li>
+<li><a href="#matrix-matrix.cmul"><span class="toc-section-number">2.8.10</span> <code>matrix = matrix.cmul()</code></a></li>
 </ul></li>
 <li><a href="#matrix-level-operations"><span class="toc-section-number">2.9</span> Matrix level operations</a><ul>
 <li><a href="#minargmin-matrix.min"><span class="toc-section-number">2.9.1</span> <code>min,argmin = matrix.min()</code></a></li>
@@ -987,13 +988,15 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <p>Computes the LOG function of all the components.</p>
 <h3 id="matrix-matrix.log1p"><a href="#matrix-matrix.log1p"><span class="header-section-number">2.8.5</span> <code>matrix = matrix.log1p()</code></a></h3>
 <p>Computes the LOG1P function of all the components.</p>
-<h3 id="matrix-matrix.exp"><a href="#matrix-matrix.exp"><span class="header-section-number">2.8.6</span> <code>matrix = matrix.exp()</code></a></h3>
+<h3 id="matrix-matrix.plogp"><a href="#matrix-matrix.plogp"><span class="header-section-number">2.8.6</span> <code>matrix = matrix.plogp()</code></a></h3>
+<p>Computes the p*log(p) operation over all components. It is useful to compute entropy related measures.</p>
+<h3 id="matrix-matrix.exp"><a href="#matrix-matrix.exp"><span class="header-section-number">2.8.7</span> <code>matrix = matrix.exp()</code></a></h3>
 <p>Computes the EXP function of all the components.</p>
-<h3 id="matrix-matrix.pow"><a href="#matrix-matrix.pow"><span class="header-section-number">2.8.7</span> <code>matrix = matrix.pow()</code></a></h3>
+<h3 id="matrix-matrix.pow"><a href="#matrix-matrix.pow"><span class="header-section-number">2.8.8</span> <code>matrix = matrix.pow()</code></a></h3>
 <p>Computes the POWER of all the components by a given scalar.</p>
-<h3 id="matrix-matrix.sqrt"><a href="#matrix-matrix.sqrt"><span class="header-section-number">2.8.8</span> <code>matrix = matrix.sqrt()</code></a></h3>
+<h3 id="matrix-matrix.sqrt"><a href="#matrix-matrix.sqrt"><span class="header-section-number">2.8.9</span> <code>matrix = matrix.sqrt()</code></a></h3>
 <p>Computes the SQRT function of all the components.</p>
-<h3 id="matrix-matrix.cmul"><a href="#matrix-matrix.cmul"><span class="header-section-number">2.8.9</span> <code>matrix = matrix.cmul()</code></a></h3>
+<h3 id="matrix-matrix.cmul"><a href="#matrix-matrix.cmul"><span class="header-section-number">2.8.10</span> <code>matrix = matrix.cmul()</code></a></h3>
 <p>Computes a component-wise multiplication between the caller and a given matrix.</p>
 <h2 id="matrix-level-operations"><a href="#matrix-level-operations"><span class="header-section-number">2.9</span> Matrix level operations</a></h2>
 <p>This operations are applied taking into account all the data at the matrix.</p>
@@ -1025,7 +1028,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:norm2<span class="ot">())</span>
 <span class="dv">14.282856941223</span></code></pre>
 <h2 id="other-kind-of-matrices"><a href="#other-kind-of-matrices"><span class="header-section-number">2.10</span> Other kind of matrices</a></h2>
-<p>Currently is possible to use complex, double, int32 and char matrices:</p>
+<p>Currently is possible to use complex, double, int32 and char matrices, supporting load and save, matrix structural methods, and some of them also support mathematical operations:</p>
 <ul>
 <li><code>matrixComplex</code>: fully working matrix type, with almost all the methods described above.</li>
 <li><code>matrixDouble</code>: partial working matrix type, only allow structural methods (explained at MatFormat section).</li>
