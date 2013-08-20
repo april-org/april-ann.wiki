@@ -986,6 +986,11 @@ Computes the LOG function of all the components.
 
 Computes the LOG1P function of all the components.
 
+### `matrix = matrix.plogp()`
+
+Computes the p*log(p) operation over all components. It is useful to compute
+entropy related measures.
+
 ### `matrix = matrix.exp()`
 
 Computes the EXP function of all the components.
