@@ -33,7 +33,10 @@ Other math methods:
 
 - `self = c:conj()` conjugates the given object. It is done **in-place**,
 so the object will be modified. Returns the caller object (self).
+- `real,imaginary = c:plane()` returns the real and imaginary part.
+- `abs,angle = c:angle()` returns the abs and angle of its polar form.
 - `number = c:abs()` returns the 2-norm of the caller complex number.
+- `number = c:angle()` returns the angle of its polar form.
 - `other_complex = c:exp()` returns the exponential (e^z) of the caller complex number.
 - `number = c:sqrt()` returns the square-root of the caller complex number.
 
