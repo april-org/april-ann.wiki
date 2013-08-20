@@ -2124,7 +2124,12 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p>Other math methods:</p>
 <ul>
 <li><code>self = c:conj()</code> conjugates the given object. It is done <strong>in-place</strong>, so the object will be modified. Returns the caller object (self).</li>
+<li><code>real,imaginary = c:plane()</code> returns the real and imaginary part.</li>
+<li><code>number = c:real()</code> returns the real part of the number.</li>
+<li><code>number = c:img()</code> returns the real part of the number.</li>
+<li><code>abs,angle = c:polar()</code> returns the abs and angle of its polar form.</li>
 <li><code>number = c:abs()</code> returns the 2-norm of the caller complex number.</li>
+<li><code>number = c:angle()</code> returns the angle of its polar form.</li>
 <li><code>other_complex = c:exp()</code> returns the exponential (e^z) of the caller complex number.</li>
 <li><code>number = c:sqrt()</code> returns the square-root of the caller complex number.</li>
 </ul>
@@ -2143,10 +2148,6 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <h3 id="other-methods"><a href="#other-methods"><span class="header-section-number">8.1.3</span> Other methods</a></h3>
 <ul>
 <li><code>other = c:clone()</code> produces a new <code>complex</code> instance which has the same content as the caller.</li>
-<li><code>a,b = c:plane()</code> returns the pair a,b where a is the real part and b the imaginary part.</li>
-<li><code>number = c:real()</code> returns the real part of the number.</li>
-<li><code>number = c:img()</code> returns the real part of the number.</li>
-<li><code>r,phi = c:polar()</code> returns the polar version of the caller object, where r is the modulus and phi the phase angle.</li>
 </ul>
 <h2 id="functions"><a href="#functions"><span class="header-section-number">8.2</span> Functions</a></h2>
 <h3 id="basic-functions"><a href="#basic-functions"><span class="header-section-number">8.2.1</span> Basic functions</a></h3>
