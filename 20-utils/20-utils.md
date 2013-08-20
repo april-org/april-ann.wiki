@@ -34,7 +34,9 @@ Other math methods:
 - `self = c:conj()` conjugates the given object. It is done **in-place**,
 so the object will be modified. Returns the caller object (self).
 - `real,imaginary = c:plane()` returns the real and imaginary part.
-- `abs,angle = c:angle()` returns the abs and angle of its polar form.
+- `number = c:real()` returns the real part of the number.
+- `number = c:img()` returns the real part of the number.
+- `abs,angle = c:polar()` returns the abs and angle of its polar form.
 - `number = c:abs()` returns the 2-norm of the caller complex number.
 - `number = c:angle()` returns the angle of its polar form.
 - `other_complex = c:exp()` returns the exponential (e^z) of the caller complex number.
@@ -58,11 +60,6 @@ so the object will be modified. Returns the caller object (self).
 ### Other methods
 
 - `other = c:clone()` produces a new `complex` instance which has the same content as the caller.
-- `a,b = c:plane()` returns the pair a,b where a is the real part and b the imaginary part.
-- `number = c:real()` returns the real part of the number.
-- `number = c:img()` returns the real part of the number.
-- `r,phi = c:polar()` returns the polar version of the caller object, where r is the modulus and
-phi the phase angle.
 
 ## Functions
 
