@@ -1,5 +1,9 @@
 List of utilities added to Lua for scripting purposes.
 
+## Random numbers generator
+
+The `random` class ...
+
 ## Complex number data-type
 
 The `complex` is a new kind of data added binded from C++, which could be used with `matrixComplex`
@@ -395,6 +399,15 @@ Returns from the given table the slice of elements starting at `ini` and finishi
 
 #### `key = table.search_key_from_value(table,value)`
 
+This function searchs a value at the given table and returns its key. If the value is repeated
+(obviously using different keys), any of the possible keys will be returned, but it is not
+possible to determine which one.
+
+```Lua
+> print(table.search_key_from_value({ a=15, b=12 }, 12))
+b
+```
+
 #### `whatever = table.reduce(table,function,initial_value)`
 
 Equivalent to `reduce(function, initial_value, pairs(table))`.
@@ -417,23 +430,67 @@ Equivalent to `map2(function, pairs(table))`.
 
 #### `table = table.ifilter(table,function)`
 
+This functions traverses the given table as an array (using ipairs function), and returns
+a new table which contains only the elements where the given function returns true. The function
+is called passing the pair key,value as two arguments.
+
 #### `table = function table.filter(table,function)`
-      
+
+Idem as the previous one but for general tables (using pairs functions).
+
 #### `table = table.join(t1,t2)`
+
+Returns a table which is the concatenation of the two given tables.
+
+```Lua
+> t = table.join({1,2,3}, {10,11,12})
+> print(table.concat(t, " "))
+1 2 3 10 11 12
+```
 
 #### `table = table.deep_copy(table)`
 
+Returns a table which is a deep copy of the Lua data-values contained at the given table, and a
+shallow copy (copied by reference) of its C++ references.
+
 #### `table = table.linearize(table)`
+
+Converts an unsorted dictionary in an array, throwing away the keys. The
+order of the array is not determined.
 
 #### `string = table.tostring(table)`
 
+This function converts the given table to a string which contains the table values, and which
+could be loaded as a Lua chunk. It only works with tables which doesn't contain C++ references.
+
+```Lua
+> t = { 1, 2, a={ ["foo"] = "bar" } }
+>  print(table.tostring(t))
+{
+[1]=1,[2]=2,["a"]=
+{
+["foo"]="bar"
+}
+}
+```
+
 #### `number,index = table.max(table)`
+
+This function returns the maximum value and the index of the key which contains it. The table
+is traversed using pairs function.
 
 #### `number,index = table.min(table)`
 
+This function returns the minimum value and the index of the key which contains it. The table
+is traversed using pairs function.
+
 #### `index = table.argmax(table)`
 
+This function is equivalent to `table.max` returning only the index.
+
 #### `index = table.argmin(table)`
+
+This function is equivalent to `table.min` returning only the index.
 
 ### Io table extensions
 
@@ -446,9 +503,7 @@ removing the lines which begins with `#` symbol.
 > for line io.uncommented_lines() do STUFF end
 ```
 
-## Classes
-
-### `random`
+## Miscellaneous classes
 
 ### `util.stopwatch`
 
