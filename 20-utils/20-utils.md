@@ -126,10 +126,12 @@ false
 #### `table = class_wrapper(object)`
 
 Returns a table which is a wrapper of the object instance of a class.
-It could be a C++ binded class or a pure Lua class. The returned table overwrites
-all the functions and methods of the given object, even for its super-classes, implementing closures
-which are equivalent to the original methods and functions, but they could be overwritten by the user
-implementing them as closures.
+It could be a C++ binded class or a pure Lua class, but it is only useful for binded C++ classes
+because their instances are userdata, not tables, and you couldn't overwrite functions. For pure
+Lua classes this function is useless, because you could overwrite any function in any moment.
+The returned table overwrites all the functions and methods of the given object,
+even for its super-classes, implementing closures
+which are equivalent to the original methods and functions, but they could be overwritten by the user.
 
 ```Lua
 > m = matrix(2,2):uniformf()
