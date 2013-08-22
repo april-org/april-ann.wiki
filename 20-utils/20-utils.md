@@ -559,7 +559,7 @@ removing the lines which begins with `#` symbol.
 
 This table contains utilities for statistical purposes.
 
-### Class `stats.mean_var`
+### Mean and variance class: `stats.mean_var`
 
 This class is useful to compute mean and variance over a large number of elements in an efficient way.
 It uses the [assumed mean](http://en.wikipedia.org/wiki/Assumed_mean) method to avoid instability
@@ -593,7 +593,7 @@ calls to `add` method.
 8
 ```
 
-### Mutual information functions `stats.MI`
+### Mutual information functions: `stats.MI`
 
 The table `stats.MI` contains functions useful to compute the
 [Mutual Information](http://en.wikipedia.org/wiki/Mutual_information) between matrices of data.
