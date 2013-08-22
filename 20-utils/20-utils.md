@@ -149,11 +149,9 @@ true
 > print(obj:get(1,1))
 0.78565871715546
 > -- implementing a new get method
-> function obj:get(a,b) print("IT'S ME!") return m:get(a,b) end
-> obj:get(1,1)
-IT'S ME!
+> function obj:get(a,b) print("ITS ME") return m:get(a,b) end
 > print(obj:get(1,1))
-IT'S ME!
+ITS ME
 0.78565871715546
 ```
 

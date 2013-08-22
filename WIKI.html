@@ -2199,12 +2199,10 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:get<span class="ot">(</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">))</span>
 <span class="dv">0.78565871715546</span>
 <span class="ot">&gt;</span> <span class="co">-- implementing a new get method</span>
-<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">obj</span>:get<span class="ot">(</span><span class="kw">a</span>,<span class="kw">b</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="st">&quot;IT'S ME!&quot;</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">m</span>:get<span class="ot">(</span><span class="kw">a</span>,<span class="kw">b</span><span class="ot">)</span> <span class="kw">end</span>
-<span class="ot">&gt;</span> <span class="kw">obj</span>:get<span class="ot">(</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">)</span>
-IT<span class="st">'S ME!</span>
-<span class="er">&gt; print(obj:get(1,1))</span>
-<span class="er">IT'S ME!</span>
-<span class="er">0.78565871715546</span></code></pre>
+<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">obj</span>:get<span class="ot">(</span><span class="kw">a</span>,<span class="kw">b</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="st">&quot;ITS ME&quot;</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">m</span>:get<span class="ot">(</span><span class="kw">a</span>,<span class="kw">b</span><span class="ot">)</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:get<span class="ot">(</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">))</span>
+<span class="kw">ITS</span> <span class="kw">ME</span>
+<span class="dv">0.78565871715546</span></code></pre>
 <h4 id="string-get_object_idobj"><a href="#string-get_object_idobj"><span class="header-section-number">8.3.1.9</span> <code>string = get_object_id(obj)</code></a></h4>
 <p>This function returns the id of the given object. This is equals to <code>type(obj)</code> when <code>obj</code> is a C++ binded class. For pure Lua classes this method is the replacement for <code>type</code> function. <strong>NOTE</strong> that it is better to use <code>isa</code> function if what you want is type-checking.</p>
 <h4 id="april_print_script_headerarg-filestdout"><a href="#april_print_script_headerarg-filestdout"><span class="header-section-number">8.3.1.10</span> <code>april_print_script_header(arg, file=stdout)</code></a></h4>
