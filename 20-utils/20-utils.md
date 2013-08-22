@@ -81,6 +81,11 @@ Shows the documentation of the class, method, function, or table, given its Lua 
 
 This is a the same has `april_help`, but less verbose.
 
+#### `boolean = check_version(major,minor)`
+
+Checks if the version of the software is major.minor, returning true if success, and returning false
+and showing a message in stderr otherwise.
+
 #### `class(classname [, parentclass ] )`
 
 This method recieves a Lua string name (with dots if you want), and an optional parentclass table,
@@ -93,6 +98,9 @@ interpret the given classname as a OO-class:
 > function mytable.myclass:__call() return class_instance({}, self) end
 > myobject = mytable.myclass() -- an instance of previous class
 ```
+
+**NOTE** that this method only could create sub-classes of other pure Lua classes, non for C++ binded
+classes.
 
 #### `table = class_instance(table, class_table [, nil_safe ])`
 
@@ -114,6 +122,44 @@ true
 > print( isa( {}, mytable.myclass ))
 false
 ```
+
+#### `table = class_wrapper(object)`
+
+Returns a table which is a wrapper of the object instance of a class.
+It could be a C++ binded class or a pure Lua class. The returned table overwrites
+all the functions and methods of the given object, even for its super-classes, implementing closures
+which are equivalent to the original methods and functions, but they could be overwritten by the user
+implementing them as closures.
+
+```Lua
+> m = matrix(2,2):uniformf()
+> print(m)
+ 0.785659    0.0457928 
+ 0.682056    0.516731  
+# Matrix of size [2,2] in row_major [0x17fe120 data= 0x1631ab0]
+> obj = class_wrapper(m)
+> print(obj)
+ 0.785659    0.0457928 
+ 0.682056    0.516731  
+# Matrix of size [2,2] in row_major [0x17fe120 data= 0x1631ab0]
+> print(isa(obj,matrix))
+true
+> print(obj:get(1,1))
+0.78565871715546
+> -- implementing a new get method
+> function obj:get(a,b) print("IT'S ME!") return m:get(a,b) end
+> obj:get(1,1)
+IT'S ME!
+> print(obj:get(1,1))
+IT'S ME!
+0.78565871715546
+```
+
+#### `string = get_object_id(obj)`
+
+This function returns the id of the given object. This is equals to `type(obj)` when `obj` is
+a C++ binded class. For pure Lua classes this method is the replacement for `type` function.
+**NOTE** that it is better to use `isa` function if what you want is type-checking.
 
 #### `april_print_script_header(arg, file=stdout)`
 
@@ -253,11 +299,17 @@ be at the limit.
 
 #### `mean,total = math.mean(t, ini=1, fin=#t)`
 
-Computes the mean, and returns the mean and the sum of all the elements of the given table `t`.
+Computes the mean, and returns the mean and the sum of all the elements of the given table `t`
+(an array).
 
 #### `stddev,total = math.std(t, ini=1, fin=#t)`
 
-Computes the stddev, and returns the stddev and the sum of all the elements of the given table `t`.
+Computes the stddev, and returns the stddev and the sum of all the elements of the given table `t`
+(an array).
+
+#### `median = math.median(t, ini=1, fin=#t)`
+
+Computes and returns the median of the given table `t` (an array).
 
 ### String table extensions
 
@@ -503,6 +555,82 @@ removing the lines which begins with `#` symbol.
 > for line io.uncommented_lines() do STUFF end
 ```
 
+## April-ANN table stats
+
+This table contains utilities for statistical purposes.
+
+### Class `stats.mean_var`
+
+This class is useful to compute mean and variance over a large number of elements in an efficient way.
+It uses the [assumed mean](http://en.wikipedia.org/wiki/Assumed_mean) method to avoid instability
+while computing the variance. This class has the following methods:
+
+- `obj=stats.mean_var( [assumed_mean=0] )` it is a constructor which builds an
+instance using the given number
+as assumed mean. If not given, a zero will be used.
+- `obj = obj:add(number)` a method for adds a number to the set. It returns the caller object.
+- `obj = obj:add(iterator)` a method which adds the sequence of numbers returned by the
+given iterator function. It returns the caller object.
+- `obj = obj:add(table)` a method which adds all the elements of the given table (as array) to the set.
+The elements could be numbers or functions. It returns the caller object.
+- `mean,variance = obj:compute()` computes and returns the accumulated mean and variance from all the
+calls to `add` method.
+- `number = obj:size()` returns the number of elements added.
+
+```Lua
+>  obj = stats.mean_var()
+> obj:add(4)
+> obj:add(10)
+> print(obj:compute())
+7	18
+> obj:add({2,8,6,24})
+> print(obj:compute())
+9	62
+> obj:add( pairs({ a=2, b=10 }) )
+> print(obj:compute())
+8.25	50.785714285714
+> print(obj:size())
+8
+```
+
+### Mutual information functions `stats.MI`
+
+The table `stats.MI` contains functions useful to compute the
+[Mutual Information](http://en.wikipedia.org/wiki/Mutual_information) between matrices of data.
+It has the following functions:
+
+- `number = stats.MI.entropy(matrix, histogram, levels=256)` this function receives
+three optional arguments. The first two are related to
+the set of data from computing the entropy. One of them must be given,
+the other must be `nil`. The third argument is by default 256, and is only useful if the `matrix` is given,
+and indicates the number of levels for the histogram computation.
+    - If the `matrix` argument is given, a histogram is computed to estimate the probability distribution
+of the data, using the given number of `levels`, 256 by default.
+    - If the `histogram` argument is given, the function takes this histogram as the source for the
+probability distribution estimation.
+- `MI,NMI = stats.MI.mutual_information(matrix1, matrix2, levels=256)` this function computes the amount
+of information mutually shared by the given two matrices of data, using `levels` for the histogram
+computation. The two matrices will be reinterpreted as a linear sequence of data, so the must have
+exactly the same size, and is recommended both matrices to being a vector of data, so multi-dimensional
+feature vectors are not allowed.
+
+```Lua
+> m1 = matrix(1,10):linear(1)
+> m2 = matrix(1,10)
+> m2:slice({1,1},{1,5}):linear(2)
+> m2:slice({1,6},{1,5}):linear(2)
+> print(m1)
+ 1          2          3          4          5          6          7          8          9          10        
+# Matrix of size [1,10] in row_major [0x260dae0 data= 0x260dbc0]
+> print(m2)
+ 2          3          4          5          6          2          3          4          5          6         
+# Matrix of size [1,10] in row_major [0x260e280 data= 0x260de70]
+> print(stats.MI.mutual_information(m1,m2))
+2.321927794305	1.6989699041453
+```
+
+### `stats.confusion_matrix`
+
 ## Miscellaneous classes
 
 ### `util.stopwatch`
@@ -510,9 +638,3 @@ removing the lines which begins with `#` symbol.
 ### `util.vector_uint`
 
 ### `util.vector_float`
-
-### `stats.mean_var`
-
-### `stats.mean_var`
-
-### `stats.confusion_matrix`
