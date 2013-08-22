@@ -612,7 +612,8 @@ probability distribution estimation.
 of information mutually shared by the given two matrices of data, using `levels` for the histogram
 computation. The two matrices will be reinterpreted as a linear sequence of data, so the must have
 exactly the same size, and is recommended both matrices to being a vector of data, so multi-dimensional
-feature vectors are not allowed.
+feature vectors are not allowed. The function returns the *Mutual Information*, and the *Normalized Mutual
+Information*.
 
 ```Lua
 > m1 = matrix(1,10):linear(1)
