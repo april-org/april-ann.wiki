@@ -561,13 +561,11 @@ This table contains utilities for statistical purposes.
 
 ### Mean and variance class: `stats.mean_var`
 
-This class is useful to compute mean and variance over a large number of elements in an efficient way.
-It uses the [assumed mean](http://en.wikipedia.org/wiki/Assumed_mean) method to avoid instability
-while computing the variance. This class has the following methods:
+This class is useful to compute mean and variance over a large number of elements in an efficient way,
+following (this method)[http://www.johndcook.com/standard_deviation.html] to avoid instability.
+This class has the following methods:
 
-- `obj=stats.mean_var( [assumed_mean=0] )` it is a constructor which builds an
-instance using the given number
-as assumed mean. If not given, a zero will be used.
+- `obj=stats.mean_var()` it is a constructor which builds an instance.
 - `obj = obj:add(number)` a method for adds a number to the set. It returns the caller object.
 - `obj = obj:add(iterator)` a method which adds the sequence of numbers returned by the
 given iterator function. It returns the caller object.
@@ -576,9 +574,10 @@ The elements could be numbers or functions. It returns the caller object.
 - `mean,variance = obj:compute()` computes and returns the accumulated mean and variance from all the
 calls to `add` method.
 - `number = obj:size()` returns the number of elements added.
+- `obj:clear()` re-initializes the object.
 
 ```Lua
->  obj = stats.mean_var()
+> obj = stats.mean_var()
 > obj:add(4)
 > obj:add(10)
 > print(obj:compute())
