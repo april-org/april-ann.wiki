@@ -196,13 +196,15 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#table-table-extensions"><span class="toc-section-number">8.3.4</span> Table table extensions</a></li>
 <li><a href="#io-table-extensions"><span class="toc-section-number">8.3.5</span> Io table extensions</a></li>
 </ul></li>
-<li><a href="#miscellaneous-classes"><span class="toc-section-number">8.4</span> Miscellaneous classes</a><ul>
-<li><a href="#util.stopwatch"><span class="toc-section-number">8.4.1</span> <code>util.stopwatch</code></a></li>
-<li><a href="#util.vector_uint"><span class="toc-section-number">8.4.2</span> <code>util.vector_uint</code></a></li>
-<li><a href="#util.vector_float"><span class="toc-section-number">8.4.3</span> <code>util.vector_float</code></a></li>
-<li><a href="#stats.mean_var"><span class="toc-section-number">8.4.4</span> <code>stats.mean_var</code></a></li>
-<li><a href="#stats.mean_var-1"><span class="toc-section-number">8.4.5</span> <code>stats.mean_var</code></a></li>
-<li><a href="#stats.confusion_matrix"><span class="toc-section-number">8.4.6</span> <code>stats.confusion_matrix</code></a></li>
+<li><a href="#april-ann-table-stats"><span class="toc-section-number">8.4</span> April-ANN table stats</a><ul>
+<li><a href="#mean-and-variance-class-stats.mean_var"><span class="toc-section-number">8.4.1</span> Mean and variance class: <code>stats.mean_var</code></a></li>
+<li><a href="#mutual-information-functions-stats.mi"><span class="toc-section-number">8.4.2</span> Mutual information functions: <code>stats.MI</code></a></li>
+<li><a href="#stats.confusion_matrix"><span class="toc-section-number">8.4.3</span> <code>stats.confusion_matrix</code></a></li>
+</ul></li>
+<li><a href="#miscellaneous-classes"><span class="toc-section-number">8.5</span> Miscellaneous classes</a><ul>
+<li><a href="#util.stopwatch"><span class="toc-section-number">8.5.1</span> <code>util.stopwatch</code></a></li>
+<li><a href="#util.vector_uint"><span class="toc-section-number">8.5.2</span> <code>util.vector_uint</code></a></li>
+<li><a href="#util.vector_float"><span class="toc-section-number">8.5.3</span> <code>util.vector_float</code></a></li>
 </ul></li>
 </ul></li>
 <li><a href="#faq"><span class="toc-section-number">9</span> FAQ</a></li>
@@ -2162,35 +2164,63 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p>Shows the documentation of the class, method, function, or table, given its Lua string name.</p>
 <h4 id="april_dirstring"><a href="#april_dirstring"><span class="header-section-number">8.3.1.3</span> <code>april_dir(string)</code></a></h4>
 <p>This is a the same has <code>april_help</code>, but less verbose.</p>
-<h4 id="classclassname-parentclass"><a href="#classclassname-parentclass"><span class="header-section-number">8.3.1.4</span> <code>class(classname [, parentclass ] )</code></a></h4>
+<h4 id="boolean-check_versionmajorminor"><a href="#boolean-check_versionmajorminor"><span class="header-section-number">8.3.1.4</span> <code>boolean = check_version(major,minor)</code></a></h4>
+<p>Checks if the version of the software is major.minor, returning true if success, and returning false and showing a message in stderr otherwise.</p>
+<h4 id="classclassname-parentclass"><a href="#classclassname-parentclass"><span class="header-section-number">8.3.1.5</span> <code>class(classname [, parentclass ] )</code></a></h4>
 <p>This method recieves a Lua string name (with dots if you want), and an optional parentclass table, and crates the given table associated with classname string generating metatable and indexes for interpret the given classname as a OO-class:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> class<span class="ot">(</span><span class="st">&quot;mytable.myclass&quot;</span><span class="ot">)</span> <span class="co">-- mytable.myclass is now a Class</span>
 <span class="ot">&gt;</span> <span class="co">-- this is the constructor of myclass</span>
 <span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">mytable</span><span class="ot">.</span><span class="kw">myclass</span>:__call<span class="ot">()</span> <span class="kw">return</span> class_instance<span class="ot">({}</span>, <span class="kw">self</span><span class="ot">)</span> <span class="kw">end</span>
 <span class="ot">&gt;</span> <span class="kw">myobject</span> <span class="ot">=</span> <span class="kw">mytable</span><span class="ot">.</span>myclass<span class="ot">()</span> <span class="co">-- an instance of previous class</span></code></pre>
-<h4 id="table-class_instancetable-class_table-nil_safe"><a href="#table-class_instancetable-class_table-nil_safe"><span class="header-section-number">8.3.1.5</span> <code>table = class_instance(table, class_table [, nil_safe ])</code></a></h4>
+<p><strong>NOTE</strong> that this method only could create sub-classes of other pure Lua classes, non for C++ binded classes.</p>
+<h4 id="table-class_instancetable-class_table-nil_safe"><a href="#table-class_instancetable-class_table-nil_safe"><span class="header-section-number">8.3.1.6</span> <code>table = class_instance(table, class_table [, nil_safe ])</code></a></h4>
 <p>This function receives a table, a class table, and an optional nil_safe boolean, and sets the metatable of the given table to be an instance of the given class_table.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">obj</span> <span class="ot">=</span> class_instance<span class="ot">(</span><span class="kw">obj</span>, <span class="kw">mytable</span><span class="ot">.</span><span class="kw">myclass</span><span class="ot">)</span></code></pre>
-<h4 id="boolean-isa-object_instance_table-base_class_table"><a href="#boolean-isa-object_instance_table-base_class_table"><span class="header-section-number">8.3.1.6</span> <code>boolean = isa( object_instance_table, base_class_table )</code></a></h4>
+<h4 id="boolean-isa-object_instance_table-base_class_table"><a href="#boolean-isa-object_instance_table-base_class_table"><span class="header-section-number">8.3.1.7</span> <code>boolean = isa( object_instance_table, base_class_table )</code></a></h4>
 <p>This function returns true if the given object_instance_table is a actually an instance of base_class_table.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span> isa<span class="ot">(</span> <span class="kw">obj</span>, <span class="kw">mytable</span><span class="ot">.</span><span class="kw">myclass</span> <span class="ot">))</span>
 <span class="kw">true</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span> isa<span class="ot">(</span> <span class="ot">{}</span>, <span class="kw">mytable</span><span class="ot">.</span><span class="kw">myclass</span> <span class="ot">))</span>
 <span class="kw">false</span></code></pre>
-<h4 id="april_print_script_headerarg-filestdout"><a href="#april_print_script_headerarg-filestdout"><span class="header-section-number">8.3.1.7</span> <code>april_print_script_header(arg, file=stdout)</code></a></h4>
+<h4 id="table-class_wrapperobject"><a href="#table-class_wrapperobject"><span class="header-section-number">8.3.1.8</span> <code>table = class_wrapper(object)</code></a></h4>
+<p>Returns a table which is a wrapper of the object instance of a class. It could be a C++ binded class or a pure Lua class, but it is only useful for binded C++ classes because their instances are userdata, not tables, and you couldn't overwrite functions. For pure Lua classes this function is useless, because you could overwrite any function in any moment. The returned table overwrites all the functions and methods of the given object, even for its super-classes, implementing closures which are equivalent to the original methods and functions, but they could be overwritten by the user.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span>,<span class="dv">2</span><span class="ot">)</span>:uniformf<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+ <span class="dv">0.785659</span>    <span class="dv">0.0457928</span> 
+ <span class="dv">0.682056</span>    <span class="dv">0.516731</span>  
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x17fe120</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1631ab0</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="kw">obj</span> <span class="ot">=</span> class_wrapper<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span><span class="ot">)</span>
+ <span class="dv">0.785659</span>    <span class="dv">0.0457928</span> 
+ <span class="dv">0.682056</span>    <span class="dv">0.516731</span>  
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x17fe120</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1631ab0</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>isa<span class="ot">(</span><span class="kw">obj</span>,<span class="kw">matrix</span><span class="ot">))</span>
+<span class="kw">true</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:get<span class="ot">(</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">))</span>
+<span class="dv">0.78565871715546</span>
+<span class="ot">&gt;</span> <span class="co">-- implementing a new get method</span>
+<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">obj</span>:get<span class="ot">(</span><span class="kw">a</span>,<span class="kw">b</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="st">&quot;IT'S ME!&quot;</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">m</span>:get<span class="ot">(</span><span class="kw">a</span>,<span class="kw">b</span><span class="ot">)</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">obj</span>:get<span class="ot">(</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">)</span>
+IT<span class="st">'S ME!</span>
+<span class="er">&gt; print(obj:get(1,1))</span>
+<span class="er">IT'S ME!</span>
+<span class="er">0.78565871715546</span></code></pre>
+<h4 id="string-get_object_idobj"><a href="#string-get_object_idobj"><span class="header-section-number">8.3.1.9</span> <code>string = get_object_id(obj)</code></a></h4>
+<p>This function returns the id of the given object. This is equals to <code>type(obj)</code> when <code>obj</code> is a C++ binded class. For pure Lua classes this method is the replacement for <code>type</code> function. <strong>NOTE</strong> that it is better to use <code>isa</code> function if what you want is type-checking.</p>
+<h4 id="april_print_script_headerarg-filestdout"><a href="#april_print_script_headerarg-filestdout"><span class="header-section-number">8.3.1.10</span> <code>april_print_script_header(arg, file=stdout)</code></a></h4>
 <p>This function writes at the given file (or stdout if not given) the given arg table (normally the arg received by the script), besides information about the HOST where the script is executed and the current DATETIME:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> april_print_script_header<span class="ot">({</span> <span class="ot">[</span><span class="dv">0</span><span class="ot">]=</span><span class="st">&quot;hello&quot;</span> <span class="ot">})</span>
 <span class="ot">#</span> <span class="kw">HOST</span>:  <span class="kw">django</span>
 <span class="ot">#</span> <span class="kw">DATE</span>:  <span class="kw">dv</span> <span class="kw">jul</span>  <span class="dv">5</span> <span class="dv">14</span>:<span class="dv">16</span>:<span class="dv">53</span> <span class="kw">CEST</span> <span class="dv">2013</span>
 <span class="ot">#</span> <span class="kw">CMD</span>:   <span class="kw">hello</span> </code></pre>
-<h4 id="whatever-reducefunction-initial_value-iterator_func"><a href="#whatever-reducefunction-initial_value-iterator_func"><span class="header-section-number">8.3.1.8</span> <code>whatever = reduce(function, initial_value, iterator_func)</code></a></h4>
+<h4 id="whatever-reducefunction-initial_value-iterator_func"><a href="#whatever-reducefunction-initial_value-iterator_func"><span class="header-section-number">8.3.1.11</span> <code>whatever = reduce(function, initial_value, iterator_func)</code></a></h4>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">value</span> <span class="ot">=</span> reduce<span class="ot">(</span><span class="fu">math.min</span>, <span class="kw">INFINITY</span>, <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">10</span><span class="ot">}))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">value</span><span class="ot">)</span>
 <span class="dv">1</span>
 <span class="ot">&gt;</span> <span class="kw">value</span> <span class="ot">=</span> reduce<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">acc</span>,<span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">acc</span><span class="ot">*</span><span class="dv">2</span><span class="ot">+</span><span class="kw">v</span> <span class="kw">end</span>, <span class="dv">0</span>, <span class="kw">string</span><span class="ot">.</span>gmatch<span class="ot">(</span><span class="st">&quot;01101&quot;</span>, <span class="st">&quot;.&quot;</span> <span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">value</span><span class="ot">)</span>
 <span class="dv">13</span></code></pre>
-<h4 id="applyfunc-iterator_func"><a href="#applyfunc-iterator_func"><span class="header-section-number">8.3.1.9</span> <code>apply(func, iterator_func)</code></a></h4>
+<h4 id="applyfunc-iterator_func"><a href="#applyfunc-iterator_func"><span class="header-section-number">8.3.1.12</span> <code>apply(func, iterator_func)</code></a></h4>
 <p>Applies a function to all the elements returned by the iterator function. The function is called passing the pair key,value returned by the iterator. If only one of them is present, the other will be <code>nil</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;a&quot;</span>, <span class="st">&quot;c&quot;</span>, <span class="dv">3</span>, <span class="dv">2</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> apply<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">i</span>,<span class="kw">v</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span>,<span class="kw">v</span><span class="ot">)</span> <span class="kw">end</span>, <span class="fu">ipairs</span><span class="ot">(</span><span class="kw">t</span><span class="ot">))</span>
@@ -2198,29 +2228,29 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="dv">2</span>   <span class="kw">c</span>
 <span class="dv">3</span>   <span class="dv">3</span>
 <span class="dv">4</span>   <span class="dv">2</span></code></pre>
-<h4 id="table-mapfunc-iterator_func"><a href="#table-mapfunc-iterator_func"><span class="header-section-number">8.3.1.10</span> <code>table = map(func, iterator_func)</code></a></h4>
+<h4 id="table-mapfunc-iterator_func"><a href="#table-mapfunc-iterator_func"><span class="header-section-number">8.3.1.13</span> <code>table = map(func, iterator_func)</code></a></h4>
 <p>Returns a table which is the result of apply the given function over all the items of the given iterator function.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">tmapped</span> <span class="ot">=</span> map<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">v</span><span class="ot">*</span><span class="dv">2</span> <span class="kw">end</span>, <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span><span class="ot">}))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span><span class="kw">tmapped</span>, <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">2</span> <span class="dv">4</span> <span class="dv">6</span> <span class="dv">8</span></code></pre>
-<h4 id="table-map2func-iterator_func"><a href="#table-map2func-iterator_func"><span class="header-section-number">8.3.1.11</span> <code>table = map2(func, iterator_func)</code></a></h4>
+<h4 id="table-map2func-iterator_func"><a href="#table-map2func-iterator_func"><span class="header-section-number">8.3.1.14</span> <code>table = map2(func, iterator_func)</code></a></h4>
 <p>The same as the previous, but given the function the pair key,value.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">tmapped</span> <span class="ot">=</span> map2<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">k</span>,<span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">k</span><span class="ot">+</span><span class="kw">v</span><span class="ot">*</span><span class="dv">2</span> <span class="kw">end</span>, <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span><span class="ot">}))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span><span class="kw">tmapped</span>, <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">3</span> <span class="dv">6</span> <span class="dv">9</span> <span class="dv">12</span></code></pre>
-<h4 id="table-glob..."><a href="#table-glob..."><span class="header-section-number">8.3.1.12</span> <code>table = glob(...)</code></a></h4>
+<h4 id="table-glob..."><a href="#table-glob..."><span class="header-section-number">8.3.1.15</span> <code>table = glob(...)</code></a></h4>
 <p>Returns a list of filenames which match all the wildcard arguments received by the function.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- prints the name of all the files which have .lua or .h extensions</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span>,<span class="kw">filename</span> <span class="kw">in</span> <span class="fu">ipairs</span><span class="ot">(</span>glob<span class="ot">(</span><span class="st">&quot;*.lua&quot;</span>, <span class="st">&quot;*.h&quot;</span><span class="ot">))</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">filename</span><span class="ot">)</span> <span class="kw">end</span></code></pre>
-<h4 id="parallel_foreachnum_processes-array-func"><a href="#parallel_foreachnum_processes-array-func"><span class="header-section-number">8.3.1.13</span> <code>parallel_foreach(num_processes, array, func)</code></a></h4>
+<h4 id="parallel_foreachnum_processes-array-func"><a href="#parallel_foreachnum_processes-array-func"><span class="header-section-number">8.3.1.16</span> <code>parallel_foreach(num_processes, array, func)</code></a></h4>
 <p>Executes a function over the given array table, but forking the calling process in <code>num_processes</code>, improving the performance of the operation. <strong>NOTE</strong> that the parallelization is performed forking the caller process, so all child processes could access to the memory variables assigned and allocated before the fork, but they <strong>don't share</strong> the memory. This function is useful to execute works which produces its results to a external storage (not in memory).</p>
-<h4 id="clrscr"><a href="#clrscr"><span class="header-section-number">8.3.1.14</span> <code>clrscr()</code></a></h4>
+<h4 id="clrscr"><a href="#clrscr"><span class="header-section-number">8.3.1.17</span> <code>clrscr()</code></a></h4>
 <p>Clears the screen.</p>
-<h4 id="printf..."><a href="#printf..."><span class="header-section-number">8.3.1.15</span> <code>printf(...)</code></a></h4>
+<h4 id="printf..."><a href="#printf..."><span class="header-section-number">8.3.1.18</span> <code>printf(...)</code></a></h4>
 <p>Equivalent to C <code>printf</code> function.</p>
-<h4 id="fprintffile..."><a href="#fprintffile..."><span class="header-section-number">8.3.1.16</span> <code>fprintf(file,...)</code></a></h4>
+<h4 id="fprintffile..."><a href="#fprintffile..."><span class="header-section-number">8.3.1.19</span> <code>fprintf(file,...)</code></a></h4>
 <p>Idem, but for the C <code>fpritnf</code> function.</p>
-<h4 id="rangeinfsup-step1"><a href="#rangeinfsup-step1"><span class="header-section-number">8.3.1.17</span> <code>range(inf,sup, step=1 )</code></a></h4>
+<h4 id="rangeinfsup-step1"><a href="#rangeinfsup-step1"><span class="header-section-number">8.3.1.20</span> <code>range(inf,sup, step=1 )</code></a></h4>
 <p>This function returns an iterator which starts at <code>inf</code>, ends at <code>sup</code>, and performs steps of the given <code>step</code> size.</p>
 <pre><code>&gt; for i in range(10,20,2) do print(i) end
 10
@@ -2229,10 +2259,10 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 16
 18
 20</code></pre>
-<h4 id="util.omp_set_num_threadsnumber"><a href="#util.omp_set_num_threadsnumber"><span class="header-section-number">8.3.1.18</span> <code>util.omp_set_num_threads(number)</code></a></h4>
+<h4 id="util.omp_set_num_threadsnumber"><a href="#util.omp_set_num_threadsnumber"><span class="header-section-number">8.3.1.21</span> <code>util.omp_set_num_threads(number)</code></a></h4>
 <p>Modifies the number of threads for OMP.</p>
 <pre><code>&gt; util.omp_set_num_threads(8)</code></pre>
-<h4 id="number-util.omp_get_num_threads"><a href="#number-util.omp_get_num_threads"><span class="header-section-number">8.3.1.19</span> <code>number = util.omp_get_num_threads()</code></a></h4>
+<h4 id="number-util.omp_get_num_threads"><a href="#number-util.omp_get_num_threads"><span class="header-section-number">8.3.1.22</span> <code>number = util.omp_get_num_threads()</code></a></h4>
 <p>Returns the number of threads used by OMP.</p>
 <pre><code>&gt; print(util.omp_get_num_threads())
 8</code></pre>
@@ -2244,9 +2274,11 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">math</span><span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">15</span>,<span class="dv">3</span>,<span class="dv">6</span><span class="ot">)</span>, <span class="kw">math</span><span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">0</span>,<span class="dv">3</span>,<span class="dv">6</span><span class="ot">)</span>, <span class="kw">math</span><span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">6</span><span class="ot">))</span>
 <span class="dv">6</span>        <span class="dv">3</span>        <span class="dv">4</span></code></pre>
 <h4 id="meantotal-math.meant-ini1-fint"><a href="#meantotal-math.meant-ini1-fint"><span class="header-section-number">8.3.2.3</span> <code>mean,total = math.mean(t, ini=1, fin=#t)</code></a></h4>
-<p>Computes the mean, and returns the mean and the sum of all the elements of the given table <code>t</code>.</p>
+<p>Computes the mean, and returns the mean and the sum of all the elements of the given table <code>t</code> (an array).</p>
 <h4 id="stddevtotal-math.stdt-ini1-fint"><a href="#stddevtotal-math.stdt-ini1-fint"><span class="header-section-number">8.3.2.4</span> <code>stddev,total = math.std(t, ini=1, fin=#t)</code></a></h4>
-<p>Computes the stddev, and returns the stddev and the sum of all the elements of the given table <code>t</code>.</p>
+<p>Computes the stddev, and returns the stddev and the sum of all the elements of the given table <code>t</code> (an array).</p>
+<h4 id="median-math.mediant-ini1-fint"><a href="#median-math.mediant-ini1-fint"><span class="header-section-number">8.3.2.5</span> <code>median = math.median(t, ini=1, fin=#t)</code></a></h4>
+<p>Computes and returns the median of the given table <code>t</code> (an array).</p>
 <h3 id="string-table-extensions"><a href="#string-table-extensions"><span class="header-section-number">8.3.3</span> String table extensions</a></h3>
 <h4 id="string-string.truncatestr-columns-prefix"><a href="#string-string.truncatestr-columns-prefix"><span class="header-section-number">8.3.3.1</span> <code>string = string.truncate(str, columns, prefix)</code></a></h4>
 <h4 id="string-string.basenamepath"><a href="#string-string.basenamepath"><span class="header-section-number">8.3.3.2</span> <code>string = string.basename(path)</code></a></h4>
@@ -2369,13 +2401,58 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <h4 id="iterator-io.uncommented_lines-filename"><a href="#iterator-io.uncommented_lines-filename"><span class="header-section-number">8.3.5.1</span> <code>iterator = io.uncommented_lines( [filename] )</code></a></h4>
 <p>Returns a function iterator which traverses the given filename (if not given, it uses <code>io.stdin</code>), removing the lines which begins with <code>#</code> symbol.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">line</span> <span class="kw">io</span><span class="ot">.</span>uncommented_lines<span class="ot">()</span> <span class="kw">do</span> <span class="kw">STUFF</span> <span class="kw">end</span></code></pre>
-<h2 id="miscellaneous-classes"><a href="#miscellaneous-classes"><span class="header-section-number">8.4</span> Miscellaneous classes</a></h2>
-<h3 id="util.stopwatch"><a href="#util.stopwatch"><span class="header-section-number">8.4.1</span> <code>util.stopwatch</code></a></h3>
-<h3 id="util.vector_uint"><a href="#util.vector_uint"><span class="header-section-number">8.4.2</span> <code>util.vector_uint</code></a></h3>
-<h3 id="util.vector_float"><a href="#util.vector_float"><span class="header-section-number">8.4.3</span> <code>util.vector_float</code></a></h3>
-<h3 id="stats.mean_var"><a href="#stats.mean_var"><span class="header-section-number">8.4.4</span> <code>stats.mean_var</code></a></h3>
-<h3 id="stats.mean_var-1"><a href="#stats.mean_var-1"><span class="header-section-number">8.4.5</span> <code>stats.mean_var</code></a></h3>
-<h3 id="stats.confusion_matrix"><a href="#stats.confusion_matrix"><span class="header-section-number">8.4.6</span> <code>stats.confusion_matrix</code></a></h3>
+<h2 id="april-ann-table-stats"><a href="#april-ann-table-stats"><span class="header-section-number">8.4</span> April-ANN table stats</a></h2>
+<p>This table contains utilities for statistical purposes.</p>
+<h3 id="mean-and-variance-class-stats.mean_var"><a href="#mean-and-variance-class-stats.mean_var"><span class="header-section-number">8.4.1</span> Mean and variance class: <code>stats.mean_var</code></a></h3>
+<p>This class is useful to compute mean and variance over a large number of elements in an efficient way. It uses the <a href="http://en.wikipedia.org/wiki/Assumed_mean">assumed mean</a> method to avoid instability while computing the variance. This class has the following methods:</p>
+<ul>
+<li><code>obj=stats.mean_var( [assumed_mean=0] )</code> it is a constructor which builds an instance using the given number as assumed mean. If not given, a zero will be used.</li>
+<li><code>obj = obj:add(number)</code> a method for adds a number to the set. It returns the caller object.</li>
+<li><code>obj = obj:add(iterator)</code> a method which adds the sequence of numbers returned by the given iterator function. It returns the caller object.</li>
+<li><code>obj = obj:add(table)</code> a method which adds all the elements of the given table (as array) to the set. The elements could be numbers or functions. It returns the caller object.</li>
+<li><code>mean,variance = obj:compute()</code> computes and returns the accumulated mean and variance from all the calls to <code>add</code> method.</li>
+<li><code>number = obj:size()</code> returns the number of elements added.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span>  <span class="kw">obj</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>mean_var<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">obj</span>:add<span class="ot">(</span><span class="dv">4</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">obj</span>:add<span class="ot">(</span><span class="dv">10</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:compute<span class="ot">())</span>
+<span class="dv">7</span>   <span class="dv">18</span>
+<span class="ot">&gt;</span> <span class="kw">obj</span>:add<span class="ot">({</span><span class="dv">2</span>,<span class="dv">8</span>,<span class="dv">6</span>,<span class="dv">24</span><span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:compute<span class="ot">())</span>
+<span class="dv">9</span>   <span class="dv">62</span>
+<span class="ot">&gt;</span> <span class="kw">obj</span>:add<span class="ot">(</span> <span class="fu">pairs</span><span class="ot">({</span> <span class="kw">a</span><span class="ot">=</span><span class="dv">2</span>, <span class="kw">b</span><span class="ot">=</span><span class="dv">10</span> <span class="ot">})</span> <span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:compute<span class="ot">())</span>
+<span class="dv">8.25</span>    <span class="dv">50.785714285714</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:size<span class="ot">())</span>
+<span class="dv">8</span></code></pre>
+<h3 id="mutual-information-functions-stats.mi"><a href="#mutual-information-functions-stats.mi"><span class="header-section-number">8.4.2</span> Mutual information functions: <code>stats.MI</code></a></h3>
+<p>The table <code>stats.MI</code> contains functions useful to compute the <a href="http://en.wikipedia.org/wiki/Mutual_information">Mutual Information</a> between matrices of data. It has the following functions:</p>
+<ul>
+<li><code>number = stats.MI.entropy(matrix, histogram, levels=256)</code> this function receives three optional arguments. The first two are related to the set of data from computing the entropy. One of them must be given, the other must be <code>nil</code>. The third argument is by default 256, and is only useful if the <code>matrix</code> is given, and indicates the number of levels for the histogram computation.
+<ul>
+<li>If the <code>matrix</code> argument is given, a histogram is computed to estimate the probability distribution of the data, using the given number of <code>levels</code>, 256 by default.</li>
+<li>If the <code>histogram</code> argument is given, the function takes this histogram as the source for the probability distribution estimation.</li>
+</ul></li>
+<li><code>MI,NMI = stats.MI.mutual_information(matrix1, matrix2, levels=256)</code> this function computes the amount of information mutually shared by the given two matrices of data, using <code>levels</code> for the histogram computation. The two matrices will be reinterpreted as a linear sequence of data, so the must have exactly the same size, and is recommended both matrices to being a vector of data, so multi-dimensional feature vectors are not allowed. The function returns the <em>Mutual Information</em>, and the <em>Normalized Mutual Information</em>.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m1</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">1</span>,<span class="dv">10</span><span class="ot">)</span>:linear<span class="ot">(</span><span class="dv">1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">m2</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">1</span>,<span class="dv">10</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">m2</span>:slice<span class="ot">({</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">}</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">5</span><span class="ot">})</span>:linear<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">m2</span>:slice<span class="ot">({</span><span class="dv">1</span>,<span class="dv">6</span><span class="ot">}</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">5</span><span class="ot">})</span>:linear<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m1</span><span class="ot">)</span>
+ <span class="dv">1</span>          <span class="dv">2</span>          <span class="dv">3</span>          <span class="dv">4</span>          <span class="dv">5</span>          <span class="dv">6</span>          <span class="dv">7</span>          <span class="dv">8</span>          <span class="dv">9</span>          <span class="dv">10</span>        
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">10</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x260dae0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x260dbc0</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m2</span><span class="ot">)</span>
+ <span class="dv">2</span>          <span class="dv">3</span>          <span class="dv">4</span>          <span class="dv">5</span>          <span class="dv">6</span>          <span class="dv">2</span>          <span class="dv">3</span>          <span class="dv">4</span>          <span class="dv">5</span>          <span class="dv">6</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">10</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x260e280</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x260de70</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">stats</span><span class="ot">.</span><span class="kw">MI</span><span class="ot">.</span>mutual_information<span class="ot">(</span><span class="kw">m1</span>,<span class="kw">m2</span><span class="ot">))</span>
+<span class="dv">2.321927794305</span>  <span class="dv">1.6989699041453</span></code></pre>
+<h3 id="stats.confusion_matrix"><a href="#stats.confusion_matrix"><span class="header-section-number">8.4.3</span> <code>stats.confusion_matrix</code></a></h3>
+<h2 id="miscellaneous-classes"><a href="#miscellaneous-classes"><span class="header-section-number">8.5</span> Miscellaneous classes</a></h2>
+<h3 id="util.stopwatch"><a href="#util.stopwatch"><span class="header-section-number">8.5.1</span> <code>util.stopwatch</code></a></h3>
+<h3 id="util.vector_uint"><a href="#util.vector_uint"><span class="header-section-number">8.5.2</span> <code>util.vector_uint</code></a></h3>
+<h3 id="util.vector_float"><a href="#util.vector_float"><span class="header-section-number">8.5.3</span> <code>util.vector_float</code></a></h3>
 <h1 id="faq"><a href="#faq"><span class="header-section-number">9</span> FAQ</a></h1>
 <ol style="list-style-type: decimal">
 <li><a href="99-FAQ#is-it-possible-to-use-a-larger-bunch_size-at-validation-step">Is it possible to use a larger bunch_size at validation step?</a></li>
