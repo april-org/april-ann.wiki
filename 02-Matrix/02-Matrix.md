@@ -961,6 +961,15 @@ object.
 # Matrix of size [3,3] in row_major [0x1fb64e0 data= 0x1fbd600]
 ```
 
+## LAPACK interface
+
+### `matrix = matrix.inv()`
+
+Computes the inverse of the caller matrix. Check that your matrix is not singular, otherwise
+the returned matrix won't be correct. It can work with `row_major` matrices, but
+internally they are transformed to `col_major`, so it is **more efficient** to compute the inverse over
+`col_major` matrices.
+
 ## Component-wise operations
 
 This operations are applied **in-place** and over all the components of
