@@ -65,6 +65,15 @@ so the object will be modified. Returns the caller object (self).
 
 - `other = c:clone()` produces a new `complex` instance which has the same content as the caller.
 
+## GZip and TAR files
+
+### `gzio` class
+
+**NOTE** that `io.open` is overwritten by April-ANN to automatically open gzipped files by using `gzio`
+class, if the filename has `.gz` extension.
+
+### `tar` class
+
 ## Functions
 
 ### Basic functions
