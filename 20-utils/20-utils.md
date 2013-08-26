@@ -78,8 +78,9 @@ The `gzio` class is compatible with standard Lua `file`. See [Lua documentation]
 - `o:close()` closes the file.
 - `o:flush()` flushes the file.
 - `position = o:seek(whence="cur",offset=0)` moves the cursor from the given base position `whence` plus
-the given `offset`. The `whence` could be "cur" or "set", the "end" value is forbidden in ZLib.
-- `value = o:read(format="*l", ...)` reads a sequence of values from the file, following the given
+the given `offset`. The `whence` could be "cur" or "set", the "end" value is forbidden in ZLib. It returns
+the position of the cursor at the file.
+- `value,... = o:read(format="*l", ...)` reads a sequence of values from the file, following the given
 format strings.
     - "*l" reads a line.
     - "*n" reads a number.
