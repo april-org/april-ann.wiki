@@ -10,3 +10,7 @@ Welcome to the April-ANN wiki! Available in [PDF format](https://rawgithub.com/w
 10. [MAT-file loader](wiki/10-Mat-file-loader) description and reference
 20. [Lua utilities](wiki/20-utils) description and reference
 99. [FAQ](wiki/99-FAQ)
+
+## Releases
+
+- v0.2.1-beta WIKI [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.2.1-beta.pdf), and in [HTML one-page](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.2.1-beta.html).
