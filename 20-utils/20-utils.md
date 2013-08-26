@@ -72,22 +72,27 @@ class, if the filename has `.gz` extension.
 
 The `gzio` class is compatible with standard Lua `file`. See [Lua documentation](http://www.lua.org/manual/5.2/manual.html#pdf-file:close) for more details
 
-- `o = gzio.open(path,mode="r")` opens the given path using the given mode.
-- `o = io.open(path,mode="r")` opens the given path using the given mode, and returns a
+- `obj = gzio.open(path,mode="r")` constructs the object and opens the given path using the given mode.
+- `obj = io.open(path,mode="r")` opens the given path using the given mode, and returns a
 `gzio` object if the file has `.gz` extension, otherwise it returns a Lua `file`.
-- `o:close()` closes the file.
-- `o:flush()` flushes the file.
-- `position = o:seek(whence="cur",offset=0)` moves the cursor from the given base position `whence` plus
+- `iterator = io.lines(path, ..)` returns an iterator which traverse the given path by lines,
+following the given values, by default "*l". Read Lua documentation for details. This function
+uses `gzio` object if the file has `.gz` extension, otherwise it uses the standard `io.lines`.
+- `obj:close()` closes the file.
+- `obj:flush()` flushes the file.
+- `position = obj:seek(whence="cur",offset=0)` moves the cursor from the given base position `whence` plus
 the given `offset`. The `whence` could be "cur" or "set", the "end" value is forbidden in ZLib. It returns
 the position of the cursor at the file.
-- `value,... = o:read(format="*l", ...)` reads a sequence of values from the file, following the given
+- `value,... = obj:read(format="*l", ...)` reads a sequence of values from the file, following the given
 format strings.
     - "*l" reads a line.
     - "*n" reads a number.
     - "*a" reads the whole file.
     - NUMBER reads a string with a maximum of NUMBER bytes.
-- `o:write(value, ...)` write the given sequence of values to the file. A valid value is a `string`
+- `obj:write(value, ...)` write the given sequence of values to the file. A valid value is a `string`
 or a `number`.
+- `iterator = obj:lines(...)` returns an iterator which read by lines following the given
+values, by default "*l". The file is not closed at end.
 
 ### `tar` class, TAR files
 
