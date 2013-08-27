@@ -186,6 +186,20 @@ ITS ME
 0.78565871715546
 ```
 
+#### `cpp_class_binding_extension(class, key_string, value)`
+
+Extends a CPP class binding by adding the given key,value pair. It is useful to add pure Lua functions
+to a CPP class.
+
+```Lua
+> cpp_class_binding_extension(matrix, "lua_test", function(self) print(self) end)
+> m = matrix(2,2):linear()
+> m:lua_test()
+ 0           1         
+ 2           3         
+# Matrix of size [2,2] in row_major [0x1e16960 data= 0x1e16a60]
+```
+
 #### `string = get_object_id(obj)`
 
 This function returns the id of the given object. This is equals to `type(obj)` when `obj` is
