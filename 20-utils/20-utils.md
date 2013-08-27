@@ -75,9 +75,6 @@ The `gzio` class is compatible with standard Lua `file`. See [Lua documentation]
 - `obj = gzio.open(path,mode="r")` constructs the object and opens the given path using the given mode.
 - `obj = io.open(path,mode="r")` opens the given path using the given mode, and returns a
 `gzio` object if the file has `.gz` extension, otherwise it returns a Lua `file`.
-- `iterator = io.lines(path, ..)` returns an iterator which traverse the given path by lines,
-following the given values, by default "*l". Read Lua documentation for details. This function
-uses `gzio` object if the file has `.gz` extension, otherwise it uses the standard `io.lines`.
 - `obj:close()` closes the file.
 - `obj:flush()` flushes the file.
 - `position = obj:seek(whence="cur",offset=0)` moves the cursor from the given base position `whence` plus
@@ -93,6 +90,9 @@ format strings.
 or a `number`.
 - `iterator = obj:lines(...)` returns an iterator which read by lines following the given
 values, by default "*l". The file is not closed at end.
+- `iterator = io.lines(path, ..)` returns an iterator which traverse the given path by lines,
+following the given values, by default "*l". Read Lua documentation for details. This function
+uses `gzio` object if the file has `.gz` extension, otherwise it uses the standard `io.lines`.
 
 ### `tar` class, TAR files
 
