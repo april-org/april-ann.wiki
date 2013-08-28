@@ -4,9 +4,9 @@ echo $list
 pandoc \
     --toc \
     --number-sections \
-    -V documentclass=report \
     -V geometry:margin=1in \
     pdfhead.md $list license.md \
+    --chapters \
     -o WIKI.pdf
 
 pandoc \
