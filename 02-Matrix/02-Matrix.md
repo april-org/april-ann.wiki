@@ -1,7 +1,11 @@
 ## Introduction
 
-A matrix is a multidimensional float container. The data could be stored
-following `row_major` or `col_major` orders, but from the outside there is no
+A matrix is a multidimensional float container. It is similar to the concept of
+**tensor**, as defined in libraries like [Torch](http://www.torch.ch/). This notion
+of tensor is not to be confused with *tensors* in physics and engineering, known
+as *tensor fields*.
+
+The data could be stored following `row_major` or `col_major` orders, but from the outside there is no
 difference for the user. However, CUBLAS implementation of fast mathematical
 operations are only allowed in `col_major` order.
 
