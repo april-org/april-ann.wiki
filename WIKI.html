@@ -106,10 +106,12 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#matrix-level-operations"><span class="toc-section-number">2.10</span> Matrix level operations</a><ul>
 <li><a href="#minargmin-matrix.min"><span class="toc-section-number">2.10.1</span> <code>min,argmin = matrix.min()</code></a></li>
-<li><a href="#maxargmax-matrix.max"><span class="toc-section-number">2.10.2</span> <code>max,argmax = matrix.max()</code></a></li>
-<li><a href="#number-matrix.sum"><span class="toc-section-number">2.10.3</span> <code>number = matrix.sum( )</code></a></li>
-<li><a href="#matrix-matrix.sum-number"><span class="toc-section-number">2.10.4</span> <code>matrix = matrix.sum( number )</code></a></li>
-<li><a href="#number-matrix.norm2"><span class="toc-section-number">2.10.5</span> <code>number = matrix.norm2()</code></a></li>
+<li><a href="#matrix-matrix.maxdim-matrix"><span class="toc-section-number">2.10.2</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></li>
+<li><a href="#maxargmax-matrix.max"><span class="toc-section-number">2.10.3</span> <code>max,argmax = matrix.max()</code></a></li>
+<li><a href="#matrix-matrix.maxdim-matrix-1"><span class="toc-section-number">2.10.4</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></li>
+<li><a href="#number-matrix.sum"><span class="toc-section-number">2.10.5</span> <code>number = matrix.sum( )</code></a></li>
+<li><a href="#matrix-matrix.sum-number-matrix"><span class="toc-section-number">2.10.6</span> <code>matrix = matrix.sum( number [, matrix] )</code></a></li>
+<li><a href="#number-matrix.norm2"><span class="toc-section-number">2.10.7</span> <code>number = matrix.norm2()</code></a></li>
 </ul></li>
 <li><a href="#other-kind-of-matrices"><span class="toc-section-number">2.11</span> Other kind of matrices</a><ul>
 <li><a href="#matrixcomplex"><span class="toc-section-number">2.11.1</span> <code>matrixComplex</code></a></li>
@@ -1011,15 +1013,40 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">4</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">12</span>,<span class="dv">9</span>,<span class="dv">10</span>,<span class="dv">11</span>,<span class="dv">8</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:<span class="fu">min</span><span class="ot">())</span>
 <span class="dv">1</span>   <span class="dv">1</span></code></pre>
-<h3 id="maxargmax-matrix.max"><a href="#maxargmax-matrix.max"><span class="header-section-number">2.10.2</span> <code>max,argmax = matrix.max()</code></a></h3>
+<h3 id="matrix-matrix.maxdim-matrix"><a href="#matrix-matrix.maxdim-matrix"><span class="header-section-number">2.10.2</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></h3>
+<p>Applies the max operator over the elements of the given dimension, and returns a matrix with the same number of dimensions, but with the size of dimension <code>dim</code> equals 1. The second matrix argument is optional, and if given, the returned matrix will be this second argument.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">4</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,
+<span class="ot">&gt;&gt;</span>                <span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">12</span>,
+<span class="ot">&gt;&gt;</span>                <span class="dv">9</span>,<span class="dv">10</span>,<span class="dv">11</span>,<span class="dv">8</span><span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:<span class="fu">min</span><span class="ot">(</span><span class="dv">1</span><span class="ot">))</span>
+ <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>           <span class="dv">4</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">4</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f06bb0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f06cb0</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:<span class="fu">min</span><span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+ <span class="dv">1</span>         
+ <span class="dv">5</span>         
+ <span class="dv">8</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span>,<span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f07560</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f06d90</span><span class="ot">]</span></code></pre>
+<h3 id="maxargmax-matrix.max"><a href="#maxargmax-matrix.max"><span class="header-section-number">2.10.3</span> <code>max,argmax = matrix.max()</code></a></h3>
 <p>Returns the maximum and its position in the matrix.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">4</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">12</span>,<span class="dv">9</span>,<span class="dv">10</span>,<span class="dv">11</span>,<span class="dv">8</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:<span class="fu">max</span><span class="ot">())</span>
 <span class="dv">12</span>  <span class="dv">8</span></code></pre>
-<h3 id="number-matrix.sum"><a href="#number-matrix.sum"><span class="header-section-number">2.10.3</span> <code>number = matrix.sum( )</code></a></h3>
+<h3 id="matrix-matrix.maxdim-matrix-1"><a href="#matrix-matrix.maxdim-matrix-1"><span class="header-section-number">2.10.4</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></h3>
+<p>Applies the max operator over the elements of the given dimension, and returns a matrix with the same number of dimensions, but with the size of dimension <code>dim</code> equals 1. The second matrix argument is optional, and if given, the returned matrix will be this second argument.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">4</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,
+<span class="ot">&gt;&gt;</span>                <span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">12</span>,
+<span class="ot">&gt;&gt;</span>                <span class="dv">9</span>,<span class="dv">10</span>,<span class="dv">11</span>,<span class="dv">8</span><span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:<span class="fu">max</span><span class="ot">(</span><span class="dv">1</span><span class="ot">))</span>
+ <span class="dv">9</span>           <span class="dv">10</span>          <span class="dv">11</span>          <span class="dv">12</span>        
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">4</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f05500</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f05600</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:<span class="fu">max</span><span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+ <span class="dv">4</span>         
+ <span class="dv">12</span>        
+ <span class="dv">11</span>        </code></pre>
+<h3 id="number-matrix.sum"><a href="#number-matrix.sum"><span class="header-section-number">2.10.5</span> <code>number = matrix.sum( )</code></a></h3>
 <p>Computes the sum of all the components of the caller matrix, and returns its value.</p>
-<h3 id="matrix-matrix.sum-number"><a href="#matrix-matrix.sum-number"><span class="header-section-number">2.10.4</span> <code>matrix = matrix.sum( number )</code></a></h3>
-<p>Receives a number indicating the dimension where the sum must be run, and returns a matrix with each possible sum of the given dimension.</p>
+<h3 id="matrix-matrix.sum-number-matrix"><a href="#matrix-matrix.sum-number-matrix"><span class="header-section-number">2.10.6</span> <code>matrix = matrix.sum( number [, matrix] )</code></a></h3>
+<p>Receives a number indicating the dimension where the sum must be run, and returns a matrix with each possible sum of the given dimension. The second matrix argument is optional, and if given, the returned matrix will be this argument.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span>,<span class="dv">2</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span>:sum<span class="ot">(</span><span class="dv">1</span><span class="ot">))</span>
  <span class="dv">4</span>           <span class="dv">6</span>         
@@ -1028,7 +1055,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">3</span>         
  <span class="dv">7</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span>,<span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x19e0a40</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x19d3b90</span><span class="ot">]</span></code></pre>
-<h3 id="number-matrix.norm2"><a href="#number-matrix.norm2"><span class="header-section-number">2.10.5</span> <code>number = matrix.norm2()</code></a></h3>
+<h3 id="number-matrix.norm2"><a href="#number-matrix.norm2"><span class="header-section-number">2.10.7</span> <code>number = matrix.norm2()</code></a></h3>
 <p>The NORM2 operation computes the euclidean norm of the caller matrix. It returns a number.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">2</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">8</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:norm2<span class="ot">())</span>
