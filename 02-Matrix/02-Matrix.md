@@ -1030,7 +1030,7 @@ and if given, the returned matrix will be this second argument.
 > print(a:min(1))
  1           2           3           4         
 # Matrix of size [1,4] in row_major [0x1f06bb0 data= 0x1f06cb0]
-> print(a:min(2)
+> print(a:min(2))
  1         
  5         
  8         
@@ -1060,7 +1060,7 @@ and if given, the returned matrix will be this second argument.
 > print(a:max(1))
  9           10          11          12        
 # Matrix of size [1,4] in row_major [0x1f05500 data= 0x1f05600]
-> print(a:max(2)
+> print(a:max(2))
  4         
  12        
  11        
