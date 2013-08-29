@@ -1017,6 +1017,26 @@ Returns the minimum and its position in the matrix.
 1	1
 ```
 
+### `matrix = matrix.max(dim [, matrix] )`
+
+Applies the max operator over the elements of the given dimension, and returns a matrix with the same number
+of dimensions, but with the size of dimension `dim` equals 1. The second matrix argument is optional,
+and if given, the returned matrix will be this second argument.
+
+```Lua
+> a = matrix(3,4,{1,2,3,4,
+>>                5,6,7,12,
+>>                9,10,11,8})
+> print(a:min(1))
+ 1           2           3           4         
+# Matrix of size [1,4] in row_major [0x1f06bb0 data= 0x1f06cb0]
+> print(a:min(2)
+ 1         
+ 5         
+ 8         
+# Matrix of size [3,1] in row_major [0x1f07560 data= 0x1f06d90]
+```
+
 ### `max,argmax = matrix.max()`
 
 Returns the maximum and its position in the matrix.
@@ -1027,15 +1047,35 @@ Returns the maximum and its position in the matrix.
 12	8
 ```
 
+### `matrix = matrix.max(dim [, matrix] )`
+
+Applies the max operator over the elements of the given dimension, and returns a matrix with the same number
+of dimensions, but with the size of dimension `dim` equals 1. The second matrix argument is optional,
+and if given, the returned matrix will be this second argument.
+
+```Lua
+> a = matrix(3,4,{1,2,3,4,
+>>                5,6,7,12,
+>>                9,10,11,8})
+> print(a:max(1))
+ 9           10          11          12        
+# Matrix of size [1,4] in row_major [0x1f05500 data= 0x1f05600]
+> print(a:max(2)
+ 4         
+ 12        
+ 11        
+```
+
 ### `number = matrix.sum( )`
 
 Computes the sum of all the components of the caller matrix, and returns its
 value.
 
-### `matrix = matrix.sum( number )`
+### `matrix = matrix.sum( number [, matrix] )`
 
 Receives a number indicating the dimension where the sum must be run, and returns
-a matrix with each possible sum of the given dimension.
+a matrix with each possible sum of the given dimension. The second matrix argument
+is optional, and if given, the returned matrix will be this argument.
 
 ```Lua
 > m = matrix(2,2,{1,2,3,4})
