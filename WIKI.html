@@ -106,9 +106,9 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#matrix-level-operations"><span class="toc-section-number">2.10</span> Matrix level operations</a><ul>
 <li><a href="#minargmin-matrix.min"><span class="toc-section-number">2.10.1</span> <code>min,argmin = matrix.min()</code></a></li>
-<li><a href="#matrix-matrix.maxdim-matrix"><span class="toc-section-number">2.10.2</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></li>
+<li><a href="#matrix-matrix.mindim-matrix"><span class="toc-section-number">2.10.2</span> <code>matrix = matrix.min(dim [, matrix] )</code></a></li>
 <li><a href="#maxargmax-matrix.max"><span class="toc-section-number">2.10.3</span> <code>max,argmax = matrix.max()</code></a></li>
-<li><a href="#matrix-matrix.maxdim-matrix-1"><span class="toc-section-number">2.10.4</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></li>
+<li><a href="#matrix-matrix.maxdim-matrix"><span class="toc-section-number">2.10.4</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></li>
 <li><a href="#number-matrix.sum"><span class="toc-section-number">2.10.5</span> <code>number = matrix.sum( )</code></a></li>
 <li><a href="#matrix-matrix.sum-number-matrix"><span class="toc-section-number">2.10.6</span> <code>matrix = matrix.sum( number [, matrix] )</code></a></li>
 <li><a href="#number-matrix.norm2"><span class="toc-section-number">2.10.7</span> <code>number = matrix.norm2()</code></a></li>
@@ -1013,8 +1013,8 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">4</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">12</span>,<span class="dv">9</span>,<span class="dv">10</span>,<span class="dv">11</span>,<span class="dv">8</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:<span class="fu">min</span><span class="ot">())</span>
 <span class="dv">1</span>   <span class="dv">1</span></code></pre>
-<h3 id="matrix-matrix.maxdim-matrix"><a href="#matrix-matrix.maxdim-matrix"><span class="header-section-number">2.10.2</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></h3>
-<p>Applies the max operator over the elements of the given dimension, and returns a matrix with the same number of dimensions, but with the size of dimension <code>dim</code> equals 1. The second matrix argument is optional, and if given, the returned matrix will be this second argument.</p>
+<h3 id="matrix-matrix.mindim-matrix"><a href="#matrix-matrix.mindim-matrix"><span class="header-section-number">2.10.2</span> <code>matrix = matrix.min(dim [, matrix] )</code></a></h3>
+<p>Applies the min operator over the elements of the given dimension, and returns a matrix with the same number of dimensions, but with the size of dimension <code>dim</code> equals 1. The second matrix argument is optional, and if given, the returned matrix will be this second argument.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">4</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,
 <span class="ot">&gt;&gt;</span>                <span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">12</span>,
 <span class="ot">&gt;&gt;</span>                <span class="dv">9</span>,<span class="dv">10</span>,<span class="dv">11</span>,<span class="dv">8</span><span class="ot">})</span>
@@ -1031,7 +1031,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">4</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">12</span>,<span class="dv">9</span>,<span class="dv">10</span>,<span class="dv">11</span>,<span class="dv">8</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>:<span class="fu">max</span><span class="ot">())</span>
 <span class="dv">12</span>  <span class="dv">8</span></code></pre>
-<h3 id="matrix-matrix.maxdim-matrix-1"><a href="#matrix-matrix.maxdim-matrix-1"><span class="header-section-number">2.10.4</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></h3>
+<h3 id="matrix-matrix.maxdim-matrix"><a href="#matrix-matrix.maxdim-matrix"><span class="header-section-number">2.10.4</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></h3>
 <p>Applies the max operator over the elements of the given dimension, and returns a matrix with the same number of dimensions, but with the size of dimension <code>dim</code> equals 1. The second matrix argument is optional, and if given, the returned matrix will be this second argument.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">4</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,
 <span class="ot">&gt;&gt;</span>                <span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">12</span>,
