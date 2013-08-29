@@ -1017,9 +1017,9 @@ Returns the minimum and its position in the matrix.
 1	1
 ```
 
-### `matrix = matrix.max(dim [, matrix] )`
+### `matrix = matrix.min(dim [, matrix] )`
 
-Applies the max operator over the elements of the given dimension, and returns a matrix with the same number
+Applies the min operator over the elements of the given dimension, and returns a matrix with the same number
 of dimensions, but with the size of dimension `dim` equals 1. The second matrix argument is optional,
 and if given, the returned matrix will be this second argument.
 
