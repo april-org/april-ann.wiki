@@ -2,17 +2,17 @@ The `dataset` table is a namespace and a Lua abstract class which adds an abstra
 
 Every dataset implements following methods:
 
-- `ds:numPatterns()`, it returns the number of patterns in the given `ds` dataset.
-- `ds:patternSize()`, it returns the size of one pattern.
-- `ds:getPattern(i)`, it receives a number between 1 and numPatterns(), and returns a table with the i-th pattern.
+- `number = ds:numPatterns()`, it returns the number of patterns in the given `ds` dataset.
+- `number = ds:patternSize()`, it returns the size of one pattern.
+- `table = ds:getPattern(i)`, it receives a number between 1 and numPatterns(), and returns a table with the i-th pattern.
 - `ds:putPattern(i,t)`, it receives a number between 1 and numPatterns(), and a table with patternSize() numbers, and overwrites the i-th pattern with the given table.
-- `ds:patterns()`, an iterator function to use in Lua `for` statements: `for i,t in ds:patterns() do ... end`.
-- `ds:mean()`, it returns the mean per each pattern component.
-- `ds:mean_deviation()`, it returns the mean and standard deviation per each pattern component.
-- `ds:min_max()`, it returns the minimum and maximum value of the dataset.
+- `iterator = ds:patterns()`, an iterator function to use in Lua `for` statements: `for i,t in ds:patterns() do ... end`.
+- `table = ds:mean()`, it returns the mean per each pattern component.
+- `table,table = ds:mean_deviation()`, it returns the mean and standard deviation per each pattern component.
+- `number,number = ds:min_max()`, it returns the minimum and maximum value of the dataset.
 - `ds:normalize_mean_deviation()`, it receives two tables of patternSize length, the first with means, and the second with standard deviations, and the method normalizes the data substracting mean and dividing by
 standard deviation.
-- `ds:toMatrix()`, it returns a new allocated bi-dimensional `matrix` object which contains all dataset
+- `matrix = ds:toMatrix()`, it returns a new allocated bi-dimensional `matrix` object which contains all dataset
 patterns (numPatterns rows and patternSize columns).
 
 ## `dataset.matrix`
