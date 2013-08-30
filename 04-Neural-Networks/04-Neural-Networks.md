@@ -200,8 +200,7 @@ functions:
 - `ann.loss.mse(SIZE)` returns an instance of the MSE error function for SIZE neurons.
 
 - `ann.loss.cross_entropy(SIZE)` returns an instance of the two-class
-cross-entropy. It only works for `SIZE=1` (you can instantiate it with different
-sizes, but it will fail during training). It only works with `log_logistic`
+cross-entropy. It only works with `log_logistic`
 output activation function.
 
 - `ann.loss.multi_class_cross_entropy(SIZE)` returns an instance of the
