@@ -292,7 +292,7 @@ Equivalent to C `printf` function.
 
 #### `fprintf(file,...)`
 
-Idem, but for the C `fpritnf` function.
+Idem, but for the C `fprintf` function.
 
 #### `range(inf,sup, step=1 )`
 
