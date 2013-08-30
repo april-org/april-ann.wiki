@@ -531,7 +531,7 @@ This functions traverses the given table as an array (using ipairs function), an
 a new table which contains only the elements where the given function returns true. The function
 is called passing the pair key,value as two arguments.
 
-#### `table = function table.filter(table,function)`
+#### `table = table.filter(table,function)`
 
 Idem as the previous one but for general tables (using pairs functions).
 
