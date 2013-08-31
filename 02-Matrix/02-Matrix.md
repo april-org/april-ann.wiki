@@ -437,7 +437,7 @@ This method loads a matrix from a given filename, expecting the format used by
 `matrix.toFilename` method. It allows to load compressed files using GZIP,
 if the filename has '.gz' extension. The second argument is optional, and if present
 forces to load the `matrix` following the given `order` string, which could be
-`row_major`, `col_major`, or `no_order`. By default it is `no_order`, loading the
+`row_major`, `col_major`, or `nil`. By default it is `nil`, loading the
 matrix with the order given by the file content.
 
 ```Lua
