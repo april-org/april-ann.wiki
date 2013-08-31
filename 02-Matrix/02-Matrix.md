@@ -431,11 +431,14 @@ using GZIP, if the filename has '.gz' extension.
 > a:toFilename("a.mat.gz", "binary")
 ```
 
-### `matrix = matrix.fromFilename(filename)`
+### `matrix = matrix.fromFilename(filename [, order_string] )`
 
 This method loads a matrix from a given filename, expecting the format used by
 `matrix.toFilename` method. It allows to load compressed files using GZIP,
-if the filename has '.gz' extension.
+if the filename has '.gz' extension. The second argument is optional, and if present
+forces to load the `matrix` following the given `order_string`, which could be
+`row_major`, `col_major`, or `no_order`. By default it is `no_order`, loading the
+matrix with the order given by the file content.
 
 ```Lua
 > a = matrix.fromFilename("a.mat")
