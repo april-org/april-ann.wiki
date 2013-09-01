@@ -126,6 +126,17 @@ major order of data (`row_major` or `col_major`):
 > c = a:clone("col_major")       -- clone of a in col major order
 ```
 
+### `matrix = matrix.copy_from_table(table)`
+
+This method copies the data in the given table into the caller `matrix`, traversing the `matrix`
+in `row_major` order, as in `matrix` constructor. The table must fit
+in `matrix` size. The caller `matrix` is returned.
+
+```Lua
+> a = matrix(2,3)
+> a:copy_from_table({1,2,3, 4,5,6})
+```
+
 ### `matrix = matrix.fill(number)`
 
 This is an **in-place** method which sets all components to a given value.
