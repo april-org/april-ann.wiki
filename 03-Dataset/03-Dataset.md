@@ -287,3 +287,68 @@ dataset will contain the *second derivative*.
 ## `dataset.perturbation`
 
 ## `dataset.salt_noise`
+
+# The token dataset: `dataset.token`
+
+## My own Lua `dataset.token`
+
+It is possible to develop Lua `dataset` classes which has to complain interface of `dataset.token` class.
+The unique restriction is that your Lua `dataset` couldn't be used as input to other C++ `dataset` objects.
+However, the Lua `dataset` can use C++ objects or Lua objects without making any distinction.
+
+The following is a piece of a pure Lua `dataset.token` which replicates the
+behavior of `dataset.join`, but using tokens. `token_matrix` type is needed for instances which you
+want to join.
+
+```Lua
+class("utilities.ds_join")
+
+function utilities.ds_join:__call(t)
+  assert(type(t)=="table" and #t>0,
+         "Needs an array of dataset.token instances as argument")
+  local psize = 0  -- we sum here the pattern size of all the given datasets
+  local nump  = 0  -- we store here the number of patterns, which must be
+                   -- equals in all the given datasets
+  local data  = {} -- this table will store the given datasets
+  for _,v in ipairs(t) do
+    psize = psize + v:patternSize()
+    local aux_nump = v:numPatterns()
+    assert(nump==0 or nump==aux_nump)
+    nump = aux_nump
+    table.insert(data, v)
+  end
+  local obj = { data=data, num_patterns=nump, pattern_size=psize }
+  return class_instance(obj, self)
+end
+
+function utilities.ds_join:numPatterns() return self.num_patterns end
+
+function utilities.ds_join:patternSize() return self.pattern_size end
+ 
+function utilities.ds_join:getPattern(idx)
+  -- use the given matrix or construct a new one
+  local m = matrix.col_major(1,self:patternSize())
+  local col_pos = 1
+  for _,ds in ipairs(self.data) do
+    local psize  = ds:patternSize()
+    local dest_m = m:slice({1,col_pos}, {1,psize})
+    dest_m:copy(ds:getPattern(idx):get_matrix())
+    col_pos = col_pos + psize
+  end
+  return tokens.matrix(m)
+end
+
+function utilities.ds_join:getPatternBunch(idxs)
+  -- use the given matrix or construct a new one
+  local m = matrix.col_major(#idxs,self:patternSize())
+  assert(m:dim(1)==#idxs and m:dim(2)==self:patternSize())
+  local col_pos = 1
+  for _,ds in ipairs(self.data) do
+    local psize  = ds:patternSize()
+    local dest_m = m:slice({1,col_pos}, {#idxs,psize})
+    dest_m:copy(ds:getPatternBunch(idxs):get_matrix())
+    col_pos = col_pos + psize
+  end
+  return tokens.matrix(m)
+end
+```
