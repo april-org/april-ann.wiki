@@ -288,6 +288,27 @@ dataset will contain the *second derivative*.
 
 ## `dataset.salt_noise`
 
+## `dataset.sub_and_div_normalization`
+
+This `dataset` applies *on-the-fly* a subtraction and division normalization, as for example
+a zero-mean one-standard-deviation normalization. So, for a `dataset`
+with `N` patternSize, given a vector of sub values `s1, s2, ..., sN`, and a vector of div
+values `d1, d2, ..., dN`, a `ds:getPattern(i)` of the resulting `dataset` will produce a pattern
+with `(v1-s1)/d1, (v2-s2)/d2, ..., (vN-sN)/dN`, being `vj` the `j` component of pattern `i`.
+
+```Lua
+> eye_ds = dataset.identity(5,0,1)
+> sub,div = {1,2,-1,2,-1},{0.1,0.1,0.1,0.1,0.1}
+> ds = dataset.sub_and_div_normalization(eye_ds,sub,div)
+> print(ds:toMatrix())
+ 0          -20          10         -20          10        
+-10         -10          10         -20          10        
+-10         -20          20         -20          10        
+-10         -20          10         -10          10        
+-10         -20          10         -20          20        
+# Matrix of size [5,5] in row_major [0xf47d70 data= 0xcfa060]
+```
+
 # The token dataset: `dataset.token`
 
 ## My own Lua `dataset.token`
