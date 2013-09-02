@@ -96,26 +96,7 @@ uses `gzio` object if the file has `.gz` extension, otherwise it uses the standa
 
 ### `tar` class, TAR files
 
-## Functions
-
-### Basic functions
-
-#### `april_list(table)`
-
-This function is this piece of code: `for i,v in pairs(table) do print(i,v) end`
-
-#### `april_help(string)`
-
-Shows the documentation of the class, method, function, or table, given its Lua string name.
-
-#### `april_dir(string)`
-
-This is a the same has `april_help`, but less verbose.
-
-#### `boolean = check_version(major,minor)`
-
-Checks if the version of the software is major.minor, returning true if success, and returning false
-and showing a message in stderr otherwise.
+### April-ANN Lua classes
 
 #### `methods,class_metatable=class(classname [, parentclass ] )`
 
@@ -169,15 +150,6 @@ true
 false
 ```
 
-#### `whatever = super(object, methodname, ...)`
-
-Calls the given `methodname` as defined at the super-class of the given object.
-
-```Lua
-> super(mychild, "foo")
-bar
-```
-
 #### `table = class_wrapper(object)`
 
 Returns a table which is a wrapper of the object instance of a class.
@@ -216,7 +188,7 @@ Extends a C++ class binding by adding the given key,value pair. It is useful to 
 to a C++ class.
 
 ```Lua
-> cpp_class_binding_extension(matrix, "lua_test", function(self) print(self) end)
+> class_extension(matrix, "lua_test", function(self) print(self) end)
 > m = matrix(2,2):linear()
 > m:lua_test()
  0           1         
@@ -229,6 +201,27 @@ to a C++ class.
 This function returns the id of the given object. This is equals to `type(obj)` when `obj` is
 a C++ binded class. For pure Lua classes this method is the replacement for `type` function.
 **NOTE** that it is better to use `isa` function if what you want is type-checking.
+
+## Functions
+
+### Basic functions
+
+#### `april_list(table)`
+
+This function is this piece of code: `for i,v in pairs(table) do print(i,v) end`
+
+#### `april_help(string)`
+
+Shows the documentation of the class, method, function, or table, given its Lua string name.
+
+#### `april_dir(string)`
+
+This is a the same has `april_help`, but less verbose.
+
+#### `boolean = check_version(major,minor)`
+
+Checks if the version of the software is major.minor, returning true if success, and returning false
+and showing a message in stderr otherwise.
 
 #### `april_print_script_header(arg, file=stdout)`
 
