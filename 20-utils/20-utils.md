@@ -94,11 +94,11 @@ values, by default "*l". The file is not closed at end.
 following the given values, by default "*l". Read Lua documentation for details. This function
 uses `gzio` object if the file has `.gz` extension, otherwise it uses the standard `io.lines`.
 
-### `tar` class, TAR files
+## `tar` class, TAR files
 
-### April-ANN Lua classes
+## April-ANN Lua classes
 
-#### `methods,class_metatable=class(classname [, parentclass ] )`
+### `methods,class_metatable=class(classname [, parentclass ] )`
 
 This method recieves a Lua string name (with dots if you want), and an optional parentclass table,
 and crates the given table associated with classname string generating metatable and indexes for
@@ -125,7 +125,7 @@ bar
 classes this method sets the C++ class as a parent, but you need to rewrite the functions in order
 to be wrapper functions.
 
-#### `table = class_instance(table, class_table [, nil_safe ])`
+### `table = class_instance(table, class_table [, nil_safe ])`
 
 This function receives a table, a class table, and an optional nil_safe boolean, and
 sets the metatable of the given table to be an instance of the given class_table.
@@ -134,11 +134,11 @@ sets the metatable of the given table to be an instance of the given class_table
 > obj = class_instance(obj, mytable.myclass)
 ```
 
-#### `boolean = is_class( class_table)`
+### `boolean = is_class( class_table)`
 
 Returns `true` if the given table is a class.
 
-#### `boolean = isa( object_instance_table, base_class_table )`
+### `boolean = isa( object_instance_table, base_class_table )`
 
 This function returns true if the given object_instance_table is actually an instance of
 base_class_table.
@@ -150,7 +150,7 @@ true
 false
 ```
 
-#### `table = class_wrapper(object)`
+### `table = class_wrapper(object)`
 
 Returns a table which is a wrapper of the object instance of a class.
 It could be a C++ binded class or a pure Lua class, but it is only useful for binded C++ classes
@@ -182,7 +182,7 @@ ITS ME
 0.78565871715546
 ```
 
-#### `class_extension(class, key_string, value)`
+### `class_extension(class, key_string, value)`
 
 Extends a C++ class binding by adding the given key,value pair. It is useful to add pure Lua functions
 to a C++ class.
@@ -196,7 +196,7 @@ to a C++ class.
 # Matrix of size [2,2] in row_major [0x1e16960 data= 0x1e16a60]
 ```
 
-#### `string = get_object_id(obj)`
+### `string = get_object_id(obj)`
 
 This function returns the id of the given object. This is equals to `type(obj)` when `obj` is
 a C++ binded class. For pure Lua classes this method is the replacement for `type` function.
