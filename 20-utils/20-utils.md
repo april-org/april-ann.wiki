@@ -210,7 +210,7 @@ ITS ME
 0.78565871715546
 ```
 
-#### `cpp_class_binding_extension(class, key_string, value)`
+#### `class_extension(class, key_string, value)`
 
 Extends a C++ class binding by adding the given key,value pair. It is useful to add pure Lua functions
 to a C++ class.
