@@ -117,21 +117,32 @@ This is a the same has `april_help`, but less verbose.
 Checks if the version of the software is major.minor, returning true if success, and returning false
 and showing a message in stderr otherwise.
 
-#### `class(classname [, parentclass ] )`
+#### `methods,class_metatable=class(classname [, parentclass ] )`
 
 This method recieves a Lua string name (with dots if you want), and an optional parentclass table,
 and crates the given table associated with classname string generating metatable and indexes for
-interpret the given classname as a OO-class:
+interpret the given classname as a OO-class. It returns two tables, the first one must be the place
+where object methods will be written, and the second one is the metatable of the class which will
+be the place where define `__call` constructor method.
 
 ```Lua
-> class("mytable.myclass") -- mytable.myclass is now a Class
+> local methods, class_metatable = class("mytable.myclass") -- mytable.myclass is now a Class
 > -- this is the constructor of myclass
-> function mytable.myclass:__call() return class_instance({}, self) end
+> function class_metatable:__call() return class_instance({}, self) end
+> function methods:foo() print("bar") end
 > myobject = mytable.myclass() -- an instance of previous class
+> myobject:foo()
+bar
+> local child_methods, child_class_metatable = class("mytable.mychild",mytable.myclass)
+> function child_class_metatable:__call() return class_instance({},self) end
+> mychild = mytable.mychild()
+> mychild:foo()
+bar
 ```
 
-**NOTE** that this method only could create sub-classes of other pure Lua classes, non for C++ binded
-classes.
+**NOTE** that this method only could create sub-classes of other pure Lua classes. For C++ binded
+classes this method sets the C++ class as a parent, but you need to rewrite the functions in order
+to be wrapper functions.
 
 #### `table = class_instance(table, class_table [, nil_safe ])`
 
@@ -141,6 +152,10 @@ sets the metatable of the given table to be an instance of the given class_table
 ```Lua
 > obj = class_instance(obj, mytable.myclass)
 ```
+
+#### `boolean = is_class( class_table)`
+
+Returns `true` if the given table is a class.
 
 #### `boolean = isa( object_instance_table, base_class_table )`
 
@@ -152,6 +167,15 @@ base_class_table.
 true
 > print( isa( {}, mytable.myclass ))
 false
+```
+
+#### `whatever = super(object, methodname, ...)`
+
+Calls the given `methodname` as defined at the super-class of the given object.
+
+```Lua
+> super(mychild, "foo")
+bar
 ```
 
 #### `table = class_wrapper(object)`
