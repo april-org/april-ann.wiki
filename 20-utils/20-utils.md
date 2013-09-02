@@ -159,7 +159,7 @@ Returns `true` if the given table is a class.
 
 #### `boolean = isa( object_instance_table, base_class_table )`
 
-This function returns true if the given object_instance_table is a actually an instance of
+This function returns true if the given object_instance_table is actually an instance of
 base_class_table.
 
 ```Lua
