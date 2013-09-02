@@ -184,8 +184,8 @@ ITS ME
 
 ### `class_extension(class, key_string, value)`
 
-Extends a C++ class binding by adding the given key,value pair. It is useful to add pure Lua functions
-to a C++ class.
+Extends a class (C++ or Lua class) by adding the given key,value pair. It is useful to
+add your own pure Lua functions, or to overwrite existing methods.
 
 ```Lua
 > class_extension(matrix, "lua_test", function(self) print(self) end)
