@@ -199,8 +199,8 @@ add your own pure Lua functions, or to overwrite existing methods.
 ### `string = get_object_id(obj)`
 
 This function returns the id of the given object. This is equals to `type(obj)` when `obj` is
-a C++ binded class. For pure Lua classes this method is the replacement for `type` function.
-**NOTE** that it is better to use `isa` function if what you want is type-checking.
+a class (C++ or Lua class). **NOTE** that it is better to use `isa` function if what you want
+is type-checking.
 
 ## Functions
 
