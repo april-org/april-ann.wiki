@@ -120,7 +120,7 @@ bar
 ```
 If you want to add methods to the metatable of the class instances, use the table
 `classname.meta_instance`, but be careful, because the meta-method `__index` is reserved by
-April-ANN, if you overwrite it, the `class` wont work.
+April-ANN, if you overwrite it, the `class` won't work.
 ```Lua
 > -- the operator # could be overwritten by adding __len function
 > -- to the meta_instance table
