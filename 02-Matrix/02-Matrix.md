@@ -821,7 +821,7 @@ times to AXPY BLAS function if necessary:
 # Matrix of size [2,2,2] in row_major [0xfb1f40 data= 0x1056f00]
 ```
 
-### `matrix = matrix.gemv{ beta=N, alpha=N, Y=M, X=M, trans_A=B}`
+### `matrix = matrix.gemv{ beta, alpha, Y, X, trans_A}`
 
 The GEMV operation computes matrix-vector multiplication:
 
@@ -854,7 +854,7 @@ The method receives a table with:
 # Matrix of size [3] in row_major [0xfbeff0 data= 0xfaf640]
 ```
 
-### `matrix = matrix.gemm{ beta=N, alpha=N, A=M, B=M, ... }`
+### `matrix = matrix.gemm{ beta, alpha, A, B, ... }`
 
 The GEMM operation computes matrix-matrix multiplication:
 
@@ -891,7 +891,7 @@ The method receives a table with:
 # Matrix of size [3,4] in row_major [0x1452a20 data= 0x144cbf0]
 ```
 
-### `matrix = matrix.ger{ X=matrix, Y=matrix, alpha=number }`
+### `matrix = matrix.ger{ X, Y, alpha }`
 
 The GER operation computes outter product of vectors:
 
