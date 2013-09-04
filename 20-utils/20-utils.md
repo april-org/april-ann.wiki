@@ -98,14 +98,12 @@ uses `gzio` object if the file has `.gz` extension, otherwise it uses the standa
 
 ## April-ANN Lua classes
 
-### `methods,class_metatable=class(classname [, parentclass ] )`
-
+- `methods,class_metatable=class(classname [, parentclass ] )`:
 This method recieves a Lua string name (with dots if you want), and an optional parentclass table,
 and creates the given table associated with classname string generating metatable and indexes for
 interpret the given classname as an OO-class. It returns two tables, the first one must be the place
 where object methods will be written, and the second one is the metatable of the class which will
 be the place where define `__call` constructor method.
-
 ```Lua
 > local methods, class_metatable = class("mytable.myclass") -- mytable.myclass is now a Class
 > -- this is the constructor of myclass
@@ -120,29 +118,23 @@ bar
 > mychild:foo()
 bar
 ```
-
 **NOTE** that this method esay creates sub-classes of other pure Lua classes. For C++ binded
 classes this method sets the C++ class as a parent, but you need to rewrite the functions in order
 to be wrapper functions.
 
-### `table = class_instance(table, class_table [, nil_safe ])`
-
+- `table = class_instance(table, class_table [, nil_safe ])`
 This function receives a table, a class table, and an optional nil_safe boolean, and
 sets the metatable of the given table to be an instance of the given class_table.
-
 ```Lua
 > obj = class_instance(obj, mytable.myclass)
 ```
 
-### `boolean = is_class( class_table)`
-
+- `boolean = is_class( class_table)`
 Returns `true` if the given table is a class.
 
-### `boolean = isa( object_instance_table, base_class_table )`
-
+- `boolean = isa( object_instance_table, base_class_table )`
 This function returns true if the given object_instance_table is actually an instance of
 base_class_table.
-
 ```Lua
 > print( isa( obj, mytable.myclass ))
 true
@@ -150,8 +142,7 @@ true
 false
 ```
 
-### `table = class_wrapper(object)`
-
+- `table = class_wrapper(object)`
 Returns a table which is a wrapper of the object instance of a class.
 It could be a C++ binded class or a pure Lua class, but it is only useful for binded C++ classes
 because their instances are userdata, not tables, and you couldn't overwrite functions. For pure
@@ -159,7 +150,6 @@ Lua classes this function is useless, because you could overwrite any function i
 The returned table overwrites all the functions and methods of the given object,
 even for its super-classes, implementing closures
 which are equivalent to the original methods and functions, but they could be overwritten by the user.
-
 ```Lua
 > m = matrix(2,2):uniformf()
 > print(m)
@@ -182,22 +172,18 @@ ITS ME
 0.78565871715546
 ```
 
-### `whatever = class_get_value_of_key(class_table, key_string)`
-
+- `whatever = class_get_value_of_key(class_table, key_string)`
 It returns the value associated with the given `key_string` in the given `class_table`. Normally,
 the value will be a function, but it could be anything. This function only works with values associated
 with class instances, not with static values in the `class_table`.
-
 ```Lua
 > print(class_get_value_of_key(matrix, "sqrt"))
 function: 0x4f7630
 ```
 
-### `class_extension(class, key_string, value)`
-
+-`class_extension(class, key_string, value)`
 Extends a class (C++ or Lua class) by adding the given key,value pair. It is useful to
 add your own pure Lua functions, or to overwrite existing methods.
-
 ```Lua
 > class_extension(matrix, "lua_test", function(self) print(self) end)
 > m = matrix(2,2):linear()
@@ -206,10 +192,8 @@ add your own pure Lua functions, or to overwrite existing methods.
  2           3         
 # Matrix of size [2,2] in row_major [0x1e16960 data= 0x1e16a60]
 ```
-
 This function could be combined with the previous one, allowing to overwrite calling the original
 method.
-
 ```Lua
 > old_value = class_get_value_of_key(matrix, "linear")
 > class_extension(matrix, "linear", function(self,...) print("HELLO") old_value(self,...) end)
@@ -221,9 +205,7 @@ HELLO
  2           3         
 # Matrix of size [2,2] in row_major [0x1f08cc0 data= 0x1f08dc0]
 ```
-
-### `string = get_object_id(obj)`
-
+- `string = get_object_id(obj)`
 This function returns the id of the given object. This is equals to `type(obj)` when `obj` is
 a class (C++ or Lua class). **NOTE** that it is better to use `isa` function if what you want
 is type-checking.
