@@ -181,7 +181,7 @@ with class instances, not with static values in the `class_table`.
 function: 0x4f7630
 ```
 
--`class_extension(class, key_string, value)`
+- `class_extension(class, key_string, value)`
 Extends a class (C++ or Lua class) by adding the given key,value pair. It is useful to
 add your own pure Lua functions, or to overwrite existing methods.
 ```Lua
