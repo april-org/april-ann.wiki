@@ -101,8 +101,8 @@ uses `gzio` object if the file has `.gz` extension, otherwise it uses the standa
 ### `methods,class_metatable=class(classname [, parentclass ] )`
 
 This method recieves a Lua string name (with dots if you want), and an optional parentclass table,
-and crates the given table associated with classname string generating metatable and indexes for
-interpret the given classname as a OO-class. It returns two tables, the first one must be the place
+and creates the given table associated with classname string generating metatable and indexes for
+interpret the given classname as an OO-class. It returns two tables, the first one must be the place
 where object methods will be written, and the second one is the metatable of the class which will
 be the place where define `__call` constructor method.
 
@@ -121,9 +121,27 @@ bar
 bar
 ```
 
-**NOTE** that this method only could create sub-classes of other pure Lua classes. For C++ binded
+**NOTE** that this method esay creates sub-classes of other pure Lua classes. For C++ binded
 classes this method sets the C++ class as a parent, but you need to rewrite the functions in order
-to be wrapper functions.
+to be wrapper functions. The wrapper could be done by the `class_wrapper` function in the
+constructor, as shown in the next example:
+
+```Lua
+methods,class_metatable = class("oneclass", "matrix")
+
+-- m is a matrix
+function class_metatable:__call(m)
+  local obj = class_wrapper(m, { m=m }) -- the table could contain all that you want
+  return class_instance(obj,self)
+end
+
+function methods:lua_method()
+  print(self.m)
+  print(self.m)
+end
+
+-- now, you could instantiate oneclass 
+```
 
 ### `table = class_instance(table, class_table [, nil_safe ])`
 
