@@ -284,6 +284,47 @@ dataset will contain the *second derivative*.
 
 ## `dataset.contextualizer`
 
+The `contextualizer` is a `dataset` which adds context from the adjacent patterns (left and right).
+If any of the adjacent patterns is out of the base `dataset` size, it fills it with the first
+or the last pattern. The constructor receives four arguments:
+
+1. The base `dataset`.
+2. The size of the left context.
+3. The size of the right context.
+4. A `boolean` optionally argument indicating if the left and right contexts needs to be swapped. By default
+is `false`, and in almost all cases it is what you need ;)
+
+```Lua
+> ds = dataset.contextualizer(dataset.identity(2,0,1),1,1)
+> 
+> print(ds:toMatrix())
+ 1           0           1           0           0           1         
+ 1           0           0           1           0           1         
+# Matrix of size [2,6] in row_major [0x18357b0 data= 0x18358b0]
+
+```
+
+## `dataset.split`
+
+This `dataset` allows to select a subset of the components of patterns produced by another `dataset`.
+So, the resulting `dataset` will have the same number of patterns, but different pattern size.
+The subset is an interval of the base `dataset`. It receives three positional arguments:
+
+1. The base `dataset`.
+2. The first position in the interval (counting from 1).
+3. The last position in the interval (counting from 1).
+
+```Lua
+> ds = dataset.split(dataset.identity(5,0,1), 2, 4)
+> print(ds:toMatrix())
+ 0           0           0         
+ 1           0           0         
+ 0           1           0         
+ 0           0           1         
+ 0           0           0         
+# Matrix of size [5,3] in row_major [0xcb0f80 data= 0xcb1080]
+```
+
 ## `dataset.perturbation`
 
 ## `dataset.salt_noise`
