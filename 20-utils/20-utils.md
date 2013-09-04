@@ -118,6 +118,14 @@ bar
 > mychild:foo()
 bar
 ```
+If you want to add methods to the metatable of the class instances, use the table
+`classname.meta_instance`, but be careful, because the meta-method `__index` is reserved by
+April-ANN, if you overwrite it, the `class` wont work.
+```Lua
+> -- the operator # could be overwritten by adding __len function
+> -- to the meta_instance table
+> function mytable.myclass.meta_instance:__len() return 10 end
+```
 **NOTE** that this method esay creates sub-classes of other pure Lua classes. For C++ binded
 classes this method sets the C++ class as a parent, but you need to rewrite the functions in order
 to be wrapper functions.
