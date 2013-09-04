@@ -244,6 +244,12 @@ Shows the documentation of the class, method, function, or table, given its Lua 
 
 This is a the same has `april_help`, but less verbose.
 
+#### `luatype(whatever)`
+
+The original `type` function is replaced by April-ANN with a new function which returns the
+object id if it is a class instance. If you need to know the *exact* type given by Lua, this
+function is what you need.
+
 #### `boolean = check_version(major,minor)`
 
 Checks if the version of the software is major.minor, returning true if success, and returning false
