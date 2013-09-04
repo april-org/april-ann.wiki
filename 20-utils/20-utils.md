@@ -182,6 +182,17 @@ ITS ME
 0.78565871715546
 ```
 
+### `whatever = class_get_value_of_key(class_table, key_string)`
+
+It returns the value associated with the given `key_string` in the given `class_table`. Normally,
+the value will be a function, but it could be anything. This function only works with values associated
+with class instances, not with static values in the `class_table`.
+
+```Lua
+> print(class_get_value_of_key(matrix, "sqrt"))
+function: 0x4f7630
+```
+
 ### `class_extension(class, key_string, value)`
 
 Extends a class (C++ or Lua class) by adding the given key,value pair. It is useful to
@@ -194,6 +205,21 @@ add your own pure Lua functions, or to overwrite existing methods.
  0           1         
  2           3         
 # Matrix of size [2,2] in row_major [0x1e16960 data= 0x1e16a60]
+```
+
+This function could be combined with the previous one, allowing to overwrite calling the original
+method.
+
+```Lua
+> old_value = class_get_value_of_key(matrix, "linear")
+> class_extension(matrix, "linear", function(self,...) print("HELLO") old_value(self,...) end)
+> m = matrix(2,2)
+> m:linear()
+HELLO
+> print(m)
+ 0           1         
+ 2           3         
+# Matrix of size [2,2] in row_major [0x1f08cc0 data= 0x1f08dc0]
 ```
 
 ### `string = get_object_id(obj)`
