@@ -123,25 +123,7 @@ bar
 
 **NOTE** that this method esay creates sub-classes of other pure Lua classes. For C++ binded
 classes this method sets the C++ class as a parent, but you need to rewrite the functions in order
-to be wrapper functions. The wrapper could be done by the `class_wrapper` function in the
-constructor, as shown in the next example:
-
-```Lua
-methods,class_metatable = class("oneclass", "matrix")
-
--- m is a matrix
-function class_metatable:__call(m)
-  local obj = class_wrapper(m, { m=m }) -- the table could contain all that you want
-  return class_instance(obj,self)
-end
-
-function methods:lua_method()
-  print(self.m)
-  print(self.m)
-end
-
--- now, you could instantiate oneclass 
-```
+to be wrapper functions.
 
 ### `table = class_instance(table, class_table [, nil_safe ])`
 
