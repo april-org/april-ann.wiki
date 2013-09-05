@@ -1,6 +1,6 @@
 1. [Is it possible to use a larger bunch_size at validation step?](99-FAQ#is-it-possible-to-use-a-larger-bunch_size-at-validation-step)
 
-2. [Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?][sdae-error-second-layer]
+2. Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?
 
 ##### Is it possible to use a larger `bunch_size` at validation step?
 
@@ -22,7 +22,7 @@ trainer:validate_dataset{
 }
 ```
 
-2. [sdae-error-second-layer][Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?]
+##### Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?
 
 It is a common mistake, probably you forget to use the parameter which is received by
 `noise_pipeline` functions. See this example:
