@@ -1,6 +1,6 @@
 1. [Is it possible to use a larger bunch_size at validation step?](99-FAQ#is-it-possible-to-use-a-larger-bunch_size-at-validation-step)
 
-2. Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?
+2. [Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?](99-FAQ#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions)
 
 ##### Is it possible to use a larger `bunch_size` at validation step?
 
