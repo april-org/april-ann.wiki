@@ -30,7 +30,11 @@ It is a common mistake, probably you forget to use the parameter which is receiv
 ```Lua
 INPUT_DATASET = whatever...
  ...
-    noise_pipeline = { function(GIVEN_DS) return dataset.salt_noise{ ds=INPUT_DATASET, .... } end }
+    noise_pipeline = { function(GIVEN_DS)
+                         return dataset.salt_noise{
+                                  ds=INPUT_DATASET, ....
+                                }
+                       end }
  ...
 ```
 
@@ -41,6 +45,10 @@ after training the first Auto-Encoder. So, the code must be like this:
 
 ```Lua
  ...
-    noise_pipeline = { function(GIVEN_DS) return dataset.salt_noise{ ds=GIVEN_DS, .... } end }
+    noise_pipeline = { function(GIVEN_DS)
+                         return dataset.salt_noise{
+                                  ds=GIVEN_DS, ....
+                                }
+                       end }
  ...
 ```
