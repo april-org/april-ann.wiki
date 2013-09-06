@@ -1995,7 +1995,8 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="kw">perturbation_random</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">824283</span><span class="ot">)</span>
 <span class="kw">params_pretrain</span> <span class="ot">=</span> <span class="ot">{</span>
   <span class="kw">input_dataset</span>         <span class="ot">=</span> <span class="kw">train_input</span>,  <span class="co">-- a dataset which is the input of the autoencoders</span>
-  <span class="kw">replacement</span>           <span class="ot">=</span> <span class="kw">nil</span>,          <span class="co">-- a number (or nil) indicating a replacement size</span>
+  <span class="kw">replacement</span>           <span class="ot">=</span> <span class="kw">nil</span>,          <span class="co">-- a number (or nil) indicating replacement</span>
+  <span class="kw">on_the_fly</span>            <span class="ot">=</span> <span class="kw">fale</span>,         <span class="co">-- a boolean (or nil) for on-the-fly</span>
   <span class="kw">shuffle_random</span>        <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">)</span>, <span class="co">-- for shuffle durint backpropagation</span>
   <span class="kw">weights_random</span>        <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">7890</span><span class="ot">)</span>, <span class="co">-- for weights random initialization</span>
   <span class="kw">layers</span>                <span class="ot">=</span> <span class="kw">layers</span>,       <span class="co">-- layers description</span>
@@ -2584,7 +2585,8 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <h3 id="util.vector_float"><a href="#util.vector_float"><span class="header-section-number">9.8.3</span> <code>util.vector_float</code></a></h3>
 <h1 id="faq"><a href="#faq"><span class="header-section-number">10</span> FAQ</a></h1>
 <ol style="list-style-type: decimal">
-<li><a href="99-FAQ#is-it-possible-to-use-a-larger-bunch_size-at-validation-step">Is it possible to use a larger bunch_size at validation step?</a></li>
+<li><p><a href="99-FAQ#is-it-possible-to-use-a-larger-bunch_size-at-validation-step">Is it possible to use a larger bunch_size at validation step?</a></p></li>
+<li><p><a href="99-FAQ#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions">Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></p></li>
 </ol>
 <h5 id="is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><a href="#is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><span class="header-section-number">10.0.0.0.1</span> Is it possible to use a larger <code>bunch_size</code> at validation step?</a></h5>
 <p>Yes, it is. A field <code>bunch_size</code> could be defined at the table received by <code>train_dataset</code> and <code>validate_dataset</code> methods of <code>trainable.supervised_trainer</code> objects:</p>
@@ -2599,6 +2601,24 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
   <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">out_ds</span>,
   <span class="kw">bunch_size</span>     <span class="ot">=</span> <span class="dv">1024</span>, <span class="co">-- VALIDATION BUNCH SIZE</span>
 <span class="ot">}</span></code></pre>
+<h5 id="why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><a href="#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><span class="header-section-number">10.0.0.0.2</span> Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></h5>
+<p>It is a common mistake, probably you forget to use the parameter which is received by <code>noise_pipeline</code> functions. See this example:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">INPUT_DATASET</span> <span class="ot">=</span> <span class="kw">whatever</span><span class="ot">...</span>
+ <span class="ot">...</span>
+    <span class="kw">noise_pipeline</span> <span class="ot">=</span> <span class="ot">{</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">GIVEN_DS</span><span class="ot">)</span>
+                         <span class="kw">return</span> <span class="kw">dataset</span><span class="ot">.</span>salt_noise<span class="ot">{</span>
+                                  <span class="kw">ds</span><span class="ot">=</span><span class="kw">INPUT_DATASET</span>, <span class="ot">....</span>
+                                <span class="ot">}</span>
+                       <span class="kw">end</span> <span class="ot">}</span>
+ <span class="ot">...</span></code></pre>
+<p>This example will produce the error, because the INPUT_DATASET is used inside the function defined for <code>noise_pipeline</code> table, and this variable is taken as closure of the function. However, the SDAE procedure exepcts that you use the GIVEN ARGUMENT <code>ds</code>, which has been prepared to contain the data after training the first Auto-Encoder. So, the code must be like this:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"> <span class="ot">...</span>
+    <span class="kw">noise_pipeline</span> <span class="ot">=</span> <span class="ot">{</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">GIVEN_DS</span><span class="ot">)</span>
+                         <span class="kw">return</span> <span class="kw">dataset</span><span class="ot">.</span>salt_noise<span class="ot">{</span>
+                                  <span class="kw">ds</span><span class="ot">=</span><span class="kw">GIVEN_DS</span>, <span class="ot">....</span>
+                                <span class="ot">}</span>
+                       <span class="kw">end</span> <span class="ot">}</span>
+ <span class="ot">...</span></code></pre>
 <h1 id="license"><a href="#license"><span class="header-section-number">11</span> LICENSE</a></h1>
 <ul>
 <li><p>April-ANN, Copyright (c) 2012-2013, ESET, Universidad CEU-Cardenal Herrera, (F. Zamora)</p></li>
