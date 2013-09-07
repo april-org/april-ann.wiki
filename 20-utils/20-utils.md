@@ -354,7 +354,7 @@ lemon is very SOUR
 Lemon is slightly sour
 ```
 
-**This function is taken from (http://www.corsix.org/content/mapping-and-lua-iterators)[http://www.corsix.org/content/mapping-and-lua-iterators]**.
+**This function is taken from [http://www.corsix.org/content/mapping-and-lua-iterators](http://www.corsix.org/content/mapping-and-lua-iterators)**.
 
 #### `table = glob(...)`
 
