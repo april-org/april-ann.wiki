@@ -324,7 +324,7 @@ The same as the previous, but given the function the pair key,value.
 
 Returns an iterator which every time is called maps the given function `func` using the
 given `iterator`. It allows multiple returned values from the given `iterator` (`map` and `map2`
-only works with pairs key,value).
+only allow pairs key,value).
 
 Additionally, using `coroutine.yield(...)`, the mapping function could return more than one
 set of values at each iteration, allowing the implementation of ConcatMap iterators.
