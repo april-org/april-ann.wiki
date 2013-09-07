@@ -4,6 +4,8 @@ List of utilities added to Lua for scripting purposes.
 
 The `random` class ...
 
+## Command options parser: `cmdOpt` class
+
 ## Complex number data-type
 
 The `complex` is a new kind of data added binded from C++, which could be used with `matrixComplex`
