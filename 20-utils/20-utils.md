@@ -259,7 +259,21 @@ current DATETIME:
 # CMD: 	 hello 
 ```
 
-#### `whatever = reduce(function, initial_value, iterator_func)`
+#### `iterator,s,v = multiple_ipairs(...)`
+
+Returns an iterator which traverses a several number of tables. If they don't have the
+same size, the remaining elements will be `nil`, ensuring that in all the iterations
+the number of returned elements is equals to the maximum size of given tables.
+
+```Lua
+> for i,a,b,c in multiple_ipairs({1,2,3,4},{1,2},{3,4,5}) do print(i,a,b,c) end
+1	1	1	3
+2	2	2	4
+3	3	nil	5
+4	4	nil	nil
+```
+
+#### `whatever = reduce(function, initial_value, iterator)`
 
 ```Lua
 > value = reduce(math.min, INFINITY, ipairs({4, 2, 1, 10}))
@@ -270,7 +284,7 @@ current DATETIME:
 13
 ```
 
-#### `apply(func, iterator_func)`
+#### `apply(func, iterator)`
 
 Applies a function to all the elements returned by the iterator function. The function
 is called passing the pair key,value returned by the iterator. If only one of them is present,
@@ -285,7 +299,7 @@ the other will be `nil`.
 4	2
 ```
 
-#### `table = map(func, iterator_func)`
+#### `table = map(func, iterator)`
 
 Returns a table which is the result of apply the given function over
 all the items of the given iterator function.
@@ -296,7 +310,7 @@ all the items of the given iterator function.
 2 4 6 8
 ```
 
-#### `table = map2(func, iterator_func)`
+#### `table = map2(func, iterator)`
 
 The same as the previous, but given the function the pair key,value.
 
@@ -305,6 +319,42 @@ The same as the previous, but given the function the pair key,value.
 > print(table.concat(tmapped, " "))
 3 6 9 12
 ```
+
+#### `another_iterator = iterable_map(func, iterator)`
+
+Returns an iterator which every time is called maps the given function `func` using the
+given `iterator`. It allows multiple returned values from the given `iterator` (`map` and `map2`
+only works with pairs key,value).
+
+Additionally, using `coroutine.yield(...)`, the mapping function could return more than one
+set of values at each iteration, allowing the implementation of ConcatMap iterators.
+
+```Lua
+> -- standard map using iterable_map
+> t = { Lemon = "sour", Cake = "nice", }
+> for ingredient, modifier, taste in iterable_map(function(a, b)
+>                                          return a:lower(), "slightly", b:upper()
+>                                        end, pairs(t)) do
+>   print(ingredient .." is ".. modifier .. " " .. taste)
+> end
+lemon is slightly SOUR
+cake is slightly NICE
+> 
+> -- ConcatMap iterator using iterable_map
+> t = { Lemon = "sour", Cake = "nice", }
+> for ingredient, modifier, taste in iterable_map(function(a, b)
+>                                          coroutine.yield(a:lower(), "very", b:upper())
+>                                          return a, "slightly", b
+>                                        end, pairs(t)) do
+>   print(ingredient .." is ".. modifier .. " " .. taste)
+> end
+cake is very NICE
+Cake is slightly nice
+lemon is very SOUR
+Lemon is slightly sour
+```
+
+**This function is taken from (http://www.corsix.org/content/mapping-and-lua-iterators)[http://www.corsix.org/content/mapping-and-lua-iterators]**.
 
 #### `table = glob(...)`
 
