@@ -333,7 +333,7 @@ set of values at each iteration, allowing the implementation of ConcatMap iterat
 > -- standard map using iterable_map
 > t = { Lemon = "sour", Cake = "nice", }
 > for ingredient, modifier, taste in iterable_map(function(a, b)
->                                          return a:lower(), "slightly", b:upper()
+>                                          return a:lower(),"slightly",b:upper()
 >                                        end, pairs(t)) do
 >   print(ingredient .." is ".. modifier .. " " .. taste)
 > end
@@ -343,7 +343,7 @@ cake is slightly NICE
 > -- ConcatMap iterator using iterable_map
 > t = { Lemon = "sour", Cake = "nice", }
 > for ingredient, modifier, taste in iterable_map(function(a, b)
->                                          coroutine.yield(a:lower(), "very", b:upper())
+>                                          coroutine.yield(a:lower(),"very",b:upper())
 >                                          return a, "slightly", b
 >                                        end, pairs(t)) do
 >   print(ingredient .." is ".. modifier .. " " .. taste)
