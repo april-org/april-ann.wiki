@@ -343,15 +343,53 @@ cake is slightly NICE
 > -- ConcatMap iterator using iterable_map
 > t = { Lemon = "sour", Cake = "nice", }
 > for ingredient, modifier, taste in iterable_map(function(a, b)
->                                          coroutine.yield(a:lower(),"very",b:upper())
->                                          return a, "slightly", b
->                                        end, pairs(t)) do
->   print(ingredient .." is ".. modifier .. " " .. taste)
-> end
+>>                                         coroutine.yield(a:lower(),"very",b:upper())
+>>                                         return a, "slightly", b
+>>                                       end, pairs(t)) do
+>>  print(ingredient .." is ".. modifier .. " " .. taste)
+>> end
 cake is very NICE
 Cake is slightly nice
 lemon is very SOUR
 Lemon is slightly sour
+```
+
+The following example uses this function to extract all the words contained in a file:
+
+```Lua
+> for str in iterable_map(function(line)
+>>                           for _,str in ipairs(string.tokenize(line)) do
+>>                             coroutine.yield(str)
+>>                           end
+>>                         end, io.lines("AUTHORS.txt")) do
+>>  print(str)
+>> end
+In
+this
+project
+has
+been
+worked:
+-
+Salvador
+España
+Boquera
+-
+Jorge
+Gorbe
+Moya
+-
+Adrián
+Palacios
+Corella
+-
+Joan
+Pastor
+Pellicer
+-
+Francisco
+Zamora
+Martínez
 ```
 
 **This function is taken from [http://www.corsix.org/content/mapping-and-lua-iterators](http://www.corsix.org/content/mapping-and-lua-iterators)**.
