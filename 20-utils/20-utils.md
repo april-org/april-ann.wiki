@@ -131,7 +131,7 @@ uses `gzio` object if the file has `.gz` extension, otherwise it uses the standa
 ## April-ANN Lua classes
 
 - `methods,class_metatable=class(classname [, parentclass ] )`:
-This method recieves a Lua string name (with dots if you want), and an optional parentclass table,
+This function recieves a Lua string name (with dots if you want), and an optional parentclass table,
 and creates the given table associated with classname string generating metatable and indexes for
 interpret the given classname as an OO-class. It returns two tables, the first one must be the place
 where object methods will be written, and the second one is the metatable of the class which will
@@ -139,9 +139,9 @@ be the place where define `__call` constructor method.
 If you want to add methods to the metatable of the class instances, use the table
 `classname.meta_instance`, but be careful, because the meta-method `__index` is reserved by
 April-ANN, if you overwrite it, the `class` won't work.
-**NOTE** that this method esay creates sub-classes of other pure Lua classes. For C++ binded
-classes this method sets the C++ class as a parent, but you need to rewrite the functions in order
-to be wrapper functions.
+The `class` function esay creates sub-classes of other pure Lua classes. For C++ binded
+classes, a call to `class_wrapper` function will be needed at the end of the constructor.
+Doing this, you could rewrite any function of the original C++ binding.
 
 ```Lua
 > local methods, class_metatable = class("mytable.myclass") -- mytable.myclass is now a Class
@@ -184,14 +184,18 @@ true
 false
 ```
 
-- `table = class_wrapper(object)`
-Returns a table which is a wrapper of the object instance of a class.
+- `table = class_wrapper(object,table)`
+Returns the given table but converted in a wrapper of the object instance of a class. If no table is
+given, then a new table will be returned.
 It could be a C++ binded class or a pure Lua class, but it is only useful for binded C++ classes
 because their instances are userdata, not tables, and you couldn't overwrite functions. For pure
 Lua classes this function is useless, because you could overwrite any function in any moment.
 The returned table overwrites all the functions and methods of the given object,
 even for its super-classes, implementing closures
 which are equivalent to the original methods and functions, but they could be overwritten by the user.
+At the end, the table is assigned to be a derived class of the given object class.
+The given table could be a Lua object (class instance), but then, the class must be non-derived
+(when calling `class` function, super-class is non given).
 
 ```Lua
 > m = matrix(2,2):uniformf()
