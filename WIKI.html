@@ -2530,8 +2530,36 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p>Returns a list of filenames which match all the wildcard arguments received by the function.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- prints the name of all the files which have .lua or .h extensions</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span>,<span class="kw">filename</span> <span class="kw">in</span> <span class="fu">ipairs</span><span class="ot">(</span>glob<span class="ot">(</span><span class="st">&quot;*.lua&quot;</span>, <span class="st">&quot;*.h&quot;</span><span class="ot">))</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">filename</span><span class="ot">)</span> <span class="kw">end</span></code></pre>
-<h4 id="parallel_foreachnum_processes-array-func"><a href="#parallel_foreachnum_processes-array-func"><span class="header-section-number">9.7.1.14</span> <code>parallel_foreach(num_processes, array, func)</code></a></h4>
+<h4 id="parallel_foreachnum_processes-array-func-serializer"><a href="#parallel_foreachnum_processes-array-func-serializer"><span class="header-section-number">9.7.1.14</span> <code>parallel_foreach(num_processes, array, func [, serializer ] )</code></a></h4>
 <p>Executes a function over the given array table, but forking the calling process in <code>num_processes</code>, improving the performance of the operation. <strong>NOTE</strong> that the parallelization is performed forking the caller process, so all child processes could access to the memory variables assigned and allocated before the fork, but they <strong>don't share</strong> the memory. This function is useful to execute works which produces its results to a external storage (not in memory).</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> map<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span><span class="kw">return</span> <span class="kw">v</span> <span class="kw">end</span>, range<span class="ot">(</span><span class="dv">1</span>,<span class="dv">10</span><span class="ot">))</span>
+<span class="ot">&gt;</span> parallel_foreach<span class="ot">(</span><span class="dv">2</span>, <span class="kw">function</span><span class="ot">(</span><span class="kw">value</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">value</span><span class="ot">*</span><span class="dv">100</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">)</span>
+<span class="dv">200</span>
+<span class="dv">400</span>
+<span class="dv">600</span>
+<span class="dv">800</span>
+<span class="dv">1000</span>
+<span class="dv">100</span>
+<span class="dv">300</span>
+<span class="dv">500</span>
+<span class="dv">700</span>
+<span class="dv">900</span></code></pre>
+<p>Additionally, if the last argument is given, this function can serialize the output of each process to a temporal file, and at the end, deserialize the content to the original process. This is useful when the overhead of serialization-deserialization procedure is less than the computing power needed by the processes. In this case, <code>serializer</code> will receive the output of <code>func</code>, and must produce as result a string which represents in Lua the given output value.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> map<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span><span class="kw">return</span> <span class="kw">v</span> <span class="kw">end</span>, range<span class="ot">(</span><span class="dv">1</span>,<span class="dv">10</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="kw">ret</span> <span class="ot">=</span> parallel_foreach<span class="ot">(</span><span class="dv">2</span>, <span class="kw">t</span>,
+<span class="ot">&gt;&gt;</span>                       <span class="kw">function</span><span class="ot">(</span><span class="kw">value</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">value</span><span class="ot">*</span><span class="dv">100</span> <span class="kw">end</span>,
+<span class="ot">&gt;&gt;</span>               <span class="kw">function</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="fu">string.format</span><span class="ot">(</span><span class="st">&quot;%d&quot;</span>,<span class="kw">v</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span><span class="kw">ret</span>, <span class="st">&quot;</span><span class="ot">\n</span><span class="st">&quot;</span><span class="ot">))</span>
+<span class="dv">100</span>
+<span class="dv">200</span>
+<span class="dv">300</span>
+<span class="dv">400</span>
+<span class="dv">500</span>
+<span class="dv">600</span>
+<span class="dv">700</span>
+<span class="dv">800</span>
+<span class="dv">900</span>
+<span class="dv">1000</span></code></pre>
 <h4 id="clrscr"><a href="#clrscr"><span class="header-section-number">9.7.1.15</span> <code>clrscr()</code></a></h4>
 <p>Clears the screen.</p>
 <h4 id="printf..."><a href="#printf..."><span class="header-section-number">9.7.1.16</span> <code>printf(...)</code></a></h4>
