@@ -192,7 +192,7 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#loading-structures"><span class="toc-section-number">8.5</span> Loading <em>Structures</em></a></li>
 </ul></li>
 <li><a href="#lua-utils"><span class="toc-section-number">9</span> Lua Utils</a><ul>
-<li><a href="#random-numbers-generator"><span class="toc-section-number">9.1</span> Random numbers generator</a></li>
+<li><a href="#random-numbers-generator-random-class"><span class="toc-section-number">9.1</span> Random numbers generator: <code>random</code> class</a></li>
 <li><a href="#command-options-parser-cmdopt-class"><span class="toc-section-number">9.2</span> Command options parser: <code>cmdOpt</code> class</a></li>
 <li><a href="#complex-number-data-type"><span class="toc-section-number">9.3</span> Complex number data-type</a><ul>
 <li><a href="#construction"><span class="toc-section-number">9.3.1</span> Construction</a></li>
@@ -2248,8 +2248,28 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span>,<span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xd99d30</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xd99df0</span><span class="ot">]</span></code></pre>
 <h1 id="lua-utils"><a href="#lua-utils"><span class="header-section-number">9</span> Lua Utils</a></h1>
 <p>List of utilities added to Lua for scripting purposes.</p>
-<h2 id="random-numbers-generator"><a href="#random-numbers-generator"><span class="header-section-number">9.1</span> Random numbers generator</a></h2>
-<p>The <code>random</code> class ...</p>
+<h2 id="random-numbers-generator-random-class"><a href="#random-numbers-generator-random-class"><span class="header-section-number">9.1</span> Random numbers generator: <code>random</code> class</a></h2>
+<p>The <code>random</code> class is useful to generate pseudo-random numbers, and is widely used by ANN components and other classes of April-ANN. It is based on <a href="http://en.wikipedia.org/wiki/Mersenne_twister">Mersenne Twister</a>, basically it is a binding of the original C++ code of Mersenne Twister.</p>
+<p><code>random</code> contains the following methods:</p>
+<ul>
+<li><code>obj = random( [seed] )</code>: a constructor of the object. The parameter is optional, if not given, it is taken from the current time of the machine. If given, it could be:
+<ul>
+<li>a seed <code>number</code> for the initialization of the random generator;</li>
+<li>a <code>table</code> with seeds for the initialization of the random generator.</li>
+</ul></li>
+<li><code>number = obj:rand( [number] )</code>: returns a double random number in the interval <code>[0,n]</code>, being <code>n</code> the given parameter. If not given any parameter, by default <code>n=1</code>.</li>
+<li><code>number = obj:randExc( [number] )</code>: returns a double random number in the interval <code>[0,n)</code>, being <code>n</code> the given parameter. If not given any parameter, by default <code>n=1</code>.</li>
+<li><code>number = obj:randDblExc( [number] )</code>: returns a double random number in the interval <code>(0,n)</code>, being <code>n</code> the given parameter. If not given any parameter, by default <code>n=1</code>.</li>
+<li><code>number = obj:randInt( [x, [ y ] ] )</code>: returns an integer random number in the interval <code>[x,y]</code>. If only one argument is given, then the interval will be <code>[0,x]</code>. If zero argument are given, the interval will be <code>[0,2^32-1]</code>.</li>
+<li><code>table = obj:shuffle(size)</code>: returns a table with the given <code>size</code> parameter, which is a permutation of the indices of an array with the same <code>size</code>.</li>
+<li><code>table = obj:shuffle(table)</code>: returns a random permutation of the given table array.</li>
+<li><code>number = obj:choose(size)</code>: returns a random element for an array of the given <code>size</code>. It is equivalent to <code>obj:randInt(1,size)</code>.</li>
+<li><code>number = obj:randNorm(mean,variance)</code>: returns a random number sampled from a Gaussian with the given <code>mean</code> and <code>variance</code> parameters.</li>
+<li><code>obj:seed(number)</code>: modifies the seed, see the constructor.</li>
+<li><code>obj:seed(table)</code>: modifies the seed, see the constructor.</li>
+<li><code>table = obj:toTable()</code>: serializes the object state to a table.</li>
+<li><code>obj:fromTable(table)</code>: loads the object state from the given table.</li>
+</ul>
 <h2 id="command-options-parser-cmdopt-class"><a href="#command-options-parser-cmdopt-class"><span class="header-section-number">9.2</span> Command options parser: <code>cmdOpt</code> class</a></h2>
 <h2 id="complex-number-data-type"><a href="#complex-number-data-type"><span class="header-section-number">9.3</span> Complex number data-type</a></h2>
 <p>The <code>complex</code> is a new kind of data added binded from C++, which could be used with <code>matrixComplex</code> and has available math operations in Lua and using CBLAS interface.</p>
