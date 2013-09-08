@@ -471,7 +471,7 @@ power needed by the processes. In this case, `serializer` will receive the outpu
 > t = map(function(v)return v end, range(1,10))
 > ret = parallel_foreach(2, t,
 >>                       function(value) return value*100 end,
->>		       function(v) return string.format("%d",v) end)
+>>		         function(v) return string.format("%d",v) end)
 > print(table.concat(ret, "\n"))
 100
 200
