@@ -438,7 +438,7 @@ Returns a list of filenames which match all the wildcard arguments received by t
 > for i,filename in ipairs(glob("*.lua", "*.h")) do print(filename) end
 ```
 
-#### `parallel_foreach(num_processes, array, func [, serialization_func] )`
+#### `parallel_foreach(num_processes, array, func [, serializer ] )`
 
 Executes a function over the given array table, but forking the calling process in
 `num_processes`, improving the performance of the operation. **NOTE** that the parallelization
@@ -464,7 +464,7 @@ to execute works which produces its results to a external storage (not in memory
 Additionally, if the last argument is given, this function can serialize the output of each process
 to a temporal file, and at the end, deserialize the content to the original process. This is
 useful when the overhead of serialization-deserialization procedure is less than the computing
-power needed by the processes. In this case, `serialization_func` will receive the output of
+power needed by the processes. In this case, `serializer` will receive the output of
 `func`, and must produce as result a string which represents in Lua the given output value.
 
 ```Lua
