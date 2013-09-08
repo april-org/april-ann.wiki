@@ -438,13 +438,52 @@ Returns a list of filenames which match all the wildcard arguments received by t
 > for i,filename in ipairs(glob("*.lua", "*.h")) do print(filename) end
 ```
 
-#### `parallel_foreach(num_processes, array, func)`
+#### `parallel_foreach(num_processes, array, func [, serialization_func] )`
 
 Executes a function over the given array table, but forking the calling process in
 `num_processes`, improving the performance of the operation. **NOTE** that the parallelization
 is performed forking the caller process, so all child processes could access to the memory variables
 assigned and allocated before the fork, but they **don't share** the memory. This function is useful
 to execute works which produces its results to a external storage (not in memory).
+
+```Lua
+> t = map(function(v)return v end, range(1,10))
+> parallel_foreach(2, function(value) print(value*100) end)
+200
+400
+600
+800
+1000
+100
+300
+500
+700
+900
+```
+
+Additionally, if the last argument is given, this function can serialize the output of each process
+to a temporal file, and at the end, deserialize the content to the original process. This is
+useful when the overhead of serialization-deserialization procedure is less than the computing
+power needed by the processes. In this case, `serialization_func` will receive the output of
+`func`, and must produce as result a string which represents in Lua the given output value.
+
+```Lua
+> t = map(function(v)return v end, range(1,10))
+> ret = parallel_foreach(2, t,
+>>                       function(value) return value*100 end,
+>>		       function(v) return string.format("%d",v) end)
+> print(table.concat(ret, "\n"))
+100
+200
+300
+400
+500
+600
+700
+800
+900
+1000
+```
 
 #### `clrscr()`
 
