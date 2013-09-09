@@ -281,7 +281,7 @@ is called passing all the elements returned by one iterator call.
 
 ```Lua
 > t = { "a", "c", 3, 2 }
-> apply(function(i,v,v) print(i,v,v) end, multiple_ipairs(t,t))
+> apply(function(i,v1,v2) print(i,v1,v2) end, multiple_ipairs(t,t))
 1	a       a
 2	c       c
 3	3       3
@@ -451,6 +451,12 @@ and returns an instance of `iterator` class.
   `reduce` function.
 
 - `obj:apply(func)`: this method is a wrapper of `apply` function.
+
+- `obj:concat(sep1,sep2)`: concats all the elements using `sep1` and `sep2` strings.
+`sep1` is used to concat the elements of one iterator call. `sep2` is used
+to concat the elements between different iterations. By default, empty
+string will be used when `sep1` and `sep2` are `nil`. If only `sep1` is given,
+therefore `sep2=sep1`.
 
 Using objects of this class, it is possible to produce code like this:
 
