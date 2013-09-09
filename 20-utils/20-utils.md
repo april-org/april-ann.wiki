@@ -261,56 +261,7 @@ is type-checking.
 
 ## Functions
 
-### Basic functions
-
-#### `april_list(table)`
-
-This function is this piece of code: `for i,v in pairs(table) do print(i,v) end`
-
-#### `april_help(string)`
-
-Shows the documentation of the class, method, function, or table, given its Lua string name.
-
-#### `april_dir(string)`
-
-This is a the same has `april_help`, but less verbose.
-
-#### `luatype(whatever)`
-
-The original `type` function is replaced by April-ANN with a new function which returns the
-object id if it is a class instance. If you need to know the *exact* type given by Lua, this
-function is what you need.
-
-#### `boolean = check_version(major,minor)`
-
-Checks if the version of the software is major.minor, returning true if success, and returning false
-and showing a message in stderr otherwise.
-
-#### `april_print_script_header(arg, file=stdout)`
-
-This function writes at the given file (or stdout if not given) the given arg table (normally the arg received by the script), besides information about the HOST where the script is executed and the
-current DATETIME:
-
-```Lua
-> april_print_script_header({ [0]="hello" })
-# HOST:	 django
-# DATE:	 dv jul  5 14:16:53 CEST 2013
-# CMD: 	 hello 
-```
-
-#### `iterator,s,v = multiple_ipairs(...)`
-
-Returns an iterator which traverses a several number of tables. If they don't have the
-same size, the remaining elements will be `nil`, ensuring that in all the iterations
-the number of returned elements is equals to the maximum size of given tables.
-
-```Lua
-> for i,a,b,c in multiple_ipairs({1,2,3,4},{1,2},{3,4,5}) do print(i,a,b,c) end
-1	1	1	3
-2	2	2	4
-3	3	nil	5
-4	4	nil	nil
-```
+### Functional programming extensions
 
 #### `whatever = reduce(function, initial_value, iterator)`
 
@@ -325,17 +276,16 @@ the number of returned elements is equals to the maximum size of given tables.
 
 #### `apply(func, iterator)`
 
-Applies a function to all the elements returned by the iterator function. The function
-is called passing the pair key,value returned by the iterator. If only one of them is present,
-the other will be `nil`.
+Applies a function to all the elements produced by the iterator. The function
+is called passing all the elements returned by one iterator call.
 
 ```Lua
 > t = { "a", "c", 3, 2 }
-> apply(function(i,v) print(i,v) end, ipairs(t))
-1	a
-2	c
-3	3
-4	2
+> apply(function(i,v,v) print(i,v,v) end, multiple_ipairs(t,t))
+1	a       a
+2	c       c
+3	3       3
+4	2       2
 ```
 
 #### `table = map(func, iterator)`
@@ -357,6 +307,33 @@ The same as the previous, but given the function the pair key,value.
 > tmapped = map2(function(k,v) return k+v*2 end, ipairs({1, 2, 3, 4}))
 > print(table.concat(tmapped, " "))
 3 6 9 12
+```
+
+#### `table = mapn(func, iterator)`
+
+The same as the previous, but given the function all the elements returned by
+the iterator at each iteration.
+
+```Lua
+> tmapped = mapn(function(idx, ...) return table.pack(...) end,
+>>          multiple_ipairs({1, 2, 3, 4},{5, 6, 7, 8}))
+> for i,v in ipairs(tmapped) do print(i, table.concat(v, " ")) end
+1	1 5
+2	2 6
+3	3 7
+4	4 8
+```
+
+#### `table = filter(func, iterator)`
+
+Returns a table which contains only the elements produced by the iterator
+which were evaluated with true by the given `func` function. The function
+receives only one value.
+
+```Lua
+> t = filter(function(v) return v%2 == 0 end, ipairs{1,2,3,4,5,6,7})
+> print(table.concat(t, " "))
+2 4 6
 ```
 
 #### `another_iterator = iterable_map(func, iterator)`
@@ -432,6 +409,117 @@ Martínez
 ```
 
 **This function is taken from [http://www.corsix.org/content/mapping-and-lua-iterators](http://www.corsix.org/content/mapping-and-lua-iterators)**.
+
+#### `another_iterator = iterable_filter(func, iterator)`
+
+Returns an iterator which every time is called filters using the given function `func` the
+elements produced by the given `iterator`.
+It allows multiple returned values from the given `iterator`.
+
+```Lua
+> for v in iterable_filter(function(key,value) return value%2==0 end,
+>>                         ipairs{1,2,3,4,5,6,7}) do
+>>  print(v)
+>> end
+2
+4
+6
+```
+
+#### `iterator` class
+
+The `iterator` class is developed to provide an easy and natural interface
+with previous functions. `iterator` class is a wrapper of Lua iterators
+which has declared the following methods:
+
+- `obj = iterator(Lua iterator)`: the constructor receives an iterator,
+as for example the output of `ipairs` function, and returns an instance
+of `iterator` class.
+
+- `Lua iterator = obj:get()`: returns the current state of the underlying
+Lua iterator.
+
+- `Lua iterator = obj()`: the same as previous method.
+
+- `iterator = obj:map(func)`: this method is a wrapper of `iterable_map` function,
+and returns an instance of `iterator` class.
+
+- `iterator = obj:filter(func)`: this method is a wrapper of `iterable_filter` function,
+and returns an instance of `iterator` class.
+
+- `whatever = obj:reduce(func, initial_value)`: this method is a wrapper of
+  `reduce` function.
+
+- `obj:apply(func)`: this method is a wrapper of `apply` function.
+
+Using objects of this class, it is possible to produce code like this:
+
+```Lua
+-- This example computes the dot product of two array tables
+> v = iterator(multiple_ipairs({1,2,3},{4,5,6})):
+>>    map(function(a,b) return a*b end):
+>>    reduce(function(a,b) return a+b end, 0)
+> print(v)
+14
+>
+> -- The following code is equivalent without using iterator class
+> v = reduce(function(a,b) return a+b end, 0,
+>>           iterable_map(function(a,b) return a*b end,
+>>                        multiple_ipairs({1,2,3},{4,5,6})))
+> print(v)
+14
+``` 
+
+### Basic functions
+
+#### `april_list(table)`
+
+This function is this piece of code: `for i,v in pairs(table) do print(i,v) end`
+
+#### `april_help(string)`
+
+Shows the documentation of the class, method, function, or table, given its Lua string name.
+
+#### `april_dir(string)`
+
+This is a the same has `april_help`, but less verbose.
+
+#### `luatype(whatever)`
+
+The original `type` function is replaced by April-ANN with a new function which returns the
+object id if it is a class instance. If you need to know the *exact* type given by Lua, this
+function is what you need.
+
+#### `boolean = check_version(major,minor)`
+
+Checks if the version of the software is major.minor, returning true if success, and returning false
+and showing a message in stderr otherwise.
+
+#### `april_print_script_header(arg, file=stdout)`
+
+This function writes at the given file (or stdout if not given) the given arg table (normally the arg received by the script), besides information about the HOST where the script is executed and the
+current DATETIME:
+
+```Lua
+> april_print_script_header({ [0]="hello" })
+# HOST:	 django
+# DATE:	 dv jul  5 14:16:53 CEST 2013
+# CMD: 	 hello 
+```
+
+#### `iterator,s,v = multiple_ipairs(...)`
+
+Returns an iterator which traverses a several number of tables. If they don't have the
+same size, the remaining elements will be `nil`, ensuring that in all the iterations
+the number of returned elements is equals to the maximum size of given tables.
+
+```Lua
+> for i,a,b,c in multiple_ipairs({1,2,3,4},{1,2},{3,4,5}) do print(i,a,b,c) end
+1	1	1	3
+2	2	2	4
+3	3	nil	5
+4	4	nil	nil
+```
 
 #### `table = glob(...)`
 
