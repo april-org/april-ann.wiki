@@ -587,7 +587,7 @@ to execute works which produces its results to a external storage (not in memory
 
 ```Lua
 > t = map(function(v)return v end, range(1,10))
-> parallel_foreach(2, function(value) print(value*100) end)
+> parallel_foreach(2, t, function(value) print(value*100) end)
 200
 400
 600
