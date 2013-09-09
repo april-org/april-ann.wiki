@@ -300,8 +300,14 @@ on the top of Lua iterators. Basic concepts as *map*, *reduce*, and
 
 #### `whatever = reduce(function, initial_value, iterator)`
 
+The `reduce` function applies a `function` operator by pairs of
+values, the first argument is the accumulated value of the reduction
+until current iteration, and the second argument is value at current
+iteration. If the iterator returns two or more elements every time it
+is called, the second will be taken.
+
 ```Lua
-> value = reduce(math.min, INFINITY, ipairs({4, 2, 1, 10}))
+> value = reduce(math.min, math.huge, ipairs({4, 2, 1, 10}))
 > print(value)
 1
 > value = reduce(function(acc,v) return acc*2+v end, 0, string.gmatch("01101", "." ))
