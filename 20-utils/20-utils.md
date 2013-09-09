@@ -12,26 +12,38 @@ C++ code of Mersenne Twister.
 given, it is taken from the current time of the machine. If given, it could be:
     - a seed `number` for the initialization of the random generator;
     - a `table` with seeds for the initialization of the random generator.
+
 - `number = obj:rand( [number] )`: returns a double random number in the interval `[0,n]`, being `n` the
 given parameter. If not given any parameter, by default `n=1`.
+
 - `number = obj:randExc( [number] )`: returns a double random number in the interval `[0,n)`, being `n` the
 given parameter. If not given any parameter, by default `n=1`.
+
 - `number = obj:randDblExc( [number] )`: returns a double random number
 in the interval `(0,n)`, being `n` the
 given parameter. If not given any parameter, by default `n=1`.
+
 - `number = obj:randInt( [x, [ y ] ] )`: returns an integer
 random number in the interval `[x,y]`. If only one argument is given, then the interval will be
 `[0,x]`. If zero argument are given, the interval will be `[0,2^32-1]`.
+
 - `table = obj:shuffle(size)`: returns a table with the given `size` parameter, which is a permutation
 of the indices of an array with the same `size`.
+
 - `table = obj:shuffle(table)`: returns a random permutation of the given table array.
+
 - `number = obj:choose(size)`: returns a random element for an array of the given `size`. It is
 equivalent to `obj:randInt(1,size)`.
+
 - `number = obj:randNorm(mean,variance)`: returns a random number sampled from a Gaussian with the
 given `mean` and `variance` parameters.
+
 - `obj:seed(number)`: modifies the seed, see the constructor.
+
 - `obj:seed(table)`: modifies the seed, see the constructor.
+
 - `table = obj:toTable()`: serializes the object state to a table.
+
 - `obj:fromTable(table)`: loads the object state from the given table.
 
 ## Command options parser: `cmdOpt` class
@@ -69,13 +81,21 @@ Other math methods:
 
 - `self = c:conj()` conjugates the given object. It is done **in-place**,
 so the object will be modified. Returns the caller object (self).
+
 - `real,imaginary = c:plane()` returns the real and imaginary part.
+
 - `number = c:real()` returns the real part of the number.
+
 - `number = c:img()` returns the real part of the number.
+
 - `abs,angle = c:polar()` returns the abs and angle of its polar form.
+
 - `number = c:abs()` returns the 2-norm of the caller complex number.
+
 - `number = c:angle()` returns the angle of its polar form.
+
 - `other_complex = c:exp()` returns the exponential (e^z) of the caller complex number.
+
 - `number = c:sqrt()` returns the square-root of the caller complex number.
 
 ```Lua
@@ -105,23 +125,31 @@ class, if the filename has `.gz` extension.
 The `gzio` class is compatible with standard Lua `file`. See [Lua documentation](http://www.lua.org/manual/5.2/manual.html#pdf-file:close) for more details
 
 - `obj = gzio.open(path,mode="r")` constructs the object and opens the given path using the given mode.
+
 - `obj = io.open(path,mode="r")` opens the given path using the given mode, and returns a
 `gzio` object if the file has `.gz` extension, otherwise it returns a Lua `file`.
+
 - `obj:close()` closes the file.
+
 - `obj:flush()` flushes the file.
+
 - `position = obj:seek(whence="cur",offset=0)` moves the cursor from the given base position `whence` plus
 the given `offset`. The `whence` could be "cur" or "set", the "end" value is forbidden in ZLib. It returns
 the position of the cursor at the file.
+
 - `value,... = obj:read(format="*l", ...)` reads a sequence of values from the file, following the given
 format strings.
     - "*l" reads a line.
     - "*n" reads a number.
     - "*a" reads the whole file.
     - NUMBER reads a string with a maximum of NUMBER bytes.
+
 - `obj:write(value, ...)` write the given sequence of values to the file. A valid value is a `string`
 or a `number`.
+
 - `iterator = obj:lines(...)` returns an iterator which read by lines following the given
 values, by default "*l". The file is not closed at end.
+
 - `iterator = io.lines(path, ..)` returns an iterator which traverse the given path by lines,
 following the given values, by default "*l". Read Lua documentation for details. This function
 uses `gzio` object if the file has `.gz` extension, otherwise it uses the standard `io.lines`.
@@ -129,6 +157,9 @@ uses `gzio` object if the file has `.gz` extension, otherwise it uses the standa
 ## `tar` class, TAR files
 
 ## April-ANN Lua classes
+
+April-ANN adds to Lua Object-Oriented (OO) programming with simple hieritance. The following
+functions allows to declare new classes, produce object instatiation, and so on.
 
 - `methods,class_metatable=class(classname [, parentclass ] )`:
 This function recieves a Lua string name (with dots if you want), and an optional parentclass table,
@@ -262,6 +293,10 @@ is type-checking.
 ## Functions
 
 ### Functional programming extensions
+
+Lua ha been extended by the addition of new functions which works
+on the top of Lua iterators. Basic concepts as *map*, *reduce*, and
+*filter* has been implemented.
 
 #### `whatever = reduce(function, initial_value, iterator)`
 
