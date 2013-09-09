@@ -515,7 +515,7 @@ Using objects of this class, it is possible to produce code like this:
 >>                        multiple_ipairs({1,2,3},{4,5,6})))
 > print(v)
 14
-``` 
+```
 
 ### Basic functions
 
