@@ -781,8 +781,8 @@ one number.
 # Matrix of size [3,2] in row_major [0x10f2160 data= 0x10d14e0]
 ```
 
-The operator / is allowed only with scalars, and is the same as multiply by the
-inverted scalar.
+The component-wise operator / is allowed for division between matrix and a scalar,
+or between a matrix and a scalar.
 
 The operator ^ is also allowed only with scalars.
 
@@ -792,6 +792,20 @@ The unary operator - is equivalent to multiply by -1.
 
 Adds to all the components, **in-place**, the given scalar number. Returns
 the caller matrix object.
+
+### `matrix = matrix.div(scalar)`
+
+Produces the computation between the component-wise inversion of the `matrix` and the given scalar.
+This operation is done **in-place**.
+
+```Lua
+> m = matrix(2,2,{1,2,3,4})
+> m:div(1)
+> print(m)
+1      0.5
+0.3333 0.25
+# Matrix of size [3,2] in row_major [0x1cf2160 data= 0x10d15e0]
+```
 
 ## BLAS interface
 
