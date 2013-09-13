@@ -81,6 +81,7 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#sliding-window-iterator"><span class="toc-section-number">2.5</span> Sliding window iterator</a></li>
 <li><a href="#fast-mathematical-operations"><span class="toc-section-number">2.6</span> Fast mathematical operations</a><ul>
 <li><a href="#matrix-matrix.scalar_addnumber"><span class="toc-section-number">2.6.1</span> <code>matrix = matrix.scalar_add(number)</code></a></li>
+<li><a href="#matrix-matrix.divscalar"><span class="toc-section-number">2.6.2</span> <code>matrix = matrix.div(scalar)</code></a></li>
 </ul></li>
 <li><a href="#blas-interface"><span class="toc-section-number">2.7</span> BLAS interface</a><ul>
 <li><a href="#matrix-matrix.axpyalpha-x"><span class="toc-section-number">2.7.1</span> <code>matrix = matrix.axpy(alpha, X)</code></a></li>
@@ -883,11 +884,19 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">15</span> <span class="dv">20</span>
 <span class="dv">25</span> <span class="dv">30</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x10f2160</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x10d14e0</span><span class="ot">]</span></code></pre>
-<p>The operator / is allowed only with scalars, and is the same as multiply by the inverted scalar.</p>
+<p>The component-wise operator / is allowed for division between matrix and a scalar, or between a matrix and a scalar.</p>
 <p>The operator ^ is also allowed only with scalars.</p>
 <p>The unary operator - is equivalent to multiply by -1.</p>
 <h3 id="matrix-matrix.scalar_addnumber"><a href="#matrix-matrix.scalar_addnumber"><span class="header-section-number">2.6.1</span> <code>matrix = matrix.scalar_add(number)</code></a></h3>
 <p>Adds to all the components, <strong>in-place</strong>, the given scalar number. Returns the caller matrix object.</p>
+<h3 id="matrix-matrix.divscalar"><a href="#matrix-matrix.divscalar"><span class="header-section-number">2.6.2</span> <code>matrix = matrix.div(scalar)</code></a></h3>
+<p>Produces the computation between the component-wise inversion of the <code>matrix</code> and the given scalar. This operation is done <strong>in-place</strong>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="kw">m</span>:div<span class="ot">(</span><span class="dv">1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+<span class="dv">1</span>      <span class="dv">0.5</span>
+<span class="dv">0.3333</span> <span class="dv">0.25</span>
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1cf2160</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x10d15e0</span><span class="ot">]</span></code></pre>
 <h2 id="blas-interface"><a href="#blas-interface"><span class="header-section-number">2.7</span> BLAS interface</a></h2>
 <p>The most efficient way to do operations if using the BLAS interface directly. All the methods are prepared to adjust the BLAS operations to the given matrices, so you don't need to be worried about strides and sizes.</p>
 <p>All of this methods are <strong>in-place</strong>, so they modify the caller object, and returns it to allow operation sequences.</p>
@@ -2549,6 +2558,8 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p><code>whatever = obj:reduce(func, initial_value)</code>: this method is a wrapper of <code>reduce</code> function.</p></li>
 <li><p><code>obj:apply(func)</code>: this method is a wrapper of <code>apply</code> function.</p></li>
 <li><p><code>obj:concat(sep1,sep2)</code>: concats all the elements using <code>sep1</code> and <code>sep2</code> strings. <code>sep1</code> is used to concat the elements of one iterator call. <code>sep2</code> is used to concat the elements between different iterations. By default, empty string will be used when <code>sep1</code> and <code>sep2</code> are <code>nil</code>. If only <code>sep1</code> is given, therefore <code>sep2=sep1</code>.</p></li>
+<li><p><code>obj:field(...)</code>: this method receives a list of keys. It expects the underlying iterator to produce a list of tables. It returns an iterator which filters all the tables in the list taken the given field names.</p></li>
+<li><p><code>obj:select(...)</code>: this method receives a list of numbers. It returns an iterator which selects only the output variables produced by the iterator at the given positions.</p></li>
 </ul>
 <p>Using objects of this class, it is possible to produce code like this:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- This example computes the dot product of two array tables</span>

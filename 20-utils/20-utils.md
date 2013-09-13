@@ -499,6 +499,14 @@ to concat the elements between different iterations. By default, empty
 string will be used when `sep1` and `sep2` are `nil`. If only `sep1` is given,
 therefore `sep2=sep1`.
 
+- `obj:field(...)`: this method receives a list of keys. It expects the
+  underlying iterator to produce a list of tables.  It returns an iterator which
+  filters all the tables in the list taken the given field names.
+
+- `obj:select(...)`: this method receives a list of numbers.  It returns an
+  iterator which selects only the output variables produced by the iterator at
+  the given positions.
+
 Using objects of this class, it is possible to produce code like this:
 
 ```Lua
