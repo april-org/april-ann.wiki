@@ -501,11 +501,11 @@ therefore `sep2=sep1`.
 
 - `obj:field(...)`: this method receives a list of keys. It expects the
   underlying iterator to produce a list of tables.  It returns an iterator which
-  filters all the tables in the list taken the given field names.
+  filters all the tables in the list taken the values at given keys, and returns a flatten list of values.
 
 - `obj:select(...)`: this method receives a list of numbers.  It returns an
   iterator which selects only the output variables produced by the iterator at
-  the given positions.
+  the given position numbers.
 
 Using objects of this class, it is possible to produce code like this:
 
