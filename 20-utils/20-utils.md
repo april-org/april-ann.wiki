@@ -502,10 +502,19 @@ therefore `sep2=sep1`.
 - `obj:field(...)`: this method receives a list of keys. It expects the
   underlying iterator to produce a list of tables.  It returns an iterator which
   filters all the tables in the list taken the values at given keys, and returns a flatten list of values.
+  There is an example below the following method.
 
 - `obj:select(...)`: this method receives a list of numbers.  It returns an
   iterator which selects only the output variables produced by the iterator at
   the given position numbers.
+
+```Lua
+> layers = { { size=10 }, { size=100 } }
+> iterator(ipairs(layers)):select(2):field("size"):apply(print)
+10
+100
+```
+
 
 Using objects of this class, it is possible to produce code like this:
 
