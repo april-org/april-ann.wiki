@@ -519,19 +519,20 @@ therefore `sep2=sep1`.
 Using objects of this class, it is possible to produce code like this:
 
 ```Lua
--- This example computes the dot product of two array tables
-> v = iterator(multiple_ipairs({1,2,3},{4,5,6})):
->>    map(function(a,b) return a*b end):
->>    reduce(function(a,b) return a+b end, 0)
+-- This example computes the dot product of two array tables. math.mul and math.sum are
+-- auxiliary functions implemented in April-ANN for the fast development of reductions.
+> v = iterator(multiple_ipairs({1,2,3},{4,5,6})):select(2,3):
+>>    map(math.mul()):
+>>    reduce(math.add(), 0)
 > print(v)
-14
+32
 >
 > -- The following code is equivalent without using iterator class
 > v = reduce(function(a,b) return a+b end, 0,
->>           iterable_map(function(a,b) return a*b end,
+>>           iterable_map(function(k,a,b) return a*b end,
 >>                        multiple_ipairs({1,2,3},{4,5,6})))
 > print(v)
-14
+32
 ```
 
 ### Basic functions
@@ -686,6 +687,35 @@ Returns the number of threads used by OMP.
 ```
 
 ### Math table extensions
+
+#### `number = math.add(a,b)`
+Returns `a+b`. If called with only one argument (math.add(10)) it is taken,
+and a function is returned, which computes the addition between the argument (10) of
+`math.add` and the argument of the returned function. `a=nil`is forbidden.
+If none argument is given, then it returns a function which receives two arguments and computes
+the addition. This last option is more efficient in reduction loops.
+
+#### `number = math.sub(a,b)`
+Returns `a-b`. If called with only one argument (math.sub(10)) it is taken as the `a` argument,
+and a function is returned, which computes `a-b`, being `b` the argument of the function.
+If `a` is nil, then it returns a function which computes `a-b` being `a` the argument of the function.
+If none argument is given, then it returns a function which receives two arguments and computes
+the subtraction. This last option is more efficient in reduction loops.
+
+#### `number = math.mul(a,b)`
+Returns `a*b`. If called with only one argument (math.mul(10)) it is taken,
+and a function is returned, which computes the multiplication between the argument (10) of
+`math.mul` and the argument of the returned function.
+If none argument is given, then it returns a function which receives two arguments and computes
+the multiplication. This last option is more efficient in reduction loops.
+
+#### `number = math.div(a,b)`
+Returns `a/b`. If called with only one argument (math.div(10)) it is taken as the `a` argument,
+and a function is returned, which computes `a/b`, being `b` the argument of the function.
+If `a` is nil, then it returns a function which computes `a/b` being `a` the argument of the function.
+If none argument is given, then it returns a function which receives two arguments and computes
+the division. This last option is more efficient in reduction loops.
+
 
 #### `number = math.round(number)`
 
