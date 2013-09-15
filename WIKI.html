@@ -2567,7 +2567,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="dv">10</span>
 <span class="dv">100</span></code></pre>
 <ul>
-<li><code>table = obj:table( [func] )</code>: returns a table with all the iterator values, using the given function which maps iteration INDICES to table KEYS. The INDICES are counted from 1 to N, being N the number of iterations. If not given, the mapping function will be the identity.</li>
+<li><code>table = obj:table( [func] )</code>: returns a table with all the iterator values, using the given function which maps iteration INDICES to table KEYS. The INDICES are counted from 1 to N, being N the number of iterations. If not given, the mapping function will be the identity. If the iterator returns more than one value per iteration, therefore this method will pack this values in a table. If only one value is returned, it will be used as value of the returned table.</li>
 </ul>
 <p>Using objects of this class, it is possible to produce code like this:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- This example computes the dot product of two array tables. math.mul and math.sum are</span>

@@ -519,7 +519,10 @@ therefore `sep2=sep1`.
   values, using the given function which maps iteration INDICES to
   table KEYS. The INDICES are counted from 1 to N, being N the number
   of iterations. If not given, the mapping function will be the
-  identity.
+  identity. If the iterator returns more than one value per iteration,
+  therefore this method will pack this values in a table. If only one
+  value is returned, it will be used as value of the returned table.
+  
 
 Using objects of this class, it is possible to produce code like this:
 
