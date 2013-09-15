@@ -335,7 +335,7 @@ Returns a table which is the result of apply the given function over
 all the items of the given iterator function.
 
 ```Lua
-> tmapped = map(function(v) return v*2 end, ipairs({1, 2, 3, 4}))
+> tmapped = map(math.mul(2), ipairs({1, 2, 3, 4}))
 > print(table.concat(tmapped, " "))
 2 4 6 8
 ```
