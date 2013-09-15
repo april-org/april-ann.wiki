@@ -515,6 +515,11 @@ therefore `sep2=sep1`.
 100
 ```
 
+- `table = obj:table( [func] )`: returns a table with all the iterator
+  values, using the given function which maps iteration INDICES to
+  table KEYS. The INDICES are counted from 1 to N, being N the number
+  of iterations. If not given, the mapping function will be the
+  identity.
 
 Using objects of this class, it is possible to produce code like this:
 
