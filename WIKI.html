@@ -2733,11 +2733,15 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <h4 id="string.join-table.concat"><a href="#string.join-table.concat"><span class="header-section-number">9.7.4.10</span> <code>string.join = table.concat</code></a></h4>
 <p>The <code>string.join</code> function is equivalent to Lua <code>table.concat</code> function.</p>
 <h3 id="table-table-extensions"><a href="#table-table-extensions"><span class="header-section-number">9.7.5</span> Table table extensions</a></h3>
-<h4 id="table.cleartable"><a href="#table.cleartable"><span class="header-section-number">9.7.5.1</span> <code>table.clear(table)</code></a></h4>
+<h4 id="table-table.inserttablevalue"><a href="#table-table.inserttablevalue"><span class="header-section-number">9.7.5.1</span> <code>table = table.insert(table,value)</code></a></h4>
+<p>The original <code>table.insert</code> function was replaced with a new one which returns the table given as first argument. It is combinable with <code>reduce</code> function.</p>
+<h4 id="table.luainserttablevalue"><a href="#table.luainserttablevalue"><span class="header-section-number">9.7.5.2</span> <code>table.luainsert(table,value)</code></a></h4>
+<p>The original Lua <code>table.insert</code> function.</p>
+<h4 id="table.cleartable"><a href="#table.cleartable"><span class="header-section-number">9.7.5.3</span> <code>table.clear(table)</code></a></h4>
 <p>Removes all the elements of a table, but it doesn't forces Lua to deallocate the memory. This function is useful if you want to reuse a table variable several times inside a loop, it is better to clear the table than to allocate a new one table.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{}</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span>,<span class="dv">1000</span> <span class="kw">do</span> <span class="kw">table</span><span class="ot">.</span>clear<span class="ot">(</span><span class="kw">t</span><span class="ot">)</span> <span class="kw">STUFF</span> <span class="kw">USING</span> <span class="kw">t</span> <span class="kw">end</span></code></pre>
-<h4 id="table.unpack_ontable-dest_table"><a href="#table.unpack_ontable-dest_table"><span class="header-section-number">9.7.5.2</span> <code>table.unpack_on(table, dest_table)</code></a></h4>
+<h4 id="table.unpack_ontable-dest_table"><a href="#table.unpack_ontable-dest_table"><span class="header-section-number">9.7.5.4</span> <code>table.unpack_on(table, dest_table)</code></a></h4>
 <p>This function puts the fields of the given table at the table <code>dest_table</code>. It is useful to put table fields on the global scope of Lua.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>, <span class="kw">b</span>, <span class="kw">c</span><span class="ot">)</span>
 <span class="kw">nil</span> <span class="kw">nil</span> <span class="kw">nil</span>
@@ -2745,7 +2749,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="ot">&gt;</span> <span class="kw">table</span><span class="ot">.</span>unpack_on<span class="ot">(</span><span class="kw">t</span>, <span class="kw">_G</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span>, <span class="kw">b</span>, <span class="kw">c</span><span class="ot">)</span>
 <span class="dv">1</span>   <span class="dv">2</span>   <span class="dv">3</span></code></pre>
-<h4 id="table-table.inverttable"><a href="#table-table.inverttable"><span class="header-section-number">9.7.5.3</span> <code>table = table.invert(table)</code></a></h4>
+<h4 id="table-table.inverttable"><a href="#table-table.inverttable"><span class="header-section-number">9.7.5.5</span> <code>table = table.invert(table)</code></a></h4>
 <p>Returns the table resulting from the inversion of key,value pairs of the given table argument.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> <span class="kw">t_inv</span> <span class="ot">=</span> <span class="kw">table</span><span class="ot">.</span>invert<span class="ot">(</span><span class="kw">t</span><span class="ot">)</span>
@@ -2753,39 +2757,39 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="kw">a</span>   <span class="dv">1</span>
 <span class="kw">c</span>   <span class="dv">3</span>
 <span class="kw">b</span>   <span class="dv">2</span></code></pre>
-<h4 id="table-table.slicet-ini-fin"><a href="#table-table.slicet-ini-fin"><span class="header-section-number">9.7.5.4</span> <code>table = table.slice(t, ini, fin)</code></a></h4>
+<h4 id="table-table.slicet-ini-fin"><a href="#table-table.slicet-ini-fin"><span class="header-section-number">9.7.5.6</span> <code>table = table.slice(t, ini, fin)</code></a></h4>
 <p>Returns from the given table the slice of elements starting at <code>ini</code> and finishing at <code>fin</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">unpack</span><span class="ot">(</span><span class="kw">table</span><span class="ot">.</span>slice<span class="ot">(</span><span class="kw">t</span>, <span class="dv">2</span>, <span class="dv">4</span><span class="ot">)))</span>
 <span class="dv">2</span>   <span class="dv">3</span>   <span class="dv">4</span></code></pre>
-<h4 id="key-table.search_key_from_valuetablevalue"><a href="#key-table.search_key_from_valuetablevalue"><span class="header-section-number">9.7.5.5</span> <code>key = table.search_key_from_value(table,value)</code></a></h4>
+<h4 id="key-table.search_key_from_valuetablevalue"><a href="#key-table.search_key_from_valuetablevalue"><span class="header-section-number">9.7.5.7</span> <code>key = table.search_key_from_value(table,value)</code></a></h4>
 <p>This function searchs a value at the given table and returns its key. If the value is repeated (obviously using different keys), any of the possible keys will be returned, but it is not possible to determine which one.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">table</span><span class="ot">.</span>search_key_from_value<span class="ot">({</span> <span class="kw">a</span><span class="ot">=</span><span class="dv">15</span>, <span class="kw">b</span><span class="ot">=</span><span class="dv">12</span> <span class="ot">}</span>, <span class="dv">12</span><span class="ot">))</span>
 <span class="kw">b</span></code></pre>
-<h4 id="whatever-table.reducetablefunctioninitial_value"><a href="#whatever-table.reducetablefunctioninitial_value"><span class="header-section-number">9.7.5.6</span> <code>whatever = table.reduce(table,function,initial_value)</code></a></h4>
+<h4 id="whatever-table.reducetablefunctioninitial_value"><a href="#whatever-table.reducetablefunctioninitial_value"><span class="header-section-number">9.7.5.8</span> <code>whatever = table.reduce(table,function,initial_value)</code></a></h4>
 <p>Equivalent to <code>reduce(function, initial_value, pairs(table))</code>.</p>
-<h4 id="table-table.imaptablefunction"><a href="#table-table.imaptablefunction"><span class="header-section-number">9.7.5.7</span> <code>table = table.imap(table,function)</code></a></h4>
+<h4 id="table-table.imaptablefunction"><a href="#table-table.imaptablefunction"><span class="header-section-number">9.7.5.9</span> <code>table = table.imap(table,function)</code></a></h4>
 <p>Equivalent to <code>map(function, ipairs(table))</code>.</p>
-<h4 id="table-table.maptablefunction"><a href="#table-table.maptablefunction"><span class="header-section-number">9.7.5.8</span> <code>table = table.map(table,function)</code></a></h4>
+<h4 id="table-table.maptablefunction"><a href="#table-table.maptablefunction"><span class="header-section-number">9.7.5.10</span> <code>table = table.map(table,function)</code></a></h4>
 <p>Equivalent to <code>map(function, pairs(table))</code>.</p>
-<h4 id="table-table.imap2tablefunction"><a href="#table-table.imap2tablefunction"><span class="header-section-number">9.7.5.9</span> <code>table = table.imap2(table,function)</code></a></h4>
+<h4 id="table-table.imap2tablefunction"><a href="#table-table.imap2tablefunction"><span class="header-section-number">9.7.5.11</span> <code>table = table.imap2(table,function)</code></a></h4>
 <p>Equivalent to <code>map2(function, ipairs(table))</code>.</p>
-<h4 id="table-function-table.map2tablefunction"><a href="#table-function-table.map2tablefunction"><span class="header-section-number">9.7.5.10</span> <code>table = function table.map2(table,function)</code></a></h4>
+<h4 id="table-function-table.map2tablefunction"><a href="#table-function-table.map2tablefunction"><span class="header-section-number">9.7.5.12</span> <code>table = function table.map2(table,function)</code></a></h4>
 <p>Equivalent to <code>map2(function, pairs(table))</code>.</p>
-<h4 id="table-table.ifiltertablefunction"><a href="#table-table.ifiltertablefunction"><span class="header-section-number">9.7.5.11</span> <code>table = table.ifilter(table,function)</code></a></h4>
+<h4 id="table-table.ifiltertablefunction"><a href="#table-table.ifiltertablefunction"><span class="header-section-number">9.7.5.13</span> <code>table = table.ifilter(table,function)</code></a></h4>
 <p>This functions traverses the given table as an array (using ipairs function), and returns a new table which contains only the elements where the given function returns true. The function is called passing the pair key,value as two arguments.</p>
-<h4 id="table-table.filtertablefunction"><a href="#table-table.filtertablefunction"><span class="header-section-number">9.7.5.12</span> <code>table = table.filter(table,function)</code></a></h4>
+<h4 id="table-table.filtertablefunction"><a href="#table-table.filtertablefunction"><span class="header-section-number">9.7.5.14</span> <code>table = table.filter(table,function)</code></a></h4>
 <p>Idem as the previous one but for general tables (using pairs functions).</p>
-<h4 id="table-table.joint1t2"><a href="#table-table.joint1t2"><span class="header-section-number">9.7.5.13</span> <code>table = table.join(t1,t2)</code></a></h4>
+<h4 id="table-table.joint1t2"><a href="#table-table.joint1t2"><span class="header-section-number">9.7.5.15</span> <code>table = table.join(t1,t2)</code></a></h4>
 <p>Returns a table which is the concatenation of the two given tables.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="kw">table</span><span class="ot">.</span>join<span class="ot">({</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span><span class="ot">}</span>, <span class="ot">{</span><span class="dv">10</span>,<span class="dv">11</span>,<span class="dv">12</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span><span class="kw">t</span>, <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">10</span> <span class="dv">11</span> <span class="dv">12</span></code></pre>
-<h4 id="table-table.deep_copytable"><a href="#table-table.deep_copytable"><span class="header-section-number">9.7.5.14</span> <code>table = table.deep_copy(table)</code></a></h4>
+<h4 id="table-table.deep_copytable"><a href="#table-table.deep_copytable"><span class="header-section-number">9.7.5.16</span> <code>table = table.deep_copy(table)</code></a></h4>
 <p>Returns a table which is a deep copy of the Lua data-values contained at the given table, and a shallow copy (copied by reference) of its C++ references.</p>
-<h4 id="table-table.linearizetable"><a href="#table-table.linearizetable"><span class="header-section-number">9.7.5.15</span> <code>table = table.linearize(table)</code></a></h4>
+<h4 id="table-table.linearizetable"><a href="#table-table.linearizetable"><span class="header-section-number">9.7.5.17</span> <code>table = table.linearize(table)</code></a></h4>
 <p>Converts an unsorted dictionary in an array, throwing away the keys. The order of the array is not determined.</p>
-<h4 id="string-table.tostringtable"><a href="#string-table.tostringtable"><span class="header-section-number">9.7.5.16</span> <code>string = table.tostring(table)</code></a></h4>
+<h4 id="string-table.tostringtable"><a href="#string-table.tostringtable"><span class="header-section-number">9.7.5.18</span> <code>string = table.tostring(table)</code></a></h4>
 <p>This function converts the given table to a string which contains the table values, and which could be loaded as a Lua chunk. It only works with tables which doesn't contain C++ references.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="dv">1</span>, <span class="dv">2</span>, <span class="kw">a</span><span class="ot">={</span> <span class="ot">[</span><span class="st">&quot;foo&quot;</span><span class="ot">]</span> <span class="ot">=</span> <span class="st">&quot;bar&quot;</span> <span class="ot">}</span> <span class="ot">}</span>
 <span class="ot">&gt;</span>  <span class="fu">print</span><span class="ot">(</span><span class="kw">table</span><span class="ot">.</span>tostring<span class="ot">(</span><span class="kw">t</span><span class="ot">))</span>
@@ -2795,13 +2799,13 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="ot">[</span><span class="st">&quot;foo&quot;</span><span class="ot">]=</span><span class="st">&quot;bar&quot;</span>
 <span class="ot">}</span>
 <span class="ot">}</span></code></pre>
-<h4 id="numberindex-table.maxtable"><a href="#numberindex-table.maxtable"><span class="header-section-number">9.7.5.17</span> <code>number,index = table.max(table)</code></a></h4>
+<h4 id="numberindex-table.maxtable"><a href="#numberindex-table.maxtable"><span class="header-section-number">9.7.5.19</span> <code>number,index = table.max(table)</code></a></h4>
 <p>This function returns the maximum value and the index of the key which contains it. The table is traversed using pairs function.</p>
-<h4 id="numberindex-table.mintable"><a href="#numberindex-table.mintable"><span class="header-section-number">9.7.5.18</span> <code>number,index = table.min(table)</code></a></h4>
+<h4 id="numberindex-table.mintable"><a href="#numberindex-table.mintable"><span class="header-section-number">9.7.5.20</span> <code>number,index = table.min(table)</code></a></h4>
 <p>This function returns the minimum value and the index of the key which contains it. The table is traversed using pairs function.</p>
-<h4 id="index-table.argmaxtable"><a href="#index-table.argmaxtable"><span class="header-section-number">9.7.5.19</span> <code>index = table.argmax(table)</code></a></h4>
+<h4 id="index-table.argmaxtable"><a href="#index-table.argmaxtable"><span class="header-section-number">9.7.5.21</span> <code>index = table.argmax(table)</code></a></h4>
 <p>This function is equivalent to <code>table.max</code> returning only the index.</p>
-<h4 id="index-table.argmintable"><a href="#index-table.argmintable"><span class="header-section-number">9.7.5.20</span> <code>index = table.argmin(table)</code></a></h4>
+<h4 id="index-table.argmintable"><a href="#index-table.argmintable"><span class="header-section-number">9.7.5.22</span> <code>index = table.argmin(table)</code></a></h4>
 <p>This function is equivalent to <code>table.min</code> returning only the index.</p>
 <h3 id="io-table-extensions"><a href="#io-table-extensions"><span class="header-section-number">9.7.6</span> Io table extensions</a></h3>
 <h4 id="iterator-io.uncommented_lines-filename"><a href="#iterator-io.uncommented_lines-filename"><span class="header-section-number">9.7.6.1</span> <code>iterator = io.uncommented_lines( [filename] )</code></a></h4>
