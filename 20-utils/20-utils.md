@@ -1,8 +1,52 @@
 List of utilities added to Lua for scripting purposes.
 
-## Random numbers generator
+## Random numbers generator: `random` class
 
-The `random` class ...
+The `random` class is useful to generate pseudo-random numbers, and is widely used by
+ANN components and other classes of April-ANN. It is based on [Mersenne Twister](http://en.wikipedia.org/wiki/Mersenne_twister), basically it is a binding of the original
+C++ code of Mersenne Twister.
+
+`random` contains the following methods:
+
+- `obj = random( [seed] )`: a constructor of the object. The parameter is optional, if not
+given, it is taken from the current time of the machine. If given, it could be:
+    - a seed `number` for the initialization of the random generator;
+    - a `table` with seeds for the initialization of the random generator.
+
+- `number = obj:rand( [number] )`: returns a double random number in the interval `[0,n]`, being `n` the
+given parameter. If not given any parameter, by default `n=1`.
+
+- `number = obj:randExc( [number] )`: returns a double random number in the interval `[0,n)`, being `n` the
+given parameter. If not given any parameter, by default `n=1`.
+
+- `number = obj:randDblExc( [number] )`: returns a double random number
+in the interval `(0,n)`, being `n` the
+given parameter. If not given any parameter, by default `n=1`.
+
+- `number = obj:randInt( [x, [ y ] ] )`: returns an integer
+random number in the interval `[x,y]`. If only one argument is given, then the interval will be
+`[0,x]`. If zero argument are given, the interval will be `[0,2^32-1]`.
+
+- `table = obj:shuffle(size)`: returns a table with the given `size` parameter, which is a permutation
+of the indices of an array with the same `size`.
+
+- `table = obj:shuffle(table)`: returns a random permutation of the given table array.
+
+- `number = obj:choose(size)`: returns a random element for an array of the given `size`. It is
+equivalent to `obj:randInt(1,size)`.
+
+- `number = obj:randNorm(mean,variance)`: returns a random number sampled from a Gaussian with the
+given `mean` and `variance` parameters.
+
+- `obj:seed(number)`: modifies the seed, see the constructor.
+
+- `obj:seed(table)`: modifies the seed, see the constructor.
+
+- `table = obj:toTable()`: serializes the object state to a table.
+
+- `obj:fromTable(table)`: loads the object state from the given table.
+
+## Command options parser: `cmdOpt` class
 
 ## Complex number data-type
 
@@ -37,13 +81,21 @@ Other math methods:
 
 - `self = c:conj()` conjugates the given object. It is done **in-place**,
 so the object will be modified. Returns the caller object (self).
+
 - `real,imaginary = c:plane()` returns the real and imaginary part.
+
 - `number = c:real()` returns the real part of the number.
+
 - `number = c:img()` returns the real part of the number.
+
 - `abs,angle = c:polar()` returns the abs and angle of its polar form.
+
 - `number = c:abs()` returns the 2-norm of the caller complex number.
+
 - `number = c:angle()` returns the angle of its polar form.
+
 - `other_complex = c:exp()` returns the exponential (e^z) of the caller complex number.
+
 - `number = c:sqrt()` returns the square-root of the caller complex number.
 
 ```Lua
@@ -73,23 +125,31 @@ class, if the filename has `.gz` extension.
 The `gzio` class is compatible with standard Lua `file`. See [Lua documentation](http://www.lua.org/manual/5.2/manual.html#pdf-file:close) for more details
 
 - `obj = gzio.open(path,mode="r")` constructs the object and opens the given path using the given mode.
+
 - `obj = io.open(path,mode="r")` opens the given path using the given mode, and returns a
 `gzio` object if the file has `.gz` extension, otherwise it returns a Lua `file`.
+
 - `obj:close()` closes the file.
+
 - `obj:flush()` flushes the file.
+
 - `position = obj:seek(whence="cur",offset=0)` moves the cursor from the given base position `whence` plus
 the given `offset`. The `whence` could be "cur" or "set", the "end" value is forbidden in ZLib. It returns
 the position of the cursor at the file.
+
 - `value,... = obj:read(format="*l", ...)` reads a sequence of values from the file, following the given
 format strings.
     - "*l" reads a line.
     - "*n" reads a number.
     - "*a" reads the whole file.
     - NUMBER reads a string with a maximum of NUMBER bytes.
+
 - `obj:write(value, ...)` write the given sequence of values to the file. A valid value is a `string`
 or a `number`.
+
 - `iterator = obj:lines(...)` returns an iterator which read by lines following the given
 values, by default "*l". The file is not closed at end.
+
 - `iterator = io.lines(path, ..)` returns an iterator which traverse the given path by lines,
 following the given values, by default "*l". Read Lua documentation for details. This function
 uses `gzio` object if the file has `.gz` extension, otherwise it uses the standard `io.lines`.
@@ -98,12 +158,22 @@ uses `gzio` object if the file has `.gz` extension, otherwise it uses the standa
 
 ## April-ANN Lua classes
 
+April-ANN adds to Lua Object-Oriented (OO) programming with simple hieritance. The following
+functions allows to declare new classes, produce object instatiation, and so on.
+
 - `methods,class_metatable=class(classname [, parentclass ] )`:
-This method recieves a Lua string name (with dots if you want), and an optional parentclass table,
+This function recieves a Lua string name (with dots if you want), and an optional parentclass table,
 and creates the given table associated with classname string generating metatable and indexes for
 interpret the given classname as an OO-class. It returns two tables, the first one must be the place
 where object methods will be written, and the second one is the metatable of the class which will
 be the place where define `__call` constructor method.
+If you want to add methods to the metatable of the class instances, use the table
+`classname.meta_instance`, but be careful, because the meta-method `__index` is reserved by
+April-ANN, if you overwrite it, the `class` won't work.
+The `class` function esay creates sub-classes of other pure Lua classes. For C++ binded
+classes, a call to `class_wrapper` function will be needed at the end of the constructor.
+Doing this, you could rewrite any function of the original C++ binding.
+
 ```Lua
 > local methods, class_metatable = class("mytable.myclass") -- mytable.myclass is now a Class
 > -- this is the constructor of myclass
@@ -117,22 +187,16 @@ bar
 > mychild = mytable.mychild()
 > mychild:foo()
 bar
-```
-If you want to add methods to the metatable of the class instances, use the table
-`classname.meta_instance`, but be careful, because the meta-method `__index` is reserved by
-April-ANN, if you overwrite it, the `class` won't work.
-```Lua
+>
 > -- the operator # could be overwritten by adding __len function
 > -- to the meta_instance table
 > function mytable.myclass.meta_instance:__len() return 10 end
 ```
-**NOTE** that this method esay creates sub-classes of other pure Lua classes. For C++ binded
-classes this method sets the C++ class as a parent, but you need to rewrite the functions in order
-to be wrapper functions.
 
 - `table = class_instance(table, class_table [, nil_safe ])`
 This function receives a table, a class table, and an optional nil_safe boolean, and
 sets the metatable of the given table to be an instance of the given class_table.
+
 ```Lua
 > obj = class_instance(obj, mytable.myclass)
 ```
@@ -143,6 +207,7 @@ Returns `true` if the given table is a class.
 - `boolean = isa( object_instance_table, base_class_table )`
 This function returns true if the given object_instance_table is actually an instance of
 base_class_table.
+
 ```Lua
 > print( isa( obj, mytable.myclass ))
 true
@@ -150,14 +215,19 @@ true
 false
 ```
 
-- `table = class_wrapper(object)`
-Returns a table which is a wrapper of the object instance of a class.
+- `table = class_wrapper(object,table)`
+Returns the given table but converted in a wrapper of the object instance of a class. If no table is
+given, then a new table will be returned.
 It could be a C++ binded class or a pure Lua class, but it is only useful for binded C++ classes
 because their instances are userdata, not tables, and you couldn't overwrite functions. For pure
 Lua classes this function is useless, because you could overwrite any function in any moment.
 The returned table overwrites all the functions and methods of the given object,
 even for its super-classes, implementing closures
 which are equivalent to the original methods and functions, but they could be overwritten by the user.
+At the end, the table is assigned to be a derived class of the given object class.
+The given table could be a Lua object (class instance), but then, the class must be non-derived
+(when calling `class` function, super-class is non given).
+
 ```Lua
 > m = matrix(2,2):uniformf()
 > print(m)
@@ -184,6 +254,7 @@ ITS ME
 It returns the value associated with the given `key_string` in the given `class_table`. Normally,
 the value will be a function, but it could be anything. This function only works with values associated
 with class instances, not with static values in the `class_table`.
+
 ```Lua
 > print(class_get_value_of_key(matrix, "sqrt"))
 function: 0x4f7630
@@ -192,6 +263,9 @@ function: 0x4f7630
 - `class_extension(class, key_string, value)`
 Extends a class (C++ or Lua class) by adding the given key,value pair. It is useful to
 add your own pure Lua functions, or to overwrite existing methods.
+This function could be combined with the previous one, allowing to overwrite calling the original
+method.
+
 ```Lua
 > class_extension(matrix, "lua_test", function(self) print(self) end)
 > m = matrix(2,2):linear()
@@ -199,10 +273,7 @@ add your own pure Lua functions, or to overwrite existing methods.
  0           1         
  2           3         
 # Matrix of size [2,2] in row_major [0x1e16960 data= 0x1e16a60]
-```
-This function could be combined with the previous one, allowing to overwrite calling the original
-method.
-```Lua
+>
 > old_value = class_get_value_of_key(matrix, "linear")
 > class_extension(matrix, "linear", function(self,...) print("HELLO") old_value(self,...) end)
 > m = matrix(2,2)
@@ -213,12 +284,264 @@ HELLO
  2           3         
 # Matrix of size [2,2] in row_major [0x1f08cc0 data= 0x1f08dc0]
 ```
+
 - `string = get_object_id(obj)`
 This function returns the id of the given object. This is equals to `type(obj)` when `obj` is
 a class (C++ or Lua class). **NOTE** that it is better to use `isa` function if what you want
 is type-checking.
 
 ## Functions
+
+### Functional programming extensions
+
+Lua ha been extended by the addition of new functions which works
+on the top of Lua iterators. Basic concepts as *map*, *reduce*, and
+*filter* has been implemented.
+
+#### `whatever = reduce(function, initial_value, iterator)`
+
+The `reduce` function applies a `function` operator by pairs of
+values, the first argument is the accumulated value of the reduction
+until current iteration, and the second argument is value at current
+iteration. If the iterator returns two or more elements every time it
+is called, the second will be taken.
+
+```Lua
+> value = reduce(math.min, math.huge, ipairs({4, 2, 1, 10}))
+> print(value)
+1
+> value = reduce(function(acc,v) return acc*2+v end, 0, string.gmatch("01101", "." ))
+> print(value)
+13
+```
+
+#### `apply(func, iterator)`
+
+Applies a function to all the elements produced by the iterator. The function
+is called passing all the elements returned by one iterator call.
+
+```Lua
+> t = { "a", "c", 3, 2 }
+> apply(function(i,v1,v2) print(i,v1,v2) end, multiple_ipairs(t,t))
+1	a       a
+2	c       c
+3	3       3
+4	2       2
+```
+
+#### `table = map(func, iterator)`
+
+Returns a table which is the result of apply the given function over
+all the items of the given iterator function.
+
+```Lua
+> tmapped = map(math.mul(2), ipairs({1, 2, 3, 4}))
+> print(table.concat(tmapped, " "))
+2 4 6 8
+```
+
+#### `table = map2(func, iterator)`
+
+The same as the previous, but given the function the pair key,value.
+
+```Lua
+> tmapped = map2(function(k,v) return k+v*2 end, ipairs({1, 2, 3, 4}))
+> print(table.concat(tmapped, " "))
+3 6 9 12
+```
+
+#### `table = mapn(func, iterator)`
+
+The same as the previous, but given the function all the elements returned by
+the iterator at each iteration.
+
+```Lua
+> tmapped = mapn(function(idx, ...) return table.pack(...) end,
+>>          multiple_ipairs({1, 2, 3, 4},{5, 6, 7, 8}))
+> for i,v in ipairs(tmapped) do print(i, table.concat(v, " ")) end
+1	1 5
+2	2 6
+3	3 7
+4	4 8
+```
+
+#### `table = filter(func, iterator)`
+
+Returns a table which contains only the elements produced by the iterator
+which were evaluated with true by the given `func` function. The function
+receives only one value.
+
+```Lua
+> t = filter(function(v) return v%2 == 0 end, ipairs{1,2,3,4,5,6,7})
+> print(table.concat(t, " "))
+2 4 6
+```
+
+#### `another_iterator = iterable_map(func, iterator)`
+
+Returns an iterator which every time is called maps the given function `func` using the
+given `iterator`. It allows multiple returned values from the given `iterator` (`map` and `map2`
+only allow pairs key,value).
+
+Additionally, using `coroutine.yield(...)`, the mapping function could return more than one
+set of values at each iteration, allowing the implementation of ConcatMap iterators.
+
+```Lua
+> -- standard map using iterable_map
+> t = { Lemon = "sour", Cake = "nice", }
+> for ingredient, modifier, taste in iterable_map(function(a, b)
+>                                          return a:lower(),"slightly",b:upper()
+>                                        end, pairs(t)) do
+>   print(ingredient .." is ".. modifier .. " " .. taste)
+> end
+lemon is slightly SOUR
+cake is slightly NICE
+> 
+> -- ConcatMap iterator using iterable_map
+> t = { Lemon = "sour", Cake = "nice", }
+> for ingredient, modifier, taste in iterable_map(function(a, b)
+>>                                         coroutine.yield(a:lower(),"very",b:upper())
+>>                                         return a, "slightly", b
+>>                                       end, pairs(t)) do
+>>  print(ingredient .." is ".. modifier .. " " .. taste)
+>> end
+cake is very NICE
+Cake is slightly nice
+lemon is very SOUR
+Lemon is slightly sour
+```
+
+The following example uses this function to extract all the words contained in a file:
+
+```Lua
+> for str in iterable_map(function(line)
+>>                           for _,str in ipairs(string.tokenize(line)) do
+>>                             coroutine.yield(str)
+>>                           end
+>>                         end, io.lines("AUTHORS.txt")) do
+>>  print(str)
+>> end
+In
+this
+project
+has
+been
+worked:
+-
+Salvador
+España
+Boquera
+-
+Jorge
+Gorbe
+Moya
+-
+Adrián
+Palacios
+Corella
+-
+Joan
+Pastor
+Pellicer
+-
+Francisco
+Zamora
+Martínez
+```
+
+**This function is taken from [http://www.corsix.org/content/mapping-and-lua-iterators](http://www.corsix.org/content/mapping-and-lua-iterators)**.
+
+#### `another_iterator = iterable_filter(func, iterator)`
+
+Returns an iterator which every time is called filters using the given function `func` the
+elements produced by the given `iterator`.
+It allows multiple returned values from the given `iterator`.
+
+```Lua
+> for v in iterable_filter(function(key,value) return value%2==0 end,
+>>                         ipairs{1,2,3,4,5,6,7}) do
+>>  print(v)
+>> end
+2
+4
+6
+```
+
+#### `iterator` class
+
+The `iterator` class is developed to provide an easy and natural interface
+with previous functions. `iterator` class is a wrapper of Lua iterators
+which has declared the following methods:
+
+- `obj = iterator(Lua iterator)`: the constructor receives an iterator,
+as for example the output of `ipairs` function, and returns an instance
+of `iterator` class.
+
+- `Lua iterator = obj:get()`: returns the current state of the underlying
+Lua iterator.
+
+- `Lua iterator = obj()`: the same as previous method.
+
+- `iterator = obj:map(func)`: this method is a wrapper of `iterable_map` function,
+and returns an instance of `iterator` class.
+
+- `iterator = obj:filter(func)`: this method is a wrapper of `iterable_filter` function,
+and returns an instance of `iterator` class.
+
+- `whatever = obj:reduce(func, initial_value)`: this method is a wrapper of
+  `reduce` function.
+
+- `obj:apply(func)`: this method is a wrapper of `apply` function.
+
+- `obj:concat(sep1,sep2)`: concats all the elements using `sep1` and `sep2` strings.
+`sep1` is used to concat the elements of one iterator call. `sep2` is used
+to concat the elements between different iterations. By default, empty
+string will be used when `sep1` and `sep2` are `nil`. If only `sep1` is given,
+therefore `sep2=sep1`.
+
+- `obj:field(...)`: this method receives a list of keys. It expects the
+  underlying iterator to produce a list of tables.  It returns an iterator which
+  filters all the tables in the list taken the values at given keys, and returns a flatten list of values.
+  There is an example below the following method.
+
+- `obj:select(...)`: this method receives a list of numbers.  It returns an
+  iterator which selects only the output variables produced by the iterator at
+  the given position numbers.
+
+```Lua
+> layers = { { size=10 }, { size=100 } }
+> iterator(ipairs(layers)):select(2):field("size"):apply(print)
+10
+100
+```
+
+- `table = obj:table( [func] )`: returns a table with all the iterator
+  values, using the given function which maps iteration INDICES to
+  table KEYS. The INDICES are counted from 1 to N, being N the number
+  of iterations. If not given, the mapping function will be the
+  identity. If the iterator returns more than one value per iteration,
+  therefore this method will pack this values in a table. If only one
+  value is returned, it will be used as value of the returned table.
+  
+
+Using objects of this class, it is possible to produce code like this:
+
+```Lua
+-- This example computes the dot product of two array tables. math.mul and math.sum are
+-- auxiliary functions implemented in April-ANN for the fast development of reductions.
+> v = iterator(multiple_ipairs({1,2,3},{4,5,6})):select(2,3):
+>>    map(math.mul()):
+>>    reduce(math.add(), 0)
+> print(v)
+32
+>
+> -- The following code is equivalent without using iterator class
+> v = reduce(function(a,b) return a+b end, 0,
+>>           iterable_map(function(k,a,b) return a*b end,
+>>                        multiple_ipairs({1,2,3},{4,5,6})))
+> print(v)
+32
+```
 
 ### Basic functions
 
@@ -257,51 +580,18 @@ current DATETIME:
 # CMD: 	 hello 
 ```
 
-#### `whatever = reduce(function, initial_value, iterator_func)`
+#### `iterator,s,v = multiple_ipairs(...)`
+
+Returns an iterator which traverses a several number of tables. If they don't have the
+same size, the remaining elements will be `nil`, ensuring that in all the iterations
+the number of returned elements is equals to the maximum size of given tables.
 
 ```Lua
-> value = reduce(math.min, INFINITY, ipairs({4, 2, 1, 10}))
-> print(value)
-1
-> value = reduce(function(acc,v) return acc*2+v end, 0, string.gmatch("01101", "." ))
-> print(value)
-13
-```
-
-#### `apply(func, iterator_func)`
-
-Applies a function to all the elements returned by the iterator function. The function
-is called passing the pair key,value returned by the iterator. If only one of them is present,
-the other will be `nil`.
-
-```Lua
-> t = { "a", "c", 3, 2 }
-> apply(function(i,v) print(i,v) end, ipairs(t))
-1	a
-2	c
-3	3
-4	2
-```
-
-#### `table = map(func, iterator_func)`
-
-Returns a table which is the result of apply the given function over
-all the items of the given iterator function.
-
-```Lua
-> tmapped = map(function(v) return v*2 end, ipairs({1, 2, 3, 4}))
-> print(table.concat(tmapped, " "))
-2 4 6 8
-```
-
-#### `table = map2(func, iterator_func)`
-
-The same as the previous, but given the function the pair key,value.
-
-```Lua
-> tmapped = map2(function(k,v) return k+v*2 end, ipairs({1, 2, 3, 4}))
-> print(table.concat(tmapped, " "))
-3 6 9 12
+> for i,a,b,c in multiple_ipairs({1,2,3,4},{1,2},{3,4,5}) do print(i,a,b,c) end
+1	1	1	3
+2	2	2	4
+3	3	nil	5
+4	4	nil	nil
 ```
 
 #### `table = glob(...)`
@@ -313,13 +603,52 @@ Returns a list of filenames which match all the wildcard arguments received by t
 > for i,filename in ipairs(glob("*.lua", "*.h")) do print(filename) end
 ```
 
-#### `parallel_foreach(num_processes, array, func)`
+#### `parallel_foreach(num_processes, array, func [, serializer ] )`
 
 Executes a function over the given array table, but forking the calling process in
 `num_processes`, improving the performance of the operation. **NOTE** that the parallelization
 is performed forking the caller process, so all child processes could access to the memory variables
 assigned and allocated before the fork, but they **don't share** the memory. This function is useful
 to execute works which produces its results to a external storage (not in memory).
+
+```Lua
+> t = map(function(v)return v end, range(1,10))
+> parallel_foreach(2, t, function(value) print(value*100) end)
+200
+400
+600
+800
+1000
+100
+300
+500
+700
+900
+```
+
+Additionally, if the last argument is given, this function can serialize the output of each process
+to a temporal file, and at the end, deserialize the content to the original process. This is
+useful when the overhead of serialization-deserialization procedure is less than the computing
+power needed by the processes. In this case, `serializer` will receive the output of
+`func`, and must produce as result a string which represents in Lua the given output value.
+
+```Lua
+> t = map(function(v)return v end, range(1,10))
+> ret = parallel_foreach(2, t,
+>>                       function(value) return value*100 end,
+>>		         function(v) return string.format("%d",v) end)
+> print(table.concat(ret, "\n"))
+100
+200
+300
+400
+500
+600
+700
+800
+900
+1000
+```
 
 #### `clrscr()`
 
@@ -366,6 +695,35 @@ Returns the number of threads used by OMP.
 ```
 
 ### Math table extensions
+
+#### `number = math.add(a,b)`
+Returns `a+b`. If called with only one argument (math.add(10)) it is taken,
+and a function is returned, which computes the addition between the argument (10) of
+`math.add` and the argument of the returned function. `a=nil`is forbidden.
+If none argument is given, then it returns a function which receives two arguments and computes
+the addition. This last option is more efficient in reduction loops.
+
+#### `number = math.sub(a,b)`
+Returns `a-b`. If called with only one argument (math.sub(10)) it is taken as the `a` argument,
+and a function is returned, which computes `a-b`, being `b` the argument of the function.
+If `a` is nil, then it returns a function which computes `a-b` being `a` the argument of the function.
+If none argument is given, then it returns a function which receives two arguments and computes
+the subtraction. This last option is more efficient in reduction loops.
+
+#### `number = math.mul(a,b)`
+Returns `a*b`. If called with only one argument (math.mul(10)) it is taken,
+and a function is returned, which computes the multiplication between the argument (10) of
+`math.mul` and the argument of the returned function.
+If none argument is given, then it returns a function which receives two arguments and computes
+the multiplication. This last option is more efficient in reduction loops.
+
+#### `number = math.div(a,b)`
+Returns `a/b`. If called with only one argument (math.div(10)) it is taken as the `a` argument,
+and a function is returned, which computes `a/b`, being `b` the argument of the function.
+If `a` is nil, then it returns a function which computes `a/b` being `a` the argument of the function.
+If none argument is given, then it returns a function which receives two arguments and computes
+the division. This last option is more efficient in reduction loops.
+
 
 #### `number = math.round(number)`
 
