@@ -485,6 +485,15 @@ The `string.join` function is equivalent to Lua `table.concat` function.
 
 ### Table table extensions
 
+#### `table = table.insert(table,value)`
+
+The original `table.insert` function was replaced with a new one which returns
+the table given as first argument. It is combinable with `reduce` function.
+
+#### `table.luainsert(table,value)`
+
+The original Lua `table.insert` function.
+
 #### `table.clear(table)`
 
 Removes all the elements of a table, but it doesn't forces Lua to deallocate the memory. This
