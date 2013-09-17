@@ -573,10 +573,11 @@ The original `type` function is replaced by April-ANN with a new function which 
 object id if it is a class instance. If you need to know the *exact* type given by Lua, this
 function is what you need.
 
-#### `boolean = check_version(major,minor)`
+#### `boolean = check_version(major,minor,commit)`
 
-Checks if the version of the software is major.minor, returning true if success, and returning false
-and showing a message in stderr otherwise.
+Checks if the version of the software is major.minor with the given commit,
+returning true if success, and returning false and showing a message in stderr
+otherwise.
 
 #### `april_print_script_header(arg, file=stdout)`
 
@@ -686,6 +687,10 @@ of the given `step` size.
 18
 20
 ```
+
+#### `major,minor,commit = util.version()`
+
+Returns the version numbers.
 
 #### `util.omp_set_num_threads(number)`
 
