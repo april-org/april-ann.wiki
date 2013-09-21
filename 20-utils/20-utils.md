@@ -534,6 +534,39 @@ two	2
 three	3
 ```
 
+- `obj:iterate(func)`: traverses the `obj` iterator feding the given function with all the
+element values. The given `func` is expected to return an iterator over the given element. It is useful
+to do things like word counting:
+
+```Lua
+> out =  iterator(io.lines("AUTHORS.txt")):
+>> iterate(function(line) return string.gmatch(line, "[^\r\n\t ]+") end):
+>> reduce(function(acc,w) acc[w] = (acc[w] or 0) + 1 return acc end,{})
+> iterator(pairs(out)):apply(print)
+has	1
+Pastor	1
+In	1
+worked:	1
+Palacios	1
+-	5
+España	1
+Boquera	1
+Joan	1
+Francisco	1
+Adrián	1
+Martínez	1
+been	1
+Pellicer	1
+Jorge	1
+Zamora	1
+Corella	1
+this	1
+Moya	1
+Gorbe	1
+Salvador	1
+project	1
+```
+
 Using objects of this class, it is possible to produce code like this:
 
 ```Lua
