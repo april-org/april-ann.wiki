@@ -867,7 +867,7 @@ Returns an iterator function which traverses the given string splited by chars.
 7	o
 ```
 
-#### `table = string.tokenize(str,sep=' \t')`
+#### `table = string.tokenize(str,sep=' \t\n\r')`
 
 Returns a table with the string tokenized using the given `sep` set of characters.
 
