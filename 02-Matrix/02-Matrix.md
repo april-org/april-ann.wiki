@@ -470,6 +470,18 @@ matrix with the order given by the file content.
 > a = matrix.fromFilename("a.mat.gz")
 ```
 
+### `matrix.toMMap(filename)`
+
+Stores the `matrix` in a file in a binary machine-dependent format, so it could be
+loaded using mmap function (`matrix.fromMMap`). The endianism must be the same
+between machines where matrix is stored/loaded.
+
+### `matrix = matrix.fromMMap(filename)`
+
+Loads the `matrix` from a file in a binary machine-dependent format, by using the
+mmap function (`matrix.toMMap`). The endianism must be the same
+between machines where matrix is stored/loaded.
+
 ### `table = matrix.toTable()`
 
 This method returns a plain Lua table (one-dimensional table) which contains the matrix
