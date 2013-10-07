@@ -476,11 +476,18 @@ Stores the `matrix` in a file in a binary machine-dependent format, so it could 
 loaded using mmap function (`matrix.fromMMap`). The endianism must be the same
 between machines where matrix is stored/loaded.
 
-### `matrix = matrix.fromMMap(filename)`
+### `matrix = matrix.fromMMap(filename [,true[,true]])`
 
 Loads the `matrix` from a file in a binary machine-dependent format, by using the
 mmap function (`matrix.toMMap`). The endianism must be the same
-between machines where matrix is stored/loaded.
+between machines where matrix is stored/loaded. Two additional boolean arguments are allowed.
+The **second** boolean argument indicates if writing is available, by default it is `true`.
+Be careful, if writing is set to `false`, any attempt of writing will throw a segmentation fault.
+The **third** boolean argument indicates if the data is shared between different processes, by
+default it is `true`. If both arguments are `true`, any writing will be available to any process
+which shares this map. Besides, writings will be synchronized in the hard disk (but not instantly).
+If writing is `true`, but shared is `false`, then the memory is mapped as *copy-on-write*.
+For more info, see the manual page of mmap function (PROTECT_WRITE, MAP_SHARED and MAP_PRIVATE).
 
 ### `table = matrix.toTable()`
 
