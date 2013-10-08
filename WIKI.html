@@ -69,7 +69,9 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#matrix.to_lua_stringmodebinary"><span class="toc-section-number">2.3.3</span>  <code>matrix.to_lua_string(mode='binary')</code></a></li>
 <li><a href="#matrix.tofilenamefilename-modeascii"><span class="toc-section-number">2.3.4</span> <code>matrix.toFilename(filename, mode='ascii')</code></a></li>
 <li><a href="#matrix-matrix.fromfilenamefilename-order"><span class="toc-section-number">2.3.5</span> <code>matrix = matrix.fromFilename(filename [,order] )</code></a></li>
-<li><a href="#table-matrix.totable"><span class="toc-section-number">2.3.6</span> <code>table = matrix.toTable()</code></a></li>
+<li><a href="#matrix.tommapfilename"><span class="toc-section-number">2.3.6</span> <code>matrix.toMMap(filename)</code></a></li>
+<li><a href="#matrix-matrix.frommmapfilename-truetrue"><span class="toc-section-number">2.3.7</span> <code>matrix = matrix.fromMMap(filename [,true[,true]])</code></a></li>
+<li><a href="#table-matrix.totable"><span class="toc-section-number">2.3.8</span> <code>table = matrix.toTable()</code></a></li>
 </ul></li>
 <li><a href="#low-level-matrix-access"><span class="toc-section-number">2.4</span> Low-level matrix access</a><ul>
 <li><a href="#number-matrix.size"><span class="toc-section-number">2.4.1</span> <code>number = matrix.size()</code></a></li>
@@ -664,7 +666,11 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <p>This method loads a matrix from a given filename, expecting the format used by <code>matrix.toFilename</code> method. It allows to load compressed files using GZIP, if the filename has '.gz' extension. The second argument is optional, and if present forces to load the <code>matrix</code> following the given <code>order</code> string, which could be <code>row_major</code>, <code>col_major</code>, or <code>nil</code>. By default it is <code>nil</code>, loading the matrix with the order given by the file content.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromFilename<span class="ot">(</span><span class="st">&quot;a.mat&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromFilename<span class="ot">(</span><span class="st">&quot;a.mat.gz&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="table-matrix.totable"><a href="#table-matrix.totable"><span class="header-section-number">2.3.6</span> <code>table = matrix.toTable()</code></a></h3>
+<h3 id="matrix.tommapfilename"><a href="#matrix.tommapfilename"><span class="header-section-number">2.3.6</span> <code>matrix.toMMap(filename)</code></a></h3>
+<p>Stores the <code>matrix</code> in a file in a binary machine-dependent format, so it could be loaded using mmap function (<code>matrix.fromMMap</code>). The endianism must be the same between machines where matrix is stored/loaded.</p>
+<h3 id="matrix-matrix.frommmapfilename-truetrue"><a href="#matrix-matrix.frommmapfilename-truetrue"><span class="header-section-number">2.3.7</span> <code>matrix = matrix.fromMMap(filename [,true[,true]])</code></a></h3>
+<p>Loads the <code>matrix</code> from a file in a binary machine-dependent format, by using the mmap function (<code>matrix.toMMap</code>). The endianism must be the same between machines where matrix is stored/loaded. Two additional boolean arguments are allowed. The <strong>second</strong> boolean argument indicates if writing is available, by default it is <code>true</code>. Be careful, if writing is set to <code>false</code>, any attempt of writing will throw a segmentation fault. The <strong>third</strong> boolean argument indicates if the data is shared between different processes, by default it is <code>true</code>. If both arguments are <code>true</code>, any writing will be available to any process which shares this map. Besides, writings will be synchronized in the hard disk (but not instantly). If writing is <code>true</code>, but shared is <code>false</code>, then the memory is mapped as <em>copy-on-write</em>. For more info, see the manual page of mmap function (PROTECT_WRITE, MAP_SHARED and MAP_PRIVATE).</p>
+<h3 id="table-matrix.totable"><a href="#table-matrix.totable"><span class="header-section-number">2.3.8</span> <code>table = matrix.toTable()</code></a></h3>
 <p>This method returns a plain Lua table (one-dimensional table) which contains the matrix data in <code>row_order</code>, as expected by <code>matrix</code> constructors.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">2</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span><span class="ot">)</span>
@@ -2567,14 +2573,44 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="dv">10</span>
 <span class="dv">100</span></code></pre>
 <ul>
-<li><code>table = obj:table( [func] )</code>: returns a table with all the iterator values, using the given function which receives a numerical INDEX and all the VALUES returned by the iterator, and returns one or two results. The first result will be used as KEY of the new table. The second result will be used as VALUE of the new table. If the second result is <code>nil</code>, a VALUE will be computed depending on the number of values returned by the iterator, so if more than one, the VALUE will be a table packing all iterator returns, otherwise it will be the returned value. If not given, the mapping function will return the given INDEX.</li>
+<li><p><code>obj:enumerate()</code>: enumerates the returned values, adding at first position a number.</p></li>
+<li><p><code>table = obj:table()</code>: returns a table with all the iterator values, using, from each iteration, the first returned value as KEY of the table, and the rest as value. If the rest has more than one item, them will be packed into a table. If only one item is returned, so the rest has size 0, automatically a numbered KEY will be generated.</p></li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;one&quot;</span>, <span class="st">&quot;two&quot;</span>, <span class="st">&quot;three&quot;</span> <span class="ot">}</span>
-<span class="ot">&gt;</span> <span class="kw">p</span> <span class="ot">=</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">(</span><span class="kw">t</span><span class="ot">))</span>:table<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">idx</span>,<span class="kw">key</span>,<span class="kw">value</span><span class="ot">)</span><span class="kw">return</span> <span class="kw">value</span>,<span class="kw">key</span> <span class="kw">end</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">p</span> <span class="ot">=</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">(</span><span class="kw">t</span><span class="ot">))</span>:table<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">key</span>,<span class="kw">value</span><span class="ot">)</span><span class="kw">return</span> <span class="kw">value</span>,<span class="kw">key</span> <span class="kw">end</span><span class="ot">)</span>
 <span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="fu">pairs</span><span class="ot">(</span><span class="kw">p</span><span class="ot">))</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
 <span class="kw">one</span> <span class="dv">1</span>
 <span class="kw">two</span> <span class="dv">2</span>
 <span class="kw">three</span>   <span class="dv">3</span></code></pre>
+<ul>
+<li><code>obj:iterate(func)</code>: traverses the <code>obj</code> iterator feding the given function with all the element values. The given <code>func</code> is expected to return an iterator over the given element. It is useful to do things like word counting:</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">out</span> <span class="ot">=</span>  iterator<span class="ot">(</span><span class="fu">io.lines</span><span class="ot">(</span><span class="st">&quot;AUTHORS.txt&quot;</span><span class="ot">))</span>:
+<span class="ot">&gt;&gt;</span> iterate<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">line</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">string</span><span class="ot">.</span>gmatch<span class="ot">(</span><span class="kw">line</span>, <span class="st">&quot;[^</span><span class="ot">\r\n\t</span><span class="st"> ]+&quot;</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">)</span>:
+<span class="ot">&gt;&gt;</span> reduce<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">acc</span>,<span class="kw">w</span><span class="ot">)</span> <span class="kw">acc</span><span class="ot">[</span><span class="kw">w</span><span class="ot">]</span> <span class="ot">=</span> <span class="ot">(</span><span class="kw">acc</span><span class="ot">[</span><span class="kw">w</span><span class="ot">]</span> <span class="kw">or</span> <span class="dv">0</span><span class="ot">)</span> <span class="ot">+</span> <span class="dv">1</span> <span class="kw">return</span> <span class="kw">acc</span> <span class="kw">end</span>,<span class="ot">{})</span>
+<span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="fu">pairs</span><span class="ot">(</span><span class="kw">out</span><span class="ot">))</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+<span class="kw">has</span> <span class="dv">1</span>
+<span class="kw">Pastor</span>  <span class="dv">1</span>
+<span class="kw">In</span>  <span class="dv">1</span>
+<span class="kw">worked</span>: <span class="dv">1</span>
+<span class="kw">Palacios</span>    <span class="dv">1</span>
+<span class="ot">-</span>   <span class="dv">5</span>
+<span class="kw">Espa</span>ñ<span class="kw">a</span>  <span class="dv">1</span>
+<span class="kw">Boquera</span> <span class="dv">1</span>
+<span class="kw">Joan</span>    <span class="dv">1</span>
+<span class="kw">Francisco</span>   <span class="dv">1</span>
+<span class="kw">Adri</span>á<span class="kw">n</span>  <span class="dv">1</span>
+<span class="kw">Mart</span>í<span class="kw">nez</span>    <span class="dv">1</span>
+<span class="kw">been</span>    <span class="dv">1</span>
+<span class="kw">Pellicer</span>    <span class="dv">1</span>
+<span class="kw">Jorge</span>   <span class="dv">1</span>
+<span class="kw">Zamora</span>  <span class="dv">1</span>
+<span class="kw">Corella</span> <span class="dv">1</span>
+<span class="kw">this</span>    <span class="dv">1</span>
+<span class="kw">Moya</span>    <span class="dv">1</span>
+<span class="kw">Gorbe</span>   <span class="dv">1</span>
+<span class="kw">Salvador</span>    <span class="dv">1</span>
+<span class="kw">project</span> <span class="dv">1</span></code></pre>
 <p>Using objects of this class, it is possible to produce code like this:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- This example computes the dot product of two array tables. math.mul and math.sum are</span>
 <span class="co">-- auxiliary functions implemented in April-ANN for the fast development of reductions.</span>
@@ -2726,7 +2762,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="dv">5</span>   <span class="kw">t</span>
 <span class="dv">6</span>   <span class="kw">w</span>
 <span class="dv">7</span>   <span class="kw">o</span></code></pre>
-<h4 id="table-string.tokenizestrsep-t"><a href="#table-string.tokenizestrsep-t"><span class="header-section-number">9.7.4.8</span> <code>table = string.tokenize(str,sep=' \t')</code></a></h4>
+<h4 id="table-string.tokenizestrsep-tnr"><a href="#table-string.tokenizestrsep-tnr"><span class="header-section-number">9.7.4.8</span> <code>table = string.tokenize(str,sep=' \t\n\r')</code></a></h4>
 <p>Returns a table with the string tokenized using the given <code>sep</code> set of characters.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span>,<span class="kw">token</span> <span class="kw">in</span> <span class="fu">ipairs</span><span class="ot">(</span><span class="kw">string</span><span class="ot">.</span>tokenize<span class="ot">(</span><span class="st">&quot; one</span><span class="ot">\n</span><span class="st">two</span><span class="ot">\t</span><span class="st">three four&quot;</span>, <span class="st">&quot;</span><span class="ot">\t\n</span><span class="st"> &quot;</span><span class="ot">))</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span>,<span class="kw">token</span><span class="ot">)</span> <span class="kw">end</span>
 <span class="dv">1</span>   <span class="kw">one</span>
