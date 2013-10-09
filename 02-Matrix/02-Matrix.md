@@ -16,12 +16,16 @@ which is very important when your data matrix has
 more than one dimension. This issue will be discussed properly on ANN related
 wiki pages.
 
-From Lua, a matrix is declared using one of the two available constructors:
+From Lua, a matrix is declared using one of the two available constructors, one for
+`row_major` and the other for `col_major`:
 
 ```Lua
+> -- row major constructor
 > m1 = matrix(3,3) -- this is a 3x3 matrix of floats
 > -- It is also possible to receive a table with data (in row-major order)
 > m2 = matrix(3,3, {1, 2, 3, 4, 5, 6, 7, 8, 9})
+> -- it is also possible to use the following equivalent constructor
+> m1 = matrix.row_major(3,3, {1, 2, 3, 4, 5, 6, 7, 8, 9})
 > -- and this is the col-major constructor
 > m3 = matrix.col_major(3,3, {1, 2, 3, 4, 5, 6, 7, 8, 9})
 > print(m2)
