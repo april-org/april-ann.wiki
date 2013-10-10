@@ -512,7 +512,7 @@ file using GZIP, if the filename has '.gz' extension.
 > a:toTabFilename("a.mat.gz")
 ```
 
-### `matrix = matrix.fromTabFilename(filename [,order="row_major"] )`
+### `matrix = matrix.fromTabFilename(filename [,"row_major"] )`
 
 This method loads a matrix from a given filename, formatted as done by
 `matrix.toTabFilename`. The size of the `matrix` is computed in a first loop
