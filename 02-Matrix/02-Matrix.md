@@ -474,6 +474,34 @@ matrix with the order given by the file content.
 > a = matrix.fromFilename("a.mat.gz")
 ```
 
+### `matrix.toTabFilename(filename)`
+
+This method stores a matrix in a given filename, but without header, and
+formatting the data to be formatted by lines and spaces, one matrix row per
+line. It is limited to bi-dimensional matrices. It allows to compress the output
+file using GZIP, if the filename has '.gz' extension.
+
+```Lua
+> a = matrix(3,3)
+> a:toTabFilename("a.mat")
+> a:toTabFilename("a.mat.gz")
+```
+
+### `matrix = matrix.fromTabFilename(filename [,order="row_major"] )`
+
+This method loads a matrix from a given filename, formatted as done by
+`matrix.toTabFilename`. The size of the `matrix` is computed in a first loop
+over all the data, so this method needs two passes to load the matrix.  It
+allows to load compressed files using GZIP, if the filename has '.gz'
+extension. The second argument is optional, and if present it could be
+`row_major` o or `col_major`, indicating in which format you want to load the
+`matrix`.
+
+```Lua
+> a = matrix.fromTabFilename("a.mat")
+> a = matrix.fromTabFilename("a.mat.gz")
+```
+
 ### `matrix.toMMap(filename)`
 
 Stores the `matrix` in a file in a binary machine-dependent format, so it could be
