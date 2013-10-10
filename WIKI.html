@@ -58,10 +58,11 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#matrix-matrix.selectdimension-index"><span class="toc-section-number">2.2.12</span> <code>matrix = matrix.select(dimension, index)</code></a></li>
 <li><a href="#matrix-matrix.sliceposition-size"><span class="toc-section-number">2.2.13</span> <code>matrix = matrix.slice(position, size)</code></a></li>
 <li><a href="#matrix-matrix.diagnumber"><span class="toc-section-number">2.2.14</span> <code>matrix = matrix.diag(number)</code></a></li>
-<li><a href="#matrix-matrix.clamplower-upper"><span class="toc-section-number">2.2.15</span> <code>matrix = matrix.clamp(lower, upper)</code></a></li>
-<li><a href="#matrix-matrix.adjust_rangemin-max"><span class="toc-section-number">2.2.16</span> <code>matrix = matrix.adjust_range(min, max)</code></a></li>
-<li><a href="#matrix-matrix.uniformlower-upper-random"><span class="toc-section-number">2.2.17</span> <code>matrix = matrix.uniform(lower, upper [, random] )</code></a></li>
-<li><a href="#matrix-matrix.uniformflower0-upper1-random"><span class="toc-section-number">2.2.18</span> <code>matrix = matrix.uniformf(lower=0, upper=1 [, random] )</code></a></li>
+<li><a href="#matrix-matrix.joindimension-m1-m2-..."><span class="toc-section-number">2.2.15</span> <code>matrix = matrix.join(dimension, m1, m2, ...)</code></a></li>
+<li><a href="#matrix-matrix.clamplower-upper"><span class="toc-section-number">2.2.16</span> <code>matrix = matrix.clamp(lower, upper)</code></a></li>
+<li><a href="#matrix-matrix.adjust_rangemin-max"><span class="toc-section-number">2.2.17</span> <code>matrix = matrix.adjust_range(min, max)</code></a></li>
+<li><a href="#matrix-matrix.uniformlower-upper-random"><span class="toc-section-number">2.2.18</span> <code>matrix = matrix.uniform(lower, upper [, random] )</code></a></li>
+<li><a href="#matrix-matrix.uniformflower0-upper1-random"><span class="toc-section-number">2.2.19</span> <code>matrix = matrix.uniformf(lower=0, upper=1 [, random] )</code></a></li>
 </ul></li>
 <li><a href="#matrix-serialization"><span class="toc-section-number">2.3</span> Matrix serialization</a><ul>
 <li><a href="#string-matrix.tostring-modeascii"><span class="toc-section-number">2.3.1</span> <code>string = matrix.toString( mode='ascii' )</code></a></li>
@@ -571,7 +572,24 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span>
 <span class="dv">1</span> <span class="dv">1</span> <span class="dv">5</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span>,<span class="dv">3</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1718f10</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1718d50</span><span class="ot">]</span></code></pre>
-<h3 id="matrix-matrix.clamplower-upper"><a href="#matrix-matrix.clamplower-upper"><span class="header-section-number">2.2.15</span> <code>matrix = matrix.clamp(lower, upper)</code></a></h3>
+<h3 id="matrix-matrix.joindimension-m1-m2-..."><a href="#matrix-matrix.joindimension-m1-m2-..."><span class="header-section-number">2.2.15</span> <code>matrix = matrix.join(dimension, m1, m2, ...)</code></a></h3>
+<p>This method joins the given matrices by the given dimension. All the dimensions of the matrices must be the same, except the given dimension, which could differ. <strong>Warning</strong>, this method duplicates the memory needed, because all the matrices are copied to the destination matrix.</p>
+<pre><code>&gt; m1 = matrix(10,2):linear()
+&gt; m2 = matrix(10,3):linear()
+&gt; outm = matrix.join(2, m1, m2)
+&gt; print(outm)
+ 0           1           0           1           2         
+ 2           3           3           4           5         
+ 4           5           6           7           8         
+ 6           7           9           10          11        
+ 8           9           12          13          14        
+ 10          11          15          16          17        
+ 12          13          18          19          20        
+ 14          15          21          22          23        
+ 16          17          24          25          26        
+ 18          19          27          28          29        
+# Matrix of size [10,5] in row_major [0x1f9c100 data= 0x1f9c1c0]</code></pre>
+<h3 id="matrix-matrix.clamplower-upper"><a href="#matrix-matrix.clamplower-upper"><span class="header-section-number">2.2.16</span> <code>matrix = matrix.clamp(lower, upper)</code></a></h3>
 <p>This method clamps the matrix components to a given range [min,max], modifying the matrix <strong>in-place</strong>. The caller matrix instance is returned.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">3</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">9</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span><span class="ot">)</span>
@@ -585,7 +603,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">4</span> <span class="dv">5</span> <span class="dv">6</span>
 <span class="dv">6</span> <span class="dv">6</span> <span class="dv">6</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xe56a30</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xe56f40</span><span class="ot">]</span></code></pre>
-<h3 id="matrix-matrix.adjust_rangemin-max"><a href="#matrix-matrix.adjust_rangemin-max"><span class="header-section-number">2.2.16</span> <code>matrix = matrix.adjust_range(min, max)</code></a></h3>
+<h3 id="matrix-matrix.adjust_rangemin-max"><a href="#matrix-matrix.adjust_rangemin-max"><span class="header-section-number">2.2.17</span> <code>matrix = matrix.adjust_range(min, max)</code></a></h3>
 <p>This method modifies <strong>in-place</strong> the matrix components, interpolating the values to be in the given range [min,max]. The caller matrix is returned.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">3</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">9</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="kw">a</span>:adjust_range<span class="ot">(</span><span class="dv">3</span>,<span class="dv">6</span><span class="ot">)</span>
@@ -604,14 +622,14 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">4</span> <span class="dv">5</span> <span class="dv">6</span>
 <span class="dv">7</span> <span class="dv">8</span> <span class="dv">9</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x25cca30</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x25ccf40</span><span class="ot">]</span></code></pre>
-<h3 id="matrix-matrix.uniformlower-upper-random"><a href="#matrix-matrix.uniformlower-upper-random"><span class="header-section-number">2.2.17</span> <code>matrix = matrix.uniform(lower, upper [, random] )</code></a></h3>
+<h3 id="matrix-matrix.uniformlower-upper-random"><a href="#matrix-matrix.uniformlower-upper-random"><span class="header-section-number">2.2.18</span> <code>matrix = matrix.uniform(lower, upper [, random] )</code></a></h3>
 <p>This method initializes the matrix with random <em>positive integers</em> (&gt;=0) taken uniformly from the given range of values:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">)</span>:uniform<span class="ot">(</span><span class="dv">0</span>,<span class="dv">10</span>,<span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
 <span class="dv">3</span> <span class="dv">6</span> <span class="dv">5</span> <span class="dv">4</span> <span class="dv">8</span> <span class="dv">9</span> <span class="dv">1</span> <span class="dv">7</span> <span class="dv">9</span> <span class="dv">10</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2716b10</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x2716490</span><span class="ot">]</span></code></pre>
 <p>The random object is optional, but to ensure reproducibility it is recommended.</p>
-<h3 id="matrix-matrix.uniformflower0-upper1-random"><a href="#matrix-matrix.uniformflower0-upper1-random"><span class="header-section-number">2.2.18</span> <code>matrix = matrix.uniformf(lower=0, upper=1 [, random] )</code></a></h3>
+<h3 id="matrix-matrix.uniformflower0-upper1-random"><a href="#matrix-matrix.uniformflower0-upper1-random"><span class="header-section-number">2.2.19</span> <code>matrix = matrix.uniformf(lower=0, upper=1 [, random] )</code></a></h3>
 <p>This method initializes the matrix with random <em>floats</em> taken uniformly from the given range of values:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span>,<span class="dv">2</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">10</span>, <span class="dv">10</span>, <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>

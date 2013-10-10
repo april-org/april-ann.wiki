@@ -309,6 +309,31 @@ whose components which positions are equals at all dimensions.
 # Matrix of size [3,3,3] in row_major [0x1718f10 data= 0x1718d50]
 ```
 
+### `matrix = matrix.join(dimension, m1, m2, ...)`
+
+This method joins the given matrices by the given dimension. All the dimensions
+of the matrices must be the same, except the given dimension, which could
+differ. **Warning**, this method duplicates the memory needed, because all the
+matrices are copied to the destination matrix.
+
+```
+> m1 = matrix(10,2):linear()
+> m2 = matrix(10,3):linear()
+> outm = matrix.join(2, m1, m2)
+> print(outm)
+ 0           1           0           1           2         
+ 2           3           3           4           5         
+ 4           5           6           7           8         
+ 6           7           9           10          11        
+ 8           9           12          13          14        
+ 10          11          15          16          17        
+ 12          13          18          19          20        
+ 14          15          21          22          23        
+ 16          17          24          25          26        
+ 18          19          27          28          29        
+# Matrix of size [10,5] in row_major [0x1f9c100 data= 0x1f9c1c0]
+```
+
 ### `matrix = matrix.clamp(lower, upper)`
 
 This method clamps the matrix components to a given range [min,max], modifying
