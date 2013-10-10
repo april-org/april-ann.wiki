@@ -1127,6 +1127,26 @@ Information*.
 
 ### `stats.confusion_matrix`
 
+### `T,P,R = stats.iterative_pca{ X=matrix, K=number, ... }`
+
+Implementation of PCA-GS algorithm, an iterative efficient algorithm for PCA
+computation. This code is translated from GSL CBLAS implementation of the paper
+*[Parallel GPU Implementation of Iterative PCA Algorithms, M. Andrecut](http://arxiv.org/pdf/0811.1081.pdf)*.
+The function receives a table with the following fields:
+
+- `X=matrix`: a MxN `matrix`, M number of patterns, N pattern size.
+- `K=number`: the number of components that you want to compute, K <= N.
+- `max_iter=number`: the maximum number of iterations computing every
+  component. It is an **optional** parameter, by default it is `max_iter=10000`.
+- `epsilon=number` the convergence criterion. It is an **optional** parameter,
+  by default it is `epsilon=1e-07`.
+
+The function returns three matrices:
+
+- The `T` scores matrix, with size MxK.
+- The `P` loads matrix, with size  NxK.
+- The `R` residuals matrix, with size MxN.
+
 ## Miscellaneous classes
 
 ### `util.stopwatch`
