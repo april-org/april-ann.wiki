@@ -515,23 +515,53 @@ therefore `sep2=sep1`.
 100
 ```
 
-- `table = obj:table( [func] )`: returns a table with all the iterator values,
-  using the given function which receives a numerical INDEX and all the VALUES
-  returned by the iterator, and returns one or two results. The first result
-  will be used as KEY of the new table.  The second result will be used as VALUE
-  of the new table. If the second result is `nil`, a VALUE will be computed
-  depending on the number of values returned by the iterator, so if more than
-  one, the VALUE will be a table packing all iterator returns, otherwise it will
-  be the returned value. If not given, the mapping function will return the
-  given INDEX.
+- `obj:enumerate()`: enumerates the returned values, adding at first position a number.
+
+- `table = obj:table()`: returns a table with all the iterator values,
+  using, from each iteration, the first returned value as KEY of the table, and the rest as value.
+  If the rest has more than one item, them will be packed into a table. If only one item is returned,
+  so the rest has size 0, automatically a numbered KEY will be generated.
 
 ```Lua
 > t = { "one", "two", "three" }
-> p = iterator(ipairs(t)):table(function(idx,key,value)return value,key end)
+> p = iterator(ipairs(t)):table(function(key,value)return value,key end)
 > iterator(pairs(p)):apply(print)
 one	1
 two	2
 three	3
+```
+
+- `obj:iterate(func)`: traverses the `obj` iterator feding the given function with all the
+element values. The given `func` is expected to return an iterator over the given element. It is useful
+to do things like word counting:
+
+```Lua
+> out =  iterator(io.lines("AUTHORS.txt")):
+>> iterate(function(line) return string.gmatch(line, "[^\r\n\t ]+") end):
+>> reduce(function(acc,w) acc[w] = (acc[w] or 0) + 1 return acc end,{})
+> iterator(pairs(out)):apply(print)
+has	1
+Pastor	1
+In	1
+worked:	1
+Palacios	1
+-	5
+España	1
+Boquera	1
+Joan	1
+Francisco	1
+Adrián	1
+Martínez	1
+been	1
+Pellicer	1
+Jorge	1
+Zamora	1
+Corella	1
+this	1
+Moya	1
+Gorbe	1
+Salvador	1
+project	1
 ```
 
 Using objects of this class, it is possible to produce code like this:
@@ -573,10 +603,11 @@ The original `type` function is replaced by April-ANN with a new function which 
 object id if it is a class instance. If you need to know the *exact* type given by Lua, this
 function is what you need.
 
-#### `boolean = check_version(major,minor)`
+#### `boolean = check_version(major,minor,commit)`
 
-Checks if the version of the software is major.minor, returning true if success, and returning false
-and showing a message in stderr otherwise.
+Checks if the version of the software is major.minor with the given commit,
+returning true if success, and returning false and showing a message in stderr
+otherwise.
 
 #### `april_print_script_header(arg, file=stdout)`
 
@@ -686,6 +717,10 @@ of the given `step` size.
 18
 20
 ```
+
+#### `major,minor,commit = util.version()`
+
+Returns the version numbers.
 
 #### `util.omp_set_num_threads(number)`
 
@@ -829,7 +864,7 @@ Returns an iterator function which traverses the given string splited by chars.
 7	o
 ```
 
-#### `table = string.tokenize(str,sep=' \t')`
+#### `table = string.tokenize(str,sep=' \t\n\r')`
 
 Returns a table with the string tokenized using the given `sep` set of characters.
 
@@ -1091,6 +1126,26 @@ Information*.
 ```
 
 ### `stats.confusion_matrix`
+
+### `T,P,R = stats.iterative_pca{ X=matrix, K=number, ... }`
+
+Implementation of PCA-GS algorithm, an iterative efficient algorithm for PCA
+computation. This code is translated from GSL CBLAS implementation of the paper
+*[Parallel GPU Implementation of Iterative PCA Algorithms, M. Andrecut](http://arxiv.org/pdf/0811.1081.pdf)*.
+The function receives a table with the following fields:
+
+- `X=matrix`: a MxN `matrix`, M number of patterns, N pattern size.
+- `K=number`: the number of components that you want to compute, K <= N.
+- `max_iter=number`: the maximum number of iterations computing every
+  component. It is an **optional** parameter, by default it is `max_iter=10000`.
+- `epsilon=number` the convergence criterion. It is an **optional** parameter,
+  by default it is `epsilon=1e-07`.
+
+The function returns three matrices:
+
+- The `T` scores matrix, with size MxK.
+- The `P` loads matrix, with size  NxK.
+- The `R` residuals matrix, with size MxN.
 
 ## Miscellaneous classes
 

@@ -16,12 +16,16 @@ which is very important when your data matrix has
 more than one dimension. This issue will be discussed properly on ANN related
 wiki pages.
 
-From Lua, a matrix is declared using one of the two available constructors:
+From Lua, a matrix is declared using one of the two available constructors, one for
+`row_major` and the other for `col_major`:
 
 ```Lua
+> -- row major constructor
 > m1 = matrix(3,3) -- this is a 3x3 matrix of floats
 > -- It is also possible to receive a table with data (in row-major order)
 > m2 = matrix(3,3, {1, 2, 3, 4, 5, 6, 7, 8, 9})
+> -- it is also possible to use the following equivalent constructor
+> m1 = matrix.row_major(3,3, {1, 2, 3, 4, 5, 6, 7, 8, 9})
 > -- and this is the col-major constructor
 > m3 = matrix.col_major(3,3, {1, 2, 3, 4, 5, 6, 7, 8, 9})
 > print(m2)
@@ -305,6 +309,31 @@ whose components which positions are equals at all dimensions.
 # Matrix of size [3,3,3] in row_major [0x1718f10 data= 0x1718d50]
 ```
 
+### `matrix = matrix.join(dimension, m1, m2, ...)`
+
+This method joins the given matrices by the given dimension. All the dimensions
+of the matrices must be the same, except the given dimension, which could
+differ. **Warning**, this method duplicates the memory needed, because all the
+matrices are copied to the destination matrix.
+
+```
+> m1 = matrix(10,2):linear()
+> m2 = matrix(10,3):linear()
+> outm = matrix.join(2, m1, m2)
+> print(outm)
+ 0           1           0           1           2         
+ 2           3           3           4           5         
+ 4           5           6           7           8         
+ 6           7           9           10          11        
+ 8           9           12          13          14        
+ 10          11          15          16          17        
+ 12          13          18          19          20        
+ 14          15          21          22          23        
+ 16          17          24          25          26        
+ 18          19          27          28          29        
+# Matrix of size [10,5] in row_major [0x1f9c100 data= 0x1f9c1c0]
+```
+
 ### `matrix = matrix.clamp(lower, upper)`
 
 This method clamps the matrix components to a given range [min,max], modifying
@@ -469,6 +498,53 @@ matrix with the order given by the file content.
 > a = matrix.fromFilename("a.mat")
 > a = matrix.fromFilename("a.mat.gz")
 ```
+
+### `matrix.toTabFilename(filename)`
+
+This method stores a matrix in a given filename, but without header, and
+formatting the data to be formatted by lines and spaces, one matrix row per
+line. It is limited to bi-dimensional matrices. It allows to compress the output
+file using GZIP, if the filename has '.gz' extension.
+
+```Lua
+> a = matrix(3,3)
+> a:toTabFilename("a.mat")
+> a:toTabFilename("a.mat.gz")
+```
+
+### `matrix = matrix.fromTabFilename(filename [,"row_major"] )`
+
+This method loads a matrix from a given filename, formatted as done by
+`matrix.toTabFilename`. The size of the `matrix` is computed in a first loop
+over all the data, so this method needs two passes to load the matrix.  It
+allows to load compressed files using GZIP, if the filename has '.gz'
+extension. The second argument is optional, and if present it could be
+`row_major` o or `col_major`, indicating in which format you want to load the
+`matrix`.
+
+```Lua
+> a = matrix.fromTabFilename("a.mat")
+> a = matrix.fromTabFilename("a.mat.gz")
+```
+
+### `matrix.toMMap(filename)`
+
+Stores the `matrix` in a file in a binary machine-dependent format, so it could be
+loaded using mmap function (`matrix.fromMMap`). The endianism must be the same
+between machines where matrix is stored/loaded.
+
+### `matrix = matrix.fromMMap(filename [,true[,true]])`
+
+Loads the `matrix` from a file in a binary machine-dependent format, by using the
+mmap function (`matrix.toMMap`). The endianism must be the same
+between machines where matrix is stored/loaded. Two additional boolean arguments are allowed.
+The **second** boolean argument indicates if writing is available, by default it is `true`.
+Be careful, if writing is set to `false`, any attempt of writing will throw a segmentation fault.
+The **third** boolean argument indicates if the data is shared between different processes, by
+default it is `true`. If both arguments are `true`, any writing will be available to any process
+which shares this map. Besides, writings will be synchronized in the hard disk (but not instantly).
+If writing is `true`, but shared is `false`, then the memory is mapped as *copy-on-write*.
+For more info, see the manual page of mmap function (PROTECT_WRITE, MAP_SHARED and MAP_PRIVATE).
 
 ### `table = matrix.toTable()`
 
