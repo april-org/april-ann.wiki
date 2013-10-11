@@ -1016,6 +1016,10 @@ Computes the SIN function of all the components.
 
 Computes the COS function of all the components.
 
+### `matrix = matrix.abs()`
+
+Computes the ABS function of all the components.
+
 ### `matrix = matrix.log()`
 
 Computes the LOG function of all the components.
