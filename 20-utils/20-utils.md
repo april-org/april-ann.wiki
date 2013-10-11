@@ -515,6 +515,8 @@ therefore `sep2=sep1`.
 100
 ```
 
+- `obj:enumerate()`: enumerates the returned values, adding at first position a number.
+
 - `table = obj:table()`: returns a table with all the iterator values,
   using as key the first produced value, and the rest as value.
   If only one value is produced, the table will be indexed as an array.
@@ -527,6 +529,39 @@ therefore `sep2=sep1`.
 one	    1
 two	    2
 three	3
+```
+
+- `obj:iterate(func)`: traverses the `obj` iterator feding the given function with all the
+element values. The given `func` is expected to return an iterator over the given element. It is useful
+to do things like word counting:
+
+```Lua
+> out =  iterator(io.lines("AUTHORS.txt")):
+>> iterate(function(line) return string.gmatch(line, "[^\r\n\t ]+") end):
+>> reduce(function(acc,w) acc[w] = (acc[w] or 0) + 1 return acc end,{})
+> iterator(pairs(out)):apply(print)
+has	1
+Pastor	1
+In	1
+worked:	1
+Palacios	1
+-	5
+España	1
+Boquera	1
+Joan	1
+Francisco	1
+Adrián	1
+Martínez	1
+been	1
+Pellicer	1
+Jorge	1
+Zamora	1
+Corella	1
+this	1
+Moya	1
+Gorbe	1
+Salvador	1
+project	1
 ```
 
 Using objects of this class, it is possible to produce code like this:
@@ -829,7 +864,7 @@ Returns an iterator function which traverses the given string splited by chars.
 7	o
 ```
 
-#### `table = string.tokenize(str,sep=' \t')`
+#### `table = string.tokenize(str,sep=' \t\n\r')`
 
 Returns a table with the string tokenized using the given `sep` set of characters.
 
@@ -1091,6 +1126,26 @@ Information*.
 ```
 
 ### `stats.confusion_matrix`
+
+### `T,P,R = stats.iterative_pca{ X=matrix, K=number, ... }`
+
+Implementation of PCA-GS algorithm, an iterative efficient algorithm for PCA
+computation. This code is translated from GSL CBLAS implementation of the paper
+*[Parallel GPU Implementation of Iterative PCA Algorithms, M. Andrecut](http://arxiv.org/pdf/0811.1081.pdf)*.
+The function receives a table with the following fields:
+
+- `X=matrix`: a MxN `matrix`, M number of patterns, N pattern size.
+- `K=number`: the number of components that you want to compute, K <= N.
+- `max_iter=number`: the maximum number of iterations computing every
+  component. It is an **optional** parameter, by default it is `max_iter=10000`.
+- `epsilon=number` the convergence criterion. It is an **optional** parameter,
+  by default it is `epsilon=1e-07`.
+
+The function returns three matrices:
+
+- The `T` scores matrix, with size MxK.
+- The `P` loads matrix, with size  NxK.
+- The `R` residuals matrix, with size MxN.
 
 ## Miscellaneous classes
 
