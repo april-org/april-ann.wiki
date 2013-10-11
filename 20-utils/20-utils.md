@@ -515,22 +515,17 @@ therefore `sep2=sep1`.
 100
 ```
 
-- `table = obj:table( [func] )`: returns a table with all the iterator values,
-  using the given function which receives a numerical INDEX and all the VALUES
-  returned by the iterator, and returns one or two results. The first result
-  will be used as KEY of the new table.  The second result will be used as VALUE
-  of the new table. If the second result is `nil`, a VALUE will be computed
-  depending on the number of values returned by the iterator, so if more than
-  one, the VALUE will be a table packing all iterator returns, otherwise it will
-  be the returned value. If not given, the mapping function will return the
-  given INDEX.
+- `table = obj:table()`: returns a table with all the iterator values,
+  using as key the first produced value, and the rest as value.
+  If only one value is produced, the table will be indexed as an array.
+
 
 ```Lua
 > t = { "one", "two", "three" }
-> p = iterator(ipairs(t)):table(function(idx,key,value)return value,key end)
+> p = iterator(ipairs(t)):map(function(k,v) return v,k end):table()
 > iterator(pairs(p)):apply(print)
-one	1
-two	2
+one	    1
+two	    2
 three	3
 ```
 
