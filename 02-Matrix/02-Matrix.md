@@ -1,5 +1,8 @@
 ## Introduction
 
+Package `matrix` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.matrix")`.
+
 A matrix is a multidimensional data container, by default *float* data. It is similar to the concept of
 **tensor**, as defined in libraries like [Torch](http://www.torch.ch/). This notion
 of tensor is not to be confused with *tensors* in physics and engineering, known

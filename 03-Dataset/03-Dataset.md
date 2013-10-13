@@ -1,4 +1,10 @@
-The `dataset` table is a namespace and a Lua abstract class which adds an abstraction layer of set of patterns to the multi-dimensional matrices. It is also possible to do patterns pre-processing and, union and join operations of different datasets, an identity matrix dataset, and so on.
+Package `dataset` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.dataset")`.
+
+The `dataset` table is a namespace and a Lua abstract class which adds an
+abstraction layer of set of patterns to the multi-dimensional matrices. It is
+also possible to do patterns pre-processing and, union and join operations of
+different datasets, an identity matrix dataset, and so on.
 
 Every dataset implements following methods:
 

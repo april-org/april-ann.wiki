@@ -2,6 +2,9 @@ List of utilities added to Lua for scripting purposes.
 
 ## Random numbers generator: `random` class
 
+Package `random` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.random)`.
+
 The `random` class is useful to generate pseudo-random numbers, and is widely used by
 ANN components and other classes of April-ANN. It is based on [Mersenne Twister](http://en.wikipedia.org/wiki/Mersenne_twister), basically it is a binding of the original
 C++ code of Mersenne Twister.
@@ -48,7 +51,13 @@ given `mean` and `variance` parameters.
 
 ## Command options parser: `cmdOpt` class
 
+Package `cmdOpt` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.cmdOpt)`.
+
 ## Complex number data-type
+
+Package `math` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.math)`.
 
 The `complex` is a new kind of data added binded from C++, which could be used with `matrixComplex`
 and has available math operations in Lua and using CBLAS interface.
@@ -118,6 +127,9 @@ so the object will be modified. Returns the caller object (self).
 - `other = c:clone()` produces a new `complex` instance which has the same content as the caller.
 
 ## `gzio` class, GZip files
+
+Package `gzio` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.gzio)`.
 
 **NOTE** that `io.open` is overwritten by April-ANN to automatically open gzipped files by using `gzio`
 class, if the filename has `.gz` extension.
@@ -291,6 +303,9 @@ a class (C++ or Lua class). **NOTE** that it is better to use `isa` function if 
 is type-checking.
 
 ## Functions
+
+Package `util` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.util)`.
 
 ### Functional programming extensions
 
@@ -1053,6 +1068,9 @@ removing the lines which begins with `#` symbol.
 
 ## April-ANN table stats
 
+Package `stats` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.stats)`.
+
 This table contains utilities for statistical purposes.
 
 ### Mean and variance class: `stats.mean_var`
@@ -1089,6 +1107,9 @@ calls to `add` method.
 ```
 
 ### Mutual information functions: `stats.MI`
+
+Package `stats.MI` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.stats.MI)`.
 
 The table `stats.MI` contains functions useful to compute the
 [Mutual Information](http://en.wikipedia.org/wiki/Mutual_information) between matrices of data.
@@ -1148,6 +1169,9 @@ The function returns three matrices:
 - The `R` residuals matrix, with size MxN.
 
 ## Miscellaneous classes
+
+Package `util` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.util)`.
 
 ### `util.stopwatch`
 

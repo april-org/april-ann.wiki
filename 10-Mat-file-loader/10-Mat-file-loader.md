@@ -1,3 +1,7 @@
+Package `matlab` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.matlab)`.
+
+
 The *MAT-file format* belongs to Matlab software. We follow this
 [documentation](http://www.mathworks.com/help/pdf_doc/matlab/matfile_format.pdf)
 to implement this loader. Saving is not available.
