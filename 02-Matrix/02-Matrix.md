@@ -1083,17 +1083,53 @@ internally they are transformed to `col_major`, so it is **more efficient** to c
 This operations are applied **in-place** and over all the components of
 the caller matrix. If it is possible, the caller matrix is returned.
 
+### `matrix = matrix.tan()`
+
+Computes the TAN function of all the components.
+
 ### `matrix = matrix.tanh()`
 
 Computes the TANH function of all the components.
+
+### `matrix = matrix.atan()`
+
+Computes the ATAN function of all the components.
+
+### `matrix = matrix.atanh()`
+
+Computes the ATANH function of all the components.
 
 ### `matrix = matrix.sin()`
 
 Computes the SIN function of all the components.
 
+### `matrix = matrix.sinh()`
+
+Computes the SINH function of all the components.
+
+### `matrix = matrix.asin()`
+
+Computes the ASIN function of all the components.
+
+### `matrix = matrix.asinh()`
+
+Computes the ASINH function of all the components.
+
 ### `matrix = matrix.cos()`
 
 Computes the COS function of all the components.
+
+### `matrix = matrix.cosh()`
+
+Computes the COSH function of all the components.
+
+### `matrix = matrix.acos()`
+
+Computes the ACOS function of all the components.
+
+### `matrix = matrix.acosh()`
+
+Computes the ACOSH function of all the components.
 
 ### `matrix = matrix.abs()`
 
