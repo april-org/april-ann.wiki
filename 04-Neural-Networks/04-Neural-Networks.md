@@ -1,5 +1,6 @@
-Several packages contain neural networks stuff: `require("aprilann.ann_base")`,
-`require("aprilann.loss_functions")`, `require("aprilann.trainable")`.
+Several packages contain neural networks stuff: `require("aprilann.ann")`,
+`require("aprilann.ann.loss")`, `require("aprilann.ann.optimizer")`,
+`require("aprilann.trainable")`.
 
 This page describe the utilities to build and train ANNs. Four main sections are
 written: a desciprion of ANN concepts in April-ANN, the easy building procedure
@@ -61,7 +62,10 @@ thenet = ann.mlp.all_all.generate("256 inputs 128 tanh 10 log_softmax")
 -- and using a bunch_size of 32. Loss function and bunch_size are optional.
 trainer = trainable.supervised_trainer(thenet,
 				       ann.loss.multi_class_cross_entropy(10),
-				       32)
+				       32,
+					   -- this last parameter is optional, by default is
+					   -- SGD => Stochastig Gradient Descent
+					   ann.optimizer.sgd())
 
 -- builds the component contained into trainer object
 trainer:build()
@@ -171,8 +175,9 @@ trainer:build()
 -- save method
 trainer:save("net_filename.net", "binary")
 
--- load method, loss function and bunch_size could be overwritten optionally.
--- If not given the load method uses which objects saved at the file.
+-- load method, loss function, bunch_size and optimizer could be overwritten
+-- optionally. If not given the load method uses which objects saved at the
+-- file.
 trainer = trainable.supervised_trainer.load("net_filename.net")
 ```
 
@@ -217,46 +222,104 @@ problems only one output unit with cross-entropy is needed. It only works with
 `log_logistic` or `log_softmax` output activation function (its better to use
 `log_softmax`). It is based on Kullback-Leibler divergence.
 
+### `ann.optimizer`
 
-### Set and get of hyperparameters: `thenet:set_option` and `thenet:get_option`###
+The optimizer is an object which implements the learning algorithm. Every class
+in `ann.optimizer` is an optimizer. Several learning hyperparameters are available,
+depending in the selected optimizer. This learning hyperparameters are known as
+*options*, and could be set **globally** (to all the connection weight layers of
+the ANN), or **layerwise** (to a concrete connection weights object, identified
+by its name). Optimizers implement the following API:
 
-Any component could be parametrized to use different hyperparameters. However,
-as was stated at the introduction, an ANN component is a composition of several
-components, so the parametrization of a parent component implies the same
-parametrization for the child components. It is possible to parametrize a child
-component without affect the parents. In order to parametrize a component, you
-can use `trainer:component(NAME)` to get the component which you want to modify:
+- `other = optimizer:clone()`: returns a deep copy of the caller object.
+
+- `value = optimizer:get_option(name)`: return the *global* value of a given
+  learning option name.
+
+- `optimizer:set_option(name, value)`: sets the *global* value of a given
+  learning option name.
+  
+- `optimizer:set_layerwise_option(layer_name, option_name, value)`: sets a
+  *layerwise* option.
+  
+- `value = optimizer:get_layerwise_option(layer_name, option_name)`: returns the
+  *layerwise* option of the given.
+  
+- `value = optimizer:get_option_of(layer_name, option_name)`: returns the option
+  which is applicable to the given `layer_name`. If a *layerwise* option was
+  previously defined, the method returns its value. Otherwise, the value of the
+  *global* option will be returned.
+
+#### `ann.optimizer.sgd` 
+
+Currently only one `optimizer` is implemented. It trains the neural network
+following the *Stochastic Grandient Descent* algorithm. It incorporates
+regularization and momentum hyperparameters. Its options are:
+
+- `learning_rate`: the learning rate controls the portion of the gradient used
+  to update the weights. This value is smoothed depending in the `bunch_size`
+  and in the number `K` of times that a weight connections object is shared
+  between different components. The smoothing value:
+  `learning_rate/sqrt(bunch_size+K)`
+
+- `momentum`: is a inertial hyperparameter which applies a portion of the weight
+  update in the previous iteration.
+  
+- `weight_decay`: a L2 regularization term.
+
+- `max_norm_penalty`: a constrain penalty based on the two-norm of the weights.
+
+The algorithm uses the following learning rule:
+
+`w = (1 - weight_decay)*w' + momentum*(w' - w'') + lr'*grad(L)/grad(w')`
+
+where `w`, `w'` and `w''` are the weight values at next, current, and previous
+iterations; `lr'` is the `learning_rate` smoothed by the `sqrt`, and
+`grad(L)/grad(w')` is the loss function gradient at the given weight.
+
+### Trainer set and get of hyperparameters###
+
+The hyperparemters of `optimizer` objects can be modified by the `trainer`
+object:
+
+- `trainer:set_option(name,value)`: sets a global learning option value.
+
+- `value=trainer:get_option(name)`: gets a global learning option value.
+
+- `trainer:set_layerwise_option(layer_name_match,option_name,value)`: sets a
+  layerwise learning option value of all the connection weight objects whose
+  name *matches* the given `layer_name_match` Lua pattern string.
+  
+- `value=trainer:get_option_of(layer_name,option_name)`: gets the option value
+  applicable to the given layer.
+
+Additionally, some ANN components has some internal parameters which are
+configurable via `trainer` objects:
+
+- `trainer:set_component_option(component_name_match,option_name,value)`: sets
+  the option of a given `component_name_match` Lua pattern string.
 
 
 ```Lua
--- in this case, thenet is the parent component, so the parameters are
--- set for all child components
-thenet:set_option("learning_rate", number)
-thenet:set_option("momentum", number)
-thenet:set_option("weight_decay", number)
+trainer:build()
+trainer:set_option("learning_rate", number)
+trainer:set_option("momentum", number)
+trainer:set_option("weight_decay", number)
+trainer:set_option("max_norm_penalty", number)
+-- regularization is recommended to not be applied at bias connections
+trainer:set_layerwise_option("b.*", "weight_decay", 0.0)
+trainer:set_layerwise_option("b.*", "max_norm_penalty", -1.0)
+
 -- for dropout (see dropout http://www.cs.toronto.edu/~nitish/msc_thesis.pdf)
-thenet:set_option("max_norm_penalty", number)
-thenet:set_option("dropout_seed", number)
+
 -- dropout is a very especial option, it modifies training, but also modifies
 -- validation (or test) phase. Also it must be applied carefully to not apply
 -- dropout at the output of your model. Dropout is applied to
 -- activation_function_components. A function like this will help to not apply
 -- it to the output activation function:
-function set_dropout(trainer)
-  -- max is the number of components which has a name match with the string "actf.*"
-  local max=trainer:count_components("^actf.*$")
-  for name,component in trainer:iterate_components("^actf.*$") do
-    -- "actf"..max is the output activation function component, so we avoid it
-    if name ~= "actf"..max then component:set_option("dropout_factor", 0.5) end
-  end
-end
-
--- be carefull with get_option method, if you do a get from a parent component,
--- it only returns the value of the first child component
-lr      = thenet:get_option("learning_rate")
-mt      = thenet:get_option("momentum")
-wd      = thenet:get_option("weight_decay")
-maxnorm = thenet:get_option("max_norm_penalty")
+trainer:set_component_option("actf.*", "dropout_seed",  number)
+trainer:set_component_option("actf.*", "dropout_factor, 0.5)
+trainer:set_component_option(last_actf_name, "dropout_factor, 0.0)
 ```
 
 ## Supervised trainer description
@@ -264,7 +327,7 @@ maxnorm = thenet:get_option("max_norm_penalty")
 
 ### Training facilities and algorithms
 
-**NOTE** that this functions receive an ANN prepared to train, so you must
+**NOTE** that this functions receive a `trainer` prepared to train, so you must
   properly setup it using `set_option` functions.
 
 The `trainable.supervised_trainer` object implements a lot of methods to
@@ -542,11 +605,11 @@ A linear component is trained to follow OR function, for input=[0,1] and target 
 By default the weights are not initialized, so they contains memory trash.
 
 ```Lua
+> o = ann.optimizer.gsd() -- the optimizer
 > l = ann.loss.mse(1) -- MSE loss function
 > -- an hyperplane component (explained later)
 > c = ann.components.hyperplane{ input=2, output=1 }
 > c:build() -- allocates memory for weights, and checks components integrity
-> c:set_option("learning_rate", 0.1) -- this is important, if not given it won't train
 > l:reset() -- set to zero all the things
 > c:reset() -- set to zero all the things
 > -- the true indicates training
@@ -560,7 +623,8 @@ By default the weights are not initialized, so they contains memory trash.
 > print(output_error:get_matrix())
 6.61649e-31 -4.5566e-41
 # Matrix of size [1,2] in col_major [0xb01630 data= 0xad7bc0]
-> c:update() -- update the weights
+> grad = c:compute_gradients() -- update the weights
+> o:execute(function() return grad,1,output_error end, c:copy_weights())
 > output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})))
 > print(output_token:get_matrix()) -- the output is closer to 1
 0.2
@@ -611,11 +675,12 @@ neuron), and returns another token with the output error (gradient of each input
 `update` method only works after call `forward` and  `backprop` (in this order).
 - `c:reset()` releases the retained tokens in `forward` and `backprop` steps.
 
-#### Hyper-parameter get and set
+#### Parameters get and set
 
-- `c:set_option( name, value )`  sets the option given its name string to the given value. Different
-components has different options, but the most important are: learning_rate, momentum, weight_decay,
-max_norm_penalty, dropout_factor, dropout_seed. Not all components implements all of this options.
+- `c:set_option( name, value )` sets the option given its name string to the
+given value. Different components has different options, but the most important
+are: dropout_factor, dropout_seed. Not all components implements all of this
+options.
 - `value = c:get_option( name )` returns the value assigned to the given option name.
 - `boolean = c:has_option( name )` asks to a component if it has implemented the given option name.
 

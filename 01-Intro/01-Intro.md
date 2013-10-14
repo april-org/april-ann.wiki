@@ -71,9 +71,10 @@ if you want to initialize weights.
 The components has several learning parameters which needs to be configured:
 
 ```Lua
-thenet:set_option("learning_rate", 1.0)
-thenet:set_option("momentum",      0.5)
-thenet:set_option("weight_decay",  1e-05)
+trainer:set_option("learning_rate", 1.0)
+trainer:set_option("momentum",      0.5)
+trainer:set_option("weight_decay",  1e-05)
+trainer:set_layerwise_option("b.*", "weight_decay", 0.0)
 ```
 
 Data to train the ANN is defined using `matrix` and `dataset` objects. It is
@@ -226,9 +227,10 @@ trainer:randomize_weights{
   inf         = -1,
   sup         =  1,
 }
-thenet:set_option("learning_rate", 0.01)
-thenet:set_option("momentum",      0.01)
-thenet:set_option("weight_decay",  1e-05)
+trainer:set_option("learning_rate", 0.01)
+trainer:set_option("momentum",      0.01)
+trainer:set_option("weight_decay",  1e-05)
+trainer:set_layerwise_option("b.*", "weight_decay",  0.0)
 ```
 
 For training, it is needed to declare a table which contains the pair
