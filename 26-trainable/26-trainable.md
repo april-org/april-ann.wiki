@@ -1,6 +1,6 @@
 Related with the module `require("aprilann.trainable")`
 
-# Code snippets for hand manipulation of ANN components
+## Code snippets for hand manipulation of ANN components
 
 ```Lua
 function my_train_function(ann_component,

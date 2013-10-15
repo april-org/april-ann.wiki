@@ -1,1 +1,1 @@
-# MAT-file loader
+# `matlab` package

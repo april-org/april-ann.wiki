@@ -317,8 +317,8 @@ trainer:set_layerwise_option("b.*", "max_norm_penalty", -1.0)
 -- activation_function_components. A function like this will help to not apply
 -- it to the output activation function:
 trainer:set_component_option("actf.*", "dropout_seed",  number)
-trainer:set_component_option("actf.*", "dropout_factor, 0.5)
-trainer:set_component_option(last_actf_name, "dropout_factor, 0.0)
+trainer:set_component_option("actf.*", "dropout_factor", 0.5)
+trainer:set_component_option(LAST_ACTF_NAME, "dropout_factor", 0.0)
 ```
 
 ## Supervised trainer description
@@ -543,7 +543,7 @@ result = trainer:train_holdout_validation{
 
 
 
-## `aprilann.ann` package
+## `ann` package reference
 
 ANNs are implemented as a composition of components which implements define the
 three main operations of an ANN: forward step (compute outputs) and backprop
