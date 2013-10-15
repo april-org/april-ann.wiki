@@ -1,0 +1,99 @@
+Related with the module `require("aprilann.ann.optimizer")`.
+
+The optimizer is an object which implements the learning algorithm. Every class
+in `ann.optimizer` is an optimizer. Several learning hyperparameters are available,
+depending in the selected optimizer. This learning hyperparameters are known as
+*options*, and could be set **globally** (to all the connection weight layers of
+the ANN), or **layerwise** (to a concrete connection weights object, identified
+by its name). Optimizers implement the following API:
+
+- `other = optimizer:clone()`: returns a deep copy of the caller object.
+
+- `value = optimizer:get_option(name)`: return the *global* value of a given
+  learning option name.
+
+- `optimizer:set_option(name, value)`: sets the *global* value of a given
+  learning option name.
+  
+- `optimizer:set_layerwise_option(layer_name, option_name, value)`: sets a
+  *layerwise* option.
+  
+- `value = optimizer:get_layerwise_option(layer_name, option_name)`: returns the
+  *layerwise* option of the given.
+  
+- `value = optimizer:get_option_of(layer_name, option_name)`: returns the option
+  which is applicable to the given `layer_name`. If a *layerwise* option was
+  previously defined, the method returns its value. Otherwise, the value of the
+  *global* option will be returned.
+
+## `ann.optimizer.sgd` 
+
+Currently only one `optimizer` is implemented. It trains the neural network
+following the *Stochastic Grandient Descent* algorithm. It incorporates
+regularization and momentum hyperparameters. Its options are:
+
+- `learning_rate`: the learning rate controls the portion of the gradient used
+  to update the weights. This value is smoothed depending in the `bunch_size`
+  and in the number `K` of times that a weight connections object is shared
+  between different components. The smoothing value:
+  `learning_rate/sqrt(bunch_size+K)`
+
+- `momentum`: is a inertial hyperparameter which applies a portion of the weight
+  update in the previous iteration.
+  
+- `weight_decay`: a L2 regularization term.
+
+- `max_norm_penalty`: a constrain penalty based on the two-norm of the weights.
+
+The algorithm uses the following learning rule:
+
+`w = (1 - weight_decay)*w' + momentum*(w' - w'') + lr'*grad(L)/grad(w')`
+
+where `w`, `w'` and `w''` are the weight values at next, current, and previous
+iterations; `lr'` is the `learning_rate` smoothed by the `sqrt`, and
+`grad(L)/grad(w')` is the loss function gradient at the given weight.
+
+### Trainer set and get of hyperparameters###
+
+The hyperparemters of `optimizer` objects can be modified by the `trainer`
+object:
+
+- `trainer:set_option(name,value)`: sets a global learning option value.
+
+- `value=trainer:get_option(name)`: gets a global learning option value.
+
+- `trainer:set_layerwise_option(layer_name_match,option_name,value)`: sets a
+  layerwise learning option value of all the connection weight objects whose
+  name *matches* the given `layer_name_match` Lua pattern string.
+  
+- `value=trainer:get_option_of(layer_name,option_name)`: gets the option value
+  applicable to the given layer.
+
+Additionally, some ANN components has some internal parameters which are
+configurable via `trainer` objects:
+
+- `trainer:set_component_option(component_name_match,option_name,value)`: sets
+  the option of a given `component_name_match` Lua pattern string.
+
+
+```Lua
+trainer:build()
+trainer:set_option("learning_rate", number)
+trainer:set_option("momentum", number)
+trainer:set_option("weight_decay", number)
+trainer:set_option("max_norm_penalty", number)
+-- regularization is recommended to not be applied at bias connections
+trainer:set_layerwise_option("b.*", "weight_decay", 0.0)
+trainer:set_layerwise_option("b.*", "max_norm_penalty", -1.0)
+
+-- for dropout (see dropout http://www.cs.toronto.edu/~nitish/msc_thesis.pdf)
+
+-- dropout is a very especial option, it modifies training, but also modifies
+-- validation (or test) phase. Also it must be applied carefully to not apply
+-- dropout at the output of your model. Dropout is applied to
+-- activation_function_components. A function like this will help to not apply
+-- it to the output activation function:
+trainer:set_component_option("actf.*", "dropout_seed",  number)
+trainer:set_component_option("actf.*", "dropout_factor, 0.5)
+trainer:set_component_option(last_actf_name, "dropout_factor, 0.0)
+```

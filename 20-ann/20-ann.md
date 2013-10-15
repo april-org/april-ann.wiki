@@ -4,11 +4,10 @@ Several packages contain neural networks stuff: `require("aprilann.ann")`,
 
 This page describe the utilities to build and train ANNs. Four main sections are
 written: a desciprion of ANN concepts in April-ANN, the easy building procedure
-for MLPs, the training helpers, and finally the manual way to train any kind of
-ANN.
+for MLPs, the training helpers, and finally the full description of the
+`aprilann.ann` package.
 
 ## ANN components
-
 
 Inspired by other toolkits (as Torch 7 or pyBrain), ANNs are described as a
 composition of blocks call ANN components, so one component is a neural network
@@ -544,8 +543,7 @@ result = trainer:train_holdout_validation{
 
 
 
-## ANN from scratch (the hard way)
-
+## `aprilann.ann` package
 
 ANNs are implemented as a composition of components which implements define the
 three main operations of an ANN: forward step (compute outputs) and backprop
@@ -671,8 +669,8 @@ The boolean indicates if this forward is during training or not, because some co
 special behavior during training. It returns a token with the output computation of the caller component.
 - `token = c:backprop( token )` receives a token with the input error (gradient of each output
 neuron), and returns another token with the output error (gradient of each input neuron).
-- `c:update()` performs weight updates using the tokens used at `forward` and `backprop` methods. The
-`update` method only works after call `forward` and  `backprop` (in this order).
+- `gradients = c:compute_gradients( gradients )` returns the weight gradients
+  computed using the tokens given at `forward` and `backprop` methods.
 - `c:reset()` releases the retained tokens in `forward` and `backprop` steps.
 
 #### Parameters get and set
@@ -970,43 +968,3 @@ which is the number of patterns).
 #### `ann.components.gaussian_noise`
 
 #### `ann.components.salt_and_pepper`
-
-## Loss functions description
-
-
-
-## Code snippets for hand manipulation of ANN components
-
-
-```Lua
-function my_train_function(ann_component,
-                           input_dataset_matrix, output_dataset_matrix,
-                           rnd, bunch_size,
-                           loss)
-  local input_dataset_token  = dataset.token.wrapper(input_dataset_matrix)
-  local output_dataset_token = dataset.token.wrapper(output_dataset_matrix)
-  -- generates a shuffled array of pattern indexes
-  local indexes = rnd:shuffle(input_dataset_token:numPatterns())
-  -- set loss to zero
-  loss:reset()
-  for i=1,#indexes,bunch_size do
-    -- the current bunch slice
-    local bunch = table.slice(indexes,
-                              i, math.min(i+bunch_size-1,
-                                          input_dataset_token:numPatterns())
-    -- get pattern bunch from input and output datasets
-    local input_bunch  = input_dataset_token:getPatternBunch(bunch)
-    local target_bunch = output_dataset_token:getPatternBunch(bunch)
-    -- release component tokens
-    ann_component:reset()
-    -- forward and backprop at the same instruction line
-    ann_component:backprop( loss:gradient( ann_component:forward(input_bunch),
-                                           target_bunch ) )
-    ann_component:update()
-    -- add loss to the loss function accumulator
-    loss:loss(output, target_bunch)
-  end
-  -- the function returns the accumulated loss of all trained patterns
-  return loss:get_accum_loss()
-end
-```

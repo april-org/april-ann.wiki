@@ -1,1 +1,0 @@
-# Stacked Denoising Auto-Encoders

@@ -1,8 +1,11 @@
-Package `sdae` could be loaded via the standalone binary, or in Lua with
-`require("aprilann.sdae)`.
+Package `autoencoders` could be loaded via the standalone binary, or in Lua with
+`require("aprilann.autoencoders)`.
 
 
-Stacked Denoising Auto-Encoders (SDAE) are a kind of deep neural network which is pre-trained following greedy layerwise algorithm but introducing at noise input of each layerwise auto-encoder. Some function facilities are implemented to help with the training of SDAE.
+Stacked Denoising Auto-Encoders (SDAE) are a kind of deep neural network which
+is pre-trained following greedy layerwise algorithm but introducing at noise
+input of each layerwise auto-encoder. Some function facilities are implemented
+to help with the training of SDAE.
 
 ## Greedy layerwise pre-training of SDAE
 
