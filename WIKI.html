@@ -635,21 +635,21 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span>,<span class="dv">3</span>,<span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1718f10</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1718d50</span><span class="ot">]</span></code></pre>
 <h3 id="matrix-matrix.joindimension-m1-m2-..."><a href="#matrix-matrix.joindimension-m1-m2-..."><span class="header-section-number">2.3.17</span> <code>matrix = matrix.join(dimension, m1, m2, ...)</code></a></h3>
 <p>This method joins the given matrices by the given dimension. All the dimensions of the matrices must be the same, except the given dimension, which could differ. <strong>Warning</strong>, this method duplicates the memory needed, because all the matrices are copied to the destination matrix.</p>
-<pre><code>&gt; m1 = matrix(10,2):linear()
-&gt; m2 = matrix(10,3):linear()
-&gt; outm = matrix.join(2, m1, m2)
-&gt; print(outm)
- 0           1           0           1           2         
- 2           3           3           4           5         
- 4           5           6           7           8         
- 6           7           9           10          11        
- 8           9           12          13          14        
- 10          11          15          16          17        
- 12          13          18          19          20        
- 14          15          21          22          23        
- 16          17          24          25          26        
- 18          19          27          28          29        
-# Matrix of size [10,5] in row_major [0x1f9c100 data= 0x1f9c1c0]</code></pre>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m1</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span>,<span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">m2</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span>,<span class="dv">3</span><span class="ot">)</span>:linear<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">outm</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>join<span class="ot">(</span><span class="dv">2</span>, <span class="kw">m1</span>, <span class="kw">m2</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">outm</span><span class="ot">)</span>
+ <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">2</span>         
+ <span class="dv">2</span>           <span class="dv">3</span>           <span class="dv">3</span>           <span class="dv">4</span>           <span class="dv">5</span>         
+ <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>           <span class="dv">7</span>           <span class="dv">8</span>         
+ <span class="dv">6</span>           <span class="dv">7</span>           <span class="dv">9</span>           <span class="dv">10</span>          <span class="dv">11</span>        
+ <span class="dv">8</span>           <span class="dv">9</span>           <span class="dv">12</span>          <span class="dv">13</span>          <span class="dv">14</span>        
+ <span class="dv">10</span>          <span class="dv">11</span>          <span class="dv">15</span>          <span class="dv">16</span>          <span class="dv">17</span>        
+ <span class="dv">12</span>          <span class="dv">13</span>          <span class="dv">18</span>          <span class="dv">19</span>          <span class="dv">20</span>        
+ <span class="dv">14</span>          <span class="dv">15</span>          <span class="dv">21</span>          <span class="dv">22</span>          <span class="dv">23</span>        
+ <span class="dv">16</span>          <span class="dv">17</span>          <span class="dv">24</span>          <span class="dv">25</span>          <span class="dv">26</span>        
+ <span class="dv">18</span>          <span class="dv">19</span>          <span class="dv">27</span>          <span class="dv">28</span>          <span class="dv">29</span>        
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span>,<span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f9c100</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f9c1c0</span><span class="ot">]</span></code></pre>
 <h3 id="matrix-matrix.clamplower-upper"><a href="#matrix-matrix.clamplower-upper"><span class="header-section-number">2.3.18</span> <code>matrix = matrix.clamp(lower, upper)</code></a></h3>
 <p>This method clamps the matrix components to a given range [min,max], modifying the matrix <strong>in-place</strong>. The caller matrix instance is returned.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span>,<span class="dv">3</span>,<span class="ot">{</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">6</span>,<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">9</span><span class="ot">})</span>
@@ -2174,8 +2174,8 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="co">-- activation_function_components. A function like this will help to not apply</span>
 <span class="co">-- it to the output activation function:</span>
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span>, <span class="st">&quot;dropout_seed&quot;</span>,  <span class="kw">number</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span>, <span class="st">&quot;dropout_factor, 0.5)</span>
-<span class="er">trainer:set_component_option(last_actf_name, &quot;dropout_factor, 0.0)</span></code></pre>
+<span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span>, <span class="st">&quot;dropout_factor&quot;</span>, <span class="dv">0.5</span><span class="ot">)</span>
+<span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="kw">last_actf_name</span>, <span class="st">&quot;dropout_factor&quot;</span>, <span class="dv">0.0</span><span class="ot">)</span></code></pre>
 <h1 id="ann.autoencoders-package"><a href="#ann.autoencoders-package"><span class="header-section-number">9</span> <code>ann.autoencoders</code> package</a></h1>
 <p>Package <code>autoencoders</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.autoencoders)</code>.</p>
 <p>Stacked Denoising Auto-Encoders (SDAE) are a kind of deep neural network which is pre-trained following greedy layerwise algorithm but introducing at noise input of each layerwise auto-encoder. Some function facilities are implemented to help with the training of SDAE.</p>

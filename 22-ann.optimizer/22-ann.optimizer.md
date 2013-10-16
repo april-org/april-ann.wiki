@@ -94,6 +94,6 @@ trainer:set_layerwise_option("b.*", "max_norm_penalty", -1.0)
 -- activation_function_components. A function like this will help to not apply
 -- it to the output activation function:
 trainer:set_component_option("actf.*", "dropout_seed",  number)
-trainer:set_component_option("actf.*", "dropout_factor, 0.5)
-trainer:set_component_option(last_actf_name, "dropout_factor, 0.0)
+trainer:set_component_option("actf.*", "dropout_factor", 0.5)
+trainer:set_component_option(last_actf_name, "dropout_factor", 0.0)
 ```

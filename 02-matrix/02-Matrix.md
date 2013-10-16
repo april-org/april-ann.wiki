@@ -372,7 +372,7 @@ of the matrices must be the same, except the given dimension, which could
 differ. **Warning**, this method duplicates the memory needed, because all the
 matrices are copied to the destination matrix.
 
-```
+```Lua
 > m1 = matrix(10,2):linear()
 > m2 = matrix(10,3):linear()
 > outm = matrix.join(2, m1, m2)
