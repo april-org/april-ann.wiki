@@ -212,6 +212,44 @@ The index and the step is optional.
 
 Indicates if the matrix internal data is contiguous at memory.
 
+### `matrix = matrix.contiguous()`
+
+Returns a contiguous version of the caller matrix. If the matrix is contiguous,
+returns itself. Otherwise, returns a copy of the caller.
+
+### `matrix = matrix.map(m1, m2, ..., function)`
+
+Maps the matrix values by a given list of matrices and a Lua map function.  The
+Lua function will be called for every possible matrix position. The Lua function
+receives the caller matrix value at the given position, the value of the second
+matrix, the value of the third matrix, and so on.  The Lua function returns ONLY
+one value, which will be assigned to the caller matrix IN-PLACE.  All the
+matrices must have the same dimension sizes.  The number of given matrices could
+be >= 0.
+
+```Lua
+> m  = matrix(2,2):linear()
+> m2 = matrix(2,2):linear(10)
+> m3 = matrix(2,2):linear(100)
+> print(m)
+> print(m2)
+> print(m3)
+> m:map(m2,m3,function(x,y,z) return x+y+z end)
+> print(m)
+ 0           1         
+ 2           3         
+# Matrix of size [2,2] in row_major [0x1f12050 data= 0x1f0f6a0]
+ 10          11        
+ 12          13        
+# Matrix of size [2,2] in row_major [0x1f11cc0 data= 0x1f12110]
+ 100         101       
+ 102         103       
+# Matrix of size [2,2] in row_major [0x1f12740 data= 0x1f11e00]
+ 110         113       
+ 116         119       
+# Matrix of size [2,2] in row_major [0x1f12050 data= 0x1f0f6a0]
+```
+
 ### `matrix = matrix.rewrap(size1, size2, ...)`
 
 This method only works if the data is contiguous in memory. The caller matrix is
