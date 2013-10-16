@@ -76,6 +76,21 @@ add to `slice` method a new boolean argument with `true` value:
 **NOTICE**: Almost all matrix methods returns the
 caller matrix (when it is possible), allowing to chain transformation sequences.
 
+## MMapped matrix
+
+It is possible to force the declaration of `matrix` memory as a mmapped
+anonimous file. First you need the package `require("aprilann.mathcore")`.
+
+```Lua
+> mathcore.set_mmap_allocation(true)
+> -- the following matrix will be allocated as mmapped memory
+> m = matrix(2,2):linear()
+> print(m)
+> mathcore.set_mmap_allocation(false)
+```
+
+Another way is to serialize a matrix in MMap format (see serialization section).
+
 ## Basic `matrix` methods
 
 ### `table = matrix.dim()`
