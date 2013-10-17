@@ -43,15 +43,21 @@ regularization and momentum hyperparameters. Its options are:
   
 - `weight_decay`: a L2 regularization term.
 
+- `L1_norm`: a L1 regularization term, a naive implementation with ZERO
+  truncation to avoid ZERO cross.
+
 - `max_norm_penalty`: a constrain penalty based on the two-norm of the weights.
 
 The algorithm uses the following learning rule:
 
-`w = (1 - weight_decay)*w' + momentum*(w' - w'') + lr'*grad(L)/grad(w')`
+`w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')`
 
 where `w`, `w'` and `w''` are the weight values at next, current, and previous
-iterations; `lr'` is the `learning_rate` smoothed by the `sqrt`, and
-`grad(L)/grad(w')` is the loss function gradient at the given weight.
+iterations; `lr'` is the `learning_rate` smoothed as explained above, and
+`grad(L)/grad(w')` is the gradient of the loss function at the given weight.
+After this learning rule, the constraint `max_norm_penalty` is applied, forcing
+the 2-norm of the input weights of every neuron to be less than the given
+parameter.
 
 ### Trainer set and get of hyperparameters###
 
@@ -82,9 +88,11 @@ trainer:set_option("learning_rate", number)
 trainer:set_option("momentum", number)
 trainer:set_option("weight_decay", number)
 trainer:set_option("max_norm_penalty", number)
+trainer:set_option("L1_norm", number)
 -- regularization is recommended to not be applied at bias connections
 trainer:set_layerwise_option("b.*", "weight_decay", 0.0)
-trainer:set_layerwise_option("b.*", "max_norm_penalty", -1.0)
+trainer:set_layerwise_option("b.*", "L1_norm", 0.0)
+trainer:set_layerwise_option("b.*", "max_norm_penalty", 0.0)
 
 -- for dropout (see dropout http://www.cs.toronto.edu/~nitish/msc_thesis.pdf)
 
