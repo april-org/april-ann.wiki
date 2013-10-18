@@ -2140,11 +2140,12 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights. This value is smoothed depending in the <code>bunch_size</code> and in the number <code>K</code> of times that a weight connections object is shared between different components. The smoothing value: <code>learning_rate/sqrt(bunch_size+K)</code></p></li>
 <li><p><code>momentum</code>: is a inertial hyperparameter which applies a portion of the weight update in the previous iteration.</p></li>
 <li><p><code>weight_decay</code>: a L2 regularization term.</p></li>
+<li><p><code>L1_norm</code>: a L1 regularization term, a naive implementation with ZERO truncation to avoid ZERO cross.</p></li>
 <li><p><code>max_norm_penalty</code>: a constrain penalty based on the two-norm of the weights.</p></li>
 </ul>
 <p>The algorithm uses the following learning rule:</p>
-<p><code>w = (1 - weight_decay)*w' + momentum*(w' - w'') + lr'*grad(L)/grad(w')</code></p>
-<p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code> smoothed by the <code>sqrt</code>, and <code>grad(L)/grad(w')</code> is the loss function gradient at the given weight.</p>
+<p><code>w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')</code></p>
+<p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code> smoothed as explained above, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
 <h3 id="trainer-set-and-get-of-hyperparameters-1"><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="header-section-number">8.1.1</span> Trainer set and get of hyperparameters</a></h3>
 <p>The hyperparemters of <code>optimizer</code> objects can be modified by the <code>trainer</code> object:</p>
 <ul>
@@ -2162,9 +2163,11 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;momentum&quot;</span>, <span class="kw">number</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;weight_decay&quot;</span>, <span class="kw">number</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;max_norm_penalty&quot;</span>, <span class="kw">number</span><span class="ot">)</span>
+<span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;L1_norm&quot;</span>, <span class="kw">number</span><span class="ot">)</span>
 <span class="co">-- regularization is recommended to not be applied at bias connections</span>
 <span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span>, <span class="st">&quot;weight_decay&quot;</span>, <span class="dv">0.0</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span>, <span class="st">&quot;max_norm_penalty&quot;</span>, <span class="ot">-</span><span class="dv">1.0</span><span class="ot">)</span>
+<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span>, <span class="st">&quot;L1_norm&quot;</span>, <span class="dv">0.0</span><span class="ot">)</span>
+<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span>, <span class="st">&quot;max_norm_penalty&quot;</span>, <span class="dv">0.0</span><span class="ot">)</span>
 
 <span class="co">-- for dropout (see dropout http://www.cs.toronto.edu/~nitish/msc_thesis.pdf)</span>
 
