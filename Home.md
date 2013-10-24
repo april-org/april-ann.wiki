@@ -24,6 +24,11 @@ Welcome to the April-ANN wiki! Available in [PDF format](https://rawgithub.com/w
 
 ## Releases
 
+- v0.3.0-beta WIKI
+  [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.3.0-beta.pdf),
+  and in
+  [HTML one-page](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.3.0-beta.html).
+
 - v0.2.1-beta WIKI
   [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.2.1-beta.pdf),
   and in
