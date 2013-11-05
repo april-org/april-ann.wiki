@@ -2205,7 +2205,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/grad(L))</code></pre>
 <p>It updates the weight following this equation:</p>
 <pre><code>w = w' - sign(grad(w')/grad(L)) * step(i)</code></pre>
-<p>In the above equations, <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations and <code>sign(grad(.)/grad(L))</code> is the sign of the gradient of the loss function at the given weight.</p>
+<p>In the above equations, <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations and <code>sign(grad(.)/grad(L))</code> is the sign of the gradient of the loss function at the given weight. Note that the <code>step</code> is saturated with the values <code>max_step</code> and <code>min_step</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h1 id="ann.autoencoders-package"><a href="#ann.autoencoders-package"><span class="header-section-number">9</span> <code>ann.autoencoders</code> package</a></h1>
 <p>Package <code>autoencoders</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.autoencoders)</code>.</p>

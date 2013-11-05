@@ -154,7 +154,8 @@ w = w' - sign(grad(w')/grad(L)) * step(i)
 
 In the above equations, `w`, `w'` and `w''` are the weight values at next,
 current, and previous iterations and `sign(grad(.)/grad(L))` is the sign of the
-gradient of the loss function at the given weight.
+gradient of the loss function at the given weight. Note that the `step` is
+saturated with the values `max_step` and `min_step`.
 
 ```Lua
 > opt = ann.optimizer.rprop() -- an instance
