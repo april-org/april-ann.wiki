@@ -1188,6 +1188,10 @@ Computes the ACOSH function of all the components.
 
 Computes the ABS function of all the components.
 
+### `matrix = matrix.complement()`
+
+Computes the complement function of all the components: X = 1 - X
+
 ### `matrix = matrix.log()`
 
 Computes the LOG function of all the components.

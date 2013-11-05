@@ -965,6 +965,10 @@ which is the number of patterns).
 
 #### `ann.components.copy`
 
+#### `ann.components.select`
+
+#### `ann.components.slice`
+
 #### `ann.components.gaussian_noise`
 
 #### `ann.components.salt_and_pepper`
