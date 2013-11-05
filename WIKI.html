@@ -117,13 +117,14 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#matrix-matrix.acos"><span class="toc-section-number">2.10.11</span> <code>matrix = matrix.acos()</code></a></li>
 <li><a href="#matrix-matrix.acosh"><span class="toc-section-number">2.10.12</span> <code>matrix = matrix.acosh()</code></a></li>
 <li><a href="#matrix-matrix.abs"><span class="toc-section-number">2.10.13</span> <code>matrix = matrix.abs()</code></a></li>
-<li><a href="#matrix-matrix.log"><span class="toc-section-number">2.10.14</span> <code>matrix = matrix.log()</code></a></li>
-<li><a href="#matrix-matrix.log1p"><span class="toc-section-number">2.10.15</span> <code>matrix = matrix.log1p()</code></a></li>
-<li><a href="#matrix-matrix.plogp"><span class="toc-section-number">2.10.16</span> <code>matrix = matrix.plogp()</code></a></li>
-<li><a href="#matrix-matrix.exp"><span class="toc-section-number">2.10.17</span> <code>matrix = matrix.exp()</code></a></li>
-<li><a href="#matrix-matrix.pow"><span class="toc-section-number">2.10.18</span> <code>matrix = matrix.pow()</code></a></li>
-<li><a href="#matrix-matrix.sqrt"><span class="toc-section-number">2.10.19</span> <code>matrix = matrix.sqrt()</code></a></li>
-<li><a href="#matrix-matrix.cmul"><span class="toc-section-number">2.10.20</span> <code>matrix = matrix.cmul()</code></a></li>
+<li><a href="#matrix-matrix.complement"><span class="toc-section-number">2.10.14</span> <code>matrix = matrix.complement()</code></a></li>
+<li><a href="#matrix-matrix.log"><span class="toc-section-number">2.10.15</span> <code>matrix = matrix.log()</code></a></li>
+<li><a href="#matrix-matrix.log1p"><span class="toc-section-number">2.10.16</span> <code>matrix = matrix.log1p()</code></a></li>
+<li><a href="#matrix-matrix.plogp"><span class="toc-section-number">2.10.17</span> <code>matrix = matrix.plogp()</code></a></li>
+<li><a href="#matrix-matrix.exp"><span class="toc-section-number">2.10.18</span> <code>matrix = matrix.exp()</code></a></li>
+<li><a href="#matrix-matrix.pow"><span class="toc-section-number">2.10.19</span> <code>matrix = matrix.pow()</code></a></li>
+<li><a href="#matrix-matrix.sqrt"><span class="toc-section-number">2.10.20</span> <code>matrix = matrix.sqrt()</code></a></li>
+<li><a href="#matrix-matrix.cmul"><span class="toc-section-number">2.10.21</span> <code>matrix = matrix.cmul()</code></a></li>
 </ul></li>
 <li><a href="#matrix-level-operations"><span class="toc-section-number">2.11</span> Matrix level operations</a><ul>
 <li><a href="#minargmin-matrix.min"><span class="toc-section-number">2.11.1</span> <code>min,argmin = matrix.min()</code></a></li>
@@ -192,8 +193,10 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#loss-functions-description"><span class="toc-section-number">7.1</span> Loss functions description</a></li>
 </ul></li>
 <li><a href="#ann.optimizer-package"><span class="toc-section-number">8</span> <code>ann.optimizer</code> package</a><ul>
-<li><a href="#ann.optimizer.sgd-1"><span class="toc-section-number">8.1</span> <code>ann.optimizer.sgd</code></a><ul>
-<li><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="toc-section-number">8.1.1</span> Trainer set and get of hyperparameters</a></li>
+<li><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="toc-section-number">8.0.1</span> Trainer set and get of hyperparameters</a></li>
+<li><a href="#available-optimizers"><span class="toc-section-number">8.1</span> Available optimizers</a><ul>
+<li><a href="#stochastic-gradient-descent"><span class="toc-section-number">8.1.1</span> Stochastic Gradient Descent</a></li>
+<li><a href="#resilient-backpropagation-rprop"><span class="toc-section-number">8.1.2</span> Resilient backpropagation (RProp)</a></li>
 </ul></li>
 </ul></li>
 <li><a href="#ann.autoencoders-package"><span class="toc-section-number">9</span> <code>ann.autoencoders</code> package</a><ul>
@@ -1141,19 +1144,21 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <p>Computes the ACOSH function of all the components.</p>
 <h3 id="matrix-matrix.abs"><a href="#matrix-matrix.abs"><span class="header-section-number">2.10.13</span> <code>matrix = matrix.abs()</code></a></h3>
 <p>Computes the ABS function of all the components.</p>
-<h3 id="matrix-matrix.log"><a href="#matrix-matrix.log"><span class="header-section-number">2.10.14</span> <code>matrix = matrix.log()</code></a></h3>
+<h3 id="matrix-matrix.complement"><a href="#matrix-matrix.complement"><span class="header-section-number">2.10.14</span> <code>matrix = matrix.complement()</code></a></h3>
+<p>Computes the complement function of all the components: X = 1 - X</p>
+<h3 id="matrix-matrix.log"><a href="#matrix-matrix.log"><span class="header-section-number">2.10.15</span> <code>matrix = matrix.log()</code></a></h3>
 <p>Computes the LOG function of all the components.</p>
-<h3 id="matrix-matrix.log1p"><a href="#matrix-matrix.log1p"><span class="header-section-number">2.10.15</span> <code>matrix = matrix.log1p()</code></a></h3>
+<h3 id="matrix-matrix.log1p"><a href="#matrix-matrix.log1p"><span class="header-section-number">2.10.16</span> <code>matrix = matrix.log1p()</code></a></h3>
 <p>Computes the LOG1P function of all the components.</p>
-<h3 id="matrix-matrix.plogp"><a href="#matrix-matrix.plogp"><span class="header-section-number">2.10.16</span> <code>matrix = matrix.plogp()</code></a></h3>
+<h3 id="matrix-matrix.plogp"><a href="#matrix-matrix.plogp"><span class="header-section-number">2.10.17</span> <code>matrix = matrix.plogp()</code></a></h3>
 <p>Computes the p*log(p) operation over all components. It is useful to compute entropy related measures.</p>
-<h3 id="matrix-matrix.exp"><a href="#matrix-matrix.exp"><span class="header-section-number">2.10.17</span> <code>matrix = matrix.exp()</code></a></h3>
+<h3 id="matrix-matrix.exp"><a href="#matrix-matrix.exp"><span class="header-section-number">2.10.18</span> <code>matrix = matrix.exp()</code></a></h3>
 <p>Computes the EXP function of all the components.</p>
-<h3 id="matrix-matrix.pow"><a href="#matrix-matrix.pow"><span class="header-section-number">2.10.18</span> <code>matrix = matrix.pow()</code></a></h3>
+<h3 id="matrix-matrix.pow"><a href="#matrix-matrix.pow"><span class="header-section-number">2.10.19</span> <code>matrix = matrix.pow()</code></a></h3>
 <p>Computes the POWER of all the components by a given scalar.</p>
-<h3 id="matrix-matrix.sqrt"><a href="#matrix-matrix.sqrt"><span class="header-section-number">2.10.19</span> <code>matrix = matrix.sqrt()</code></a></h3>
+<h3 id="matrix-matrix.sqrt"><a href="#matrix-matrix.sqrt"><span class="header-section-number">2.10.20</span> <code>matrix = matrix.sqrt()</code></a></h3>
 <p>Computes the SQRT function of all the components.</p>
-<h3 id="matrix-matrix.cmul"><a href="#matrix-matrix.cmul"><span class="header-section-number">2.10.20</span> <code>matrix = matrix.cmul()</code></a></h3>
+<h3 id="matrix-matrix.cmul"><a href="#matrix-matrix.cmul"><span class="header-section-number">2.10.21</span> <code>matrix = matrix.cmul()</code></a></h3>
 <p>Computes a component-wise multiplication between the caller and a given matrix.</p>
 <h2 id="matrix-level-operations"><a href="#matrix-level-operations"><span class="header-section-number">2.11</span> Matrix level operations</a></h2>
 <p>This operations are applied taking into account all the data at the matrix.</p>
@@ -2118,8 +2123,10 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>flatten<span class="ot">{</span> <span class="kw">name</span><span class="ot">=</span><span class="st">&quot;flatten&quot;</span> <span class="ot">}</span></code></pre>
 <h3 id="other-components"><a href="#other-components"><span class="header-section-number">6.5.4</span> Other components</a></h3>
 <h4 id="ann.components.copy"><a href="#ann.components.copy"><span class="header-section-number">6.5.4.1</span> <code>ann.components.copy</code></a></h4>
-<h4 id="ann.components.gaussian_noise"><a href="#ann.components.gaussian_noise"><span class="header-section-number">6.5.4.2</span> <code>ann.components.gaussian_noise</code></a></h4>
-<h4 id="ann.components.salt_and_pepper"><a href="#ann.components.salt_and_pepper"><span class="header-section-number">6.5.4.3</span> <code>ann.components.salt_and_pepper</code></a></h4>
+<h4 id="ann.components.select"><a href="#ann.components.select"><span class="header-section-number">6.5.4.2</span> <code>ann.components.select</code></a></h4>
+<h4 id="ann.components.slice"><a href="#ann.components.slice"><span class="header-section-number">6.5.4.3</span> <code>ann.components.slice</code></a></h4>
+<h4 id="ann.components.gaussian_noise"><a href="#ann.components.gaussian_noise"><span class="header-section-number">6.5.4.4</span> <code>ann.components.gaussian_noise</code></a></h4>
+<h4 id="ann.components.salt_and_pepper"><a href="#ann.components.salt_and_pepper"><span class="header-section-number">6.5.4.5</span> <code>ann.components.salt_and_pepper</code></a></h4>
 <h1 id="ann.loss-package"><a href="#ann.loss-package"><span class="header-section-number">7</span> <code>ann.loss</code> package</a></h1>
 <p>Related with module <code>require(&quot;aprilann.ann.loss&quot;)</code>.</p>
 <h2 id="loss-functions-description"><a href="#loss-functions-description"><span class="header-section-number">7.1</span> Loss functions description</a></h2>
@@ -2134,19 +2141,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p><code>value = optimizer:get_layerwise_option(layer_name, option_name)</code>: returns the <em>layerwise</em> option of the given.</p></li>
 <li><p><code>value = optimizer:get_option_of(layer_name, option_name)</code>: returns the option which is applicable to the given <code>layer_name</code>. If a <em>layerwise</em> option was previously defined, the method returns its value. Otherwise, the value of the <em>global</em> option will be returned.</p></li>
 </ul>
-<h2 id="ann.optimizer.sgd-1"><a href="#ann.optimizer.sgd-1"><span class="header-section-number">8.1</span> <code>ann.optimizer.sgd</code></a></h2>
-<p>Currently only one <code>optimizer</code> is implemented. It trains the neural network following the <em>Stochastic Grandient Descent</em> algorithm. It incorporates regularization and momentum hyperparameters. Its options are:</p>
-<ul>
-<li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights. This value is smoothed depending in the <code>bunch_size</code> and in the number <code>K</code> of times that a weight connections object is shared between different components. The smoothing value: <code>learning_rate/sqrt(bunch_size+K)</code></p></li>
-<li><p><code>momentum</code>: is a inertial hyperparameter which applies a portion of the weight update in the previous iteration.</p></li>
-<li><p><code>weight_decay</code>: a L2 regularization term.</p></li>
-<li><p><code>L1_norm</code>: a L1 regularization term, a naive implementation with ZERO truncation to avoid ZERO cross.</p></li>
-<li><p><code>max_norm_penalty</code>: a constrain penalty based on the two-norm of the weights.</p></li>
-</ul>
-<p>The algorithm uses the following learning rule:</p>
-<p><code>w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')</code></p>
-<p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code> smoothed as explained above, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
-<h3 id="trainer-set-and-get-of-hyperparameters-1"><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="header-section-number">8.1.1</span> Trainer set and get of hyperparameters</a></h3>
+<h3 id="trainer-set-and-get-of-hyperparameters-1"><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="header-section-number">8.0.1</span> Trainer set and get of hyperparameters</a></h3>
 <p>The hyperparemters of <code>optimizer</code> objects can be modified by the <code>trainer</code> object:</p>
 <ul>
 <li><p><code>trainer:set_option(name,value)</code>: sets a global learning option value.</p></li>
@@ -2179,6 +2174,31 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_seed&quot;</span><span class="ot">,</span>  <span class="kw">number</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.5</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="kw">last_actf_name</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span></code></pre>
+<h2 id="available-optimizers"><a href="#available-optimizers"><span class="header-section-number">8.1</span> Available optimizers</a></h2>
+<h3 id="stochastic-gradient-descent"><a href="#stochastic-gradient-descent"><span class="header-section-number">8.1.1</span> Stochastic Gradient Descent</a></h3>
+<p>The <code>ann.optimizer.sgd</code> class trains the neural network following the <em>Stochastic Grandient Descent</em> algorithm. It incorporates regularization and momentum hyperparameters. Its options are (default values are indicated with <code>=</code> symbol):</p>
+<ul>
+<li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights. This value is smoothed depending in the <code>bunch_size</code> and in the number <code>K</code> of times that a weight connections object is shared between different components. The smoothing value: <code>learning_rate/sqrt(bunch_size+K)</code></p></li>
+<li><p><code>momentum=0</code>: is a inertial hyperparameter which applies a portion of the weight update in the previous iteration.</p></li>
+<li><p><code>weight_decay=0</code>: a L2 regularization term.</p></li>
+<li><p><code>L1_norm=0</code>: a L1 regularization term, a naive implementation with ZERO truncation to avoid ZERO cross.</p></li>
+<li><p><code>max_norm_penalty=0</code>: a constrain penalty based on the two-norm of the weights.</p></li>
+</ul>
+<p>The algorithm uses the following learning rule:</p>
+<p><code>w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')</code></p>
+<p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code> smoothed as explained above, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
+<h3 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">8.1.2</span> Resilient backpropagation (RProp)</a></h3>
+<p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <em>RProp</em> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyper-parameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here. Its options are (default values are indicated with <code>=</code> symbol):</p>
+<ul>
+<li><p><code>initial_step=0.1</code>: the initial step size of every weight.</p></li>
+<li><p><code>eta_plus=1.2</code>: value which controls how much proportion is the step increased when the gradient sign is the same between two iterations.</p></li>
+<li><p><code>eta_minus=0.5</code>: value which controls how much proportion is the step decreased when the gradient sign changes between two iterations.</p></li>
+<li><p><code>max_step=50</code>: the maximum value for the weight step hyper-parameter.</p></li>
+<li><p><code>min_step=1e-05</code>: the minimum value for the weight step hyper-parameter.</p></li>
+<li><p><code>niter=1</code>: the number of iterations done with one mini-batch of patterns.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h1 id="ann.autoencoders-package"><a href="#ann.autoencoders-package"><span class="header-section-number">9</span> <code>ann.autoencoders</code> package</a></h1>
 <p>Package <code>autoencoders</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.autoencoders)</code>.</p>
 <p>Stacked Denoising Auto-Encoders (SDAE) are a kind of deep neural network which is pre-trained following greedy layerwise algorithm but introducing at noise input of each layerwise auto-encoder. Some function facilities are implemented to help with the training of SDAE.</p>
