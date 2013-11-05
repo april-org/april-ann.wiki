@@ -26,39 +26,6 @@ by its name). Optimizers implement the following API:
   previously defined, the method returns its value. Otherwise, the value of the
   *global* option will be returned.
 
-## `ann.optimizer.sgd` 
-
-Currently only one `optimizer` is implemented. It trains the neural network
-following the *Stochastic Grandient Descent* algorithm. It incorporates
-regularization and momentum hyperparameters. Its options are:
-
-- `learning_rate`: the learning rate controls the portion of the gradient used
-  to update the weights. This value is smoothed depending in the `bunch_size`
-  and in the number `K` of times that a weight connections object is shared
-  between different components. The smoothing value:
-  `learning_rate/sqrt(bunch_size+K)`
-
-- `momentum`: is a inertial hyperparameter which applies a portion of the weight
-  update in the previous iteration.
-  
-- `weight_decay`: a L2 regularization term.
-
-- `L1_norm`: a L1 regularization term, a naive implementation with ZERO
-  truncation to avoid ZERO cross.
-
-- `max_norm_penalty`: a constrain penalty based on the two-norm of the weights.
-
-The algorithm uses the following learning rule:
-
-`w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')`
-
-where `w`, `w'` and `w''` are the weight values at next, current, and previous
-iterations; `lr'` is the `learning_rate` smoothed as explained above, and
-`grad(L)/grad(w')` is the gradient of the loss function at the given weight.
-After this learning rule, the constraint `max_norm_penalty` is applied, forcing
-the 2-norm of the input weights of every neuron to be less than the given
-parameter.
-
 ### Trainer set and get of hyperparameters###
 
 The hyperparemters of `optimizer` objects can be modified by the `trainer`
@@ -104,4 +71,72 @@ trainer:set_layerwise_option("b.*", "max_norm_penalty", 0.0)
 trainer:set_component_option("actf.*", "dropout_seed",  number)
 trainer:set_component_option("actf.*", "dropout_factor", 0.5)
 trainer:set_component_option(last_actf_name, "dropout_factor", 0.0)
+```
+
+## Available optimizers
+
+### Stochastic Gradient Descent
+
+The `ann.optimizer.sgd` class trains the neural network following the
+*Stochastic Grandient Descent* algorithm. It incorporates regularization and
+momentum hyperparameters. Its options are (default values are indicated with `=`
+symbol):
+
+- `learning_rate`: the learning rate controls the portion of the gradient used
+  to update the weights. This value is smoothed depending in the `bunch_size`
+  and in the number `K` of times that a weight connections object is shared
+  between different components. The smoothing value:
+  `learning_rate/sqrt(bunch_size+K)`
+
+- `momentum=0`: is a inertial hyperparameter which applies a portion of the
+  weight update in the previous iteration.
+  
+- `weight_decay=0`: a L2 regularization term.
+
+- `L1_norm=0`: a L1 regularization term, a naive implementation with ZERO
+  truncation to avoid ZERO cross.
+
+- `max_norm_penalty=0`: a constrain penalty based on the two-norm of the
+  weights.
+
+The algorithm uses the following learning rule:
+
+`w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')`
+
+where `w`, `w'` and `w''` are the weight values at next, current, and previous
+iterations; `lr'` is the `learning_rate` smoothed as explained above, and
+`grad(L)/grad(w')` is the gradient of the loss function at the given weight.
+After this learning rule, the constraint `max_norm_penalty` is applied, forcing
+the 2-norm of the input weights of every neuron to be less than the given
+parameter.
+
+```Lua
+> opt = ann.optimizer.sgd() -- an instance
+```
+
+### Resilient backpropagation (RProp)
+
+The `ann.optimizer.rprop` class trains the neural network following the *RProp*
+algorithm. It incorporates an option to set the number of iterations done with
+every mini-batch of patterns. This optimizer has a step size hyper-parameter for
+each weight parameter in the model. All options are global, layer-wise options
+doesn't make sense here. Its options are (default values are indicated with `=`
+symbol):
+
+- `initial_step=0.1`: the initial step size of every weight.
+
+- `eta_plus=1.2`: value which controls how much proportion is the step increased
+  when the gradient sign is the same between two iterations.
+  
+- `eta_minus=0.5`: value which controls how much proportion is the step
+  decreased when the gradient sign changes between two iterations.
+  
+- `max_step=50`: the maximum value for the weight step hyper-parameter.
+
+- `min_step=1e-05`: the minimum value for the weight step hyper-parameter.
+
+- `niter=1`: the number of iterations done with one mini-batch of patterns.
+
+```Lua
+> opt = ann.optimizer.rprop() -- an instance
 ```
