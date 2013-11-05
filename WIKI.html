@@ -193,10 +193,10 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#loss-functions-description"><span class="toc-section-number">7.1</span> Loss functions description</a></li>
 </ul></li>
 <li><a href="#ann.optimizer-package"><span class="toc-section-number">8</span> <code>ann.optimizer</code> package</a><ul>
-<li><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="toc-section-number">8.0.1</span> Trainer set and get of hyperparameters</a></li>
-<li><a href="#available-optimizers"><span class="toc-section-number">8.1</span> Available optimizers</a><ul>
-<li><a href="#stochastic-gradient-descent"><span class="toc-section-number">8.1.1</span> Stochastic Gradient Descent</a></li>
-<li><a href="#resilient-backpropagation-rprop"><span class="toc-section-number">8.1.2</span> Resilient backpropagation (RProp)</a></li>
+<li><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="toc-section-number">8.1</span> Trainer set and get of hyperparameters</a></li>
+<li><a href="#available-optimizers"><span class="toc-section-number">8.2</span> Available optimizers</a><ul>
+<li><a href="#stochastic-gradient-descent"><span class="toc-section-number">8.2.1</span> Stochastic Gradient Descent</a></li>
+<li><a href="#resilient-backpropagation-rprop"><span class="toc-section-number">8.2.2</span> Resilient backpropagation (RProp)</a></li>
 </ul></li>
 </ul></li>
 <li><a href="#ann.autoencoders-package"><span class="toc-section-number">9</span> <code>ann.autoencoders</code> package</a><ul>
@@ -2141,7 +2141,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p><code>value = optimizer:get_layerwise_option(layer_name, option_name)</code>: returns the <em>layerwise</em> option of the given.</p></li>
 <li><p><code>value = optimizer:get_option_of(layer_name, option_name)</code>: returns the option which is applicable to the given <code>layer_name</code>. If a <em>layerwise</em> option was previously defined, the method returns its value. Otherwise, the value of the <em>global</em> option will be returned.</p></li>
 </ul>
-<h3 id="trainer-set-and-get-of-hyperparameters-1"><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="header-section-number">8.0.1</span> Trainer set and get of hyperparameters</a></h3>
+<h2 id="trainer-set-and-get-of-hyperparameters-1"><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="header-section-number">8.1</span> Trainer set and get of hyperparameters</a></h2>
 <p>The hyperparemters of <code>optimizer</code> objects can be modified by the <code>trainer</code> object:</p>
 <ul>
 <li><p><code>trainer:set_option(name,value)</code>: sets a global learning option value.</p></li>
@@ -2153,7 +2153,9 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <ul>
 <li><code>trainer:set_component_option(component_name_match,option_name,value)</code>: sets the option of a given <code>component_name_match</code> Lua pattern string.</li>
 </ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">trainer</span>:build<span class="ot">()</span>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">ann_component</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">(),</span>
+                                       <span class="kw">bunch_size</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">())</span>
+<span class="kw">trainer</span>:build<span class="ot">()</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;learning_rate&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;momentum&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
@@ -2174,8 +2176,8 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_seed&quot;</span><span class="ot">,</span>  <span class="kw">number</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.5</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="kw">last_actf_name</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span></code></pre>
-<h2 id="available-optimizers"><a href="#available-optimizers"><span class="header-section-number">8.1</span> Available optimizers</a></h2>
-<h3 id="stochastic-gradient-descent"><a href="#stochastic-gradient-descent"><span class="header-section-number">8.1.1</span> Stochastic Gradient Descent</a></h3>
+<h2 id="available-optimizers"><a href="#available-optimizers"><span class="header-section-number">8.2</span> Available optimizers</a></h2>
+<h3 id="stochastic-gradient-descent"><a href="#stochastic-gradient-descent"><span class="header-section-number">8.2.1</span> Stochastic Gradient Descent</a></h3>
 <p>The <code>ann.optimizer.sgd</code> class trains the neural network following the <em>Stochastic Grandient Descent</em> algorithm. It incorporates regularization and momentum hyperparameters. Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights. This value is smoothed depending in the <code>bunch_size</code> and in the number <code>K</code> of times that a weight connections object is shared between different components. The smoothing value: <code>learning_rate/sqrt(bunch_size+K)</code></p></li>
@@ -2188,7 +2190,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p><code>w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')</code></p>
 <p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code> smoothed as explained above, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
-<h3 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">8.1.2</span> Resilient backpropagation (RProp)</a></h3>
+<h3 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">8.2.2</span> Resilient backpropagation (RProp)</a></h3>
 <p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <em>RProp</em> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyper-parameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here. Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><p><code>initial_step=0.1</code>: the initial step size of every weight.</p></li>
@@ -2198,6 +2200,12 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p><code>min_step=1e-05</code>: the minimum value for the weight step hyper-parameter.</p></li>
 <li><p><code>niter=1</code>: the number of iterations done with one mini-batch of patterns.</p></li>
 </ul>
+<p>The algorithm modifies the <code>step(i)</code> parameter of a weight at iteration <code>i</code>:</p>
+<pre><code>          | step(i-1) * eta_minus, iff sign(grad(w')/grad(L)) &lt;&gt; sign(grad(w'')/grad(L))
+step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/grad(L))</code></pre>
+<p>It updates the weight following this equation:</p>
+<pre><code>w = w' - sign(grad(w')/grad(L)) * step(i)</code></pre>
+<p>In the above equations, <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations and <code>sign(grad(.)/grad(L))</code> is the sign of the gradient of the loss function at the given weight.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h1 id="ann.autoencoders-package"><a href="#ann.autoencoders-package"><span class="header-section-number">9</span> <code>ann.autoencoders</code> package</a></h1>
 <p>Package <code>autoencoders</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.autoencoders)</code>.</p>

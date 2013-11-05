@@ -26,7 +26,7 @@ by its name). Optimizers implement the following API:
   previously defined, the method returns its value. Otherwise, the value of the
   *global* option will be returned.
 
-### Trainer set and get of hyperparameters###
+## Trainer set and get of hyperparameters###
 
 The hyperparemters of `optimizer` objects can be modified by the `trainer`
 object:
@@ -50,6 +50,8 @@ configurable via `trainer` objects:
 
 
 ```Lua
+trainer = trainable.supervised_trainer(ann_component, ann.loss.mse(),
+                                       bunch_size, ann.optimizer.sgd())
 trainer:build()
 trainer:set_option("learning_rate", number)
 trainer:set_option("momentum", number)
@@ -136,6 +138,23 @@ symbol):
 - `min_step=1e-05`: the minimum value for the weight step hyper-parameter.
 
 - `niter=1`: the number of iterations done with one mini-batch of patterns.
+
+The algorithm modifies the `step(i)` parameter of a weight at iteration `i`:
+
+```
+          | step(i-1) * eta_minus, iff sign(grad(w')/grad(L)) <> sign(grad(w'')/grad(L))
+step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/grad(L))
+```
+
+It updates the weight following this equation:
+
+```
+w = w' - sign(grad(w')/grad(L)) * step(i)
+```
+
+In the above equations, `w`, `w'` and `w''` are the weight values at next,
+current, and previous iterations and `sign(grad(.)/grad(L))` is the sign of the
+gradient of the loss function at the given weight.
 
 ```Lua
 > opt = ann.optimizer.rprop() -- an instance
