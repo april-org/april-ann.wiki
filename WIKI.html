@@ -2929,7 +2929,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="dv">4</span>
 <span class="dv">6</span></code></pre>
 <h4 id="iterator-class"><a href="#iterator-class"><span class="header-section-number">16.2.1.9</span> <code>iterator</code> class</a></h4>
-<p>The <code>iterator</code> class is developed to provide an easy and natural interface with previous and newer functions. The most important advantage is that <code>iterator</code> class relies always in Lua iterators, so, they are <strong>lazy</strong> in the way that the code is not executed <em>until</em> the iterator is <em>traversed</em>. <code>iterator</code> class is a wrapper of Lua iterators which has declared the following methods:</p>
+<p>The <code>iterator</code> class is developed to provide an easy and natural interface with previous and newer functions. The most important advantage is that <code>iterator</code> class relies always in Lua iterators, so, it is <strong>lazy</strong> in the way that the code is not executed <em>until</em> the iterator is <em>traversed</em>. <code>iterator</code> class is a wrapper of Lua iterators which has declared the following methods:</p>
 <ul>
 <li><p><code>obj = iterator(Lua iterator)</code>: the constructor receives an iterator, as for example the output of <code>ipairs</code> function, and returns an instance of <code>iterator</code> class.</p></li>
 <li><p><code>Lua iterator = obj:get()</code>: returns the current state of the underlying Lua iterator.</p></li>

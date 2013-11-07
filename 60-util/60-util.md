@@ -327,7 +327,7 @@ It allows multiple returned values from the given `iterator`.
 
 The `iterator` class is developed to provide an easy and natural interface with
 previous and newer functions. The most important advantage is that `iterator`
-class relies always in Lua iterators, so, they are **lazy** in the way that the
+class relies always in Lua iterators, so, it is **lazy** in the way that the
 code is not executed *until* the iterator is *traversed*. `iterator` class is a
 wrapper of Lua iterators which has declared the following methods:
 
