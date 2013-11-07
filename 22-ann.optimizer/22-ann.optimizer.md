@@ -120,7 +120,7 @@ parameter.
 
 The `ann.optimizer.rprop` class trains the neural network following the *RProp*
 algorithm. It incorporates an option to set the number of iterations done with
-every mini-batch of patterns. This optimizer has a step size hyper-parameter for
+every mini-batch of patterns. This optimizer has a step size hyperparameter for
 each weight parameter in the model. All options are global, layer-wise options
 doesn't make sense here. Its options are (default values are indicated with `=`
 symbol):
@@ -133,9 +133,9 @@ symbol):
 - `eta_minus=0.5`: value which controls how much proportion is the step
   decreased when the gradient sign changes between two iterations.
   
-- `max_step=50`: the maximum value for the weight step hyper-parameter.
+- `max_step=50`: the maximum value for the weight step hyperparameter.
 
-- `min_step=1e-05`: the minimum value for the weight step hyper-parameter.
+- `min_step=1e-05`: the minimum value for the weight step hyperparameter.
 
 - `niter=1`: the number of iterations done with one mini-batch of patterns.
 
@@ -159,4 +159,32 @@ saturated with the values `max_step` and `min_step`.
 
 ```Lua
 > opt = ann.optimizer.rprop() -- an instance
+```
+
+### Conjugate Gradient (CG)
+
+The `ann.optimizer.cg` class trains the neural network following the *CG*
+algorithm. It is a second order Hessian Free optimizer. Its convergence is
+usually faster than SGD algorithm. Its options are (default values are indicated
+with `=` symbol):
+
+- `rho=0.01`: Constant for Wolf-Powell conditions (*global option*).
+- `sig=0.5`: Constant for Wolf-Powell conditions (*global option*).
+- `int=0.1`: Reevaluation limit (*global option*).
+- `ext=3`: Maximum number of extrapolations (*global option*).
+- `max_iter`: Maximum number of iterations (*global option*).
+- `max_eval=1.25*max_iter`: Maximum number of evaluations (*global option*).
+- `ratio=100`: Maximum slope ratio (*global option*).
+- `momentum`: Momentum, inertial factor (*global and layer-wise option*).
+- `weight_decay`: Weights L2 regularization (*global and layer-wise option*).
+- `L1_norm`: Weight L1 regularization (*global and layer-wise option*).
+- `max_norm_penalty`: Weight max norm upper bound (*global and layer-wise
+  option*).
+
+This implementation is rewrite of Torch 7
+[optim package](https://github.com/torch/optim/blob/master/cg.lua), which is a
+rewrite of `minimize.m` written by Carl E. Rasmussen.
+
+```Lua
+> opt = ann.optimizer.cg() -- an instance
 ```
