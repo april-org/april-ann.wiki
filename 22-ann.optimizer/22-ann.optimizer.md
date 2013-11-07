@@ -175,7 +175,6 @@ with `=` symbol):
 - `max_iter`: Maximum number of iterations (*global option*).
 - `max_eval=1.25*max_iter`: Maximum number of evaluations (*global option*).
 - `ratio=100`: Maximum slope ratio (*global option*).
-- `momentum`: Momentum, inertial factor (*global and layer-wise option*).
 - `weight_decay`: Weights L2 regularization (*global and layer-wise option*).
 - `L1_norm`: Weight L1 regularization (*global and layer-wise option*).
 - `max_norm_penalty`: Weight max norm upper bound (*global and layer-wise
