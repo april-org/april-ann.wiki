@@ -325,9 +325,11 @@ It allows multiple returned values from the given `iterator`.
 
 #### `iterator` class
 
-The `iterator` class is developed to provide an easy and natural interface
-with previous functions. `iterator` class is a wrapper of Lua iterators
-which has declared the following methods:
+The `iterator` class is developed to provide an easy and natural interface with
+previous and newer functions. The most important advantage is that `iterator`
+class relies always in Lua iterators, so, they are **lazy** in the way that the
+code is not executed *until* the iterator is *traversed*. `iterator` class is a
+wrapper of Lua iterators which has declared the following methods:
 
 - `obj = iterator(Lua iterator)`: the constructor receives an iterator,
 as for example the output of `ipairs` function, and returns an instance
