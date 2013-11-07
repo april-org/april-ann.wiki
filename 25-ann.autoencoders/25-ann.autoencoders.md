@@ -27,13 +27,14 @@ perturbation_random = random(824283)
 params_pretrain = {
   input_dataset         = train_input,  -- a dataset which is the input of the autoencoders
   replacement           = nil,          -- a number (or nil) indicating replacement
-  on_the_fly            = fale,         -- a boolean (or nil) for on-the-fly
+  on_the_fly            = false,        -- a boolean (or nil) for on-the-fly
   shuffle_random        = random(1234), -- for shuffle durint backpropagation
   weights_random        = random(7890), -- for weights random initialization
   layers                = layers,       -- layers description
   supervised_layer      = { size = 10, actf = "log_softmax" }, -- it is possible to pre-train supervised layer
   output_datasets       = { train_output }, -- the output dataset
   bunch_size            = bunch_size,       -- the size of the mini-batch
+  optimizer             = function() return ann.optimizer.sgd() end, -- optimizer function
   training_options      = { -- this table contains learning options and dataset noise filters
     -- global options
     global = {
