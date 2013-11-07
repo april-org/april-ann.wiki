@@ -197,6 +197,7 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#available-optimizers"><span class="toc-section-number">8.2</span> Available optimizers</a><ul>
 <li><a href="#stochastic-gradient-descent"><span class="toc-section-number">8.2.1</span> Stochastic Gradient Descent</a></li>
 <li><a href="#resilient-backpropagation-rprop"><span class="toc-section-number">8.2.2</span> Resilient backpropagation (RProp)</a></li>
+<li><a href="#conjugate-gradient-cg"><span class="toc-section-number">8.2.3</span> Conjugate Gradient (CG)</a></li>
 </ul></li>
 </ul></li>
 <li><a href="#ann.autoencoders-package"><span class="toc-section-number">9</span> <code>ann.autoencoders</code> package</a><ul>
@@ -2191,13 +2192,13 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code> smoothed as explained above, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h3 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">8.2.2</span> Resilient backpropagation (RProp)</a></h3>
-<p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <em>RProp</em> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyper-parameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here. Its options are (default values are indicated with <code>=</code> symbol):</p>
+<p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <em>RProp</em> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyperparameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here. Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><p><code>initial_step=0.1</code>: the initial step size of every weight.</p></li>
 <li><p><code>eta_plus=1.2</code>: value which controls how much proportion is the step increased when the gradient sign is the same between two iterations.</p></li>
 <li><p><code>eta_minus=0.5</code>: value which controls how much proportion is the step decreased when the gradient sign changes between two iterations.</p></li>
-<li><p><code>max_step=50</code>: the maximum value for the weight step hyper-parameter.</p></li>
-<li><p><code>min_step=1e-05</code>: the minimum value for the weight step hyper-parameter.</p></li>
+<li><p><code>max_step=50</code>: the maximum value for the weight step hyperparameter.</p></li>
+<li><p><code>min_step=1e-05</code>: the minimum value for the weight step hyperparameter.</p></li>
 <li><p><code>niter=1</code>: the number of iterations done with one mini-batch of patterns.</p></li>
 </ul>
 <p>The algorithm modifies the <code>step(i)</code> parameter of a weight at iteration <code>i</code>:</p>
@@ -2207,6 +2208,23 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <pre><code>w = w' - sign(grad(w')/grad(L)) * step(i)</code></pre>
 <p>In the above equations, <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations and <code>sign(grad(.)/grad(L))</code> is the sign of the gradient of the loss function at the given weight. Note that the <code>step</code> is saturated with the values <code>max_step</code> and <code>min_step</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
+<h3 id="conjugate-gradient-cg"><a href="#conjugate-gradient-cg"><span class="header-section-number">8.2.3</span> Conjugate Gradient (CG)</a></h3>
+<p>The <code>ann.optimizer.cg</code> class trains the neural network following the <em>CG</em> algorithm. It is a second order Hessian Free optimizer. Its convergence is usually faster than SGD algorithm. Its options are (default values are indicated with <code>=</code> symbol):</p>
+<ul>
+<li><code>rho=0.01</code>: Constant for Wolf-Powell conditions (<em>global option</em>).</li>
+<li><code>sig=0.5</code>: Constant for Wolf-Powell conditions (<em>global option</em>).</li>
+<li><code>int=0.1</code>: Reevaluation limit (<em>global option</em>).</li>
+<li><code>ext=3</code>: Maximum number of extrapolations (<em>global option</em>).</li>
+<li><code>max_iter</code>: Maximum number of iterations (<em>global option</em>).</li>
+<li><code>max_eval=1.25*max_iter</code>: Maximum number of evaluations (<em>global option</em>).</li>
+<li><code>ratio=100</code>: Maximum slope ratio (<em>global option</em>).</li>
+<li><code>momentum</code>: Momentum, inertial factor (<em>global and layer-wise option</em>).</li>
+<li><code>weight_decay</code>: Weights L2 regularization (<em>global and layer-wise option</em>).</li>
+<li><code>L1_norm</code>: Weight L1 regularization (<em>global and layer-wise option</em>).</li>
+<li><code>max_norm_penalty</code>: Weight max norm upper bound (<em>global and layer-wise option</em>).</li>
+</ul>
+<p>This implementation is rewrite of Torch 7 <a href="https://github.com/torch/optim/blob/master/cg.lua">optim package</a>, which is a rewrite of <code>minimize.m</code> written by Carl E. Rasmussen.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>cg<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h1 id="ann.autoencoders-package"><a href="#ann.autoencoders-package"><span class="header-section-number">9</span> <code>ann.autoencoders</code> package</a></h1>
 <p>Package <code>autoencoders</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.autoencoders)</code>.</p>
 <p>Stacked Denoising Auto-Encoders (SDAE) are a kind of deep neural network which is pre-trained following greedy layerwise algorithm but introducing at noise input of each layerwise auto-encoder. Some function facilities are implemented to help with the training of SDAE.</p>
