@@ -208,7 +208,19 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 </ul></li>
 <li><a href="#trainable-package"><span class="toc-section-number">10</span> <code>trainable</code> package</a><ul>
-<li><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="toc-section-number">10.1</span> Code snippets for hand manipulation of ANN components</a></li>
+<li><a href="#the-supervised-trainer-class"><span class="toc-section-number">10.1</span> The supervised trainer class</a><ul>
+<li><a href="#constructor"><span class="toc-section-number">10.1.1</span> Constructor</a></li>
+<li><a href="#get-and-set-of-loss-function-and-optimizer"><span class="toc-section-number">10.1.2</span> Get and set of loss function and optimizer</a></li>
+<li><a href="#building-the-ann"><span class="toc-section-number">10.1.3</span> Building the ANN</a></li>
+<li><a href="#serializationdeserialization"><span class="toc-section-number">10.1.4</span> Serialization/deserialization</a></li>
+<li><a href="#connection-weight-methods"><span class="toc-section-number">10.1.5</span> Connection weight methods</a></li>
+<li><a href="#component-methods"><span class="toc-section-number">10.1.6</span> Component methods</a></li>
+<li><a href="#optimizer-methods"><span class="toc-section-number">10.1.7</span> Optimizer methods</a></li>
+<li><a href="#one-batch-training-validation-and-gradients-check"><span class="toc-section-number">10.1.8</span> One batch training, validation and gradients check</a></li>
+<li><a href="#dataset-methods-training-validation-and-gradients-check"><span class="toc-section-number">10.1.9</span> Dataset methods training, validation and gradients check</a></li>
+<li><a href="#training-loops"><span class="toc-section-number">10.1.10</span> Training loops</a></li>
+</ul></li>
+<li><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="toc-section-number">10.2</span> Code snippets for hand manipulation of ANN components</a></li>
 </ul></li>
 <li><a href="#random-package"><span class="toc-section-number">11</span> <code>random</code> package</a></li>
 <li><a href="#matlab-package"><span class="toc-section-number">12</span> <code>matlab</code> package</a><ul>
@@ -2335,15 +2347,258 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="kw">encoded_dataset</span> <span class="ot">=</span> <span class="kw">trainer</span>:use_dataset<span class="ot">(</span><span class="kw">input_dataset</span><span class="ot">)</span></code></pre>
 <h1 id="trainable-package"><a href="#trainable-package"><span class="header-section-number">10</span> <code>trainable</code> package</a></h1>
 <p>Related with the module <code>require(&quot;aprilann.trainable&quot;)</code></p>
-<h2 id="code-snippets-for-hand-manipulation-of-ann-components"><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="header-section-number">10.1</span> Code snippets for hand manipulation of ANN components</a></h2>
+<p>This package is a powerful tool when you want to train ANNs following standard algorithms. If you want to do some specific tricks, it is possible to modify in your script the methods described here, or to re-implement the functionality that you need.</p>
+<h2 id="the-supervised-trainer-class"><a href="#the-supervised-trainer-class"><span class="header-section-number">10.1</span> The supervised trainer class</a></h2>
+<p>The class <code>trainable.supervised_trainer</code> is the most important piece in this package. This class knows the standard API of ANN components, loss functions, optimizers, datasets, and matrix objects, so, this class use them in the correct way to train ANNs following standard algorithms.</p>
+<h3 id="constructor"><a href="#constructor"><span class="header-section-number">10.1.1</span> Constructor</a></h3>
+<p>The construction of a trainer needs at least an ANN component object, but optionally, it is possible to indicate loss function, bunch size (mini-batch) and optimizer object:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- a linear component (w1 and b1 are the weight names)</span>
+<span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>hyperplane<span class="ot">{</span> <span class="kw">input</span><span class="ot">=</span><span class="dv">10</span><span class="ot">,</span> <span class="kw">output</span><span class="ot">=</span><span class="dv">10</span><span class="ot">,</span>
+                                 <span class="kw">name</span>                <span class="ot">=</span> <span class="st">&quot;hyperplane&quot;</span><span class="ot">,</span>
+                                 <span class="kw">dot_product_name</span>    <span class="ot">=</span> <span class="st">&quot;c-w1&quot;</span><span class="ot">,</span>
+                                 <span class="kw">bias_name</span>           <span class="ot">=</span> <span class="st">&quot;c-b1&quot;</span><span class="ot">,</span>
+                                 <span class="kw">bias_weights</span>        <span class="ot">=</span> <span class="st">&quot;b1&quot;</span><span class="ot">,</span>
+                                 <span class="kw">dot_product_weights</span> <span class="ot">=</span> <span class="st">&quot;w1&quot;</span> <span class="ot">}</span>
+<span class="ot">&gt;</span> <span class="co">-- a trainer</span>
+<span class="ot">&gt;</span> <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">c</span><span class="ot">)</span></code></pre>
+<p>The arguments of the constructor are positional, described here:</p>
+<ul>
+<li><p>ANN component: an instance of <code>ann.components.base()</code> or any sub-class of it. The trainer uses a <em>reference</em> to the given object. It is a <strong>mandatory</strong> argument.</p></li>
+<li><p>Bunch-size (mini-batch): a number with the batch size used to compute gradients. Values between 32 and 1024 are usual, depending on the optimizer and in the task. If not given, it will be mandatory in <code>train_*</code>, <code>validate_*</code>, or <code>use_*</code> methods. By default is <code>nil</code>.</p></li>
+<li><p>Loss function: an instance of a sub-class of <code>ann.loss</code>. The trainer uses a <em>reference</em> to the given object. If not given, it will be mandatory in <code>train_*</code> and <code>validate_*</code> methods. By default is <code>nil</code>.</p></li>
+<li><p>Optimizer: an instance of a sub-class of <code>ann.optimizer</code>. The trainer uses a <em>reference</em> to the given object. If not given, the default optimizer is <code>ann.optimizer.sgd()</code>.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- without loss function, using default optimizer</span>
+<span class="ot">&gt;</span> <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">c</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">())</span>
+<span class="ot">&gt;</span> <span class="co">-- using default optimizer</span>
+<span class="ot">&gt;</span> <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">c</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">(),</span> <span class="dv">64</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- all arguments given</span>
+<span class="ot">&gt;</span> <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">c</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">(),</span> <span class="dv">64</span><span class="ot">,</span>
+                                         <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">())</span></code></pre>
+<h3 id="get-and-set-of-loss-function-and-optimizer"><a href="#get-and-set-of-loss-function-and-optimizer"><span class="header-section-number">10.1.2</span> Get and set of loss function and optimizer</a></h3>
+<h4 id="trainerset_loss_functionloss"><a href="#trainerset_loss_functionloss"><span class="header-section-number">10.1.2.1</span> <code>trainer:set_loss_function(loss)</code></a></h4>
+<h4 id="trainerset_optimizeroptimizer"><a href="#trainerset_optimizeroptimizer"><span class="header-section-number">10.1.2.2</span> <code>trainer:set_optimizer(optimizer)</code></a></h4>
+<h4 id="optimizer-trainerget_optimizer"><a href="#optimizer-trainerget_optimizer"><span class="header-section-number">10.1.2.3</span> <code>optimizer = trainer:get_optimizer()</code></a></h4>
+<h3 id="building-the-ann"><a href="#building-the-ann"><span class="header-section-number">10.1.3</span> Building the ANN</a></h3>
+<p>Once the <code>trainer</code> is instantiated, it is mandatory to <code>build</code> the ANN by calling the named method.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">trainer</span>:build<span class="ot">()</span></code></pre>
+<p>The <code>build</code> method could be called without arguments, or giving a table with the following <strong>optional</strong> fields:</p>
+<ul>
+<li><p><code>input</code>: a number with the input size of the model. If <em>not given</em>, it will be set to the input of the given ANN component. If <em>given</em>, this size will be used as sanity check, so, it must be equal to the input size of the ANN component.</p></li>
+<li><p><code>output</code>: a number with the output size of the model. Idem as previous field, but with ANN component output.</p></li>
+<li><p><code>weights</code>: a dictionary (table) with strings as keys and instances of <code>ann.connections</code> as values. If given, the connection objects used by the components will be taken from this dictionary, so, the sizes must be equals. It could be used to initialize certain components with a given initial parameters.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">trainer</span>:build<span class="ot">{</span>
+                 <span class="kw">input</span> <span class="ot">=</span> <span class="dv">10</span><span class="ot">,</span> <span class="kw">output</span> <span class="ot">=</span> <span class="dv">10</span><span class="ot">,</span>
+                 <span class="kw">weights</span> <span class="ot">=</span> <span class="ot">{</span>
+                   <span class="kw">w1</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span>connections<span class="ot">{</span> <span class="kw">input</span><span class="ot">=</span><span class="dv">10</span><span class="ot">,</span> <span class="kw">output</span><span class="ot">=</span><span class="dv">10</span> <span class="ot">},</span>
+                   <span class="kw">b1</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span>connections<span class="ot">{</span> <span class="kw">input</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,</span>  <span class="kw">output</span><span class="ot">=</span><span class="dv">10</span> <span class="ot">},</span>
+                 <span class="ot">}</span>
+               <span class="ot">}</span></code></pre>
+<p>One the <code>build</code> method is called, no modifications could be done to the structure of the ANN component. However, the connection weights <strong>must</strong> be modified after calling <code>build</code>, initializing them in some way. Another possibility is to deserialize a previously serialized <code>trainer</code>.</p>
+<h3 id="serializationdeserialization"><a href="#serializationdeserialization"><span class="header-section-number">10.1.4</span> Serialization/deserialization</a></h3>
+<p>It is possible to save a <code>trainer</code> object, always in <code>built</code> state.</p>
+<h4 id="trainersavefilename-formatbinary"><a href="#trainersavefilename-formatbinary"><span class="header-section-number">10.1.4.1</span> <code>trainer:save(filename [, format=&quot;binary&quot;] )</code></a></h4>
+<p>Saves the current trainer state, which includes:</p>
+<ul>
+<li><p>The ANN components structre.</p></li>
+<li><p>The connection weight matrices.</p></li>
+<li><p>The given bunch-size (if any).</p></li>
+<li><p>The given loss function (if any).</p></li>
+<li><p>The optimizer state.</p></li>
+</ul>
+<p>The <code>format</code> argument is <strong>optional</strong> and indicates which format must be used to save matrices, and it could be <code>&quot;ascii&quot;</code> or <code>&quot;binary&quot;</code>. By default is <code>&quot;binary&quot;</code>, because saves the matrices without precision loss.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">trainer</span>:save<span class="ot">(</span><span class="st">&quot;mytrainer-binary.net&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">trainer</span>:save<span class="ot">(</span><span class="st">&quot;mytrainer-ascii.net&quot;</span><span class="ot">,</span> <span class="st">&quot;ascii&quot;</span><span class="ot">)</span></code></pre>
+<h4 id="trainer-trainable.supervised_trainer.loadfilename-..."><a href="#trainer-trainable.supervised_trainer.loadfilename-..."><span class="header-section-number">10.1.4.2</span> `trainer = trainable.supervised_trainer.load(filename, [...] )</a></h4>
+<p>This function loads a previously saved trainer. It loads all the saved info, including bunch-size, loss function, weights, ANN components structure, and optimizer state. But it is possible to overwrite this info with the same additional arguments as the constructor:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua">load<span class="ot">(</span><span class="kw">filename</span><span class="ot">,</span> <span class="ot">[,</span> <span class="kw">loss_function</span> <span class="ot">[,</span> <span class="kw">bunch_size</span> <span class="ot">[,</span> <span class="kw">optimizer</span> <span class="ot">]</span> <span class="ot">]</span> <span class="ot">]</span> <span class="ot">)</span></code></pre>
+<p>A loaded trainer is always in <code>built</code> state.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="st">&quot;mytrainer-binary.net&quot;</span><span class="ot">)</span></code></pre>
+<h3 id="connection-weight-methods"><a href="#connection-weight-methods"><span class="header-section-number">10.1.5</span> Connection weight methods</a></h3>
+<h4 id="trainerrandomize_weights-..."><a href="#trainerrandomize_weights-..."><span class="header-section-number">10.1.5.1</span> <code>trainer:randomize_weights{ ... }</code></a></h4>
+<p>The connection weights could be initialized randomly by using the method <code>trainer:randomize_weights</code>. This method receives a table with the following fields:</p>
+<ul>
+<li><p><code>inf</code>: a number with the inferior range bound. It is a <strong>mandatory</strong> field.</p></li>
+<li><p><code>sup</code>: a number with the superior range bound. It is a <strong>mandatory</strong> field.</p></li>
+<li><p><code>random</code>: a <code>random</code> object. It is a <strong>mandatory</strong> field.</p></li>
+<li><p><code>use_fanin</code>: a boolean value indicating if apply a factor fan-in of each layer for its initialization. It is an <strong>optional</strong> field. By default is <code>false</code>.</p></li>
+<li><p><code>use_fanout</code>: a boolean value indicating if apply a factor fan-out of each layer for its initialization. It is an <strong>optional</strong> field. By default is <code>false</code></p></li>
+<li><p><code>name_match</code>: a string with a Lua pattern used to filter which connection objects will be initialized. It is an <strong>optional</strong> field, by default is <code>.*</code>.</p></li>
+</ul>
+<p>The weights will be initilized in the range <code>[c*inf, c*sup]</code> where <code>c</code> is a factor which depends on <code>use_fanin</code> and <code>use_fanout</code> arguments:</p>
+<ul>
+<li><p>If none given, then <code>c=1</code> for all weight layers.</p></li>
+<li><p>If given <strong>only</strong> <code>use_fanin=true</code>, then <code>c</code> is computed depending in the fan-in of each layer, being <code>c = 1/sqrt(fanin)</code>.</p></li>
+<li><p>If given <strong>only</strong> <code>use_fanout=true</code>, then <code>c</code> is computed depending in the fan-out of each layer, being <code>c = 1/sqrt(fanout)</code>.</p></li>
+<li><p>If both given, <code>use_fanin=true</code> and <code>use_fanout=true</code>, then <code>c</code> is computed depending in the fan-in and fan-out of each layer, being <code>c = 1/sqrt(fanin +   fanout)</code>.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- initilize only bias weights</span>
+<span class="ot">&gt;</span> <span class="kw">trainer</span>:randomize_weights<span class="ot">{</span>
+                             <span class="kw">inf</span> <span class="ot">=</span> <span class="ot">-</span><span class="dv">0.1</span><span class="ot">,</span>
+                             <span class="kw">sup</span> <span class="ot">=</span>  <span class="dv">0.1</span><span class="ot">,</span>
+                             <span class="fu">random</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">213924</span><span class="ot">),</span>
+                             <span class="kw">name_match</span> <span class="ot">=</span> <span class="st">&quot;b.*&quot;</span><span class="ot">,</span>
+                           <span class="ot">}</span>
+<span class="ot">&gt;</span> <span class="co">-- initilize only non-bias weights</span>
+<span class="ot">&gt;</span> <span class="kw">trainer</span>:randomize_weights<span class="ot">{</span>
+                             <span class="kw">inf</span> <span class="ot">=</span> <span class="ot">-</span><span class="dv">0.1</span><span class="ot">,</span>
+                             <span class="kw">sup</span> <span class="ot">=</span>  <span class="dv">0.1</span><span class="ot">,</span>
+                             <span class="fu">random</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">213924</span><span class="ot">),</span>
+                             <span class="kw">name_match</span> <span class="ot">=</span> <span class="st">&quot;w.*&quot;</span><span class="ot">,</span>
+                             <span class="kw">use_fanin</span>   <span class="ot">=</span> <span class="kw">true</span><span class="ot">,</span>
+                             <span class="kw">use_fanout</span>  <span class="ot">=</span> <span class="kw">true</span><span class="ot">,</span>
+                           <span class="ot">}</span>
+<span class="ot">&gt;</span> <span class="co">-- initilize all the weights</span>
+<span class="ot">&gt;</span> <span class="kw">trainer</span>:randomize_weights<span class="ot">{</span>
+                             <span class="kw">inf</span> <span class="ot">=</span> <span class="ot">-</span><span class="dv">0.1</span><span class="ot">,</span>
+                             <span class="kw">sup</span> <span class="ot">=</span>  <span class="dv">0.1</span><span class="ot">,</span>
+                             <span class="fu">random</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">213924</span><span class="ot">),</span>
+                           <span class="ot">}</span></code></pre>
+<p>Once the <code>trainer</code> is built, it is possible to do some introspection in order to modify or execute methods of connection weights.</p>
+<h4 id="number-trainercount_weights-pattern."><a href="#number-trainercount_weights-pattern."><span class="header-section-number">10.1.5.2</span> <code>number = trainer:count_weights( [pattern=.*] )</code></a></h4>
+<p>This method returns the number of connection weights in the current <code>trainer</code>. <strong>Optionally</strong> the method receives a Lua pattern filtering the counting process to only the weights whom name matches the pattern.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:count_weights<span class="ot">()</span>
+<span class="dv">2</span></code></pre>
+<h4 id="number-trainerweightsname"><a href="#number-trainerweightsname"><span class="header-section-number">10.1.5.3</span> <code>number = trainer:weights(name)</code></a></h4>
+<p>This method returns the <code>ann.connections</code> object with the given <code>name</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:weights<span class="ot">(</span><span class="st">&quot;w1&quot;</span><span class="ot">)</span>
+<span class="kw">instance</span> <span class="dv">0x11755d0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:weights<span class="ot">(</span><span class="st">&quot;b1&quot;</span><span class="ot">)</span>
+<span class="kw">instance</span> <span class="dv">0x10e56c0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span></code></pre>
+<h4 id="table-trainerget_components_ofweights_name"><a href="#table-trainerget_components_ofweights_name"><span class="header-section-number">10.1.5.4</span> <code>table = trainer:get_components_of(weights_name)</code></a></h4>
+<p>This method returns a table with <code>ann.components</code> objects which share the given <code>weights_name</code> connection weights. It returns a table because a connection weights object could be shared by more than one ANN components.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">(</span> <span class="kw">trainer</span>:get_components_of<span class="ot">(</span><span class="st">&quot;w1&quot;</span><span class="ot">)</span> <span class="ot">))</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+<span class="dv">1</span>   <span class="kw">instance</span> <span class="dv">0xfcf5b0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">base</span>
+<span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">(</span> <span class="kw">trainer</span>:get_components_of<span class="ot">(</span><span class="st">&quot;b1&quot;</span><span class="ot">)</span> <span class="ot">))</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+<span class="dv">1</span>   <span class="kw">instance</span> <span class="dv">0xff3c90</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">base</span></code></pre>
+<h4 id="table-trainerget_weights_table"><a href="#table-trainerget_weights_table"><span class="header-section-number">10.1.5.5</span> <code>table = trainer:get_weights_table()</code></a></h4>
+<p>This method returns a dictionary (table) with all the connection weights. This dictionary has the same structure as the <code>weights</code> field of <code>trainer:build(...)</code> method.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">weights_table</span> <span class="ot">=</span> <span class="kw">trainer</span>:get_weights_table<span class="ot">()</span>
+<span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="fu">pairs</span><span class="ot">(</span><span class="kw">weights_table</span><span class="ot">))</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+<span class="kw">b1</span>  <span class="kw">instance</span> <span class="dv">0x10e56c0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span>
+<span class="kw">w1</span>  <span class="kw">instance</span> <span class="dv">0x11755d0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span></code></pre>
+<h4 id="traineriterate_weights-pattern."><a href="#traineriterate_weights-pattern."><span class="header-section-number">10.1.5.6</span> <code>... = trainer:iterate_weights( [pattern=.*] )</code></a></h4>
+<p>This method returns a Lua iterator function which iterates over all the connection weights which name matches the given <code>pattern</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">cnn_name</span><span class="ot">,</span><span class="kw">cnn</span> <span class="kw">in</span> <span class="kw">trainer</span>:iterate_weights<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">cnn_name</span><span class="ot">,</span><span class="kw">cnn</span><span class="ot">)</span> <span class="kw">end</span>
+<span class="kw">b1</span>  <span class="kw">instance</span> <span class="dv">0x10e56c0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span>
+<span class="kw">w1</span>  <span class="kw">instance</span> <span class="dv">0x11755d0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span>
+<span class="ot">&gt;</span> iterator<span class="ot">(</span> <span class="kw">trainer</span>:iterate_weights<span class="ot">(</span><span class="st">&quot;w.*&quot;</span><span class="ot">)</span> <span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+<span class="kw">w1</span>  <span class="kw">instance</span> <span class="dv">0x11755d0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span></code></pre>
+<h4 id="trainernorm2pattern."><a href="#trainernorm2pattern."><span class="header-section-number">10.1.5.7</span> <code>trainer:norm2([pattern=.*])</code></a></h4>
+<p>This method computes the 2-norm of the connection weight objects whom name matches the given pattern.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:norm2<span class="ot">()</span>
+<span class="dv">0.24416591227055</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:norm2<span class="ot">(</span><span class="st">&quot;b.&quot;</span><span class="ot">)</span>
+<span class="dv">0</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:norm2<span class="ot">(</span><span class="st">&quot;w.&quot;</span><span class="ot">)</span>
+<span class="dv">0.24416591227055</span></code></pre>
+<h4 id="number-trainersize"><a href="#number-trainersize"><span class="header-section-number">10.1.5.8</span> <code>number = trainer:size()</code></a></h4>
+<p>This methods returns the number of parameters (weights) in the current ANN component.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:size<span class="ot">()</span>
+<span class="dv">110</span></code></pre>
+<h4 id="example"><a href="#example"><span class="header-section-number">10.1.5.9</span> Example</a></h4>
+<p>By using these methods it is possible to manipulate by-hand the connection weights, as in the following example, which initializes to zero the bias connections:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">_</span><span class="ot">,</span><span class="kw">cnn</span> <span class="kw">in</span> <span class="kw">trainer</span>:iterate_weights<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">)</span> <span class="kw">do</span>
+    <span class="kw">local</span> <span class="kw">b</span><span class="ot">,</span><span class="kw">oldb</span> <span class="ot">=</span> <span class="kw">cnn</span>:matrix<span class="ot">()</span>
+    <span class="kw">b</span>:zeros<span class="ot">()</span>
+    <span class="kw">oldb</span>:zeros<span class="ot">()</span>
+  <span class="kw">end</span></code></pre>
+<p><strong>REMEMBER</strong> that connection weight objects has two matrices, the current weight values, and the previous iteration weight values.</p>
+<p>The following code shows at screen all the weight matrices:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="kw">trainer</span>:iterate_weights<span class="ot">())</span>:select<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>:
+    map<span class="ot">(</span>class_get<span class="ot">(</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span><span class="ot">,</span> <span class="st">&quot;matrix&quot;</span><span class="ot">))</span>:select<span class="ot">(</span><span class="dv">1</span><span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+ <span class="dv">0</span>         
+ <span class="dv">0</span>         
+ <span class="dv">0</span>         
+ <span class="dv">0</span>         
+ <span class="dv">0</span>         
+ <span class="dv">0</span>         
+ <span class="dv">0</span>         
+ <span class="dv">0</span>         
+ <span class="dv">0</span>         
+ <span class="dv">0</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x10aca60</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x10acb20</span><span class="ot">]</span>
+ <span class="dv">0.0575503</span>   <span class="dv">0.0516265</span>  <span class="ot">-</span><span class="dv">0.0306808</span>   <span class="dv">0.035404</span>    <span class="dv">0.0118243</span>  <span class="ot">...</span>
+ <span class="dv">0.0281929</span>   <span class="dv">0.0877731</span>   <span class="dv">0.0842627</span>  <span class="ot">-</span><span class="dv">0.0379949</span>  <span class="ot">-</span><span class="dv">0.091877</span>   <span class="ot">...</span>
+<span class="ot">-</span><span class="dv">0.0332023</span>   <span class="dv">0.0576623</span>  <span class="ot">-</span><span class="dv">0.0335078</span>   <span class="dv">0.0251189</span>  <span class="ot">-</span><span class="dv">0.0578111</span>  <span class="ot">...</span>
+<span class="ot">-</span><span class="dv">0.0335119</span>   <span class="dv">0.0162495</span>  <span class="ot">-</span><span class="dv">0.00910386</span> <span class="ot">-</span><span class="dv">0.0949801</span>   <span class="dv">0.00303258</span> <span class="ot">...</span>
+<span class="ot">-</span><span class="dv">0.0361652</span>  <span class="ot">-</span><span class="dv">0.0389352</span>   <span class="dv">0.0628194</span>  <span class="ot">-</span><span class="dv">0.0622919</span>  <span class="ot">-</span><span class="dv">0.0206459</span>  <span class="ot">...</span>
+ <span class="dv">0.0583717</span>   <span class="dv">0.0910834</span>  <span class="ot">-</span><span class="dv">0.0889903</span>  <span class="ot">-</span><span class="dv">0.0142328</span>  <span class="ot">-</span><span class="dv">0.0750175</span>  <span class="ot">...</span>
+<span class="ot">-</span><span class="dv">0.0895628</span>   <span class="dv">0.0412171</span>   <span class="dv">0.0308301</span>  <span class="ot">-</span><span class="dv">0.0680314</span>   <span class="dv">0.0948681</span>  <span class="ot">...</span>
+<span class="ot">-</span><span class="dv">0.00439932</span>  <span class="dv">0.0975324</span>   <span class="dv">0.00736945</span>  <span class="dv">0.013484</span>   <span class="ot">-</span><span class="dv">0.079681</span>   <span class="ot">...</span>
+<span class="ot">-</span><span class="dv">0.0859327</span>   <span class="dv">0.0332012</span>   <span class="dv">0.0374489</span>  <span class="ot">-</span><span class="dv">0.0555631</span>  <span class="ot">-</span><span class="dv">0.0308727</span>  <span class="ot">...</span>
+ <span class="dv">0.0375495</span>  <span class="ot">-</span><span class="dv">0.0474079</span>   <span class="dv">0.0450424</span>  <span class="ot">-</span><span class="dv">0.0822513</span>  <span class="ot">-</span><span class="dv">0.00803252</span> <span class="ot">...</span>
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">10</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x10fe150</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x10fe210</span><span class="ot">]</span></code></pre>
+<h3 id="component-methods"><a href="#component-methods"><span class="header-section-number">10.1.6</span> Component methods</a></h3>
+<p>Once the <code>trainer</code> is built, it is also possible to do introspection for getting or modify ANN components.</p>
+<h4 id="number-trainercount_components-pattern."><a href="#number-trainercount_components-pattern."><span class="header-section-number">10.1.6.1</span> <code>number = trainer:count_components( [pattern=.*] )</code></a></h4>
+<p>This method returns the number of ANN components in the current <code>trainer</code>. <strong>Optionally</strong> the method receives a Lua pattern filtering the counting process to only the components whom name matches the pattern.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:count_components<span class="ot">()</span>
+<span class="dv">3</span></code></pre>
+<h4 id="object-trainerget_component"><a href="#object-trainerget_component"><span class="header-section-number">10.1.6.2</span> <code>object = trainer:get_component()</code></a></h4>
+<p>This method returns the <em>root</em> ANN component, which was given to the constructor.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:get_component<span class="ot">()</span>
+<span class="kw">instance</span> <span class="dv">0x1175430</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">hyperplane</span></code></pre>
+<h4 id="number-trainercomponentname"><a href="#number-trainercomponentname"><span class="header-section-number">10.1.6.3</span> <code>number = trainer:component(name)</code></a></h4>
+<p>This method returns an ANN component object given its <code>name</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:component<span class="ot">(</span><span class="st">&quot;hyperplane&quot;</span><span class="ot">)</span>
+<span class="kw">instance</span> <span class="dv">0x1175430</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">base</span></code></pre>
+<h4 id="object-trainerget_weights_ofcomponent_name"><a href="#object-trainerget_weights_ofcomponent_name"><span class="header-section-number">10.1.6.4</span> <code>object = trainer:get_weights_of(component_name)</code></a></h4>
+<p>This method returns the <code>ann.connections</code> object which belongs to the given <code>component_name</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:get_weights_of<span class="ot">(</span><span class="st">&quot;hyperplane&quot;</span><span class="ot">)</span>
+<span class="kw">nil</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:get_weights_of<span class="ot">(</span><span class="st">&quot;c-w1&quot;</span><span class="ot">)</span>
+<span class="kw">instance</span> <span class="dv">0x11755d0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:get_weights_of<span class="ot">(</span><span class="st">&quot;c-b1&quot;</span><span class="ot">)</span>
+<span class="kw">instance</span> <span class="dv">0x10e56c0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span></code></pre>
+<h4 id="traineriterate_components-pattern."><a href="#traineriterate_components-pattern."><span class="header-section-number">10.1.6.5</span> <code>... = trainer:iterate_components( [pattern=.*] )</code></a></h4>
+<p>This method returns a Lua iterator function which iterates over all the ANN components which name matches the given <code>pattern</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">name</span><span class="ot">,</span><span class="kw">c</span> <span class="kw">in</span> <span class="kw">trainer</span>:iterate_components<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">name</span><span class="ot">,</span><span class="kw">c</span><span class="ot">)</span> <span class="kw">end</span>
+<span class="kw">hyperplane</span>  <span class="kw">instance</span> <span class="dv">0x1175430</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">base</span>
+<span class="kw">c</span><span class="ot">-</span><span class="kw">w1</span>    <span class="kw">instance</span> <span class="dv">0xfcf5b0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">base</span>
+<span class="kw">c</span><span class="ot">-</span><span class="kw">b1</span>    <span class="kw">instance</span> <span class="dv">0xff3c90</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">base</span>
+<span class="ot">&gt;</span> iterator<span class="ot">(</span> <span class="kw">trainer</span>:iterate_components<span class="ot">(</span><span class="st">&quot;c-w.*&quot;</span><span class="ot">)</span> <span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+<span class="kw">c</span><span class="ot">-</span><span class="kw">w1</span>    <span class="kw">instance</span> <span class="dv">0xfcf5b0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">base</span></code></pre>
+<h4 id="trainerset_component_optionpattern-option-value"><a href="#trainerset_component_optionpattern-option-value"><span class="header-section-number">10.1.6.6</span> <code>trainer:set_component_option(pattern, option, value)</code></a></h4>
+<p>This method sets the given <code>option</code> name (a string) to the given <code>value</code> (a number), only to the components which name matches the given <code>pattern</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.5</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_seed&quot;</span><span class="ot">,</span>   <span class="dv">1234</span><span class="ot">)</span></code></pre>
+<h4 id="value-trainerget_component_optionname-option"><a href="#value-trainerget_component_optionname-option"><span class="header-section-number">10.1.6.7</span> <code>value = trainer:get_component_option(name, option)</code></a></h4>
+<p>This method returns the <code>option</code> value for the given ANN component <code>name</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:get_component_option<span class="ot">(</span><span class="st">&quot;actf1&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">)</span>
+<span class="dv">0.5</span></code></pre>
+<h3 id="optimizer-methods"><a href="#optimizer-methods"><span class="header-section-number">10.1.7</span> Optimizer methods</a></h3>
+<h4 id="desc-trainerhas_optionoption"><a href="#desc-trainerhas_optionoption"><span class="header-section-number">10.1.7.1</span> <code>desc = trainer:has_option(option)</code></a></h4>
+<h4 id="trainerset_optionoption-value"><a href="#trainerset_optionoption-value"><span class="header-section-number">10.1.7.2</span> <code>trainer:set_option(option, value)</code></a></h4>
+<h4 id="value-trainerget_optionoption"><a href="#value-trainerget_optionoption"><span class="header-section-number">10.1.7.3</span> <code>value = trainer:get_option(option)</code></a></h4>
+<h4 id="trainerset_layerwise_optionpattern-option-value"><a href="#trainerset_layerwise_optionpattern-option-value"><span class="header-section-number">10.1.7.4</span> <code>trainer:set_layerwise_option(pattern, option, value)</code></a></h4>
+<h4 id="value-trainerget_option_ofname-option"><a href="#value-trainerget_option_ofname-option"><span class="header-section-number">10.1.7.5</span> <code>value = trainer:get_option_of(name, option)</code></a></h4>
+<h3 id="one-batch-training-validation-and-gradients-check"><a href="#one-batch-training-validation-and-gradients-check"><span class="header-section-number">10.1.8</span> One batch training, validation and gradients check</a></h3>
+<h4 id="mu-matrix-trainertrain_stepinput-target-loss-optimizer"><a href="#mu-matrix-trainertrain_stepinput-target-loss-optimizer"><span class="header-section-number">10.1.8.1</span> <code>mu, matrix = trainer:train_step(input, target, loss, optimizer)</code></a></h4>
+<h4 id="mu-matrix-trainervalidate_stepinput-target-loss"><a href="#mu-matrix-trainervalidate_stepinput-target-loss"><span class="header-section-number">10.1.8.2</span> <code>mu, matrix = trainer:validate_step(input, target, loss)</code></a></h4>
+<h4 id="g-mu-mat-trainercompute_gradients_stepi-t-l-g"><a href="#g-mu-mat-trainercompute_gradients_stepi-t-l-g"><span class="header-section-number">10.1.8.3</span> <code>g, mu, mat = trainer:compute_gradients_step(i, t, l [, g ])</code></a></h4>
+<h4 id="boolean-trainergrad_check_stepi-t-boolean-loss"><a href="#boolean-trainergrad_check_stepi-t-boolean-loss"><span class="header-section-number">10.1.8.4</span> <code>boolean = trainer:grad_check_step(i, t [, boolean [, loss ] ] )</code></a></h4>
+<h3 id="dataset-methods-training-validation-and-gradients-check"><a href="#dataset-methods-training-validation-and-gradients-check"><span class="header-section-number">10.1.9</span> Dataset methods training, validation and gradients check</a></h3>
+<h4 id="loss_muloss_var-trainertrain_dataset-..."><a href="#loss_muloss_var-trainertrain_dataset-..."><span class="header-section-number">10.1.9.1</span> <code>loss_mu,loss_var = trainer:train_dataset{ ... }</code></a></h4>
+<h4 id="loss_muloss_var-trainervalidate_dataset-..."><a href="#loss_muloss_var-trainervalidate_dataset-..."><span class="header-section-number">10.1.9.2</span> <code>loss_mu,loss_var = trainer:validate_dataset{ ... }</code></a></h4>
+<h4 id="output_ds-traineruse_dataset-..."><a href="#output_ds-traineruse_dataset-..."><span class="header-section-number">10.1.9.3</span> <code>output_ds = trainer:use_dataset{ ... }</code></a></h4>
+<h4 id="boolean-trainergrad_check_dataset-..."><a href="#boolean-trainergrad_check_dataset-..."><span class="header-section-number">10.1.9.4</span> <code>boolean = trainer:grad_check_dataset{ ... }</code></a></h4>
+<h4 id="trainergrad_check_dataset-..."><a href="#trainergrad_check_dataset-..."><span class="header-section-number">10.1.9.5</span> <code>trainer:grad_check_dataset{ ... }</code></a></h4>
+<h3 id="training-loops"><a href="#training-loops"><span class="header-section-number">10.1.10</span> Training loops</a></h3>
+<h4 id="result-trainertrain_wo_validation-..."><a href="#result-trainertrain_wo_validation-..."><span class="header-section-number">10.1.10.1</span> <code>result = trainer:train_wo_validation{ ... }</code></a></h4>
+<h4 id="result-trainertrain_holdout_validation-..."><a href="#result-trainertrain_holdout_validation-..."><span class="header-section-number">10.1.10.2</span> <code>result = trainer:train_holdout_validation{ ... }</code></a></h4>
+<h2 id="code-snippets-for-hand-manipulation-of-ann-components"><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="header-section-number">10.2</span> Code snippets for hand manipulation of ANN components</a></h2>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">function</span> my_train_function<span class="ot">(</span><span class="kw">ann_component</span><span class="ot">,</span>
                            <span class="kw">input_dataset_matrix</span><span class="ot">,</span> <span class="kw">output_dataset_matrix</span><span class="ot">,</span>
                            <span class="kw">rnd</span><span class="ot">,</span> <span class="kw">bunch_size</span><span class="ot">,</span>
-                           <span class="kw">loss</span><span class="ot">)</span>
+                           <span class="kw">loss</span><span class="ot">,</span>
+                           <span class="kw">optimizer</span><span class="ot">)</span>
   <span class="kw">local</span> <span class="kw">input_dataset_token</span>  <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span><span class="kw">token</span><span class="ot">.</span>wrapper<span class="ot">(</span><span class="kw">input_dataset_matrix</span><span class="ot">)</span>
   <span class="kw">local</span> <span class="kw">output_dataset_token</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span><span class="kw">token</span><span class="ot">.</span>wrapper<span class="ot">(</span><span class="kw">output_dataset_matrix</span><span class="ot">)</span>
   <span class="co">-- generates a shuffled array of pattern indexes</span>
   <span class="kw">local</span> <span class="kw">indexes</span> <span class="ot">=</span> <span class="kw">rnd</span>:shuffle<span class="ot">(</span><span class="kw">input_dataset_token</span>:numPatterns<span class="ot">())</span>
+  <span class="kw">local</span> <span class="kw">gradients</span> <span class="ot">=</span> <span class="ot">{}</span>
   <span class="co">-- set loss to zero</span>
   <span class="kw">loss</span>:reset<span class="ot">()</span>
   <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,#</span><span class="kw">indexes</span><span class="ot">,</span><span class="kw">bunch_size</span> <span class="kw">do</span>
@@ -2352,16 +2607,27 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
                               <span class="kw">i</span><span class="ot">,</span> <span class="fu">math.min</span><span class="ot">(</span><span class="kw">i</span><span class="ot">+</span><span class="kw">bunch_size</span><span class="ot">-</span><span class="dv">1</span><span class="ot">,</span>
                                           <span class="kw">input_dataset_token</span>:numPatterns<span class="ot">())</span>
     <span class="co">-- get pattern bunch from input and output datasets</span>
-    <span class="kw">local</span> <span class="kw">input_bunch</span>  <span class="ot">=</span> <span class="kw">input_dataset_token</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch</span><span class="ot">)</span>
-    <span class="kw">local</span> <span class="kw">target_bunch</span> <span class="ot">=</span> <span class="kw">output_dataset_token</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch</span><span class="ot">)</span>
-    <span class="co">-- release component tokens</span>
-    <span class="kw">ann_component</span>:reset<span class="ot">()</span>
-    <span class="co">-- forward and backprop at the same instruction line</span>
-    <span class="kw">ann_component</span>:backprop<span class="ot">(</span> <span class="kw">loss</span>:gradient<span class="ot">(</span> <span class="kw">ann_component</span>:forward<span class="ot">(</span><span class="kw">input_bunch</span><span class="ot">),</span>
-                                           <span class="kw">target_bunch</span> <span class="ot">)</span> <span class="ot">)</span>
-    <span class="kw">ann_component</span>:update<span class="ot">()</span>
+    <span class="kw">local</span> <span class="kw">input_bunch</span>   <span class="ot">=</span> <span class="kw">input_dataset_token</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch</span><span class="ot">)</span>
+    <span class="kw">local</span> <span class="kw">target_bunch</span>  <span class="ot">=</span> <span class="kw">output_dataset_token</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch</span><span class="ot">)</span>
+    <span class="kw">local</span> <span class="kw">_</span><span class="ot">,</span><span class="kw">loss_matrix</span> <span class="ot">=</span> <span class="kw">optimizer</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+        <span class="co">-- release component tokens</span>
+        <span class="kw">ann_component</span>:reset<span class="ot">()</span>
+        <span class="co">-- forward and backprop</span>
+        <span class="kw">local</span> <span class="kw">output</span> <span class="ot">=</span> <span class="kw">ann_component</span>:forward<span class="ot">(</span><span class="kw">input_bunch</span><span class="ot">)</span>
+        <span class="kw">ann_component</span>:backprop<span class="ot">(</span> <span class="kw">loss</span>:gradient<span class="ot">(</span> <span class="kw">output</span><span class="ot">,</span>
+                                               <span class="kw">target_bunch</span> <span class="ot">)</span> <span class="ot">)</span>
+        <span class="kw">for</span> <span class="kw">_</span><span class="ot">,</span><span class="kw">c</span> <span class="kw">in</span> <span class="fu">pairs</span><span class="ot">(</span><span class="kw">ann_component</span>:copy_components<span class="ot">())</span> <span class="kw">do</span>
+          <span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">ann_component</span>:compute_gradients<span class="ot">(</span><span class="kw">gradients</span><span class="ot">)</span>
+        <span class="kw">end</span>
+        <span class="kw">local</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">tr_loss_matrix</span> <span class="ot">=</span> <span class="kw">loss</span>:compute_loss<span class="ot">(</span><span class="kw">output</span><span class="ot">,</span> <span class="kw">target</span><span class="ot">)</span>
+        <span class="fu">assert</span><span class="ot">(</span><span class="kw">tr_loss_matrix</span><span class="ot">)</span>
+        <span class="co">--</span>
+        <span class="kw">for</span> <span class="kw">name</span><span class="ot">,</span><span class="kw">mat</span> <span class="kw">in</span> <span class="fu">pairs</span><span class="ot">(</span><span class="kw">gradients</span><span class="ot">)</span> <span class="kw">do</span> <span class="kw">mat</span>:zeros<span class="ot">()</span> <span class="kw">end</span>
+        <span class="co">--</span>
+        <span class="kw">return</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">tr_loss_matrix</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,#</span><span class="kw">bunch</span><span class="ot">,</span><span class="kw">ann_component</span>
+     <span class="kw">end</span><span class="ot">,</span> <span class="kw">ann_component</span>:copy_weights<span class="ot">())</span>
     <span class="co">-- add loss to the loss function accumulator</span>
-    <span class="kw">loss</span>:loss<span class="ot">(</span><span class="kw">output</span><span class="ot">,</span> <span class="kw">target_bunch</span><span class="ot">)</span>
+    <span class="kw">loss</span>:accum_loss<span class="ot">(</span><span class="kw">loss_matrix</span><span class="ot">)</span>
   <span class="kw">end</span>
   <span class="co">-- the function returns the accumulated loss of all trained patterns</span>
   <span class="kw">return</span> <span class="kw">loss</span>:get_accum_loss<span class="ot">()</span>
@@ -2667,10 +2933,14 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="kw">ITS</span> <span class="kw">ME</span>
 <span class="dv">0.78565871715546</span></code></pre>
 <ul>
-<li><code>whatever = class_get_value_of_key(class_table, key_string)</code> It returns the value associated with the given <code>key_string</code> in the given <code>class_table</code>. Normally, the value will be a function, but it could be anything. This function only works with values associated with class instances, not with static values in the <code>class_table</code>.</li>
+<li><code>whatever = class_get(class_table, key_string)</code> It returns the value associated with the given <code>key_string</code> in the given <code>class_table</code>. Normally, the value will be a function, but it could be anything. This function only works with values associated with class instances, not with static values in the <code>class_table</code>.</li>
 </ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>class_get_value_of_key<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;sqrt&quot;</span><span class="ot">))</span>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>class_get<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;sqrt&quot;</span><span class="ot">))</span>
 <span class="kw">function</span>: <span class="dv">0x4f7630</span></code></pre>
+<ul>
+<li><code>whatever = class_get_value_of_key(class_table, key_string)</code></li>
+</ul>
+<p>A synonym of previous method.</p>
 <ul>
 <li><code>class_extension(class, key_string, value)</code> Extends a class (C++ or Lua class) by adding the given key,value pair. It is useful to add your own pure Lua functions, or to overwrite existing methods. This function could be combined with the previous one, allowing to overwrite calling the original method.</li>
 </ul>
@@ -2681,7 +2951,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
  <span class="dv">2</span>           <span class="dv">3</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1e16960</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1e16a60</span><span class="ot">]</span>
 <span class="ot">&gt;</span>
-<span class="ot">&gt;</span> <span class="kw">old_value</span> <span class="ot">=</span> class_get_value_of_key<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;linear&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">old_value</span> <span class="ot">=</span> class_get<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;linear&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> class_extension<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;linear&quot;</span><span class="ot">,</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">self</span><span class="ot">,...)</span> <span class="fu">print</span><span class="ot">(</span><span class="st">&quot;HELLO&quot;</span><span class="ot">)</span> old_value<span class="ot">(</span><span class="kw">self</span><span class="ot">,...)</span> <span class="kw">end</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">m</span>:linear<span class="ot">()</span>

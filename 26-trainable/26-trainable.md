@@ -1,16 +1,492 @@
 Related with the module `require("aprilann.trainable")`
 
+This package is a powerful tool when you want to train ANNs following standard
+algorithms. If you want to do some specific tricks, it is possible to modify in
+your script the methods described here, or to re-implement the functionality that
+you need.
+
+## The supervised trainer class
+
+The class `trainable.supervised_trainer` is the most important piece in this
+package. This class knows the standard API of ANN components, loss functions,
+optimizers, datasets, and matrix objects, so, this class use them in the correct
+way to train ANNs following standard algorithms.
+
+### Constructor
+
+The construction of a trainer needs at least an ANN component object, but
+optionally, it is possible to indicate loss function, bunch size (mini-batch)
+and optimizer object:
+
+```Lua
+> -- a linear component (w1 and b1 are the weight names)
+> c = ann.components.hyperplane{ input=10, output=10,
+                                 name                = "hyperplane",
+								 dot_product_name    = "c-w1",
+								 bias_name           = "c-b1",
+                                 bias_weights        = "b1",
+                                 dot_product_weights = "w1" }
+> -- a trainer
+> trainer = trainable.supervised_trainer(c)
+```
+
+The arguments of the constructor are positional, described here:
+
+- ANN component: an instance of `ann.components.base()` or any sub-class of it.
+  The trainer uses a *reference* to the given object. It is a **mandatory**
+  argument.
+
+- Bunch-size (mini-batch): a number with the batch size used to compute
+  gradients. Values between 32 and 1024 are usual, depending on the optimizer
+  and in the task. If not given, it will be mandatory in `train_*`,
+  `validate_*`, or `use_*` methods. By default is `nil`.
+  
+- Loss function: an instance of a sub-class of `ann.loss`. The trainer uses a
+  *reference* to the given object. If not given, it will be mandatory in
+  `train_*` and `validate_*` methods. By default is `nil`.
+  
+- Optimizer: an instance of a sub-class of `ann.optimizer`. The trainer uses a
+  *reference* to the given object. If not given, the default optimizer is
+  `ann.optimizer.sgd()`.
+  
+```Lua
+> -- without loss function, using default optimizer
+> trainer = trainable.supervised_trainer(c, ann.loss.mse())
+> -- using default optimizer
+> trainer = trainable.supervised_trainer(c, ann.loss.mse(), 64)
+> -- all arguments given
+> trainer = trainable.supervised_trainer(c, ann.loss.mse(), 64,
+                                         ann.optimizer.rprop())
+```
+
+### Get and set of loss function and optimizer
+
+#### `trainer:set_loss_function(loss)`
+
+#### `trainer:set_optimizer(optimizer)`
+
+#### `optimizer = trainer:get_optimizer()`
+
+### Building the ANN
+
+Once the `trainer` is instantiated, it is mandatory to `build` the ANN by
+calling the named method.
+
+```Lua
+> trainer:build()
+```
+
+The `build` method could be called without arguments, or giving a table
+with the following **optional** fields:
+
+- `input`: a number with the input size of the model. If *not given*, it will be
+  set to the input of the given ANN component. If *given*, this size will be
+  used as sanity check, so, it must be equal to the input size of the ANN
+  component.
+  
+- `output`: a number with the output size of the model. Idem as previous field,
+  but with ANN component output.
+  
+- `weights`: a dictionary (table) with strings as keys and instances of
+  `ann.connections` as values. If given, the connection objects used by the
+  components will be taken from this dictionary, so, the sizes must be equals.
+  It could be used to initialize certain components with a given initial
+  parameters.
+
+```Lua
+> trainer:build{
+                 input = 10, output = 10,
+                 weights = {
+                   w1 = ann.connections{ input=10, output=10 },
+                   b1 = ann.connections{ input=1,  output=10 },
+                 }
+               }
+```
+
+One the `build` method is called, no modifications could be done to the
+structure of the ANN component. However, the connection weights **must** be
+modified after calling `build`, initializing them in some way. Another
+possibility is to deserialize a previously serialized `trainer`.
+
+### Serialization/deserialization
+
+It is possible to save a `trainer` object, always in `built` state.
+
+#### `trainer:save(filename [, format="binary"] )`
+
+Saves the current trainer state, which includes:
+
+- The ANN components structre.
+
+- The connection weight matrices.
+
+- The given bunch-size (if any).
+
+- The given loss function (if any).
+
+- The optimizer state.
+
+The `format` argument is **optional** and indicates which format must be used to
+save matrices, and it could be `"ascii"` or `"binary"`. By default is
+`"binary"`, because saves the matrices without precision loss.
+
+```Lua
+> trainer:save("mytrainer-binary.net")
+> trainer:save("mytrainer-ascii.net", "ascii")
+```
+
+#### `trainer = trainable.supervised_trainer.load(filename, [...] )
+
+This function loads a previously saved trainer. It loads all the saved info,
+including bunch-size, loss function, weights, ANN components structure, and
+optimizer state. But it is possible to overwrite this info with the same
+additional arguments as the constructor:
+
+```Lua
+load(filename, [, loss_function [, bunch_size [, optimizer ] ] ] )
+```
+
+A loaded trainer is always in `built` state.
+
+```Lua
+> trainer = trainable.supervised_trainer("mytrainer-binary.net")
+```
+
+### Connection weight methods
+
+#### `trainer:randomize_weights{ ... }`
+
+The connection weights could be initialized randomly by using the method
+`trainer:randomize_weights`. This method receives a table with the following
+fields:
+
+- `inf`: a number with the inferior range bound. It is a **mandatory** field.
+
+- `sup`: a number with the superior range bound. It is a **mandatory** field.
+
+- `random`: a `random` object. It is a **mandatory** field.
+
+- `use_fanin`: a boolean value indicating if apply a factor fan-in of each layer
+  for its initialization. It is an **optional** field. By default is `false`.
+  
+- `use_fanout`: a boolean value indicating if apply a factor fan-out of each
+  layer for its initialization. It is an **optional** field. By default is
+  `false`
+  
+- `name_match`: a string with a Lua pattern used to filter which connection
+  objects will be initialized. It is an **optional** field, by default is `.*`.
+  
+The weights will be initilized in the range `[c*inf, c*sup]` where `c` is
+a factor which depends on `use_fanin` and `use_fanout` arguments:
+
+- If none given, then `c=1` for all weight layers.
+
+- If given **only** `use_fanin=true`, then `c` is computed depending in the fan-in of
+  each layer, being `c = 1/sqrt(fanin)`.
+  
+- If given **only** `use_fanout=true`, then `c` is computed depending in the
+  fan-out of each layer, being `c = 1/sqrt(fanout)`.
+  
+- If both given, `use_fanin=true` and `use_fanout=true`, then `c` is computed
+  depending in the fan-in and fan-out of each layer, being `c = 1/sqrt(fanin +
+  fanout)`.
+
+```Lua
+> -- initilize only bias weights
+> trainer:randomize_weights{
+                             inf = -0.1,
+                             sup =  0.1,
+                             random = random(213924),
+                             name_match = "b.*",
+                           }
+> -- initilize only non-bias weights
+> trainer:randomize_weights{
+                             inf = -0.1,
+                             sup =  0.1,
+                             random = random(213924),
+                             name_match = "w.*",
+                             use_fanin   = true,
+                             use_fanout  = true,
+                           }
+> -- initilize all the weights
+> trainer:randomize_weights{
+                             inf = -0.1,
+                             sup =  0.1,
+                             random = random(213924),
+                           }
+```
+
+Once the `trainer` is built, it is possible to do some introspection in order
+to modify or execute methods of connection weights.
+
+#### `number = trainer:count_weights( [pattern=.*] )`
+
+This method returns the number of connection weights in the current `trainer`.
+**Optionally** the method receives a Lua pattern filtering the counting process
+to only the weights whom name matches the pattern.
+
+```Lua
+> = trainer:count_weights()
+2
+```
+
+#### `number = trainer:weights(name)`
+
+This method returns the `ann.connections` object with the given `name`.
+
+```Lua
+> = trainer:weights("w1")
+instance 0x11755d0 of ann.connections
+> = trainer:weights("b1")
+instance 0x10e56c0 of ann.connections
+```
+
+#### `table = trainer:get_components_of(weights_name)`
+
+This method returns a table with `ann.components` objects which share the given
+`weights_name` connection weights. It returns a table because a connection weights object could be
+shared by more than one ANN components.
+
+```Lua
+> iterator(ipairs( trainer:get_components_of("w1") )):apply(print)
+1	instance 0xfcf5b0 of ann.components.base
+> iterator(ipairs( trainer:get_components_of("b1") )):apply(print)
+1	instance 0xff3c90 of ann.components.base
+```
+
+#### `table = trainer:get_weights_table()`
+
+This method returns a dictionary (table) with all the connection weights. This
+dictionary has the same structure as the `weights` field of `trainer:build(...)`
+method.
+
+```Lua
+> weights_table = trainer:get_weights_table()
+> iterator(pairs(weights_table)):apply(print)
+b1	instance 0x10e56c0 of ann.connections
+w1	instance 0x11755d0 of ann.connections
+```
+
+#### `... = trainer:iterate_weights( [pattern=.*] )`
+
+This method returns a Lua iterator function which iterates over all the
+connection weights which name matches the given `pattern`.
+
+```Lua
+> for cnn_name,cnn in trainer:iterate_weights() do print(cnn_name,cnn) end
+b1	instance 0x10e56c0 of ann.connections
+w1	instance 0x11755d0 of ann.connections
+> iterator( trainer:iterate_weights("w.*") ):apply(print)
+w1	instance 0x11755d0 of ann.connections
+```
+
+#### `trainer:norm2([pattern=.*])`
+
+This method computes the 2-norm of the connection weight objects whom name
+matches the given pattern.
+
+```Lua
+> = trainer:norm2()
+0.24416591227055
+> = trainer:norm2("b.")
+0
+> = trainer:norm2("w.")
+0.24416591227055
+```
+
+#### `number = trainer:size()`
+
+This methods returns the number of parameters (weights) in the current ANN
+component.
+
+```Lua
+> = trainer:size()
+110
+```
+
+#### Example
+
+By using these methods it is possible to manipulate by-hand the connection
+weights, as in the following example, which initializes to zero the bias
+connections:
+
+```Lua
+> for _,cnn in trainer:iterate_weights("b.*") do
+    local b,oldb = cnn:matrix()
+	b:zeros()
+	oldb:zeros()
+  end
+```
+
+**REMEMBER** that connection weight objects has two matrices, the current
+weight values, and the previous iteration weight values.
+
+The following code shows at screen all the weight matrices:
+
+```Lua
+> iterator(trainer:iterate_weights()):select(2):
+    map(class_get(ann.connections, "matrix")):select(1):apply(print)
+ 0         
+ 0         
+ 0         
+ 0         
+ 0         
+ 0         
+ 0         
+ 0         
+ 0         
+ 0         
+# Matrix of size [10,1] in col_major [0x10aca60 data= 0x10acb20]
+ 0.0575503   0.0516265  -0.0306808   0.035404    0.0118243  ...
+ 0.0281929   0.0877731   0.0842627  -0.0379949  -0.091877   ...
+-0.0332023   0.0576623  -0.0335078   0.0251189  -0.0578111  ...
+-0.0335119   0.0162495  -0.00910386 -0.0949801   0.00303258 ...
+-0.0361652  -0.0389352   0.0628194  -0.0622919  -0.0206459  ...
+ 0.0583717   0.0910834  -0.0889903  -0.0142328  -0.0750175  ...
+-0.0895628   0.0412171   0.0308301  -0.0680314   0.0948681  ...
+-0.00439932  0.0975324   0.00736945  0.013484   -0.079681   ...
+-0.0859327   0.0332012   0.0374489  -0.0555631  -0.0308727  ...
+ 0.0375495  -0.0474079   0.0450424  -0.0822513  -0.00803252 ...
+# Matrix of size [10,10] in col_major [0x10fe150 data= 0x10fe210]
+```
+
+### Component methods
+
+Once the `trainer` is built, it is also possible to do introspection for getting
+or modify ANN components.
+
+#### `number = trainer:count_components( [pattern=.*] )`
+
+This method returns the number of ANN components in the current `trainer`.
+**Optionally** the method receives a Lua pattern filtering the counting process
+to only the components whom name matches the pattern.
+
+```Lua
+> = trainer:count_components()
+3
+```
+
+#### `object = trainer:get_component()`
+
+This method returns the *root* ANN component, which was given to the
+constructor.
+
+```Lua
+> = trainer:get_component()
+instance 0x1175430 of ann.components.hyperplane
+```
+
+#### `number = trainer:component(name)`
+
+This method returns an ANN component object given its `name`.
+
+```Lua
+> = trainer:component("hyperplane")
+instance 0x1175430 of ann.components.base
+```
+
+#### `object = trainer:get_weights_of(component_name)`
+
+This method returns the `ann.connections` object which belongs to the given
+`component_name`.
+
+```Lua
+> = trainer:get_weights_of("hyperplane")
+nil
+> = trainer:get_weights_of("c-w1")
+instance 0x11755d0 of ann.connections
+> = trainer:get_weights_of("c-b1")
+instance 0x10e56c0 of ann.connections
+```
+
+#### `... = trainer:iterate_components( [pattern=.*] )`
+
+This method returns a Lua iterator function which iterates over all the
+ANN components which name matches the given `pattern`.
+
+```Lua
+> for name,c in trainer:iterate_components() do print(name,c) end
+hyperplane	instance 0x1175430 of ann.components.base
+c-w1	instance 0xfcf5b0 of ann.components.base
+c-b1	instance 0xff3c90 of ann.components.base
+> iterator( trainer:iterate_components("c-w.*") ):apply(print)
+c-w1	instance 0xfcf5b0 of ann.components.base
+```
+
+#### `trainer:set_component_option(pattern, option, value)`
+
+This method sets the given `option` name (a string) to the given `value` (a
+number), only to the components which name matches the given `pattern`.
+
+```Lua
+> trainer:set_component_option("actf.*", "dropout_factor", 0.5)
+> trainer:set_component_option("actf.*", "dropout_seed",   1234)
+```
+
+#### `value = trainer:get_component_option(name, option)`
+
+This method returns the `option` value for the given ANN component `name`.
+
+```Lua
+> = trainer:get_component_option("actf1", "dropout_factor")
+0.5
+```
+
+### Optimizer methods
+
+#### `desc = trainer:has_option(option)`
+
+#### `trainer:set_option(option, value)`
+
+#### `value = trainer:get_option(option)`
+
+#### `trainer:set_layerwise_option(pattern, option, value)`
+
+#### `value = trainer:get_option_of(name, option)`
+
+### One batch training, validation and gradients check
+
+#### `mu, matrix = trainer:train_step(input, target, loss, optimizer)`
+
+#### `mu, matrix = trainer:validate_step(input, target, loss)`
+
+#### `g, mu, mat = trainer:compute_gradients_step(i, t, l [, g ])`
+
+#### `boolean = trainer:grad_check_step(i, t [, boolean [, loss ] ] )`
+
+### Dataset methods training, validation and gradients check
+
+#### `loss_mu,loss_var = trainer:train_dataset{ ... }`
+
+#### `loss_mu,loss_var = trainer:validate_dataset{ ... }`
+
+#### `output_ds = trainer:use_dataset{ ... }`
+
+#### `boolean = trainer:grad_check_dataset{ ... }`
+
+#### `trainer:grad_check_dataset{ ... }`
+
+### Training loops
+
+#### `result = trainer:train_wo_validation{ ... }`
+
+#### `result = trainer:train_holdout_validation{ ... }`
+
+
+
 ## Code snippets for hand manipulation of ANN components
 
 ```Lua
 function my_train_function(ann_component,
                            input_dataset_matrix, output_dataset_matrix,
                            rnd, bunch_size,
-                           loss)
+                           loss,
+						   optimizer)
   local input_dataset_token  = dataset.token.wrapper(input_dataset_matrix)
   local output_dataset_token = dataset.token.wrapper(output_dataset_matrix)
   -- generates a shuffled array of pattern indexes
   local indexes = rnd:shuffle(input_dataset_token:numPatterns())
+  local gradients = {}
   -- set loss to zero
   loss:reset()
   for i=1,#indexes,bunch_size do
@@ -19,16 +495,27 @@ function my_train_function(ann_component,
                               i, math.min(i+bunch_size-1,
                                           input_dataset_token:numPatterns())
     -- get pattern bunch from input and output datasets
-    local input_bunch  = input_dataset_token:getPatternBunch(bunch)
-    local target_bunch = output_dataset_token:getPatternBunch(bunch)
-    -- release component tokens
-    ann_component:reset()
-    -- forward and backprop at the same instruction line
-    ann_component:backprop( loss:gradient( ann_component:forward(input_bunch),
-                                           target_bunch ) )
-    ann_component:update()
+    local input_bunch   = input_dataset_token:getPatternBunch(bunch)
+    local target_bunch  = output_dataset_token:getPatternBunch(bunch)
+	local _,loss_matrix = optimizer:execute(function()
+	    -- release component tokens
+        ann_component:reset()
+        -- forward and backprop
+		local output = ann_component:forward(input_bunch)
+        ann_component:backprop( loss:gradient( output,
+                                               target_bunch ) )
+        for _,c in pairs(ann_component:copy_components()) do
+          gradients = ann_component:compute_gradients(gradients)
+    	end
+	    local tr_loss,tr_loss_matrix = loss:compute_loss(output, target)
+		assert(tr_loss_matrix)
+		--
+		for name,mat in pairs(gradients) do mat:zeros() end
+		--
+        return tr_loss,tr_loss_matrix,gradients,#bunch,ann_component
+     end, ann_component:copy_weights())
     -- add loss to the loss function accumulator
-    loss:loss(output, target_bunch)
+    loss:accum_loss(loss_matrix)
   end
   -- the function returns the accumulated loss of all trained patterns
   return loss:get_accum_loss()
