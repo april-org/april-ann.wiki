@@ -3,6 +3,7 @@ list=`for i in ??-*; do ls $i/??-*md; done`
 echo $list
 pandoc \
     --toc \
+    --toc-depth=2 \
     --number-sections \
     -V geometry:margin=1in \
     pdfhead.md $list license.md \
@@ -11,6 +12,7 @@ pandoc \
 
 pandoc \
     --toc \
+    --toc-depth=2 \
     --self-contained \
     --number-sections \
     --standalone \

@@ -44,103 +44,16 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#matrix-package"><span class="toc-section-number">2</span> <code>matrix</code> package</a><ul>
 <li><a href="#introduction-1"><span class="toc-section-number">2.1</span> Introduction</a></li>
 <li><a href="#mmapped-matrix"><span class="toc-section-number">2.2</span> MMapped matrix</a></li>
-<li><a href="#basic-matrix-methods"><span class="toc-section-number">2.3</span> Basic <code>matrix</code> methods</a><ul>
-<li><a href="#table-matrix.dim"><span class="toc-section-number">2.3.1</span> <code>table = matrix.dim()</code></a></li>
-<li><a href="#number-matrix.getp1-p2-..."><span class="toc-section-number">2.3.2</span> <code>number = matrix.get(p1, p2, ...)</code></a></li>
-<li><a href="#matrix-matrix.setp1-p2-...-value"><span class="toc-section-number">2.3.3</span> <code>matrix = matrix.set(p1, p2, ..., value)</code></a></li>
-<li><a href="#matrix-matrix.clone"><span class="toc-section-number">2.3.4</span> <code>matrix = matrix.clone()</code></a></li>
-<li><a href="#matrix-matrix.copy_from_tabletable"><span class="toc-section-number">2.3.5</span> <code>matrix = matrix.copy_from_table(table)</code></a></li>
-<li><a href="#matrix-matrix.fillnumber"><span class="toc-section-number">2.3.6</span> <code>matrix = matrix.fill(number)</code></a></li>
-<li><a href="#matrix-matrix.zeros"><span class="toc-section-number">2.3.7</span> <code>matrix = matrix.zeros()</code></a></li>
-<li><a href="#matrix-matrix.ones"><span class="toc-section-number">2.3.8</span> <code>matrix = matrix.ones()</code></a></li>
-<li><a href="#matrix-matrix.linearstart0-step1"><span class="toc-section-number">2.3.9</span> <code>matrix = matrix.linear(start=0, step=1)</code></a></li>
-<li><a href="#boolean-matrix.is_contiguous"><span class="toc-section-number">2.3.10</span> <code>boolean = matrix.is_contiguous()</code></a></li>
-<li><a href="#matrix-matrix.contiguous"><span class="toc-section-number">2.3.11</span> <code>matrix = matrix.contiguous()</code></a></li>
-<li><a href="#matrix-matrix.mapm1-m2-...-function"><span class="toc-section-number">2.3.12</span> <code>matrix = matrix.map(m1, m2, ..., function)</code></a></li>
-<li><a href="#matrix-matrix.rewrapsize1-size2-..."><span class="toc-section-number">2.3.13</span> <code>matrix = matrix.rewrap(size1, size2, ...)</code></a></li>
-<li><a href="#matrix-matrix.selectdimension-index"><span class="toc-section-number">2.3.14</span> <code>matrix = matrix.select(dimension, index)</code></a></li>
-<li><a href="#matrix-matrix.sliceposition-size"><span class="toc-section-number">2.3.15</span> <code>matrix = matrix.slice(position, size)</code></a></li>
-<li><a href="#matrix-matrix.diagnumber"><span class="toc-section-number">2.3.16</span> <code>matrix = matrix.diag(number)</code></a></li>
-<li><a href="#matrix-matrix.joindimension-m1-m2-..."><span class="toc-section-number">2.3.17</span> <code>matrix = matrix.join(dimension, m1, m2, ...)</code></a></li>
-<li><a href="#matrix-matrix.clamplower-upper"><span class="toc-section-number">2.3.18</span> <code>matrix = matrix.clamp(lower, upper)</code></a></li>
-<li><a href="#matrix-matrix.adjust_rangemin-max"><span class="toc-section-number">2.3.19</span> <code>matrix = matrix.adjust_range(min, max)</code></a></li>
-<li><a href="#matrix-matrix.uniformlower-upper-random"><span class="toc-section-number">2.3.20</span> <code>matrix = matrix.uniform(lower, upper [, random] )</code></a></li>
-<li><a href="#matrix-matrix.uniformflower0-upper1-random"><span class="toc-section-number">2.3.21</span> <code>matrix = matrix.uniformf(lower=0, upper=1 [, random] )</code></a></li>
-</ul></li>
-<li><a href="#matrix-serialization"><span class="toc-section-number">2.4</span> Matrix serialization</a><ul>
-<li><a href="#string-matrix.tostring-modeascii"><span class="toc-section-number">2.4.1</span> <code>string = matrix.toString( mode='ascii' )</code></a></li>
-<li><a href="#matrix-matrix.fromstringfilename"><span class="toc-section-number">2.4.2</span> <code>matrix = matrix.fromString(filename)</code></a></li>
-<li><a href="#matrix.to_lua_stringmodebinary"><span class="toc-section-number">2.4.3</span>  <code>matrix.to_lua_string(mode='binary')</code></a></li>
-<li><a href="#matrix.tofilenamefilename-modeascii"><span class="toc-section-number">2.4.4</span> <code>matrix.toFilename(filename, mode='ascii')</code></a></li>
-<li><a href="#matrix-matrix.fromfilenamefilename-order"><span class="toc-section-number">2.4.5</span> <code>matrix = matrix.fromFilename(filename [,order] )</code></a></li>
-<li><a href="#matrix.totabfilenamefilename"><span class="toc-section-number">2.4.6</span> <code>matrix.toTabFilename(filename)</code></a></li>
-<li><a href="#matrix-matrix.fromtabfilenamefilename-row_major"><span class="toc-section-number">2.4.7</span> <code>matrix = matrix.fromTabFilename(filename [,&quot;row_major&quot;] )</code></a></li>
-<li><a href="#matrix.tommapfilename"><span class="toc-section-number">2.4.8</span> <code>matrix.toMMap(filename)</code></a></li>
-<li><a href="#matrix-matrix.frommmapfilename-truetrue"><span class="toc-section-number">2.4.9</span> <code>matrix = matrix.fromMMap(filename [,true[,true]])</code></a></li>
-<li><a href="#table-matrix.totable"><span class="toc-section-number">2.4.10</span> <code>table = matrix.toTable()</code></a></li>
-</ul></li>
-<li><a href="#low-level-matrix-access"><span class="toc-section-number">2.5</span> Low-level matrix access</a><ul>
-<li><a href="#number-matrix.size"><span class="toc-section-number">2.5.1</span> <code>number = matrix.size()</code></a></li>
-<li><a href="#table-matrix.stride"><span class="toc-section-number">2.5.2</span> <code>table = matrix.stride()</code></a></li>
-<li><a href="#number-matrix.offset"><span class="toc-section-number">2.5.3</span> <code>number = matrix.offset()</code></a></li>
-<li><a href="#number-matrix.raw_getpos"><span class="toc-section-number">2.5.4</span> <code>number = matrix.raw_get(pos)</code></a></li>
-<li><a href="#matrix.raw_setpos-value"><span class="toc-section-number">2.5.5</span> <code>matrix.raw_set(pos, value)</code></a></li>
-</ul></li>
+<li><a href="#basic-matrix-methods"><span class="toc-section-number">2.3</span> Basic <code>matrix</code> methods</a></li>
+<li><a href="#matrix-serialization"><span class="toc-section-number">2.4</span> Matrix serialization</a></li>
+<li><a href="#low-level-matrix-access"><span class="toc-section-number">2.5</span> Low-level matrix access</a></li>
 <li><a href="#sliding-window-iterator"><span class="toc-section-number">2.6</span> Sliding window iterator</a></li>
-<li><a href="#fast-mathematical-operations"><span class="toc-section-number">2.7</span> Fast mathematical operations</a><ul>
-<li><a href="#matrix-matrix.scalar_addnumber"><span class="toc-section-number">2.7.1</span> <code>matrix = matrix.scalar_add(number)</code></a></li>
-<li><a href="#matrix-matrix.divscalar"><span class="toc-section-number">2.7.2</span> <code>matrix = matrix.div(scalar)</code></a></li>
-</ul></li>
-<li><a href="#blas-interface"><span class="toc-section-number">2.8</span> BLAS interface</a><ul>
-<li><a href="#matrix-matrix.axpyalpha-x"><span class="toc-section-number">2.8.1</span> <code>matrix = matrix.axpy(alpha, X)</code></a></li>
-<li><a href="#matrix-matrix.gemv-beta-alpha-y-x-trans_a"><span class="toc-section-number">2.8.2</span> <code>matrix = matrix.gemv{ beta, alpha, Y, X, trans_A}</code></a></li>
-<li><a href="#matrix-matrix.gemm-beta-alpha-a-b-..."><span class="toc-section-number">2.8.3</span> <code>matrix = matrix.gemm{ beta, alpha, A, B, ... }</code></a></li>
-<li><a href="#matrix-matrix.ger-x-y-alpha"><span class="toc-section-number">2.8.4</span> <code>matrix = matrix.ger{ X, Y, alpha }</code></a></li>
-<li><a href="#number-matrix.dotmatrix"><span class="toc-section-number">2.8.5</span> <code>number = matrix.dot(matrix)</code></a></li>
-<li><a href="#matrix-matrix.scalnumber"><span class="toc-section-number">2.8.6</span> <code>matrix = matrix.scal(number)</code></a></li>
-<li><a href="#matrix-matrix.copymatrix"><span class="toc-section-number">2.8.7</span> <code>matrix = matrix.copy(matrix)</code></a></li>
-</ul></li>
-<li><a href="#lapack-interface"><span class="toc-section-number">2.9</span> LAPACK interface</a><ul>
-<li><a href="#matrix-matrix.inv"><span class="toc-section-number">2.9.1</span> <code>matrix = matrix.inv()</code></a></li>
-</ul></li>
-<li><a href="#component-wise-operations"><span class="toc-section-number">2.10</span> Component-wise operations</a><ul>
-<li><a href="#matrix-matrix.tan"><span class="toc-section-number">2.10.1</span> <code>matrix = matrix.tan()</code></a></li>
-<li><a href="#matrix-matrix.tanh"><span class="toc-section-number">2.10.2</span> <code>matrix = matrix.tanh()</code></a></li>
-<li><a href="#matrix-matrix.atan"><span class="toc-section-number">2.10.3</span> <code>matrix = matrix.atan()</code></a></li>
-<li><a href="#matrix-matrix.atanh"><span class="toc-section-number">2.10.4</span> <code>matrix = matrix.atanh()</code></a></li>
-<li><a href="#matrix-matrix.sin"><span class="toc-section-number">2.10.5</span> <code>matrix = matrix.sin()</code></a></li>
-<li><a href="#matrix-matrix.sinh"><span class="toc-section-number">2.10.6</span> <code>matrix = matrix.sinh()</code></a></li>
-<li><a href="#matrix-matrix.asin"><span class="toc-section-number">2.10.7</span> <code>matrix = matrix.asin()</code></a></li>
-<li><a href="#matrix-matrix.asinh"><span class="toc-section-number">2.10.8</span> <code>matrix = matrix.asinh()</code></a></li>
-<li><a href="#matrix-matrix.cos"><span class="toc-section-number">2.10.9</span> <code>matrix = matrix.cos()</code></a></li>
-<li><a href="#matrix-matrix.cosh"><span class="toc-section-number">2.10.10</span> <code>matrix = matrix.cosh()</code></a></li>
-<li><a href="#matrix-matrix.acos"><span class="toc-section-number">2.10.11</span> <code>matrix = matrix.acos()</code></a></li>
-<li><a href="#matrix-matrix.acosh"><span class="toc-section-number">2.10.12</span> <code>matrix = matrix.acosh()</code></a></li>
-<li><a href="#matrix-matrix.abs"><span class="toc-section-number">2.10.13</span> <code>matrix = matrix.abs()</code></a></li>
-<li><a href="#matrix-matrix.complement"><span class="toc-section-number">2.10.14</span> <code>matrix = matrix.complement()</code></a></li>
-<li><a href="#matrix-matrix.log"><span class="toc-section-number">2.10.15</span> <code>matrix = matrix.log()</code></a></li>
-<li><a href="#matrix-matrix.log1p"><span class="toc-section-number">2.10.16</span> <code>matrix = matrix.log1p()</code></a></li>
-<li><a href="#matrix-matrix.plogp"><span class="toc-section-number">2.10.17</span> <code>matrix = matrix.plogp()</code></a></li>
-<li><a href="#matrix-matrix.exp"><span class="toc-section-number">2.10.18</span> <code>matrix = matrix.exp()</code></a></li>
-<li><a href="#matrix-matrix.pow"><span class="toc-section-number">2.10.19</span> <code>matrix = matrix.pow()</code></a></li>
-<li><a href="#matrix-matrix.sqrt"><span class="toc-section-number">2.10.20</span> <code>matrix = matrix.sqrt()</code></a></li>
-<li><a href="#matrix-matrix.cmul"><span class="toc-section-number">2.10.21</span> <code>matrix = matrix.cmul()</code></a></li>
-</ul></li>
-<li><a href="#matrix-level-operations"><span class="toc-section-number">2.11</span> Matrix level operations</a><ul>
-<li><a href="#minargmin-matrix.min"><span class="toc-section-number">2.11.1</span> <code>min,argmin = matrix.min()</code></a></li>
-<li><a href="#matrix-matrix.mindim-matrix"><span class="toc-section-number">2.11.2</span> <code>matrix = matrix.min(dim [, matrix] )</code></a></li>
-<li><a href="#maxargmax-matrix.max"><span class="toc-section-number">2.11.3</span> <code>max,argmax = matrix.max()</code></a></li>
-<li><a href="#matrix-matrix.maxdim-matrix"><span class="toc-section-number">2.11.4</span> <code>matrix = matrix.max(dim [, matrix] )</code></a></li>
-<li><a href="#number-matrix.sum"><span class="toc-section-number">2.11.5</span> <code>number = matrix.sum( )</code></a></li>
-<li><a href="#matrix-matrix.sum-number-matrix"><span class="toc-section-number">2.11.6</span> <code>matrix = matrix.sum( number [, matrix] )</code></a></li>
-<li><a href="#number-matrix.norm2"><span class="toc-section-number">2.11.7</span> <code>number = matrix.norm2()</code></a></li>
-</ul></li>
-<li><a href="#other-kind-of-matrices"><span class="toc-section-number">2.12</span> Other kind of matrices</a><ul>
-<li><a href="#matrixcomplex"><span class="toc-section-number">2.12.1</span> <code>matrixComplex</code></a></li>
-<li><a href="#matrixdouble"><span class="toc-section-number">2.12.2</span> <code>matrixDouble</code></a></li>
-<li><a href="#matrixint32"><span class="toc-section-number">2.12.3</span> <code>matrixInt32</code></a></li>
-<li><a href="#matrixchar"><span class="toc-section-number">2.12.4</span> <code>matrixChar</code></a></li>
-</ul></li>
+<li><a href="#fast-mathematical-operations"><span class="toc-section-number">2.7</span> Fast mathematical operations</a></li>
+<li><a href="#blas-interface"><span class="toc-section-number">2.8</span> BLAS interface</a></li>
+<li><a href="#lapack-interface"><span class="toc-section-number">2.9</span> LAPACK interface</a></li>
+<li><a href="#component-wise-operations"><span class="toc-section-number">2.10</span> Component-wise operations</a></li>
+<li><a href="#matrix-level-operations"><span class="toc-section-number">2.11</span> Matrix level operations</a></li>
+<li><a href="#other-kind-of-matrices"><span class="toc-section-number">2.12</span> Other kind of matrices</a></li>
 </ul></li>
 <li><a href="#dataset-package"><span class="toc-section-number">3</span> <code>dataset</code> package</a><ul>
 <li><a href="#dataset.matrix"><span class="toc-section-number">3.1</span> <code>dataset.matrix</code></a></li>
@@ -163,72 +76,28 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#tokens-package"><span class="toc-section-number">5</span> <code>tokens</code> package</a></li>
 <li><a href="#ann-package"><span class="toc-section-number">6</span> <code>ann</code> package</a><ul>
 <li><a href="#ann-components"><span class="toc-section-number">6.1</span> ANN components</a></li>
-<li><a href="#the-easy-way-all-all-mlp"><span class="toc-section-number">6.2</span> The easy way: all-all MLP</a><ul>
-<li><a href="#building-the-mlp-ann.mlp.all_all.generate"><span class="toc-section-number">6.2.1</span> Building the MLP: <code>ann.mlp.all_all.generate</code></a></li>
-<li><a href="#load-and-save"><span class="toc-section-number">6.2.2</span> Load and save</a></li>
-<li><a href="#loss-functions-ann.loss"><span class="toc-section-number">6.2.3</span> Loss functions: <code>ann.loss</code></a></li>
-<li><a href="#ann.optimizer"><span class="toc-section-number">6.2.4</span> <code>ann.optimizer</code></a></li>
-<li><a href="#trainer-set-and-get-of-hyperparameters"><span class="toc-section-number">6.2.5</span> Trainer set and get of hyperparameters</a></li>
-</ul></li>
-<li><a href="#supervised-trainer-description"><span class="toc-section-number">6.3</span> Supervised trainer description</a><ul>
-<li><a href="#training-facilities-and-algorithms"><span class="toc-section-number">6.3.1</span> Training facilities and algorithms</a></li>
-<li><a href="#custom-training-and-validation-functions"><span class="toc-section-number">6.3.2</span> Custom training and validation functions</a></li>
-<li><a href="#stopping-criteria"><span class="toc-section-number">6.3.3</span> Stopping criteria</a></li>
-</ul></li>
-<li><a href="#ann-package-reference"><span class="toc-section-number">6.4</span> <code>ann</code> package reference</a><ul>
-<li><a href="#tokens-and-matrices"><span class="toc-section-number">6.4.1</span> Tokens and matrices</a></li>
-<li><a href="#components-basis"><span class="toc-section-number">6.4.2</span> Components basis</a></li>
-<li><a href="#methods-common-to-all-the-components"><span class="toc-section-number">6.4.3</span> Methods common to all the components</a></li>
-<li><a href="#connection-weigths-object-weights-matrices-and-bias-vectors"><span class="toc-section-number">6.4.4</span> Connection weigths object: weights matrices and bias vectors</a></li>
-<li><a href="#save-and-load-of-components"><span class="toc-section-number">6.4.5</span> Save and load of components</a></li>
-</ul></li>
-<li><a href="#components-list"><span class="toc-section-number">6.5</span> Components list</a><ul>
-<li><a href="#basic-components"><span class="toc-section-number">6.5.1</span> Basic components</a></li>
-<li><a href="#container-components"><span class="toc-section-number">6.5.2</span> Container components</a></li>
-<li><a href="#convolutional-components"><span class="toc-section-number">6.5.3</span> Convolutional components</a></li>
-<li><a href="#other-components"><span class="toc-section-number">6.5.4</span> Other components</a></li>
-</ul></li>
+<li><a href="#the-easy-way-all-all-mlp"><span class="toc-section-number">6.2</span> The easy way: all-all MLP</a></li>
+<li><a href="#supervised-trainer-description"><span class="toc-section-number">6.3</span> Supervised trainer description</a></li>
+<li><a href="#ann-package-reference"><span class="toc-section-number">6.4</span> <code>ann</code> package reference</a></li>
+<li><a href="#components-list"><span class="toc-section-number">6.5</span> Components list</a></li>
 </ul></li>
 <li><a href="#ann.loss-package"><span class="toc-section-number">7</span> <code>ann.loss</code> package</a><ul>
 <li><a href="#loss-functions-description"><span class="toc-section-number">7.1</span> Loss functions description</a></li>
 </ul></li>
 <li><a href="#ann.optimizer-package"><span class="toc-section-number">8</span> <code>ann.optimizer</code> package</a><ul>
 <li><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="toc-section-number">8.1</span> Trainer set and get of hyperparameters</a></li>
-<li><a href="#available-optimizers"><span class="toc-section-number">8.2</span> Available optimizers</a><ul>
-<li><a href="#stochastic-gradient-descent"><span class="toc-section-number">8.2.1</span> Stochastic Gradient Descent</a></li>
-<li><a href="#resilient-backpropagation-rprop"><span class="toc-section-number">8.2.2</span> Resilient backpropagation (RProp)</a></li>
-<li><a href="#conjugate-gradient-cg"><span class="toc-section-number">8.2.3</span> Conjugate Gradient (CG)</a></li>
-</ul></li>
+<li><a href="#available-optimizers"><span class="toc-section-number">8.2</span> Available optimizers</a></li>
 </ul></li>
 <li><a href="#ann.autoencoders-package"><span class="toc-section-number">9</span> <code>ann.autoencoders</code> package</a><ul>
-<li><a href="#greedy-layerwise-pre-training-of-sdae"><span class="toc-section-number">9.1</span> Greedy layerwise pre-training of SDAE</a><ul>
-<li><a href="#building-codifier-from-sdae-table"><span class="toc-section-number">9.1.1</span>  Building codifier from SDAE table</a></li>
-<li><a href="#fine-tunning-supervised-deep-ann"><span class="toc-section-number">9.1.2</span>  Fine-tunning supervised deep ANN</a></li>
-<li><a href="#compute-encoding"><span class="toc-section-number">9.1.3</span>  Compute encoding</a></li>
-</ul></li>
+<li><a href="#greedy-layerwise-pre-training-of-sdae"><span class="toc-section-number">9.1</span> Greedy layerwise pre-training of SDAE</a></li>
 </ul></li>
 <li><a href="#trainable-package"><span class="toc-section-number">10</span> <code>trainable</code> package</a><ul>
-<li><a href="#the-supervised-trainer-class"><span class="toc-section-number">10.1</span> The supervised trainer class</a><ul>
-<li><a href="#constructor"><span class="toc-section-number">10.1.1</span> Constructor</a></li>
-<li><a href="#get-and-set-of-loss-function-and-optimizer"><span class="toc-section-number">10.1.2</span> Get and set of loss function and optimizer</a></li>
-<li><a href="#building-the-ann"><span class="toc-section-number">10.1.3</span> Building the ANN</a></li>
-<li><a href="#serializationdeserialization"><span class="toc-section-number">10.1.4</span> Serialization/deserialization</a></li>
-<li><a href="#connection-weight-methods"><span class="toc-section-number">10.1.5</span> Connection weight methods</a></li>
-<li><a href="#component-methods"><span class="toc-section-number">10.1.6</span> Component methods</a></li>
-<li><a href="#optimizer-methods"><span class="toc-section-number">10.1.7</span> Optimizer methods</a></li>
-<li><a href="#one-batch-training-validation-and-gradients-check"><span class="toc-section-number">10.1.8</span> One batch training, validation and gradients check</a></li>
-<li><a href="#dataset-methods-training-validation-and-gradients-check"><span class="toc-section-number">10.1.9</span> Dataset methods training, validation and gradients check</a></li>
-<li><a href="#training-loops"><span class="toc-section-number">10.1.10</span> Training loops</a></li>
-</ul></li>
+<li><a href="#the-supervised-trainer-class"><span class="toc-section-number">10.1</span> The supervised trainer class</a></li>
 <li><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="toc-section-number">10.2</span> Code snippets for hand manipulation of ANN components</a></li>
 </ul></li>
 <li><a href="#random-package"><span class="toc-section-number">11</span> <code>random</code> package</a></li>
 <li><a href="#matlab-package"><span class="toc-section-number">12</span> <code>matlab</code> package</a><ul>
-<li><a href="#test-files"><span class="toc-section-number">12.1</span> Test files</a><ul>
-<li><a href="#test-1"><span class="toc-section-number">12.1.1</span> test 1</a></li>
-<li><a href="#test-2"><span class="toc-section-number">12.1.2</span> test 2</a></li>
-<li><a href="#test-3"><span class="toc-section-number">12.1.3</span> test 3</a></li>
-</ul></li>
+<li><a href="#test-files"><span class="toc-section-number">12.1</span> Test files</a></li>
 <li><a href="#basic-operations"><span class="toc-section-number">12.2</span> Basic operations</a></li>
 <li><a href="#loading-matrices"><span class="toc-section-number">12.3</span> Loading matrices</a></li>
 <li><a href="#loading-cell-arrays"><span class="toc-section-number">12.4</span> Loading <em>Cell Arrays</em></a></li>
@@ -247,19 +116,8 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#util-package"><span class="toc-section-number">16</span> <code>util</code> package</a><ul>
 <li><a href="#april-ann-lua-classes"><span class="toc-section-number">16.1</span> April-ANN Lua classes</a></li>
-<li><a href="#functions"><span class="toc-section-number">16.2</span> Functions</a><ul>
-<li><a href="#functional-programming-extensions"><span class="toc-section-number">16.2.1</span> Functional programming extensions</a></li>
-<li><a href="#basic-functions"><span class="toc-section-number">16.2.2</span> Basic functions</a></li>
-<li><a href="#math-table-extensions"><span class="toc-section-number">16.2.3</span> Math table extensions</a></li>
-<li><a href="#string-table-extensions"><span class="toc-section-number">16.2.4</span> String table extensions</a></li>
-<li><a href="#table-table-extensions"><span class="toc-section-number">16.2.5</span> Table table extensions</a></li>
-<li><a href="#io-table-extensions"><span class="toc-section-number">16.2.6</span> Io table extensions</a></li>
-</ul></li>
-<li><a href="#miscellaneous-classes"><span class="toc-section-number">16.3</span> Miscellaneous classes</a><ul>
-<li><a href="#util.stopwatch"><span class="toc-section-number">16.3.1</span> <code>util.stopwatch</code></a></li>
-<li><a href="#util.vector_uint"><span class="toc-section-number">16.3.2</span> <code>util.vector_uint</code></a></li>
-<li><a href="#util.vector_float"><span class="toc-section-number">16.3.3</span> <code>util.vector_float</code></a></li>
-</ul></li>
+<li><a href="#functions"><span class="toc-section-number">16.2</span> Functions</a></li>
+<li><a href="#miscellaneous-classes"><span class="toc-section-number">16.3</span> Miscellaneous classes</a></li>
 </ul></li>
 <li><a href="#gzio-package"><span class="toc-section-number">17</span> <code>gzio</code> package</a><ul>
 <li><a href="#gzio-class-gzip-files"><span class="toc-section-number">17.1</span> <code>gzio</code> class, GZip files</a></li>
@@ -267,16 +125,12 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#image-package"><span class="toc-section-number">18</span> <code>Image</code> package</a></li>
 <li><a href="#hyperparameter-optimization-tool"><span class="toc-section-number">19</span> Hyperparameter Optimization tool</a><ul>
-<li><a href="#random-search-hyperparameter-optimization"><span class="toc-section-number">19.1</span> Random search hyperparameter optimization</a><ul>
-<li><a href="#command-line-execution"><span class="toc-section-number">19.1.1</span> Command line execution</a></li>
-</ul></li>
+<li><a href="#random-search-hyperparameter-optimization"><span class="toc-section-number">19.1</span> Random search hyperparameter optimization</a></li>
 </ul></li>
 <li><a href="#faq"><span class="toc-section-number">20</span> FAQ</a></li>
 <li><a href="#license"><span class="toc-section-number">21</span> LICENSE</a><ul>
 <li><a href="#gnu-general-public-license"><span class="toc-section-number">21.1</span> GNU GENERAL PUBLIC LICENSE</a></li>
-<li><a href="#lua-license"><span class="toc-section-number">21.2</span> Lua license</a><ul>
-<li><a href="#lua-original-license"><span class="toc-section-number">21.2.1</span> Lua original License</a></li>
-</ul></li>
+<li><a href="#lua-license"><span class="toc-section-number">21.2</span> Lua license</a></li>
 </ul></li>
 </ul>
 </div>
