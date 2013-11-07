@@ -485,7 +485,7 @@ function my_train_function(ann_component,
   local input_dataset_token  = dataset.token.wrapper(input_dataset_matrix)
   local output_dataset_token = dataset.token.wrapper(output_dataset_matrix)
   -- generates a shuffled array of pattern indexes
-  local indexes = rnd:shuffle(input_dataset_token:numPatterns())
+  local indexes   = rnd:shuffle(input_dataset_token:numPatterns())
   local gradients = {}
   -- set loss to zero
   loss:reset()
@@ -500,15 +500,14 @@ function my_train_function(ann_component,
 	local _,loss_matrix = optimizer:execute(function()
 	    -- release component tokens
         ann_component:reset()
+		-- zeroed gradients
+		for name,mat in pairs(gradients) do mat:zeros() end
         -- forward and backprop
 		local output = ann_component:forward(input_bunch)
         ann_component:backprop( loss:gradient( output,
                                                target_bunch ) )
-											   		--
-		for name,mat in pairs(gradients) do mat:zeros() end
-        for _,c in pairs(ann_component:copy_components()) do
-          gradients = ann_component:compute_gradients(gradients)
-    	end
+        -- gradients and loss
+        gradients = ann_component:compute_gradients(gradients)
 	    local tr_loss,tr_loss_matrix = loss:compute_loss(output, target)
 		assert(tr_loss_matrix)
         return tr_loss,tr_loss_matrix,gradients,#bunch,ann_component
