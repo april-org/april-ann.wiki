@@ -2616,14 +2616,13 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
         <span class="kw">local</span> <span class="kw">output</span> <span class="ot">=</span> <span class="kw">ann_component</span>:forward<span class="ot">(</span><span class="kw">input_bunch</span><span class="ot">)</span>
         <span class="kw">ann_component</span>:backprop<span class="ot">(</span> <span class="kw">loss</span>:gradient<span class="ot">(</span> <span class="kw">output</span><span class="ot">,</span>
                                                <span class="kw">target_bunch</span> <span class="ot">)</span> <span class="ot">)</span>
+                                                    <span class="co">--</span>
+        <span class="kw">for</span> <span class="kw">name</span><span class="ot">,</span><span class="kw">mat</span> <span class="kw">in</span> <span class="fu">pairs</span><span class="ot">(</span><span class="kw">gradients</span><span class="ot">)</span> <span class="kw">do</span> <span class="kw">mat</span>:zeros<span class="ot">()</span> <span class="kw">end</span>
         <span class="kw">for</span> <span class="kw">_</span><span class="ot">,</span><span class="kw">c</span> <span class="kw">in</span> <span class="fu">pairs</span><span class="ot">(</span><span class="kw">ann_component</span>:copy_components<span class="ot">())</span> <span class="kw">do</span>
           <span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">ann_component</span>:compute_gradients<span class="ot">(</span><span class="kw">gradients</span><span class="ot">)</span>
         <span class="kw">end</span>
         <span class="kw">local</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">tr_loss_matrix</span> <span class="ot">=</span> <span class="kw">loss</span>:compute_loss<span class="ot">(</span><span class="kw">output</span><span class="ot">,</span> <span class="kw">target</span><span class="ot">)</span>
         <span class="fu">assert</span><span class="ot">(</span><span class="kw">tr_loss_matrix</span><span class="ot">)</span>
-        <span class="co">--</span>
-        <span class="kw">for</span> <span class="kw">name</span><span class="ot">,</span><span class="kw">mat</span> <span class="kw">in</span> <span class="fu">pairs</span><span class="ot">(</span><span class="kw">gradients</span><span class="ot">)</span> <span class="kw">do</span> <span class="kw">mat</span>:zeros<span class="ot">()</span> <span class="kw">end</span>
-        <span class="co">--</span>
         <span class="kw">return</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">tr_loss_matrix</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,#</span><span class="kw">bunch</span><span class="ot">,</span><span class="kw">ann_component</span>
      <span class="kw">end</span><span class="ot">,</span> <span class="kw">ann_component</span>:copy_weights<span class="ot">())</span>
     <span class="co">-- add loss to the loss function accumulator</span>

@@ -504,14 +504,13 @@ function my_train_function(ann_component,
 		local output = ann_component:forward(input_bunch)
         ann_component:backprop( loss:gradient( output,
                                                target_bunch ) )
+											   		--
+		for name,mat in pairs(gradients) do mat:zeros() end
         for _,c in pairs(ann_component:copy_components()) do
           gradients = ann_component:compute_gradients(gradients)
     	end
 	    local tr_loss,tr_loss_matrix = loss:compute_loss(output, target)
 		assert(tr_loss_matrix)
-		--
-		for name,mat in pairs(gradients) do mat:zeros() end
-		--
         return tr_loss,tr_loss_matrix,gradients,#bunch,ann_component
      end, ann_component:copy_weights())
     -- add loss to the loss function accumulator
