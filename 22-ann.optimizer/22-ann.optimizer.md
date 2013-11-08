@@ -26,6 +26,35 @@ by its name). Optimizers implement the following API:
   previously defined, the method returns its value. Otherwise, the value of the
   *global* option will be returned.
 
+- `loss,loss_matrix,gradients = optimizer:execute(eval_function,cnn_table)`:
+  this is the core function of optimizer objects. It receives two parameters,
+  and return the same values as returned by `eval_function`. The parameters are:
+  
+      - `eval_function` is a Lua function which returns at least the first two
+        parameters of the list below. This function could return more
+        values, all of them will be returned by the call to execute.:
+		  
+		  1. The loss of a bunch of data (a mini-batch).
+		
+		  2. A gradients table (as returned by ANN components method
+          `compute_gradients()`).
+		
+		  3. The bunch-size, number of patterns at current mini-batch. By
+		  default is `1`. This value is used by some optimizers to adapt the
+		  learning speed.
+		  
+		  4. A loss matrix, with the loss per each bunch pattern. By default is
+		  `nil`. This value is returned by the optimizer, but not used. In the
+		  case of iterative optimizers, them return the loss matrix of the last
+		  call to `eval_function`.
+		  
+		  5. An ANN component. By default is nil. Currently none optimizer uses
+		  this value, but it could be useful in the future.
+
+	  - `cnn_table` a table with the connection weight objects, as the
+        dictionary returned by ANN components method `copy_weights()`.
+  
+
 ## Trainer set and get of hyperparameters###
 
 The hyperparemters of `optimizer` objects can be modified by the `trainer`
@@ -81,8 +110,16 @@ trainer:set_component_option(last_actf_name, "dropout_factor", 0.0)
 
 The `ann.optimizer.sgd` class trains the neural network following the
 *Stochastic Grandient Descent* algorithm. It incorporates regularization and
-momentum hyperparameters. Its options are (default values are indicated with `=`
-symbol):
+momentum hyperparameters. This optimizer needs that `eval_function` returns
+the following values:
+
+1. The loss of a bunch of data.
+
+2. A gradients table.
+
+3. The bunch-size.
+
+Its options are (default values are indicated with `=` symbol):
 
 - `learning_rate`: the learning rate controls the portion of the gradient used
   to update the weights. This value is smoothed depending in the `bunch_size`
@@ -122,8 +159,14 @@ The `ann.optimizer.rprop` class trains the neural network following the *RProp*
 algorithm. It incorporates an option to set the number of iterations done with
 every mini-batch of patterns. This optimizer has a step size hyperparameter for
 each weight parameter in the model. All options are global, layer-wise options
-doesn't make sense here. Its options are (default values are indicated with `=`
-symbol):
+doesn't make sense here. This optimizer needs that `eval_function` returns
+the following values:
+
+1. The loss of a bunch of data.
+
+2. A gradients table.
+
+Its options are (default values are indicated with `=` symbol):
 
 - `initial_step=0.1`: the initial step size of every weight.
 
@@ -165,8 +208,19 @@ saturated with the values `max_step` and `min_step`.
 
 The `ann.optimizer.cg` class trains the neural network following the *CG*
 algorithm. It is a second order Hessian Free optimizer. Its convergence is
-usually faster than SGD algorithm. Its options are (default values are indicated
-with `=` symbol):
+usually faster than SGD algorithm. This optimizer needs that `eval_function`
+returns the following values:
+
+1. The loss of a bunch of data.
+
+2. A gradients table.
+
+3. This third argument will be ignored (bunch-size).
+
+4. The loss matrix of the best CG iteration will be returned as fourth argument
+of `execute` method.
+
+Its options are (default values are indicated with `=` symbol):
 
 - `rho=0.01`: Constant for Wolf-Powell conditions (*global option*).
 - `sig=0.5`: Constant for Wolf-Powell conditions (*global option*).

@@ -497,7 +497,7 @@ function my_train_function(ann_component,
     -- get pattern bunch from input and output datasets
     local input_bunch   = input_dataset_token:getPatternBunch(bunch)
     local target_bunch  = output_dataset_token:getPatternBunch(bunch)
-	local _,loss_matrix = optimizer:execute(function()
+	local _,_,loss_matrix = optimizer:execute(function()
 	    -- release component tokens
         ann_component:reset()
 		-- zeroed gradients
@@ -510,7 +510,7 @@ function my_train_function(ann_component,
         gradients = ann_component:compute_gradients(gradients)
 	    local tr_loss,tr_loss_matrix = loss:compute_loss(output, target)
 		assert(tr_loss_matrix)
-        return tr_loss,tr_loss_matrix,gradients,#bunch,ann_component
+        return tr_loss,gradients,#bunch,tr_loss_matrix,ann_component
      end, ann_component:copy_weights())
     -- add loss to the loss function accumulator
     loss:accum_loss(loss_matrix)

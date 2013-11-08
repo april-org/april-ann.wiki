@@ -2007,6 +2007,18 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p><code>optimizer:set_layerwise_option(layer_name, option_name, value)</code>: sets a <em>layerwise</em> option.</p></li>
 <li><p><code>value = optimizer:get_layerwise_option(layer_name, option_name)</code>: returns the <em>layerwise</em> option of the given.</p></li>
 <li><p><code>value = optimizer:get_option_of(layer_name, option_name)</code>: returns the option which is applicable to the given <code>layer_name</code>. If a <em>layerwise</em> option was previously defined, the method returns its value. Otherwise, the value of the <em>global</em> option will be returned.</p></li>
+<li><p><code>loss,loss_matrix,gradients = optimizer:execute(eval_function,cnn_table)</code>: this is the core function of optimizer objects. It receives two parameters, and return the same values as returned by <code>eval_function</code>. The parameters are:</p>
+<ul>
+<li><p><code>eval_function</code> is a Lua function which returns at least the first two parameters of the list below. This function could return more values, all of them will be returned by the call to execute.:</p>
+<ol style="list-style-type: decimal">
+<li><p>The loss of a bunch of data (a mini-batch).</p></li>
+<li><p>A gradients table (as returned by ANN components method <code>compute_gradients()</code>).</p></li>
+<li><p>The bunch-size, number of patterns at current mini-batch. By default is <code>1</code>. This value is used by some optimizers to adapt the learning speed.</p></li>
+<li><p>A loss matrix, with the loss per each bunch pattern. By default is <code>nil</code>. This value is returned by the optimizer, but not used. In the case of iterative optimizers, them return the loss matrix of the last call to <code>eval_function</code>.</p></li>
+<li><p>An ANN component. By default is nil. Currently none optimizer uses this value, but it could be useful in the future.</p></li>
+</ol></li>
+<li><p><code>cnn_table</code> a table with the connection weight objects, as the dictionary returned by ANN components method <code>copy_weights()</code>.</p></li>
+</ul></li>
 </ul>
 <h2 id="trainer-set-and-get-of-hyperparameters-1"><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="header-section-number">8.1</span> Trainer set and get of hyperparameters</a></h2>
 <p>The hyperparemters of <code>optimizer</code> objects can be modified by the <code>trainer</code> object:</p>
@@ -2045,7 +2057,13 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="kw">last_actf_name</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span></code></pre>
 <h2 id="available-optimizers"><a href="#available-optimizers"><span class="header-section-number">8.2</span> Available optimizers</a></h2>
 <h3 id="stochastic-gradient-descent"><a href="#stochastic-gradient-descent"><span class="header-section-number">8.2.1</span> Stochastic Gradient Descent</a></h3>
-<p>The <code>ann.optimizer.sgd</code> class trains the neural network following the <em>Stochastic Grandient Descent</em> algorithm. It incorporates regularization and momentum hyperparameters. Its options are (default values are indicated with <code>=</code> symbol):</p>
+<p>The <code>ann.optimizer.sgd</code> class trains the neural network following the <em>Stochastic Grandient Descent</em> algorithm. It incorporates regularization and momentum hyperparameters. This optimizer needs that <code>eval_function</code> returns the following values:</p>
+<ol style="list-style-type: decimal">
+<li><p>The loss of a bunch of data.</p></li>
+<li><p>A gradients table.</p></li>
+<li><p>The bunch-size.</p></li>
+</ol>
+<p>Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights. This value is smoothed depending in the <code>bunch_size</code> and in the number <code>K</code> of times that a weight connections object is shared between different components. The smoothing value: <code>learning_rate/sqrt(bunch_size+K)</code></p></li>
 <li><p><code>momentum=0</code>: is a inertial hyperparameter which applies a portion of the weight update in the previous iteration.</p></li>
@@ -2058,7 +2076,12 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code> smoothed as explained above, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h3 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">8.2.2</span> Resilient backpropagation (RProp)</a></h3>
-<p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <em>RProp</em> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyperparameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here. Its options are (default values are indicated with <code>=</code> symbol):</p>
+<p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <em>RProp</em> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyperparameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here. This optimizer needs that <code>eval_function</code> returns the following values:</p>
+<ol style="list-style-type: decimal">
+<li><p>The loss of a bunch of data.</p></li>
+<li><p>A gradients table.</p></li>
+</ol>
+<p>Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><p><code>initial_step=0.1</code>: the initial step size of every weight.</p></li>
 <li><p><code>eta_plus=1.2</code>: value which controls how much proportion is the step increased when the gradient sign is the same between two iterations.</p></li>
@@ -2075,7 +2098,14 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>In the above equations, <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations and <code>sign(grad(.)/grad(L))</code> is the sign of the gradient of the loss function at the given weight. Note that the <code>step</code> is saturated with the values <code>max_step</code> and <code>min_step</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h3 id="conjugate-gradient-cg"><a href="#conjugate-gradient-cg"><span class="header-section-number">8.2.3</span> Conjugate Gradient (CG)</a></h3>
-<p>The <code>ann.optimizer.cg</code> class trains the neural network following the <em>CG</em> algorithm. It is a second order Hessian Free optimizer. Its convergence is usually faster than SGD algorithm. Its options are (default values are indicated with <code>=</code> symbol):</p>
+<p>The <code>ann.optimizer.cg</code> class trains the neural network following the <em>CG</em> algorithm. It is a second order Hessian Free optimizer. Its convergence is usually faster than SGD algorithm. This optimizer needs that <code>eval_function</code> returns the following values:</p>
+<ol style="list-style-type: decimal">
+<li><p>The loss of a bunch of data.</p></li>
+<li><p>A gradients table.</p></li>
+<li><p>This third argument will be ignored (bunch-size).</p></li>
+<li><p>The loss matrix of the best CG iteration will be returned as fourth argument of <code>execute</code> method.</p></li>
+</ol>
+<p>Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><code>rho=0.01</code>: Constant for Wolf-Powell conditions (<em>global option</em>).</li>
 <li><code>sig=0.5</code>: Constant for Wolf-Powell conditions (<em>global option</em>).</li>
@@ -2462,7 +2492,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
     <span class="co">-- get pattern bunch from input and output datasets</span>
     <span class="kw">local</span> <span class="kw">input_bunch</span>   <span class="ot">=</span> <span class="kw">input_dataset_token</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch</span><span class="ot">)</span>
     <span class="kw">local</span> <span class="kw">target_bunch</span>  <span class="ot">=</span> <span class="kw">output_dataset_token</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch</span><span class="ot">)</span>
-    <span class="kw">local</span> <span class="kw">_</span><span class="ot">,</span><span class="kw">loss_matrix</span> <span class="ot">=</span> <span class="kw">optimizer</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+    <span class="kw">local</span> <span class="kw">_</span><span class="ot">,</span><span class="kw">_</span><span class="ot">,</span><span class="kw">loss_matrix</span> <span class="ot">=</span> <span class="kw">optimizer</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
         <span class="co">-- release component tokens</span>
         <span class="kw">ann_component</span>:reset<span class="ot">()</span>
         <span class="co">-- zeroed gradients</span>
@@ -2475,7 +2505,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
         <span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">ann_component</span>:compute_gradients<span class="ot">(</span><span class="kw">gradients</span><span class="ot">)</span>
         <span class="kw">local</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">tr_loss_matrix</span> <span class="ot">=</span> <span class="kw">loss</span>:compute_loss<span class="ot">(</span><span class="kw">output</span><span class="ot">,</span> <span class="kw">target</span><span class="ot">)</span>
         <span class="fu">assert</span><span class="ot">(</span><span class="kw">tr_loss_matrix</span><span class="ot">)</span>
-        <span class="kw">return</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">tr_loss_matrix</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,#</span><span class="kw">bunch</span><span class="ot">,</span><span class="kw">ann_component</span>
+        <span class="kw">return</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,#</span><span class="kw">bunch</span><span class="ot">,</span><span class="kw">tr_loss_matrix</span><span class="ot">,</span><span class="kw">ann_component</span>
      <span class="kw">end</span><span class="ot">,</span> <span class="kw">ann_component</span>:copy_weights<span class="ot">())</span>
     <span class="co">-- add loss to the loss function accumulator</span>
     <span class="kw">loss</span>:accum_loss<span class="ot">(</span><span class="kw">loss_matrix</span><span class="ot">)</span>
