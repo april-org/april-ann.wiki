@@ -2063,6 +2063,13 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p>A gradients table.</p></li>
 <li><p>The bunch-size.</p></li>
 </ol>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,</span><span class="kw">bunch_size</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+                                            <span class="co">-- HERE YOUR CODE</span>
+                                            <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,</span><span class="kw">bunch_size</span>
+                                          <span class="kw">end</span><span class="ot">,</span>
+                                          <span class="co">-- The table with connections</span>
+                                          <span class="kw">cnn_table</span><span class="ot">)</span></code></pre>
 <p>Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights. This value is smoothed depending in the <code>bunch_size</code> and in the number <code>K</code> of times that a weight connections object is shared between different components. The smoothing value: <code>learning_rate/sqrt(bunch_size+K)</code></p></li>
@@ -2081,6 +2088,13 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p>The loss of a bunch of data.</p></li>
 <li><p>A gradients table.</p></li>
 </ol>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+                                 <span class="co">-- HERE YOUR CODE</span>
+                                 <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
+                               <span class="kw">end</span><span class="ot">,</span>
+                               <span class="co">-- The table with connections</span>
+                               <span class="kw">cnn_table</span><span class="ot">)</span></code></pre>
 <p>Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><p><code>initial_step=0.1</code>: the initial step size of every weight.</p></li>
@@ -2103,8 +2117,15 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><p>The loss of a bunch of data.</p></li>
 <li><p>A gradients table.</p></li>
 <li><p>This third argument will be ignored (bunch-size).</p></li>
-<li><p>The loss matrix of the best CG iteration will be returned as fourth argument of <code>execute</code> method.</p></li>
+<li><p>The loss matrix of the best CG iteration will be returned as fourth argument of <code>execute</code> method. However, the argument is not used by the optimizer.</p></li>
 </ol>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,</span><span class="kw">_</span><span class="ot">,</span><span class="kw">loss_mat</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+                                            <span class="co">-- HERE YOUR CODE</span>
+                                            <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,</span><span class="kw">nil</span><span class="ot">,</span><span class="kw">loss_mat</span>
+                                          <span class="kw">end</span><span class="ot">,</span>
+                                          <span class="co">-- The table with connections</span>
+                                          <span class="kw">cnn_table</span><span class="ot">)</span></code></pre>
 <p>Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><code>rho=0.01</code>: Constant for Wolf-Powell conditions (<em>global option</em>).</li>

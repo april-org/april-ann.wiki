@@ -119,6 +119,16 @@ the following values:
 
 3. The bunch-size.
 
+```Lua
+> opt = ann.optimizer.sgd()
+> loss,gradients,bunch_size = opt:execute(function()
+                                            -- HERE YOUR CODE
+											return loss,gradients,bunch_size
+										  end,
+										  -- The table with connections
+										  cnn_table)
+```
+
 Its options are (default values are indicated with `=` symbol):
 
 - `learning_rate`: the learning rate controls the portion of the gradient used
@@ -165,6 +175,16 @@ the following values:
 1. The loss of a bunch of data.
 
 2. A gradients table.
+
+```Lua
+> opt = ann.optimizer.sgd()
+> loss,gradients = opt:execute(function()
+                                 -- HERE YOUR CODE
+								 return loss,gradients
+							   end,
+							   -- The table with connections
+							   cnn_table)
+```
 
 Its options are (default values are indicated with `=` symbol):
 
@@ -218,7 +238,17 @@ returns the following values:
 3. This third argument will be ignored (bunch-size).
 
 4. The loss matrix of the best CG iteration will be returned as fourth argument
-of `execute` method.
+of `execute` method. However, the argument is not used by the optimizer.
+
+```Lua
+> opt = ann.optimizer.sgd()
+> loss,gradients,_,loss_mat = opt:execute(function()
+                                            -- HERE YOUR CODE
+								            return loss,gradients,nil,loss_mat
+							              end,
+							              -- The table with connections
+							              cnn_table)
+```
 
 Its options are (default values are indicated with `=` symbol):
 
