@@ -329,7 +329,9 @@ The `iterator` class is developed to provide an easy and natural interface with
 previous and newer functions. The most important advantage is that `iterator`
 class relies always in Lua iterators, so, it is **lazy** in the way that the
 code is not executed *until* the iterator is *traversed*. `iterator` class is a
-wrapper of Lua iterators which has declared the following methods:
+wrapper of Lua iterators.
+
+The following methods returns an iterator object or a Lua iterator:
 
 - `obj = iterator(Lua iterator)`: the constructor receives an iterator,
 as for example the output of `ipairs` function, and returns an instance
@@ -376,46 +378,15 @@ and returns an instance of `iterator` class.
 50
 ```
 
-- `whatever = obj:reduce(func, initial_value)`: this method is a wrapper of
-  `reduce` function.
-  
-  ```Lua
-> = iterator(range(1,50)):reduce(function(acc,a) return acc+a end, 0)
-1275
-> = iterator(range(1,50)):reduce(math.add(), 0)
-1275
-```
+- `iterator = obj:field(...)`: this method receives a list of keys. It expects
+  the underlying iterator to produce a list of tables.  It returns an iterator
+  which filters all the tables in the list taken the values at given keys, and
+  returns a flatten list of values.  There is an example below the following
+  method.
 
-- `obj:apply(func)`: this method is a wrapper of `apply` function.
-
-```Lua
-> iterator(range(1,50)):filter(function(n) return (n%10)==0 end):apply(print)
-10
-20
-30
-40
-50
-```
-
-- `obj:concat(sep1,sep2)`: concats all the elements using `sep1` and `sep2` strings.
-`sep1` is used to concat the elements of one iterator call. `sep2` is used
-to concat the elements between different iterations. By default, empty
-string will be used when `sep1` and `sep2` are `nil`. If only `sep1` is given,
-therefore `sep2=sep1`.
-
-```Lua
-> = iterator(range(1,50)):filter(function(n) return (n%10)==0 end):concat(" ")
-10 20 30 40 50
-```
-
-- `obj:field(...)`: this method receives a list of keys. It expects the
-  underlying iterator to produce a list of tables.  It returns an iterator which
-  filters all the tables in the list taken the values at given keys, and returns a flatten list of values.
-  There is an example below the following method.
-
-- `obj:select(...)`: this method receives a list of numbers.  It returns an
-  iterator which selects only the output variables produced by the iterator at
-  the given position numbers.
+- `iterator = obj:select(...)`: this method receives a list of numbers.  It
+  returns an iterator which selects only the output variables produced by the
+  iterator at the given position numbers.
 
 ```Lua
 > layers = { { size=10 }, { size=100 } }
@@ -424,8 +395,8 @@ therefore `sep2=sep1`.
 100
 ```
 
-- `obj:enumerate()`: enumerates the returned values, adding at first position a
-  number.
+- `iterator = obj:enumerate()`: enumerates the returned values, adding at first
+  position a number.
  
 ```Lua
 > iterator(pairs{ a=4, b=3 }):enumerate():apply(print)
@@ -433,24 +404,10 @@ therefore `sep2=sep1`.
 2	b	3
 ```
 
-- `table = obj:table()`: returns a table with all the iterator values,
-  using as key the first produced value, and the rest as value.
-  If only one value is produced, the table will be indexed as an array.
-
-
-```Lua
-> t = { "one", "two", "three" }
-> p = iterator(ipairs(t)):map(function(k,v) return v,k end):table()
-> iterator(pairs(p)):apply(print)
-one	    1
-two	    2
-three	3
-```
-
-- `obj:iterate(func)`: this method is an specialization of `map` method for
-applying Lua iterator functions to each element of `obj`. The given `func` is
-expected to return an iterator over the given element. It is useful to do things
-like word counting:
+- `iterator = obj:iterate(func)`: this method is an specialization of `map`
+method for applying Lua iterator functions to each element of `obj`. The given
+`func` is expected to return an iterator over the given element. It is useful to
+do things like word counting:
 
 ```Lua
 > out =  iterator(io.lines("AUTHORS.txt")):
@@ -479,6 +436,68 @@ Moya	1
 Gorbe	1
 Salvador	1
 project	1
+```
+
+- `iterator = obj:call(funcname, ...)`: this method is a map over all the
+  values by calling the method `funcname` (a string) using the given arguments.
+  Because it is a method, the first argument of `funcname` will be each iterator
+  value.
+
+```Lua
+> for k in iterator(ipairs({ "h", "w" })):select(2):call("toupper"):get() do
+    print(k)
+  end
+H
+W
+```
+
+The following methods are **finalizers**, so, they return
+a value, not an iterator:
+
+- `whatever = obj:reduce(func, initial_value)`: this method is a wrapper of
+  `reduce` function.
+  
+  ```Lua
+> = iterator(range(1,50)):reduce(function(acc,a) return acc+a end, 0)
+1275
+> = iterator(range(1,50)):reduce(math.add(), 0)
+1275
+```
+
+- `obj:apply(func)`: this method is a wrapper of `apply` function.
+
+```Lua
+> iterator(range(1,50)):filter(function(n) return (n%10)==0 end):apply(print)
+10
+20
+30
+40
+50
+```
+
+- `string = obj:concat(sep1,sep2)`: concats all the elements using `sep1` and
+`sep2` strings.  `sep1` is used to concat the elements of one iterator
+call. `sep2` is used to concat the elements between different iterations. By
+default, empty string will be used when `sep1` and `sep2` are `nil`. If only
+`sep1` is given, therefore `sep2=sep1`.
+
+```Lua
+> = iterator(range(1,50)):filter(function(n) return (n%10)==0 end):concat(" ")
+10 20 30 40 50
+```
+
+- `table = obj:table()`: returns a table with all the iterator values,
+  using as key the first produced value, and the rest as value.
+  If only one value is produced, the table will be indexed as an array.
+
+
+```Lua
+> t = { "one", "two", "three" }
+> p = iterator(ipairs(t)):map(function(k,v) return v,k end):table()
+> iterator(pairs(p)):apply(print)
+one	    1
+two	    2
+three	3
 ```
 
 Using objects of this class, it is possible to produce code like this:

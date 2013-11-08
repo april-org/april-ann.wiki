@@ -2360,7 +2360,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p><strong>REMEMBER</strong> that connection weight objects has two matrices, the current weight values, and the previous iteration weight values.</p>
 <p>The following code shows at screen all the weight matrices:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="kw">trainer</span>:iterate_weights<span class="ot">())</span>:select<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>:
-    map<span class="ot">(</span>class_get<span class="ot">(</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span><span class="ot">,</span> <span class="st">&quot;matrix&quot;</span><span class="ot">))</span>:select<span class="ot">(</span><span class="dv">1</span><span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+    <span class="fu">call</span><span class="ot">(</span><span class="st">&quot;matrix&quot;</span><span class="ot">)</span>:select<span class="ot">(</span><span class="dv">1</span><span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
  <span class="dv">0</span>         
  <span class="dv">0</span>         
  <span class="dv">0</span>         
@@ -2928,7 +2928,8 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="dv">4</span>
 <span class="dv">6</span></code></pre>
 <h4 id="iterator-class"><a href="#iterator-class"><span class="header-section-number">16.2.1.9</span> <code>iterator</code> class</a></h4>
-<p>The <code>iterator</code> class is developed to provide an easy and natural interface with previous and newer functions. The most important advantage is that <code>iterator</code> class relies always in Lua iterators, so, it is <strong>lazy</strong> in the way that the code is not executed <em>until</em> the iterator is <em>traversed</em>. <code>iterator</code> class is a wrapper of Lua iterators which has declared the following methods:</p>
+<p>The <code>iterator</code> class is developed to provide an easy and natural interface with previous and newer functions. The most important advantage is that <code>iterator</code> class relies always in Lua iterators, so, it is <strong>lazy</strong> in the way that the code is not executed <em>until</em> the iterator is <em>traversed</em>. <code>iterator</code> class is a wrapper of Lua iterators.</p>
+<p>The following methods returns an iterator object or a Lua iterator:</p>
 <ul>
 <li><code>obj = iterator(Lua iterator)</code>: the constructor receives an iterator, as for example the output of <code>ipairs</code> function, and returns an instance of <code>iterator</code> class.</li>
 </ul>
@@ -2961,48 +2962,21 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="dv">40</span>
 <span class="dv">50</span></code></pre>
 <ul>
-<li><code>whatever = obj:reduce(func, initial_value)</code>: this method is a wrapper of <code>reduce</code> function.</li>
-</ul>
-<p><code>Lua &gt; = iterator(range(1,50)):reduce(function(acc,a) return acc+a end, 0) 1275 &gt; = iterator(range(1,50)):reduce(math.add(), 0) 1275</code></p>
-<ul>
-<li><code>obj:apply(func)</code>: this method is a wrapper of <code>apply</code> function.</li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">50</span><span class="ot">))</span>:filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">n</span><span class="ot">)</span> <span class="kw">return</span> <span class="ot">(</span><span class="kw">n</span>%<span class="dv">10</span><span class="ot">)==</span><span class="dv">0</span> <span class="kw">end</span><span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
-<span class="dv">10</span>
-<span class="dv">20</span>
-<span class="dv">30</span>
-<span class="dv">40</span>
-<span class="dv">50</span></code></pre>
-<ul>
-<li><code>obj:concat(sep1,sep2)</code>: concats all the elements using <code>sep1</code> and <code>sep2</code> strings. <code>sep1</code> is used to concat the elements of one iterator call. <code>sep2</code> is used to concat the elements between different iterations. By default, empty string will be used when <code>sep1</code> and <code>sep2</code> are <code>nil</code>. If only <code>sep1</code> is given, therefore <code>sep2=sep1</code>.</li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">50</span><span class="ot">))</span>:filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">n</span><span class="ot">)</span> <span class="kw">return</span> <span class="ot">(</span><span class="kw">n</span>%<span class="dv">10</span><span class="ot">)==</span><span class="dv">0</span> <span class="kw">end</span><span class="ot">)</span>:concat<span class="ot">(</span><span class="st">&quot; &quot;</span><span class="ot">)</span>
-<span class="dv">10</span> <span class="dv">20</span> <span class="dv">30</span> <span class="dv">40</span> <span class="dv">50</span></code></pre>
-<ul>
-<li><p><code>obj:field(...)</code>: this method receives a list of keys. It expects the underlying iterator to produce a list of tables. It returns an iterator which filters all the tables in the list taken the values at given keys, and returns a flatten list of values. There is an example below the following method.</p></li>
-<li><p><code>obj:select(...)</code>: this method receives a list of numbers. It returns an iterator which selects only the output variables produced by the iterator at the given position numbers.</p></li>
+<li><p><code>iterator = obj:field(...)</code>: this method receives a list of keys. It expects the underlying iterator to produce a list of tables. It returns an iterator which filters all the tables in the list taken the values at given keys, and returns a flatten list of values. There is an example below the following method.</p></li>
+<li><p><code>iterator = obj:select(...)</code>: this method receives a list of numbers. It returns an iterator which selects only the output variables produced by the iterator at the given position numbers.</p></li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">layers</span> <span class="ot">=</span> <span class="ot">{</span> <span class="ot">{</span> <span class="kw">size</span><span class="ot">=</span><span class="dv">10</span> <span class="ot">},</span> <span class="ot">{</span> <span class="kw">size</span><span class="ot">=</span><span class="dv">100</span> <span class="ot">}</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">(</span><span class="kw">layers</span><span class="ot">))</span>:select<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>:field<span class="ot">(</span><span class="st">&quot;size&quot;</span><span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
 <span class="dv">10</span>
 <span class="dv">100</span></code></pre>
 <ul>
-<li><code>obj:enumerate()</code>: enumerates the returned values, adding at first position a number.</li>
+<li><code>iterator = obj:enumerate()</code>: enumerates the returned values, adding at first position a number.</li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="fu">pairs</span><span class="ot">{</span> <span class="kw">a</span><span class="ot">=</span><span class="dv">4</span><span class="ot">,</span> <span class="kw">b</span><span class="ot">=</span><span class="dv">3</span> <span class="ot">})</span>:enumerate<span class="ot">()</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
 <span class="dv">1</span>   <span class="kw">a</span>   <span class="dv">4</span>
 <span class="dv">2</span>   <span class="kw">b</span>   <span class="dv">3</span></code></pre>
 <ul>
-<li><code>table = obj:table()</code>: returns a table with all the iterator values, using as key the first produced value, and the rest as value. If only one value is produced, the table will be indexed as an array.</li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;one&quot;</span><span class="ot">,</span> <span class="st">&quot;two&quot;</span><span class="ot">,</span> <span class="st">&quot;three&quot;</span> <span class="ot">}</span>
-<span class="ot">&gt;</span> <span class="kw">p</span> <span class="ot">=</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">(</span><span class="kw">t</span><span class="ot">))</span>:map<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">k</span><span class="ot">,</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">v</span><span class="ot">,</span><span class="kw">k</span> <span class="kw">end</span><span class="ot">)</span>:table<span class="ot">()</span>
-<span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="fu">pairs</span><span class="ot">(</span><span class="kw">p</span><span class="ot">))</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
-<span class="kw">one</span>     <span class="dv">1</span>
-<span class="kw">two</span>     <span class="dv">2</span>
-<span class="kw">three</span>   <span class="dv">3</span></code></pre>
-<ul>
-<li><code>obj:iterate(func)</code>: this method is an specialization of <code>map</code> method for applying Lua iterator functions to each element of <code>obj</code>. The given <code>func</code> is expected to return an iterator over the given element. It is useful to do things like word counting:</li>
+<li><code>iterator = obj:iterate(func)</code>: this method is an specialization of <code>map</code> method for applying Lua iterator functions to each element of <code>obj</code>. The given <code>func</code> is expected to return an iterator over the given element. It is useful to do things like word counting:</li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">out</span> <span class="ot">=</span>  iterator<span class="ot">(</span><span class="fu">io.lines</span><span class="ot">(</span><span class="st">&quot;AUTHORS.txt&quot;</span><span class="ot">))</span>:
 <span class="ot">&gt;&gt;</span> iterate<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">line</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">string</span><span class="ot">.</span>gmatch<span class="ot">(</span><span class="kw">line</span><span class="ot">,</span> <span class="st">&quot;[^</span><span class="ot">\r\n\t</span><span class="st"> ]+&quot;</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">)</span>:
@@ -3030,6 +3004,42 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="kw">Gorbe</span>   <span class="dv">1</span>
 <span class="kw">Salvador</span>    <span class="dv">1</span>
 <span class="kw">project</span> <span class="dv">1</span></code></pre>
+<ul>
+<li><code>iterator = obj:call(funcname, ...)</code>: this method is a map over all the values by calling the method <code>funcname</code> (a string) using the given arguments. Because it is a method, the first argument of <code>funcname</code> will be each iterator value.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">k</span> <span class="kw">in</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">({</span> <span class="st">&quot;h&quot;</span><span class="ot">,</span> <span class="st">&quot;w&quot;</span> <span class="ot">}))</span>:select<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>:<span class="fu">call</span><span class="ot">(</span><span class="st">&quot;toupper&quot;</span><span class="ot">)</span>:get<span class="ot">()</span> <span class="kw">do</span>
+    <span class="fu">print</span><span class="ot">(</span><span class="kw">k</span><span class="ot">)</span>
+  <span class="kw">end</span>
+<span class="kw">H</span>
+<span class="kw">W</span></code></pre>
+<p>The following methods are <strong>finalizers</strong>, so, they return a value, not an iterator:</p>
+<ul>
+<li><code>whatever = obj:reduce(func, initial_value)</code>: this method is a wrapper of <code>reduce</code> function.</li>
+</ul>
+<p><code>Lua &gt; = iterator(range(1,50)):reduce(function(acc,a) return acc+a end, 0) 1275 &gt; = iterator(range(1,50)):reduce(math.add(), 0) 1275</code></p>
+<ul>
+<li><code>obj:apply(func)</code>: this method is a wrapper of <code>apply</code> function.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">50</span><span class="ot">))</span>:filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">n</span><span class="ot">)</span> <span class="kw">return</span> <span class="ot">(</span><span class="kw">n</span>%<span class="dv">10</span><span class="ot">)==</span><span class="dv">0</span> <span class="kw">end</span><span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+<span class="dv">10</span>
+<span class="dv">20</span>
+<span class="dv">30</span>
+<span class="dv">40</span>
+<span class="dv">50</span></code></pre>
+<ul>
+<li><code>string = obj:concat(sep1,sep2)</code>: concats all the elements using <code>sep1</code> and <code>sep2</code> strings. <code>sep1</code> is used to concat the elements of one iterator call. <code>sep2</code> is used to concat the elements between different iterations. By default, empty string will be used when <code>sep1</code> and <code>sep2</code> are <code>nil</code>. If only <code>sep1</code> is given, therefore <code>sep2=sep1</code>.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">50</span><span class="ot">))</span>:filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">n</span><span class="ot">)</span> <span class="kw">return</span> <span class="ot">(</span><span class="kw">n</span>%<span class="dv">10</span><span class="ot">)==</span><span class="dv">0</span> <span class="kw">end</span><span class="ot">)</span>:concat<span class="ot">(</span><span class="st">&quot; &quot;</span><span class="ot">)</span>
+<span class="dv">10</span> <span class="dv">20</span> <span class="dv">30</span> <span class="dv">40</span> <span class="dv">50</span></code></pre>
+<ul>
+<li><code>table = obj:table()</code>: returns a table with all the iterator values, using as key the first produced value, and the rest as value. If only one value is produced, the table will be indexed as an array.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;one&quot;</span><span class="ot">,</span> <span class="st">&quot;two&quot;</span><span class="ot">,</span> <span class="st">&quot;three&quot;</span> <span class="ot">}</span>
+<span class="ot">&gt;</span> <span class="kw">p</span> <span class="ot">=</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">(</span><span class="kw">t</span><span class="ot">))</span>:map<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">k</span><span class="ot">,</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">v</span><span class="ot">,</span><span class="kw">k</span> <span class="kw">end</span><span class="ot">)</span>:table<span class="ot">()</span>
+<span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="fu">pairs</span><span class="ot">(</span><span class="kw">p</span><span class="ot">))</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+<span class="kw">one</span>     <span class="dv">1</span>
+<span class="kw">two</span>     <span class="dv">2</span>
+<span class="kw">three</span>   <span class="dv">3</span></code></pre>
 <p>Using objects of this class, it is possible to produce code like this:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- This example computes the dot product of two array tables. math.mul and math.sum are</span>
 <span class="co">-- auxiliary functions implemented in April-ANN for the fast development of reductions.</span>

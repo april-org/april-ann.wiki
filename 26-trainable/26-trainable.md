@@ -325,7 +325,7 @@ The following code shows at screen all the weight matrices:
 
 ```Lua
 > iterator(trainer:iterate_weights()):select(2):
-    map(class_get(ann.connections, "matrix")):select(1):apply(print)
+    call("matrix"):select(1):apply(print)
  0         
  0         
  0         
