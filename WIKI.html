@@ -2084,7 +2084,6 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><code>max_iter</code>: Maximum number of iterations (<em>global option</em>).</li>
 <li><code>max_eval=1.25*max_iter</code>: Maximum number of evaluations (<em>global option</em>).</li>
 <li><code>ratio=100</code>: Maximum slope ratio (<em>global option</em>).</li>
-<li><code>momentum</code>: Momentum, inertial factor (<em>global and layer-wise option</em>).</li>
 <li><code>weight_decay</code>: Weights L2 regularization (<em>global and layer-wise option</em>).</li>
 <li><code>L1_norm</code>: Weight L1 regularization (<em>global and layer-wise option</em>).</li>
 <li><code>max_norm_penalty</code>: Weight max norm upper bound (<em>global and layer-wise option</em>).</li>
@@ -2931,14 +2930,55 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h4 id="iterator-class"><a href="#iterator-class"><span class="header-section-number">16.2.1.9</span> <code>iterator</code> class</a></h4>
 <p>The <code>iterator</code> class is developed to provide an easy and natural interface with previous and newer functions. The most important advantage is that <code>iterator</code> class relies always in Lua iterators, so, it is <strong>lazy</strong> in the way that the code is not executed <em>until</em> the iterator is <em>traversed</em>. <code>iterator</code> class is a wrapper of Lua iterators which has declared the following methods:</p>
 <ul>
-<li><p><code>obj = iterator(Lua iterator)</code>: the constructor receives an iterator, as for example the output of <code>ipairs</code> function, and returns an instance of <code>iterator</code> class.</p></li>
+<li><code>obj = iterator(Lua iterator)</code>: the constructor receives an iterator, as for example the output of <code>ipairs</code> function, and returns an instance of <code>iterator</code> class.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">it</span> <span class="ot">=</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">{</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">})</span></code></pre>
+<ul>
 <li><p><code>Lua iterator = obj:get()</code>: returns the current state of the underlying Lua iterator.</p></li>
 <li><p><code>Lua iterator = obj()</code>: the same as previous method.</p></li>
-<li><p><code>iterator = obj:map(func)</code>: this method is a wrapper of <code>iterable_map</code> function, and returns an instance of <code>iterator</code> class.</p></li>
-<li><p><code>iterator = obj:filter(func)</code>: this method is a wrapper of <code>iterable_filter</code> function, and returns an instance of <code>iterator</code> class.</p></li>
-<li><p><code>whatever = obj:reduce(func, initial_value)</code>: this method is a wrapper of <code>reduce</code> function.</p></li>
-<li><p><code>obj:apply(func)</code>: this method is a wrapper of <code>apply</code> function.</p></li>
-<li><p><code>obj:concat(sep1,sep2)</code>: concats all the elements using <code>sep1</code> and <code>sep2</code> strings. <code>sep1</code> is used to concat the elements of one iterator call. <code>sep2</code> is used to concat the elements between different iterations. By default, empty string will be used when <code>sep1</code> and <code>sep2</code> are <code>nil</code>. If only <code>sep1</code> is given, therefore <code>sep2=sep1</code>.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">it</span> <span class="ot">=</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">{</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">k</span><span class="ot">,</span><span class="kw">v</span> <span class="kw">in</span> it<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">k</span><span class="ot">,</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">end</span>
+<span class="dv">1</span>   <span class="dv">1</span>
+<span class="dv">2</span>   <span class="dv">2</span>
+<span class="dv">3</span>   <span class="dv">3</span></code></pre>
+<ul>
+<li><code>iterator = obj:map(func)</code>: this method is a wrapper of <code>iterable_map</code> function, and returns an instance of <code>iterator</code> class.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">it</span> <span class="ot">=</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">{</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">})</span>:map<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">k</span><span class="ot">,</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">v</span><span class="ot">*</span><span class="dv">2</span> <span class="kw">end</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">v</span> <span class="kw">in</span> it<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">end</span>
+<span class="dv">2</span>
+<span class="dv">4</span>
+<span class="dv">6</span></code></pre>
+<ul>
+<li><code>iterator = obj:filter(func)</code>: this method is a wrapper of <code>iterable_filter</code> function, and returns an instance of <code>iterator</code> class.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">it</span> <span class="ot">=</span> iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">50</span><span class="ot">))</span>:filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">n</span><span class="ot">)</span> <span class="kw">return</span> <span class="ot">(</span><span class="kw">n</span>%<span class="dv">10</span><span class="ot">)==</span><span class="dv">0</span> <span class="kw">end</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">v</span> <span class="kw">in</span> it<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">end</span>
+<span class="dv">10</span>
+<span class="dv">20</span>
+<span class="dv">30</span>
+<span class="dv">40</span>
+<span class="dv">50</span></code></pre>
+<ul>
+<li><code>whatever = obj:reduce(func, initial_value)</code>: this method is a wrapper of <code>reduce</code> function.</li>
+</ul>
+<p><code>Lua &gt; = iterator(range(1,50)):reduce(function(acc,a) return acc+a end, 0) 1275 &gt; = iterator(range(1,50)):reduce(math.add(), 0) 1275</code></p>
+<ul>
+<li><code>obj:apply(func)</code>: this method is a wrapper of <code>apply</code> function.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">50</span><span class="ot">))</span>:filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">n</span><span class="ot">)</span> <span class="kw">return</span> <span class="ot">(</span><span class="kw">n</span>%<span class="dv">10</span><span class="ot">)==</span><span class="dv">0</span> <span class="kw">end</span><span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+<span class="dv">10</span>
+<span class="dv">20</span>
+<span class="dv">30</span>
+<span class="dv">40</span>
+<span class="dv">50</span></code></pre>
+<ul>
+<li><code>obj:concat(sep1,sep2)</code>: concats all the elements using <code>sep1</code> and <code>sep2</code> strings. <code>sep1</code> is used to concat the elements of one iterator call. <code>sep2</code> is used to concat the elements between different iterations. By default, empty string will be used when <code>sep1</code> and <code>sep2</code> are <code>nil</code>. If only <code>sep1</code> is given, therefore <code>sep2=sep1</code>.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">50</span><span class="ot">))</span>:filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">n</span><span class="ot">)</span> <span class="kw">return</span> <span class="ot">(</span><span class="kw">n</span>%<span class="dv">10</span><span class="ot">)==</span><span class="dv">0</span> <span class="kw">end</span><span class="ot">)</span>:concat<span class="ot">(</span><span class="st">&quot; &quot;</span><span class="ot">)</span>
+<span class="dv">10</span> <span class="dv">20</span> <span class="dv">30</span> <span class="dv">40</span> <span class="dv">50</span></code></pre>
+<ul>
 <li><p><code>obj:field(...)</code>: this method receives a list of keys. It expects the underlying iterator to produce a list of tables. It returns an iterator which filters all the tables in the list taken the values at given keys, and returns a flatten list of values. There is an example below the following method.</p></li>
 <li><p><code>obj:select(...)</code>: this method receives a list of numbers. It returns an iterator which selects only the output variables produced by the iterator at the given position numbers.</p></li>
 </ul>
@@ -2947,8 +2987,13 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="dv">10</span>
 <span class="dv">100</span></code></pre>
 <ul>
-<li><p><code>obj:enumerate()</code>: enumerates the returned values, adding at first position a number.</p></li>
-<li><p><code>table = obj:table()</code>: returns a table with all the iterator values, using as key the first produced value, and the rest as value. If only one value is produced, the table will be indexed as an array.</p></li>
+<li><code>obj:enumerate()</code>: enumerates the returned values, adding at first position a number.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> iterator<span class="ot">(</span><span class="fu">pairs</span><span class="ot">{</span> <span class="kw">a</span><span class="ot">=</span><span class="dv">4</span><span class="ot">,</span> <span class="kw">b</span><span class="ot">=</span><span class="dv">3</span> <span class="ot">})</span>:enumerate<span class="ot">()</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
+<span class="dv">1</span>   <span class="kw">a</span>   <span class="dv">4</span>
+<span class="dv">2</span>   <span class="kw">b</span>   <span class="dv">3</span></code></pre>
+<ul>
+<li><code>table = obj:table()</code>: returns a table with all the iterator values, using as key the first produced value, and the rest as value. If only one value is produced, the table will be indexed as an array.</li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;one&quot;</span><span class="ot">,</span> <span class="st">&quot;two&quot;</span><span class="ot">,</span> <span class="st">&quot;three&quot;</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> <span class="kw">p</span> <span class="ot">=</span> iterator<span class="ot">(</span><span class="fu">ipairs</span><span class="ot">(</span><span class="kw">t</span><span class="ot">))</span>:map<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">k</span><span class="ot">,</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">v</span><span class="ot">,</span><span class="kw">k</span> <span class="kw">end</span><span class="ot">)</span>:table<span class="ot">()</span>
@@ -2957,7 +3002,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="kw">two</span>     <span class="dv">2</span>
 <span class="kw">three</span>   <span class="dv">3</span></code></pre>
 <ul>
-<li><code>obj:iterate(func)</code>: traverses the <code>obj</code> iterator feding the given function with all the element values. The given <code>func</code> is expected to return an iterator over the given element. It is useful to do things like word counting:</li>
+<li><code>obj:iterate(func)</code>: this method is an specialization of <code>map</code> method for applying Lua iterator functions to each element of <code>obj</code>. The given <code>func</code> is expected to return an iterator over the given element. It is useful to do things like word counting:</li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">out</span> <span class="ot">=</span>  iterator<span class="ot">(</span><span class="fu">io.lines</span><span class="ot">(</span><span class="st">&quot;AUTHORS.txt&quot;</span><span class="ot">))</span>:
 <span class="ot">&gt;&gt;</span> iterate<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">line</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">string</span><span class="ot">.</span>gmatch<span class="ot">(</span><span class="kw">line</span><span class="ot">,</span> <span class="st">&quot;[^</span><span class="ot">\r\n\t</span><span class="st"> ]+&quot;</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">)</span>:
@@ -3083,25 +3128,151 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <pre><code>&gt; print(util.omp_get_num_threads())
 8</code></pre>
 <h3 id="math-table-extensions"><a href="#math-table-extensions"><span class="header-section-number">16.2.3</span> Math table extensions</a></h3>
-<h4 id="number-math.addab"><a href="#number-math.addab"><span class="header-section-number">16.2.3.1</span>  <code>number = math.add(a,b)</code></a></h4>
-<p>Returns <code>a+b</code>. If called with only one argument (math.add(10)) it is taken, and a function is returned, which computes the addition between the argument (10) of <code>math.add</code> and the argument of the returned function. <code>a=nil</code>is forbidden. If none argument is given, then it returns a function which receives two arguments and computes the addition. This last option is more efficient in reduction loops.</p>
-<h4 id="number-math.subab"><a href="#number-math.subab"><span class="header-section-number">16.2.3.2</span>  <code>number = math.sub(a,b)</code></a></h4>
-<p>Returns <code>a-b</code>. If called with only one argument (math.sub(10)) it is taken as the <code>a</code> argument, and a function is returned, which computes <code>a-b</code>, being <code>b</code> the argument of the function. If <code>a</code> is nil, then it returns a function which computes <code>a-b</code> being <code>a</code> the argument of the function. If none argument is given, then it returns a function which receives two arguments and computes the subtraction. This last option is more efficient in reduction loops.</p>
-<h4 id="number-math.mulab"><a href="#number-math.mulab"><span class="header-section-number">16.2.3.3</span>  <code>number = math.mul(a,b)</code></a></h4>
-<p>Returns <code>a*b</code>. If called with only one argument (math.mul(10)) it is taken, and a function is returned, which computes the multiplication between the argument (10) of <code>math.mul</code> and the argument of the returned function. If none argument is given, then it returns a function which receives two arguments and computes the multiplication. This last option is more efficient in reduction loops.</p>
-<h4 id="number-math.divab"><a href="#number-math.divab"><span class="header-section-number">16.2.3.4</span>  <code>number = math.div(a,b)</code></a></h4>
-<p>Returns <code>a/b</code>. If called with only one argument (math.div(10)) it is taken as the <code>a</code> argument, and a function is returned, which computes <code>a/b</code>, being <code>b</code> the argument of the function. If <code>a</code> is nil, then it returns a function which computes <code>a/b</code> being <code>a</code> the argument of the function. If none argument is given, then it returns a function which receives two arguments and computes the division. This last option is more efficient in reduction loops.</p>
-<h4 id="number-math.roundnumber"><a href="#number-math.roundnumber"><span class="header-section-number">16.2.3.5</span> <code>number = math.round(number)</code></a></h4>
+<h4 id="number-or-function-math.add-a-b"><a href="#number-or-function-math.add-a-b"><span class="header-section-number">16.2.3.1</span> <code>number or function = math.add( [ a [,b ] ] )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.add()</code>: returns a function which receives two arguments and computes its addition.</p></li>
+<li><p><code>math.add(a)</code>: returns a function which receives one argument and computes its addition with <code>a</code></p></li>
+<li><p><code>math.add(nil,b)</code>: forbidden.</p></li>
+<li><p><code>math.add(a,b)</code>: returns the result of <code>a+b</code>.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>add<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">5</span>
+<span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>add<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> f<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">5</span>
+<span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>add<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+<span class="ot">&gt;</span> f<span class="ot">(</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">5</span></code></pre>
+<h4 id="number-or-function-math.sub-a-nil-b-nil"><a href="#number-or-function-math.sub-a-nil-b-nil"><span class="header-section-number">16.2.3.2</span> <code>number or function = math.sub( a | nil , b | nil )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.sub()</code>: returns a function which receives two arguments and computes its substraction.</p></li>
+<li><p><code>math.sub(a)</code>: returns a function which receives the number <code>n</code> and computes <code>a-n</code>.</p></li>
+<li><p><code>math.sub(nil,b)</code>: returns a function which receives the number <code>n</code> and computes <code>n-b</code>.</p></li>
+<li><p><code>math.sub(a,b)</code>: returns the result of <code>a-b</code>.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>sub<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="ot">-</span><span class="dv">1</span>
+<span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>sub<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> f<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="ot">-</span><span class="dv">1</span>
+<span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>sub<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+<span class="ot">&gt;</span> f<span class="ot">(</span><span class="dv">3</span><span class="ot">)</span>
+<span class="ot">-</span><span class="dv">1</span>
+<span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>sub<span class="ot">(</span><span class="kw">nil</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">)</span>
+<span class="ot">&gt;</span> f<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+<span class="ot">-</span><span class="dv">1</span></code></pre>
+<h4 id="number-or-function-math.mul-a-b"><a href="#number-or-function-math.mul-a-b"><span class="header-section-number">16.2.3.3</span> <code>number or function = math.mul( [ a [,b ] ] )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.mul()</code>: returns a function which receives two arguments and computes its multiplication.</p></li>
+<li><p><code>math.mul(a)</code>: returns a function which receives one argument and computes its multiplication with <code>a</code></p></li>
+<li><p><code>math.mul(nil,b)</code>: forbidden.</p></li>
+<li><p><code>math.mul(a,b)</code>: returns the result of <code>a*b</code>.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>mul<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">6</span>
+<span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>mul<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> f<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">6</span>
+<span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>mul<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+<span class="ot">&gt;</span> f<span class="ot">(</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">6</span></code></pre>
+<h4 id="number-or-function-math.div-a-nil-b-nil"><a href="#number-or-function-math.div-a-nil-b-nil"><span class="header-section-number">16.2.3.4</span> <code>number or function = math.div( a | nil, b | nil )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.div()</code>: returns a function which receives two arguments and computes its division.</p></li>
+<li><p><code>math.div(a)</code>: returns a function which receives the number <code>n</code> and computes <code>a/n</code>.</p></li>
+<li><p><code>math.div(nil,b)</code>: returns a function which receives the number <code>n</code> and computes <code>n/b</code>.</p></li>
+<li><p><code>math.div(a,b)</code>: returns the result of <code>a/b</code>.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>div<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">0.66666666666667</span>
+<span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>div<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> f<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">0.66666666666667</span>
+<span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>div<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+<span class="ot">&gt;</span> f<span class="ot">(</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">0.66666666666667</span>
+<span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>div<span class="ot">(</span><span class="kw">nil</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">)</span>
+<span class="ot">&gt;</span> f<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+<span class="dv">0.66666666666667</span></code></pre>
+<h4 id="number-or-function-math.eq-a-b"><a href="#number-or-function-math.eq-a-b"><span class="header-section-number">16.2.3.5</span> <code>number or function = math.eq( [ a [,b ] ] )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.eq()</code>: returns a function which receives two arguments and computes its equality function.</p></li>
+<li><p><code>math.eq(a)</code>: returns a function which receives one argument and computes its equality with <code>a</code></p></li>
+<li><p><code>math.eq(nil,b)</code>: forbidden.</p></li>
+<li><p><code>math.eq(a,b)</code>: returns the result of <code>a==b</code>.</p></li>
+</ul>
+<h4 id="number-or-function-math.lt-a-nil-b-nil"><a href="#number-or-function-math.lt-a-nil-b-nil"><span class="header-section-number">16.2.3.6</span> <code>number or function = math.lt( a | nil, b | nil )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.lt()</code>: returns a function which receives two arguments and computes its less than inequality.</p></li>
+<li><p><code>math.lt(a)</code>: returns a function which receives the number <code>n</code> and computes <code>a&lt;n</code>.</p></li>
+<li><p><code>math.lt(nil,b)</code>: returns a function which receives the number <code>n</code> and computes <code>n&lt;b</code>.</p></li>
+<li><p><code>math.lt(a,b)</code>: returns the result of <code>a&lt;b</code>.</p></li>
+</ul>
+<h4 id="number-or-function-math.le-a-nil-b-nil"><a href="#number-or-function-math.le-a-nil-b-nil"><span class="header-section-number">16.2.3.7</span> <code>number or function = math.le( a | nil, b | nil )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.le()</code>: returns a function which receives two arguments and computes its less than or equal inequality.</p></li>
+<li><p><code>math.le(a)</code>: returns a function which receives the number <code>n</code> and computes <code>a&lt;=n</code>.</p></li>
+<li><p><code>math.le(nil,b)</code>: returns a function which receives the number <code>n</code> and computes <code>n&lt;=b</code>.</p></li>
+<li><p><code>math.le(a,b)</code>: returns the result of <code>a&lt;=b</code>.</p></li>
+</ul>
+<h4 id="number-or-function-math.gt-a-nil-b-nil"><a href="#number-or-function-math.gt-a-nil-b-nil"><span class="header-section-number">16.2.3.8</span> <code>number or function = math.gt( a | nil, b | nil )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.gt()</code>: returns a function which receives two arguments and computes its greater than inequality.</p></li>
+<li><p><code>math.gt(a)</code>: returns a function which receives the number <code>n</code> and computes <code>a&gt;n</code>.</p></li>
+<li><p><code>math.gt(nil,b)</code>: returns a function which receives the number <code>n</code> and computes <code>n&gt;b</code>.</p></li>
+<li><p><code>math.gt(a,b)</code>: returns the result of <code>a&gt;b</code>.</p></li>
+</ul>
+<h4 id="number-or-function-math.le-a-nil-b-nil-1"><a href="#number-or-function-math.le-a-nil-b-nil-1"><span class="header-section-number">16.2.3.9</span> <code>number or function = math.le( a | nil, b | nil )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.ge()</code>: returns a function which receives two arguments and computes its greater than or equal inequality.</p></li>
+<li><p><code>math.ge(a)</code>: returns a function which receives the number <code>n</code> and computes <code>a&gt;=n</code>.</p></li>
+<li><p><code>math.ge(nil,b)</code>: returns a function which receives the number <code>n</code> and computes <code>n&gt;=b</code>.</p></li>
+<li><p><code>math.ge(a,b)</code>: returns the result of <code>a&gt;=b</code>.</p></li>
+</ul>
+<h4 id="number-or-function-math.land-a-b"><a href="#number-or-function-math.land-a-b"><span class="header-section-number">16.2.3.10</span> <code>number or function = math.land( [ a [,b ] ] )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.land()</code>: returns a function which receives two arguments and computes its and function.</p></li>
+<li><p><code>math.land(a)</code>: returns a function which receives one argument and computes its and with <code>a</code></p></li>
+<li><p><code>math.land(nil,b)</code>: forbidden.</p></li>
+<li><p><code>math.land(a,b)</code>: returns the result of <code>a and b</code>.</p></li>
+</ul>
+<h4 id="number-or-function-math.lor-a-b"><a href="#number-or-function-math.lor-a-b"><span class="header-section-number">16.2.3.11</span> <code>number or function = math.lor( [ a [,b ] ] )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.lor()</code>: returns a function which receives two arguments and computes its or function.</p></li>
+<li><p><code>math.lor(a)</code>: returns a function which receives one argument and computes its or with <code>a</code></p></li>
+<li><p><code>math.lor(nil,b)</code>: forbidden.</p></li>
+<li><p><code>math.lor(a,b)</code>: returns the result of <code>a or b</code>.</p></li>
+</ul>
+<h4 id="number-or-function-math.lnot-a"><a href="#number-or-function-math.lnot-a"><span class="header-section-number">16.2.3.12</span> <code>number or function = math.lnot( [ a ] )</code></a></h4>
+<p>The returning value depends in the number of arguments:</p>
+<ul>
+<li><p><code>math.lnot()</code>: returns a function which receives one argument and computes its not function.</p></li>
+<li><p><code>math.lnot(a)</code>: returns the result of <code>not a</code>.</p></li>
+</ul>
+<h4 id="number-math.roundnumber"><a href="#number-math.roundnumber"><span class="header-section-number">16.2.3.13</span> <code>number = math.round(number)</code></a></h4>
 <p>Returns the rounding integer number for the given real number.</p>
-<h4 id="number-math.clampvaluelowerupper"><a href="#number-math.clampvaluelowerupper"><span class="header-section-number">16.2.3.6</span> <code>number = math.clamp(value,lower,upper)</code></a></h4>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>round<span class="ot">(</span><span class="dv">4</span><span class="ot">/</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">1</span></code></pre>
+<h4 id="number-math.clampvaluelowerupper"><a href="#number-math.clampvaluelowerupper"><span class="header-section-number">16.2.3.14</span> <code>number = math.clamp(value,lower,upper)</code></a></h4>
 <p>Clamp the given value to be between [lower,upper], if it is out of the range, it is forced to be at the limit.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">math</span><span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">15</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">6</span><span class="ot">),</span> <span class="kw">math</span><span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">6</span><span class="ot">),</span> <span class="kw">math</span><span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">6</span><span class="ot">))</span>
 <span class="dv">6</span>        <span class="dv">3</span>        <span class="dv">4</span></code></pre>
-<h4 id="meantotal-math.meant-ini1-fint"><a href="#meantotal-math.meant-ini1-fint"><span class="header-section-number">16.2.3.7</span> <code>mean,total = math.mean(t, ini=1, fin=#t)</code></a></h4>
+<h4 id="meantotal-math.meant-ini1-fint"><a href="#meantotal-math.meant-ini1-fint"><span class="header-section-number">16.2.3.15</span> <code>mean,total = math.mean(t, ini=1, fin=#t)</code></a></h4>
 <p>Computes the mean, and returns the mean and the sum of all the elements of the given table <code>t</code> (an array).</p>
-<h4 id="stddevtotal-math.stdt-ini1-fint"><a href="#stddevtotal-math.stdt-ini1-fint"><span class="header-section-number">16.2.3.8</span> <code>stddev,total = math.std(t, ini=1, fin=#t)</code></a></h4>
+<h4 id="stddevtotal-math.stdt-ini1-fint"><a href="#stddevtotal-math.stdt-ini1-fint"><span class="header-section-number">16.2.3.16</span> <code>stddev,total = math.std(t, ini=1, fin=#t)</code></a></h4>
 <p>Computes the stddev, and returns the stddev and the sum of all the elements of the given table <code>t</code> (an array).</p>
-<h4 id="median-math.mediant-ini1-fint"><a href="#median-math.mediant-ini1-fint"><span class="header-section-number">16.2.3.9</span> <code>median = math.median(t, ini=1, fin=#t)</code></a></h4>
+<h4 id="median-math.mediant-ini1-fint"><a href="#median-math.mediant-ini1-fint"><span class="header-section-number">16.2.3.17</span> <code>median = math.median(t, ini=1, fin=#t)</code></a></h4>
 <p>Computes and returns the median of the given table <code>t</code> (an array).</p>
 <h3 id="string-table-extensions"><a href="#string-table-extensions"><span class="header-section-number">16.2.4</span> String table extensions</a></h3>
 <h4 id="string-string.truncatestr-columns-prefix"><a href="#string-string.truncatestr-columns-prefix"><span class="header-section-number">16.2.4.1</span> <code>string = string.truncate(str, columns, prefix)</code></a></h4>
