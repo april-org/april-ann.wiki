@@ -2963,11 +2963,8 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>class_get<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;sqrt&quot;</span><span class="ot">))</span>
 <span class="kw">function</span>: <span class="dv">0x4f7630</span></code></pre>
 <ul>
-<li><code>whatever = class_get_value_of_key(class_table, key_string)</code></li>
-</ul>
-<p>A synonym of previous method.</p>
-<ul>
-<li><code>class_extension(class, key_string, value)</code> Extends a class (C++ or Lua class) by adding the given key,value pair. It is useful to add your own pure Lua functions, or to overwrite existing methods. This function could be combined with the previous one, allowing to overwrite calling the original method.</li>
+<li><p><code>whatever = class_get_value_of_key(class_table, key_string)</code> A synonym of previous method.</p></li>
+<li><p><code>class_extension(class, key_string, value)</code> Extends a class (C++ or Lua class) by adding the given key,value pair. It is useful to add your own pure Lua functions, or to overwrite existing methods. This function could be combined with the previous one, allowing to overwrite calling the original method.</p></li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> class_extension<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;lua_test&quot;</span><span class="ot">,</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">self</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">self</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>

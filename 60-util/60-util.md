@@ -110,7 +110,6 @@ function: 0x4f7630
 ```
 
 - `whatever = class_get_value_of_key(class_table, key_string)`
-
 A synonym of previous method.
 
 - `class_extension(class, key_string, value)`
