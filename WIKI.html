@@ -82,7 +82,13 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#components-list"><span class="toc-section-number">6.5</span> Components list</a></li>
 </ul></li>
 <li><a href="#ann.loss-package"><span class="toc-section-number">7</span> <code>ann.loss</code> package</a><ul>
-<li><a href="#loss-functions-description"><span class="toc-section-number">7.1</span> Loss functions description</a></li>
+<li><a href="#mean-squared-error-mse"><span class="toc-section-number">7.1</span> Mean squared error (MSE)</a></li>
+<li><a href="#mean-absolute-error-mae"><span class="toc-section-number">7.2</span> Mean absolute error (MAE)</a></li>
+<li><a href="#cross-entropy"><span class="toc-section-number">7.3</span> Cross entropy</a></li>
+<li><a href="#multi-class-cross-entropy"><span class="toc-section-number">7.4</span> Multi-class cross entropy</a></li>
+<li><a href="#macro-averaging-multi-class-f-measure"><span class="toc-section-number">7.5</span> Macro averaging multi-class F-Measure</a></li>
+<li><a href="#micro-averaging-multi-class-f-measure"><span class="toc-section-number">7.6</span> Micro averaging multi-class F-Measure</a></li>
+<li><a href="#zero-one-loss-function"><span class="toc-section-number">7.7</span> Zero-one loss function</a></li>
 </ul></li>
 <li><a href="#ann.optimizer-package"><span class="toc-section-number">8</span> <code>ann.optimizer</code> package</a><ul>
 <li><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="toc-section-number">8.1</span> Trainer set and get of hyperparameters</a></li>
@@ -1996,7 +2002,124 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <h4 id="ann.components.salt_and_pepper"><a href="#ann.components.salt_and_pepper"><span class="header-section-number">6.5.4.5</span> <code>ann.components.salt_and_pepper</code></a></h4>
 <h1 id="ann.loss-package"><a href="#ann.loss-package"><span class="header-section-number">7</span> <code>ann.loss</code> package</a></h1>
 <p>Related with module <code>require(&quot;aprilann.ann.loss&quot;)</code>.</p>
-<h2 id="loss-functions-description"><a href="#loss-functions-description"><span class="header-section-number">7.1</span> Loss functions description</a></h2>
+<p>This package defines the loss functions included in April-ANN. All loss functions share the same interface. Normally, they are implemented in C++ and binded to Lua.</p>
+<p>The interface of loss functions is the following:</p>
+<ul>
+<li><p><code>loss,loss_matrix = loss:compute_loss(input,target)</code>: this method computes the loss between two <code>tokens</code>, the <code>input</code> and the <code>target</code>. Normally they are <code>tokens.matrix</code> containing a bi-dimensional <code>matrix</code> with size NxM, where N is the number of patterns in the bunch (mini-batch), and M is the number of outputs in the ANN component. The method returns two values, the <code>loss</code>, which is a number with the mean loss in the given bunch of patterns. The <code>loss_matrix</code>, which is a one-dimensional <code>matrix</code> of size N containing the loss for every pattern. In some cases, as for example in FMeasure-based loss functions, this loss <code>matrix</code> is of size 1, because the loss function is computed over the bunch of patterns, and is not separable.</p></li>
+<li><p><code>gradient = loss:compute_loss(input,target)</code>: this method computes the gradient of the loss between the two <code>input</code> and the <code>target</code>. It returns a <code>tokens.matrix</code> containing a bi-dimensional matrix with size NxM. Each component of this <code>matrix</code> is the partial derivative ANN outputs respect to the loss function.</p></li>
+<li><p><code>loss,loss_matrix = loss:accum_loss(loss,loss_matrix)</code>: this method receives the output of <code>compute_loss</code> method, and accumulates the given loss in its internal state. It is useful to compute the loss of a large number of patterns.</p></li>
+<li><p><code>loss_matrix = loss:accum_loss(loss_matrix)</code>: this method is a specialization of the previous one, but receiving only the <code>loss_matrix</code>.</p></li>
+<li><p><code>mean,variance = loss:get_accum_loss()</code>: this method returns two numbers, the <code>mean</code> and the <code>variance</code> of the accumulated loss in the internal state of the loss function object.</p></li>
+</ul>
+<p>Tt is possible to develop new loss functions by implementing Lua classes derived from <code>ann.loss</code> class, following this example:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">myloss_methods</span><span class="ot">,</span><span class="kw">myloss_class_metatable</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;myloss&quot;</span><span class="ot">,</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">myloss_class_metatable</span>:__call<span class="ot">()</span>
+    <span class="co">-- YOUR CODE</span>
+    <span class="kw">return</span> <span class="kw">obj</span>
+  <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">myloss_methods</span>:compute_loss<span class="ot">(</span><span class="kw">input</span><span class="ot">,</span><span class="kw">target</span><span class="ot">)</span>
+    <span class="co">-- YOUR CODE</span>
+    <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">loss_matrix</span>
+  <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">myloss_methods</span>:gradient<span class="ot">(</span><span class="kw">input</span><span class="ot">,</span><span class="kw">target</span><span class="ot">)</span>
+    <span class="co">-- YOUR CODE</span>
+    <span class="kw">return</span> <span class="kw">gradient_token</span>
+  <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">myloss_methods</span>:accum_loss<span class="ot">(</span><span class="kw">loss</span><span class="ot">,</span><span class="kw">loss_matrix</span><span class="ot">)</span>
+    <span class="kw">local</span> <span class="kw">loss_matrix</span> <span class="ot">=</span> <span class="kw">loss_matrix</span> <span class="kw">or</span> <span class="kw">loss</span>
+    <span class="co">-- YOUR CODE</span>
+    <span class="kw">return</span> <span class="kw">loss</span> <span class="kw">or</span> <span class="kw">loss_matrix</span><span class="ot">,</span> <span class="kw">loss_matrix</span>
+  <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">myloss_methods</span>:get_accum_loss<span class="ot">()</span>
+    <span class="co">-- YOUR CODE</span>
+    <span class="kw">return</span> <span class="kw">loss_mean</span><span class="ot">,</span><span class="kw">loss_variance</span>
+  <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">myloss_methods</span>:reset<span class="ot">()</span>
+    <span class="co">-- YOUR CODE</span>
+  <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">myloss_methods</span>:clone<span class="ot">()</span>
+    <span class="co">-- YOUR CODE</span>
+    <span class="kw">return</span> <span class="kw">cloned_obj</span>
+  <span class="kw">end</span></code></pre>
+<h2 id="mean-squared-error-mse"><a href="#mean-squared-error-mse"><span class="header-section-number">7.1</span> Mean squared error (MSE)</a></h2>
+<p>This loss function is defined at the object <code>ann.loss.mse</code>:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">()</span></code></pre>
+<p>The constructor could receive an <strong>optional</strong> parameter with the expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p>
+<p>This loss function computes the mean squared error between the given input/target patterns. It computes the following expression:</p>
+<pre><code>    1  --
+J = -- \  ( h_i^j - t_i^j )^2
+    2N /
+       --
+      i,j</code></pre>
+<p>Where <code>h_i^j</code> is the position <code>(i,j)</code> in the input matrix (pattern <code>i</code>, component <code>j</code>), and <code>t_i^j</code> is the same position at the target matrix.</p>
+<h2 id="mean-absolute-error-mae"><a href="#mean-absolute-error-mae"><span class="header-section-number">7.2</span> Mean absolute error (MAE)</a></h2>
+<p>This loss function is defined at the object <code>ann.loss.mae</code>:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mae<span class="ot">()</span></code></pre>
+<p>The constructor could receive an <strong>optional</strong> parameter with the expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p>
+<p>This loss function computes the mean absolute error between the given input/target patterns. It computes the following expression:</p>
+<pre><code>     1  --
+J = --- \  | h_i^j - t_i^j |
+    N*M /
+        --
+       i,j</code></pre>
+<p>Where <code>h_i^j</code> is the position <code>(i,j)</code> in the input matrix (pattern <code>i</code>, component <code>j</code>), and <code>t_i^j</code> is the same position at the target matrix.</p>
+<h2 id="cross-entropy"><a href="#cross-entropy"><span class="header-section-number">7.3</span> Cross entropy</a></h2>
+<p>This loss function is defined at the object <code>ann.loss.cross_entropy</code>:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>cross_entropy<span class="ot">()</span></code></pre>
+<p>The constructor could receive an <strong>optional</strong> parameter with the expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p>
+<p>This object is implemented to work <strong>only</strong> with <code>log_logistic</code> activation function. This loss function computes the cross entropy between the given input/target patterns, interpreting the ANN component output as a <strong>binomial</strong> distribution. It computes the following expression:</p>
+<pre><code>    1 --
+J = - \  - [ t_i^j  log h_i^j  +  (1 - t_i^j) log (1 - h_i^j) ]
+    N /
+      --
+     i,j</code></pre>
+<p>Where <code>h_i^j</code> is the position <code>(i,j)</code> in the input matrix (pattern <code>i</code>, component <code>j</code>, in natural scale), and <code>t_i^j</code> is the same position at the target matrix.</p>
+<h2 id="multi-class-cross-entropy"><a href="#multi-class-cross-entropy"><span class="header-section-number">7.4</span> Multi-class cross entropy</a></h2>
+<p>This loss function is defined at the object <code>ann.loss.multi_class_cross_entropy</code>:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>multi_class_cross_entropy<span class="ot">()</span></code></pre>
+<p>The constructor could receive an <strong>optional</strong> parameter with the expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p>
+<p>This object is implemented to work <strong>only</strong> with <code>log_softmax</code> activation function. This loss function computes the cross entropy between the given input/target patterns, interpreting the ANN component output as a <strong>multinomial</strong> distribution. It computes the following expression:</p>
+<pre><code>    1 --
+J = - \  - t_i^j  log h_i^j
+    N /
+      --
+     i,j</code></pre>
+<p>Where <code>h_i^j</code> is the position <code>(i,j)</code> in the input matrix (pattern <code>i</code>, component <code>j</code>, in natural scale), and <code>t_i^j</code> is the same position at the target matrix.</p>
+<h2 id="macro-averaging-multi-class-f-measure"><a href="#macro-averaging-multi-class-f-measure"><span class="header-section-number">7.5</span> Macro averaging multi-class F-Measure</a></h2>
+<p>This loss function is defined at the object <code>ann.loss.batch_fmeasure_macro_avg</code>:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>batch_fmeasure_macro_avg<span class="ot">{</span> <span class="kw">beta</span><span class="ot">=</span><span class="dv">0.5</span> <span class="ot">}</span></code></pre>
+<p>The constructor could receive an <strong>optional</strong> table parameter with the following fields:</p>
+<ul>
+<li><p><code>size=0</code>: expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p></li>
+<li><p><code>beta=1</code>: the <code>b</code> parameter in the F-Measure expression below. By default it is set to 1.</p></li>
+<li><p><code>complement=false</code>: a boolean indicating if the input/target values must be computed complemented (1 - value), swapping positive and negative classes.</p></li>
+</ul>
+<p>This object is implemented to work with <code>logistic</code> or <code>softmax</code> activation function. This loss function computes the F-Measure between the given input/target patterns, interpreting the ANN component output as a <strong>multinomial</strong> distribution. It computes the following expression:</p>
+<pre><code>    1  --     (1+b^2) dot(h^j,t^j)
+J = -  \   -------------------------
+    M  /    sum(o^j) + b^2 sum(t^j)
+       --
+       j</code></pre>
+<p>Where <code>b</code> is the beta parameter of the F-mesaure, <code>dot(h^j,t^j)</code> is the dot product between column vectors with input/target values of class <code>j</code>, and <code>sum(o^j)</code> and <code>sum(t^j)</code> is the sum of all the elements in the column vectors.</p>
+<h2 id="micro-averaging-multi-class-f-measure"><a href="#micro-averaging-multi-class-f-measure"><span class="header-section-number">7.6</span> Micro averaging multi-class F-Measure</a></h2>
+<p>This loss function is defined at the object <code>ann.loss.batch_fmeasure_micro_avg</code>:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>batch_fmeasure_micro_avg<span class="ot">{</span> <span class="kw">beta</span><span class="ot">=</span><span class="dv">0.5</span> <span class="ot">}</span></code></pre>
+<p>The constructor could receive an <strong>optional</strong> table parameter with the following fields:</p>
+<ul>
+<li><p><code>size=0</code>: expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p></li>
+<li><p><code>beta=1</code>: the <code>b</code> parameter in the F-Measure expression below. By default it is set to 1.</p></li>
+<li><p><code>complement=false</code>: a boolean indicating if the input/target values must be computed complemented (1 - value), swapping positive and negative classes.</p></li>
+</ul>
+<p>This object is implemented to work with <code>logistic</code> activation function. This loss function computes the F-Measure between the given input/target patterns, interpreting the ANN component output as a <strong>binomial</strong> distribution. It computes the following expression:</p>
+<pre><code>        (1+b^2) dot(h,t)
+J =  ---------------------
+      sum(o) + b^2 sum(t)</code></pre>
+<p>Where <code>b</code> is the beta parameter of the F-mesaure, <code>dot(h,t)</code> is the dot product between the input/target matrices re-interpreted as two column vectors, and <code>sum(o)</code> and <code>sum(t)</code> is the sum of all the elements in the matrices.</p>
+<h2 id="zero-one-loss-function"><a href="#zero-one-loss-function"><span class="header-section-number">7.7</span> Zero-one loss function</a></h2>
+<p>This loss function is defined at the object <code>ann.loss.zero_one</code>:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>zero_one<span class="ot">()</span></code></pre>
+<p>The constructor could receive an <strong>optional</strong> parameter with the expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p>
+<p>This object is <strong>not derivable</strong>, so the <code>compute_gradient</code> method is forbidden. The loss function could be use to compute validation error, but not for training. It computes the accuracy of the model classifying to the class with maximum probability.</p>
 <h1 id="ann.optimizer-package"><a href="#ann.optimizer-package"><span class="header-section-number">8</span> <code>ann.optimizer</code> package</a></h1>
 <p>Related with the module <code>require(&quot;aprilann.ann.optimizer&quot;)</code>.</p>
 <p>The optimizer is an object which implements the learning algorithm. Every class in <code>ann.optimizer</code> is an optimizer. Several learning hyperparameters are available, depending in the selected optimizer. This learning hyperparameters are known as <em>options</em>, and could be set <strong>globally</strong> (to all the connection weight layers of the ANN), or <strong>layerwise</strong> (to a concrete connection weights object, identified by its name). Optimizers implement the following API:</p>
