@@ -2211,7 +2211,7 @@ J =  ---------------------
 <li><p>The loss of a bunch of data.</p></li>
 <li><p>A gradients table.</p></li>
 </ol>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
                                  <span class="co">-- HERE YOUR CODE</span>
                                  <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
@@ -2242,7 +2242,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><p>This third argument will be ignored (bunch-size).</p></li>
 <li><p>The loss matrix of the best CG iteration will be returned as fourth argument of <code>execute</code> method. However, the argument is not used by the optimizer.</p></li>
 </ol>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>cg<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,</span><span class="kw">_</span><span class="ot">,</span><span class="kw">loss_mat</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
                                             <span class="co">-- HERE YOUR CODE</span>
                                             <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,</span><span class="kw">nil</span><span class="ot">,</span><span class="kw">loss_mat</span>

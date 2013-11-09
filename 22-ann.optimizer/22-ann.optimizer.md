@@ -177,7 +177,7 @@ the following values:
 2. A gradients table.
 
 ```Lua
-> opt = ann.optimizer.sgd()
+> opt = ann.optimizer.rprop()
 > loss,gradients = opt:execute(function()
                                  -- HERE YOUR CODE
 								 return loss,gradients
@@ -241,7 +241,7 @@ returns the following values:
 of `execute` method. However, the argument is not used by the optimizer.
 
 ```Lua
-> opt = ann.optimizer.sgd()
+> opt = ann.optimizer.cg()
 > loss,gradients,_,loss_mat = opt:execute(function()
                                             -- HERE YOUR CODE
 								            return loss,gradients,nil,loss_mat
