@@ -105,8 +105,9 @@ with the following **optional** fields:
                }
 ```
 
-One the `build` method is called, no modifications could be done to the
-structure of the ANN component. However, the connection weights **must** be
+Once the `build` method is called, it is recommended to not modify the structure
+of the ANN component, if you need so, after your modifications the `build`
+method must be called again. The connection weights **must** be
 modified after calling `build`, initializing them in some way. Another
 possibility is to deserialize a previously serialized `trainer`.
 
@@ -118,7 +119,7 @@ It is possible to save a `trainer` object, always in `built` state.
 
 Saves the current trainer state, which includes:
 
-- The ANN components structre.
+- The ANN components structure.
 
 - The connection weight matrices.
 

@@ -2424,13 +2424,13 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
                    <span class="kw">b1</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span>connections<span class="ot">{</span> <span class="kw">input</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,</span>  <span class="kw">output</span><span class="ot">=</span><span class="dv">10</span> <span class="ot">},</span>
                  <span class="ot">}</span>
                <span class="ot">}</span></code></pre>
-<p>One the <code>build</code> method is called, no modifications could be done to the structure of the ANN component. However, the connection weights <strong>must</strong> be modified after calling <code>build</code>, initializing them in some way. Another possibility is to deserialize a previously serialized <code>trainer</code>.</p>
+<p>Once the <code>build</code> method is called, it is recommended to not modify the structure of the ANN component, if you need so, after your modifications the <code>build</code> method must be called again. The connection weights <strong>must</strong> be modified after calling <code>build</code>, initializing them in some way. Another possibility is to deserialize a previously serialized <code>trainer</code>.</p>
 <h3 id="serializationdeserialization"><a href="#serializationdeserialization"><span class="header-section-number">10.1.4</span> Serialization/deserialization</a></h3>
 <p>It is possible to save a <code>trainer</code> object, always in <code>built</code> state.</p>
 <h4 id="trainersavefilename-formatbinary"><a href="#trainersavefilename-formatbinary"><span class="header-section-number">10.1.4.1</span> <code>trainer:save(filename [, format=&quot;binary&quot;] )</code></a></h4>
 <p>Saves the current trainer state, which includes:</p>
 <ul>
-<li><p>The ANN components structre.</p></li>
+<li><p>The ANN components structure.</p></li>
 <li><p>The connection weight matrices.</p></li>
 <li><p>The given bunch-size (if any).</p></li>
 <li><p>The given loss function (if any).</p></li>
