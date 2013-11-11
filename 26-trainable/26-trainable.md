@@ -36,21 +36,23 @@ The arguments of the constructor are positional, described here:
   The trainer uses a *reference* to the given object. It is a **mandatory**
   argument.
 
+- Loss function: an instance of a sub-class of `ann.loss`. The trainer uses a
+  *reference* to the given object. If not given, it will be mandatory in
+  `train_*` and `validate_*` methods. By default is `nil`.
+
 - Bunch-size (mini-batch): a number with the batch size used to compute
   gradients. Values between 32 and 1024 are usual, depending on the optimizer
   and in the task. If not given, it will be mandatory in `train_*`,
   `validate_*`, or `use_*` methods. By default is `nil`.
-  
-- Loss function: an instance of a sub-class of `ann.loss`. The trainer uses a
-  *reference* to the given object. If not given, it will be mandatory in
-  `train_*` and `validate_*` methods. By default is `nil`.
-  
+
 - Optimizer: an instance of a sub-class of `ann.optimizer`. The trainer uses a
   *reference* to the given object. If not given, the default optimizer is
   `ann.optimizer.sgd()`.
   
 ```Lua
-> -- without loss function, using default optimizer
+> -- without bunch-size, without loss function, using default optimizer
+> trainer = trainable.supervised_trainer(c)
+> -- without bunch-size, using default optimizer
 > trainer = trainable.supervised_trainer(c, ann.loss.mse())
 > -- using default optimizer
 > trainer = trainable.supervised_trainer(c, ann.loss.mse(), 64)

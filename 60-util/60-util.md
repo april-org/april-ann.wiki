@@ -456,7 +456,7 @@ a value, not an iterator:
 - `whatever = obj:reduce(func, initial_value)`: this method is a wrapper of
   `reduce` function.
   
-  ```Lua
+```Lua
 > = iterator(range(1,50)):reduce(function(acc,a) return acc+a end, 0)
 1275
 > = iterator(range(1,50)):reduce(math.add(), 0)

@@ -2391,11 +2391,13 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>The arguments of the constructor are positional, described here:</p>
 <ul>
 <li><p>ANN component: an instance of <code>ann.components.base()</code> or any sub-class of it. The trainer uses a <em>reference</em> to the given object. It is a <strong>mandatory</strong> argument.</p></li>
-<li><p>Bunch-size (mini-batch): a number with the batch size used to compute gradients. Values between 32 and 1024 are usual, depending on the optimizer and in the task. If not given, it will be mandatory in <code>train_*</code>, <code>validate_*</code>, or <code>use_*</code> methods. By default is <code>nil</code>.</p></li>
 <li><p>Loss function: an instance of a sub-class of <code>ann.loss</code>. The trainer uses a <em>reference</em> to the given object. If not given, it will be mandatory in <code>train_*</code> and <code>validate_*</code> methods. By default is <code>nil</code>.</p></li>
+<li><p>Bunch-size (mini-batch): a number with the batch size used to compute gradients. Values between 32 and 1024 are usual, depending on the optimizer and in the task. If not given, it will be mandatory in <code>train_*</code>, <code>validate_*</code>, or <code>use_*</code> methods. By default is <code>nil</code>.</p></li>
 <li><p>Optimizer: an instance of a sub-class of <code>ann.optimizer</code>. The trainer uses a <em>reference</em> to the given object. If not given, the default optimizer is <code>ann.optimizer.sgd()</code>.</p></li>
 </ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- without loss function, using default optimizer</span>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- without bunch-size, without loss function, using default optimizer</span>
+<span class="ot">&gt;</span> <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">c</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- without bunch-size, using default optimizer</span>
 <span class="ot">&gt;</span> <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">c</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">())</span>
 <span class="ot">&gt;</span> <span class="co">-- using default optimizer</span>
 <span class="ot">&gt;</span> <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">c</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">(),</span> <span class="dv">64</span><span class="ot">)</span>
@@ -3187,7 +3189,10 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <ul>
 <li><code>whatever = obj:reduce(func, initial_value)</code>: this method is a wrapper of <code>reduce</code> function.</li>
 </ul>
-<p><code>Lua &gt; = iterator(range(1,50)):reduce(function(acc,a) return acc+a end, 0) 1275 &gt; = iterator(range(1,50)):reduce(math.add(), 0) 1275</code></p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">50</span><span class="ot">))</span>:reduce<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">acc</span><span class="ot">,</span><span class="kw">a</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">acc</span><span class="ot">+</span><span class="kw">a</span> <span class="kw">end</span><span class="ot">,</span> <span class="dv">0</span><span class="ot">)</span>
+<span class="dv">1275</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">50</span><span class="ot">))</span>:reduce<span class="ot">(</span><span class="kw">math</span><span class="ot">.</span>add<span class="ot">(),</span> <span class="dv">0</span><span class="ot">)</span>
+<span class="dv">1275</span></code></pre>
 <ul>
 <li><code>obj:apply(func)</code>: this method is a wrapper of <code>apply</code> function.</li>
 </ul>
