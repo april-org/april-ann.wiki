@@ -30,28 +30,28 @@ by its name). Optimizers implement the following API:
   this is the core function of optimizer objects. It receives two parameters,
   and return the same values as returned by `eval_function`. The parameters are:
   
-      - `eval_function` is a Lua function which returns at least the first two
+     - `eval_function` is a Lua function which returns at least the first two
         parameters of the list below. This function could return more
-        values, all of them will be returned by the call to execute.:
-		  
-		  1. The loss of a bunch of data (a mini-batch).
-		
-		  2. A gradients table (as returned by ANN components method
+        values, all of them will be returned by the call to execute:
+          
+          1. The loss of a bunch of data (a mini-batch).
+        
+          2. A gradients table (as returned by ANN components method
           `compute_gradients()`).
-		
-		  3. The bunch-size, number of patterns at current mini-batch. By
-		  default is `1`. This value is used by some optimizers to adapt the
-		  learning speed.
-		  
-		  4. A loss matrix, with the loss per each bunch pattern. By default is
-		  `nil`. This value is returned by the optimizer, but not used. In the
-		  case of iterative optimizers, them return the loss matrix of the last
-		  call to `eval_function`.
-		  
-		  5. An ANN component. By default is nil. Currently none optimizer uses
-		  this value, but it could be useful in the future.
+        
+          3. The bunch-size, number of patterns at current mini-batch. By
+          default is `1`. This value is used by some optimizers to adapt the
+          learning speed.
+          
+          4. A loss matrix, with the loss per each bunch pattern. By default is
+          `nil`. This value is returned by the optimizer, but not used. In the
+          case of iterative optimizers, them return the loss matrix of the last
+          call to `eval_function`.
+          
+          5. An ANN component. By default is nil. Currently none optimizer uses
+          this value, but it could be useful in the future.
 
-	  - `cnn_table` a table with the connection weight objects, as the
+      - `cnn_table` a table with the connection weight objects, as the
         dictionary returned by ANN components method `copy_weights()`.
   
 
@@ -123,10 +123,10 @@ the following values:
 > opt = ann.optimizer.sgd()
 > loss,gradients,bunch_size = opt:execute(function()
                                             -- HERE YOUR CODE
-											return loss,gradients,bunch_size
-										  end,
-										  -- The table with connections
-										  cnn_table)
+                                            return loss,gradients,bunch_size
+                                          end,
+                                          -- The table with connections
+                                          cnn_table)
 ```
 
 Its options are (default values are indicated with `=` symbol):
@@ -180,10 +180,10 @@ the following values:
 > opt = ann.optimizer.rprop()
 > loss,gradients = opt:execute(function()
                                  -- HERE YOUR CODE
-								 return loss,gradients
-							   end,
-							   -- The table with connections
-							   cnn_table)
+                                 return loss,gradients
+                               end,
+                               -- The table with connections
+                               cnn_table)
 ```
 
 Its options are (default values are indicated with `=` symbol):
@@ -244,10 +244,10 @@ of `execute` method. However, the argument is not used by the optimizer.
 > opt = ann.optimizer.cg()
 > loss,gradients,_,loss_mat = opt:execute(function()
                                             -- HERE YOUR CODE
-								            return loss,gradients,nil,loss_mat
-							              end,
-							              -- The table with connections
-							              cnn_table)
+                                            return loss,gradients,nil,loss_mat
+                                          end,
+                                          -- The table with connections
+                                          cnn_table)
 ```
 
 Its options are (default values are indicated with `=` symbol):

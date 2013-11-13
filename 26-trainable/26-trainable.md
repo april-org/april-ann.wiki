@@ -22,8 +22,8 @@ and optimizer object:
 > -- a linear component (w1 and b1 are the weight names)
 > c = ann.components.hyperplane{ input=10, output=10,
                                  name                = "hyperplane",
-								 dot_product_name    = "c-w1",
-								 bias_name           = "c-b1",
+                                 dot_product_name    = "c-w1",
+                                 bias_name           = "c-b1",
                                  bias_weights        = "b1",
                                  dot_product_weights = "w1" }
 > -- a trainer
@@ -252,9 +252,9 @@ shared by more than one ANN components.
 
 ```Lua
 > iterator(ipairs( trainer:get_components_of("w1") )):apply(print)
-1	instance 0xfcf5b0 of ann.components.base
+1   instance 0xfcf5b0 of ann.components.base
 > iterator(ipairs( trainer:get_components_of("b1") )):apply(print)
-1	instance 0xff3c90 of ann.components.base
+1   instance 0xff3c90 of ann.components.base
 ```
 
 #### `table = trainer:get_weights_table()`
@@ -266,8 +266,8 @@ method.
 ```Lua
 > weights_table = trainer:get_weights_table()
 > iterator(pairs(weights_table)):apply(print)
-b1	instance 0x10e56c0 of ann.connections
-w1	instance 0x11755d0 of ann.connections
+b1  instance 0x10e56c0 of ann.connections
+w1  instance 0x11755d0 of ann.connections
 ```
 
 #### `... = trainer:iterate_weights( [pattern=.*] )`
@@ -277,10 +277,10 @@ connection weights which name matches the given `pattern`.
 
 ```Lua
 > for cnn_name,cnn in trainer:iterate_weights() do print(cnn_name,cnn) end
-b1	instance 0x10e56c0 of ann.connections
-w1	instance 0x11755d0 of ann.connections
+b1  instance 0x10e56c0 of ann.connections
+w1  instance 0x11755d0 of ann.connections
 > iterator( trainer:iterate_weights("w.*") ):apply(print)
-w1	instance 0x11755d0 of ann.connections
+w1  instance 0x11755d0 of ann.connections
 ```
 
 #### `trainer:norm2([pattern=.*])`
@@ -316,8 +316,8 @@ connections:
 ```Lua
 > for _,cnn in trainer:iterate_weights("b.*") do
     local b,oldb = cnn:matrix()
-	b:zeros()
-	oldb:zeros()
+    b:zeros()
+    oldb:zeros()
   end
 ```
 
@@ -409,11 +409,11 @@ ANN components which name matches the given `pattern`.
 
 ```Lua
 > for name,c in trainer:iterate_components() do print(name,c) end
-hyperplane	instance 0x1175430 of ann.components.base
-c-w1	instance 0xfcf5b0 of ann.components.base
-c-b1	instance 0xff3c90 of ann.components.base
+hyperplane  instance 0x1175430 of ann.components.base
+c-w1    instance 0xfcf5b0 of ann.components.base
+c-b1    instance 0xff3c90 of ann.components.base
 > iterator( trainer:iterate_components("c-w.*") ):apply(print)
-c-w1	instance 0xfcf5b0 of ann.components.base
+c-w1    instance 0xfcf5b0 of ann.components.base
 ```
 
 #### `trainer:set_component_option(pattern, option, value)`
@@ -749,7 +749,7 @@ function my_train_function(ann_component,
                            input_dataset_matrix, output_dataset_matrix,
                            rnd, bunch_size,
                            loss,
-						   optimizer)
+                           optimizer)
   local input_dataset_token  = dataset.token.wrapper(input_dataset_matrix)
   local output_dataset_token = dataset.token.wrapper(output_dataset_matrix)
   -- generates a shuffled array of pattern indexes
@@ -765,19 +765,19 @@ function my_train_function(ann_component,
     -- get pattern bunch from input and output datasets
     local input_bunch   = input_dataset_token:getPatternBunch(bunch)
     local target_bunch  = output_dataset_token:getPatternBunch(bunch)
-	local _,_,loss_matrix = optimizer:execute(function()
-	    -- release component tokens
+    local _,_,loss_matrix = optimizer:execute(function()
+        -- release component tokens
         ann_component:reset()
-		-- zeroed gradients
-		for name,mat in pairs(gradients) do mat:zeros() end
+        -- zeroed gradients
+        for name,mat in pairs(gradients) do mat:zeros() end
         -- forward and backprop
-		local output = ann_component:forward(input_bunch)
+        local output = ann_component:forward(input_bunch)
         ann_component:backprop( loss:gradient( output,
                                                target_bunch ) )
         -- gradients and loss
         gradients = ann_component:compute_gradients(gradients)
-	    local tr_loss,tr_loss_matrix = loss:compute_loss(output, target)
-		assert(tr_loss_matrix)
+        local tr_loss,tr_loss_matrix = loss:compute_loss(output, target)
+        assert(tr_loss_matrix)
         return tr_loss,gradients,#bunch,tr_loss_matrix,ann_component
      end, ann_component:copy_weights())
     -- add loss to the loss function accumulator

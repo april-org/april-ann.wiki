@@ -2132,7 +2132,7 @@ J =  ---------------------
 <li><p><code>value = optimizer:get_option_of(layer_name, option_name)</code>: returns the option which is applicable to the given <code>layer_name</code>. If a <em>layerwise</em> option was previously defined, the method returns its value. Otherwise, the value of the <em>global</em> option will be returned.</p></li>
 <li><p><code>loss,loss_matrix,gradients = optimizer:execute(eval_function,cnn_table)</code>: this is the core function of optimizer objects. It receives two parameters, and return the same values as returned by <code>eval_function</code>. The parameters are:</p>
 <ul>
-<li><p><code>eval_function</code> is a Lua function which returns at least the first two parameters of the list below. This function could return more values, all of them will be returned by the call to execute.:</p>
+<li><p><code>eval_function</code> is a Lua function which returns at least the first two parameters of the list below. This function could return more values, all of them will be returned by the call to execute:</p>
 <ol style="list-style-type: decimal">
 <li><p>The loss of a bunch of data (a mini-batch).</p></li>
 <li><p>A gradients table (as returned by ANN components method <code>compute_gradients()</code>).</p></li>
