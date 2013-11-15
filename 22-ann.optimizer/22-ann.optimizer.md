@@ -104,9 +104,7 @@ trainer:set_component_option("actf.*", "dropout_factor", 0.5)
 trainer:set_component_option(last_actf_name, "dropout_factor", 0.0)
 ```
 
-## Available optimizers
-
-### Stochastic Gradient Descent
+## Stochastic Gradient Descent
 
 The `ann.optimizer.sgd` class trains the neural network following the
 *Stochastic Grandient Descent* algorithm. It incorporates regularization and
@@ -163,7 +161,7 @@ parameter.
 > opt = ann.optimizer.sgd() -- an instance
 ```
 
-### Resilient backpropagation (RProp)
+## Resilient backpropagation (RProp)
 
 The `ann.optimizer.rprop` class trains the neural network following the *RProp*
 algorithm. It incorporates an option to set the number of iterations done with
@@ -224,7 +222,7 @@ saturated with the values `max_step` and `min_step`.
 > opt = ann.optimizer.rprop() -- an instance
 ```
 
-### Conjugate Gradient (CG)
+## Conjugate Gradient (CG)
 
 The `ann.optimizer.cg` class trains the neural network following the *CG*
 algorithm. It is a second order Hessian Free optimizer. Its convergence is

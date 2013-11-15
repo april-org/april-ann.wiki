@@ -283,7 +283,7 @@ w1  instance 0x11755d0 of ann.connections
 w1  instance 0x11755d0 of ann.connections
 ```
 
-#### `trainer:norm2([pattern=.*])`
+#### `number = trainer:norm2([pattern=.*])`
 
 This method computes the 2-norm of the connection weight objects whom name
 matches the given pattern.
@@ -583,137 +583,102 @@ training or evaluating the model. The dataset is divided into batches of
 #### `loss_mu,loss_var = trainer:train_dataset{ ... }`
 
 This method is used to train by using a given dataset. Different training
-schedules are possible, depending on the parameters given to the method.
+schedules are possible, depending on the parameters given to the method. In any
+case, this methods return two values:
+
+- The mean of the loss function over all the patterns.
+
+- The variance of the loss function over all the patterns.
+
+The following training schedules are available:
 
 - **Training with all the patterns, in sequential way**: the fields of the given
     table are:
-
     - `input_dataset` a `dataset` with the data for input of ANN components.
-
     - `output_dataset` a `dataset` with the data for target outputs of ANN
       components (supervision).
-
     - `bunch_size` the mini-batch size, **optional** parameter. If not given,
       the bunch size instantiated at the `trainer` will be used.
-
     - `loss` a loss function object, **optional** parameter. If not given, the
       loss instantiated at the `trainer` will be used.
-
     - `optimizer` an optimizer object, **optional** parameter. If not given,
       the optimizer instantiated at the `trainer` will be used.
 
 - **Training with all the patterns in shuffled way**: the fields of the given
     table are:
-
     - `input_dataset` a `dataset` with the data for input of ANN components.
-
     - `output_dataset` a `dataset` with the data for target outputs of ANN
       components (supervision).
-
     - `random` a `random` object instance, used to shuffle the patterns.
-
     - `bunch_size` the mini-batch size, **optional** parameter. If not given,
       the bunch size instantiated at the `trainer` will be used.
-
     - `loss` a loss function object, **optional** parameter. If not given, the
       loss instantiated at the `trainer` will be used.
-
     - `optimizer` an optimizer object, **optional** parameter. If not given,
       the optimizer instantiated at the `trainer` will be used.
 
 - **Training with replacement**: the fields of the given table are:
-
     - `input_dataset` a `dataset` with the data for input of ANN components.
-
     - `output_dataset` a `dataset` with the data for target outputs of ANN
       components (supervision).
-
     - `random` a `random` object instance, used to shuffle the patterns.
-
     - `replacement` a given number with the size of the replacement.
-
     - `bunch_size` the mini-batch size, **optional** parameter. If not given,
       the bunch size instantiated at the `trainer` will be used.
-
     - `loss` a loss function object, **optional** parameter. If not given, the
       loss instantiated at the `trainer` will be used.
-
     - `optimizer` an optimizer object, **optional** parameter. If not given,
       the optimizer instantiated at the `trainer` will be used.
 
 - **Training with distribution**: the fields of the given table are:
-
     - `distribution` is an array of tables, where each table contains:
-        
           - `input_dataset` a `dataset` with the data for input of ANN components.
-
           - `output_dataset` a `dataset` with the data for target outputs of ANN
             components (supervision).
-
           - `prob` a number with the probability of taken a pattern from this
             data source.
-
     - `random` a `random` object instance, used to shuffle the patterns.
-
     - `replacement` a given number with the size of the replacement.
-
     - `bunch_size` the mini-batch size, **optional** parameter. If not given,
       the bunch size instantiated at the `trainer` will be used.
-
     - `loss` a loss function object, **optional** parameter. If not given, the
       loss instantiated at the `trainer` will be used.
-
     - `optimizer` an optimizer object, **optional** parameter. If not given,
       the optimizer instantiated at the `trainer` will be used.
-
-In any case, this method returns two values:
-
-    - The mean of the loss function over all the patterns.
-
-    - The variance of the loss function over all the patterns.
 
 #### `loss_mu,loss_var = trainer:validate_dataset{ ... }`
 
 This method is used to validate the model by using a given dataset. Different
 validation schedules are possible, depending on the parameters given to the
-method.
+method. In any case, this method returns two values:
+
+- The mean of the loss function over all the patterns.
+
+- The variance of the loss function over all the patterns.
+
+The following validation schedules are available:
 
 - **Validate with all the patterns, in sequential way**: the fields of the given
     table are:
-
     - `input_dataset` a `dataset` with the data for input of ANN components.
-
     - `output_dataset` a `dataset` with the data for target outputs of ANN
       components (supervision).
-
     - `bunch_size` the mini-batch size, **optional** parameter. If not given,
       the bunch size instantiated at the `trainer` will be used.
-
     - `loss` a loss function object, **optional** parameter. If not given, the
       loss instantiated at the `trainer` will be used.
 
 - **Validate with replacement**: the fields of the given table are:
-
     - `input_dataset` a `dataset` with the data for input of ANN components.
-
     - `output_dataset` a `dataset` with the data for target outputs of ANN
       components (supervision).
-
     - `random` a `random` object instance, used to shuffle the patterns.
-
     - `replacement` a given number with the size of the replacement.
-
     - `bunch_size` the mini-batch size, **optional** parameter. If not given,
       the bunch size instantiated at the `trainer` will be used.
-
     - `loss` a loss function object, **optional** parameter. If not given, the
       loss instantiated at the `trainer` will be used.
 
-In any case, this method returns two values:
-
-    - The mean of the loss function over all the patterns.
-
-    - The variance of the loss function over all the patterns.
 
 #### `output_ds = trainer:use_dataset{ ... }`
 

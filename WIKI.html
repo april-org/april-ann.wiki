@@ -92,7 +92,9 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#ann.optimizer-package"><span class="toc-section-number">8</span> <code>ann.optimizer</code> package</a><ul>
 <li><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="toc-section-number">8.1</span> Trainer set and get of hyperparameters</a></li>
-<li><a href="#available-optimizers"><span class="toc-section-number">8.2</span> Available optimizers</a></li>
+<li><a href="#stochastic-gradient-descent"><span class="toc-section-number">8.2</span> Stochastic Gradient Descent</a></li>
+<li><a href="#resilient-backpropagation-rprop"><span class="toc-section-number">8.3</span> Resilient backpropagation (RProp)</a></li>
+<li><a href="#conjugate-gradient-cg"><span class="toc-section-number">8.4</span> Conjugate Gradient (CG)</a></li>
 </ul></li>
 <li><a href="#ann.autoencoders-package"><span class="toc-section-number">9</span> <code>ann.autoencoders</code> package</a><ul>
 <li><a href="#greedy-layerwise-pre-training-of-sdae"><span class="toc-section-number">9.1</span> Greedy layerwise pre-training of SDAE</a></li>
@@ -2178,8 +2180,7 @@ J =  ---------------------
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_seed&quot;</span><span class="ot">,</span>  <span class="kw">number</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.5</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="kw">last_actf_name</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span></code></pre>
-<h2 id="available-optimizers"><a href="#available-optimizers"><span class="header-section-number">8.2</span> Available optimizers</a></h2>
-<h3 id="stochastic-gradient-descent"><a href="#stochastic-gradient-descent"><span class="header-section-number">8.2.1</span> Stochastic Gradient Descent</a></h3>
+<h2 id="stochastic-gradient-descent"><a href="#stochastic-gradient-descent"><span class="header-section-number">8.2</span> Stochastic Gradient Descent</a></h2>
 <p>The <code>ann.optimizer.sgd</code> class trains the neural network following the <em>Stochastic Grandient Descent</em> algorithm. It incorporates regularization and momentum hyperparameters. This optimizer needs that <code>eval_function</code> returns the following values:</p>
 <ol style="list-style-type: decimal">
 <li><p>The loss of a bunch of data.</p></li>
@@ -2205,7 +2206,7 @@ J =  ---------------------
 <p><code>w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')</code></p>
 <p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code> smoothed as explained above, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
-<h3 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">8.2.2</span> Resilient backpropagation (RProp)</a></h3>
+<h2 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">8.3</span> Resilient backpropagation (RProp)</a></h2>
 <p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <em>RProp</em> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyperparameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here. This optimizer needs that <code>eval_function</code> returns the following values:</p>
 <ol style="list-style-type: decimal">
 <li><p>The loss of a bunch of data.</p></li>
@@ -2234,7 +2235,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <pre><code>w = w' - sign(grad(w')/grad(L)) * step(i)</code></pre>
 <p>In the above equations, <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations and <code>sign(grad(.)/grad(L))</code> is the sign of the gradient of the loss function at the given weight. Note that the <code>step</code> is saturated with the values <code>max_step</code> and <code>min_step</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
-<h3 id="conjugate-gradient-cg"><a href="#conjugate-gradient-cg"><span class="header-section-number">8.2.3</span> Conjugate Gradient (CG)</a></h3>
+<h2 id="conjugate-gradient-cg"><a href="#conjugate-gradient-cg"><span class="header-section-number">8.4</span> Conjugate Gradient (CG)</a></h2>
 <p>The <code>ann.optimizer.cg</code> class trains the neural network following the <em>CG</em> algorithm. It is a second order Hessian Free optimizer. Its convergence is usually faster than SGD algorithm. This optimizer needs that <code>eval_function</code> returns the following values:</p>
 <ol style="list-style-type: decimal">
 <li><p>The loss of a bunch of data.</p></li>
@@ -2514,7 +2515,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="kw">w1</span>  <span class="kw">instance</span> <span class="dv">0x11755d0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span>
 <span class="ot">&gt;</span> iterator<span class="ot">(</span> <span class="kw">trainer</span>:iterate_weights<span class="ot">(</span><span class="st">&quot;w.*&quot;</span><span class="ot">)</span> <span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
 <span class="kw">w1</span>  <span class="kw">instance</span> <span class="dv">0x11755d0</span> <span class="kw">of</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">connections</span></code></pre>
-<h4 id="trainernorm2pattern."><a href="#trainernorm2pattern."><span class="header-section-number">10.1.5.7</span> <code>trainer:norm2([pattern=.*])</code></a></h4>
+<h4 id="number-trainernorm2pattern."><a href="#number-trainernorm2pattern."><span class="header-section-number">10.1.5.7</span> <code>number = trainer:norm2([pattern=.*])</code></a></h4>
 <p>This method computes the 2-norm of the connection weight objects whom name matches the given pattern.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:norm2<span class="ot">()</span>
 <span class="dv">0.24416591227055</span>
@@ -2668,78 +2669,80 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h3 id="dataset-methods-training-validation-and-gradients-check"><a href="#dataset-methods-training-validation-and-gradients-check"><span class="header-section-number">10.1.9</span> Dataset methods training, validation and gradients check</a></h3>
 <p>This methods perform a traversal over a dataset with a large number of patterns, training or evaluating the model. The dataset is divided into batches of <code>bunch_size</code> size.</p>
 <h4 id="loss_muloss_var-trainertrain_dataset-..."><a href="#loss_muloss_var-trainertrain_dataset-..."><span class="header-section-number">10.1.9.1</span> <code>loss_mu,loss_var = trainer:train_dataset{ ... }</code></a></h4>
-<p>This method is used to train by using a given dataset. Different training schedules are possible, depending on the parameters given to the method.</p>
+<p>This method is used to train by using a given dataset. Different training schedules are possible, depending on the parameters given to the method. In any case, this methods return two values:</p>
 <ul>
-<li><p><strong>Training with all the patterns, in sequential way</strong>: the fields of the given table are:</p>
+<li><p>The mean of the loss function over all the patterns.</p></li>
+<li><p>The variance of the loss function over all the patterns.</p></li>
+</ul>
+<p>The following training schedules are available:</p>
 <ul>
-<li><p><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</p></li>
-<li><p><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</p></li>
-<li><p><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</p></li>
-<li><p><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</p></li>
-<li><p><code>optimizer</code> an optimizer object, <strong>optional</strong> parameter. If not given, the optimizer instantiated at the <code>trainer</code> will be used.</p></li>
+<li><strong>Training with all the patterns, in sequential way</strong>: the fields of the given table are:
+<ul>
+<li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
+<li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</li>
+<li><code>optimizer</code> an optimizer object, <strong>optional</strong> parameter. If not given, the optimizer instantiated at the <code>trainer</code> will be used.</li>
 </ul></li>
-<li><p><strong>Training with all the patterns in shuffled way</strong>: the fields of the given table are:</p>
+<li><strong>Training with all the patterns in shuffled way</strong>: the fields of the given table are:
 <ul>
-<li><p><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</p></li>
-<li><p><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</p></li>
-<li><p><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</p></li>
-<li><p><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</p></li>
-<li><p><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</p></li>
-<li><p><code>optimizer</code> an optimizer object, <strong>optional</strong> parameter. If not given, the optimizer instantiated at the <code>trainer</code> will be used.</p></li>
+<li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
+<li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
+<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</li>
+<li><code>optimizer</code> an optimizer object, <strong>optional</strong> parameter. If not given, the optimizer instantiated at the <code>trainer</code> will be used.</li>
 </ul></li>
-<li><p><strong>Training with replacement</strong>: the fields of the given table are:</p>
+<li><strong>Training with replacement</strong>: the fields of the given table are:
 <ul>
-<li><p><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</p></li>
-<li><p><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</p></li>
-<li><p><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</p></li>
-<li><p><code>replacement</code> a given number with the size of the replacement.</p></li>
-<li><p><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</p></li>
-<li><p><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</p></li>
-<li><p><code>optimizer</code> an optimizer object, <strong>optional</strong> parameter. If not given, the optimizer instantiated at the <code>trainer</code> will be used.</p></li>
+<li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
+<li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
+<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>replacement</code> a given number with the size of the replacement.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</li>
+<li><code>optimizer</code> an optimizer object, <strong>optional</strong> parameter. If not given, the optimizer instantiated at the <code>trainer</code> will be used.</li>
 </ul></li>
-<li><p><strong>Training with distribution</strong>: the fields of the given table are:</p>
+<li><strong>Training with distribution</strong>: the fields of the given table are:
 <ul>
-<li><p><code>distribution</code> is an array of tables, where each table contains:</p>
+<li><code>distribution</code> is an array of tables, where each table contains:
 <ul>
-<li><p><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</p></li>
-<li><p><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</p></li>
-<li><p><code>prob</code> a number with the probability of taken a pattern from this data source.</p></li>
+<li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
+<li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
+<li><code>prob</code> a number with the probability of taken a pattern from this data source.</li>
 </ul></li>
-<li><p><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</p></li>
-<li><p><code>replacement</code> a given number with the size of the replacement.</p></li>
-<li><p><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</p></li>
-<li><p><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</p></li>
-<li><p><code>optimizer</code> an optimizer object, <strong>optional</strong> parameter. If not given, the optimizer instantiated at the <code>trainer</code> will be used.</p></li>
+<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>replacement</code> a given number with the size of the replacement.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</li>
+<li><code>optimizer</code> an optimizer object, <strong>optional</strong> parameter. If not given, the optimizer instantiated at the <code>trainer</code> will be used.</li>
 </ul></li>
 </ul>
-<p>In any case, this method returns two values:</p>
-<pre><code>- The mean of the loss function over all the patterns.
-
-- The variance of the loss function over all the patterns.</code></pre>
 <h4 id="loss_muloss_var-trainervalidate_dataset-..."><a href="#loss_muloss_var-trainervalidate_dataset-..."><span class="header-section-number">10.1.9.2</span> <code>loss_mu,loss_var = trainer:validate_dataset{ ... }</code></a></h4>
-<p>This method is used to validate the model by using a given dataset. Different validation schedules are possible, depending on the parameters given to the method.</p>
+<p>This method is used to validate the model by using a given dataset. Different validation schedules are possible, depending on the parameters given to the method. In any case, this method returns two values:</p>
 <ul>
-<li><p><strong>Validate with all the patterns, in sequential way</strong>: the fields of the given table are:</p>
+<li><p>The mean of the loss function over all the patterns.</p></li>
+<li><p>The variance of the loss function over all the patterns.</p></li>
+</ul>
+<p>The following validation schedules are available:</p>
 <ul>
-<li><p><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</p></li>
-<li><p><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</p></li>
-<li><p><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</p></li>
-<li><p><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</p></li>
+<li><strong>Validate with all the patterns, in sequential way</strong>: the fields of the given table are:
+<ul>
+<li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
+<li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</li>
 </ul></li>
-<li><p><strong>Validate with replacement</strong>: the fields of the given table are:</p>
+<li><strong>Validate with replacement</strong>: the fields of the given table are:
 <ul>
-<li><p><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</p></li>
-<li><p><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</p></li>
-<li><p><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</p></li>
-<li><p><code>replacement</code> a given number with the size of the replacement.</p></li>
-<li><p><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</p></li>
-<li><p><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</p></li>
+<li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
+<li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
+<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>replacement</code> a given number with the size of the replacement.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>loss</code> a loss function object, <strong>optional</strong> parameter. If not given, the loss instantiated at the <code>trainer</code> will be used.</li>
 </ul></li>
 </ul>
-<p>In any case, this method returns two values:</p>
-<pre><code>- The mean of the loss function over all the patterns.
-
-- The variance of the loss function over all the patterns.</code></pre>
 <h4 id="output_ds-traineruse_dataset-..."><a href="#output_ds-traineruse_dataset-..."><span class="header-section-number">10.1.9.3</span> <code>output_ds = trainer:use_dataset{ ... }</code></a></h4>
 <p>This method receives a table with a one or two datasets and computes the output of the ANN component for every pattern. <strong>Note</strong> that this method has a large use of memory, because it needs a dataset where to store the ANN output for every pattern. <em>Please, be careful when using it</em>.</p>
 <p>It receives a table with fields:</p>
