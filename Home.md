@@ -2,9 +2,6 @@ Welcome to the April-ANN wiki! Available in [PDF format](https://rawgithub.com/w
 [HTML one-page](https://rawgithub.com/wiki/pakozm/april-ann/WIKI.html).
 
 1. [Introduction to April-ANN](wiki/01-Intro)
-
-### Packages
-
 2. Package [matrix](wiki/02-matrix) description and reference
 10. Package [dataset](wiki/10-dataset) description and reference
 11. Package [tokens](wiki/11-tokens) description and reference
@@ -22,9 +19,6 @@ Welcome to the April-ANN wiki! Available in [PDF format](https://rawgithub.com/w
 61. Package [gzio](wiki/61-gzio) description and reference
 62. Package [Image](wiki/62-Image) description and reference
 63. Package [ImageIO](wiki/63-ImageIO) description and reference
-
-### Tools
-
 80. Tool [random search hyperparameter optimization](wiki/80-hyperparameter) description and reference
 99. [FAQ](wiki/99-FAQ)
 
