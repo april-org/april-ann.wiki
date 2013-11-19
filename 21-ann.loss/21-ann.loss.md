@@ -17,7 +17,7 @@ The interface of loss functions is the following:
   functions, this loss `matrix` is of size 1, because the loss function is
   computed over the bunch of patterns, and is not separable.
   
-- `gradient = loss:compute_loss(input,target)`: this method computes the
+- `gradient = loss:gradient(input,target)`: this method computes the
   gradient of the loss between the two `input` and the `target`. It returns
   a `tokens.matrix` containing a bi-dimensional matrix with size NxM. Each
   component of this `matrix` is the partial derivative ANN outputs respect to
