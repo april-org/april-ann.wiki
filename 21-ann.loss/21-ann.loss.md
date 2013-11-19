@@ -42,7 +42,7 @@ from `ann.loss` class, following this example:
 > myloss_methods,myloss_class_metatable = class("myloss",ann.loss)
 > function myloss_class_metatable:__call()
     -- YOUR CODE
-	return obj
+    return obj
   end
 > function myloss_methods:compute_loss(input,target)
     -- YOUR CODE
@@ -50,7 +50,7 @@ from `ann.loss` class, following this example:
   end
 > function myloss_methods:gradient(input,target)
     -- YOUR CODE
-	return gradient_token
+    return gradient_token
   end
 > function myloss_methods:accum_loss(loss,loss_matrix)
     local loss_matrix = loss_matrix or loss
@@ -59,14 +59,14 @@ from `ann.loss` class, following this example:
   end
 > function myloss_methods:get_accum_loss()
     -- YOUR CODE
-	return loss_mean,loss_variance
+    return loss_mean,loss_variance
   end
 > function myloss_methods:reset()
     -- YOUR CODE
   end
 > function myloss_methods:clone()
     -- YOUR CODE
-	return cloned_obj
+    return cloned_obj
   end
 ```
 
@@ -90,8 +90,8 @@ input/target patterns. It computes the following expression:
     1  --
 J = -- \  ( h_i^j - t_i^j )^2
     2N /
-	   --
-	  i,j
+       --
+      i,j
 ```
 
 Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`, component
@@ -117,7 +117,7 @@ input/target patterns. It computes the following expression:
      1  --
 J = --- \  | h_i^j - t_i^j |
     N*M /
-	    --
+        --
        i,j
 ```
 
@@ -146,7 +146,7 @@ distribution. It computes the following expression:
     1 --
 J = - \  - [ t_i^j  log h_i^j  +  (1 - t_i^j) log (1 - h_i^j) ]
     N /
-	  --
+      --
      i,j
 ```
 
@@ -176,7 +176,7 @@ input/target patterns, interpreting the ANN component output as a
     1 --
 J = - \  - t_i^j  log h_i^j
     N /
-	  --
+      --
      i,j
 ```
 

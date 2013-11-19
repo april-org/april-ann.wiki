@@ -699,13 +699,152 @@ This method returns the `output_dataset` with the produced data.
 
 #### `boolean = trainer:grad_check_dataset{ ... }`
 
-### Training loops
+### DEPRECATED Training loops
 
-#### `result = trainer:train_wo_validation{ ... }`
+#### DEPRECATED `result = trainer:train_wo_validation{ ... }`
 
-#### `result = trainer:train_holdout_validation{ ... }`
+#### DEPRECATED `result = trainer:train_holdout_validation{ ... }`
 
+## Training function loop classes
 
+### `trainable.train_wo_validation` class
+
+This class implements the training function without validation, using a
+stopping criterion based on percentage of improvement in training or
+in number of epochs.
+
+The **constructor** receives a table with the following fields:
+
+- `min_epochs=1`: the minimum number of epochs of the training. It is
+  **optional**.
+
+- `max_epochs`: the maximum number of epochs of the training, if
+  `min_epochs==max_epochs` then stopping criteria will be number of epochs.
+  
+- `percentage_stopping_criterion=0.01`: a number in range `[0,1]` indicating the
+  threshold for the percentage of improvement in training loss between two
+  consecutive epochs. If the train loss improvement is less than this number,
+  the training will stops. It is an **optional** field.
+  
+- `first_epoch=1`: indicates the number of the first epoch. It is **optional**.
+
+```Lua
+> -- instance using percentage_stopping_criterion=0.01 (default value)
+> train_func = trainable.train_wo_validation{ max_epochs = 100 }
+```
+
+The most important method is `boolean=train_func:execute(epoch_function)`, which
+receives an *epoch function*. The epoch function is a closure which has the
+responsibility of perform training with one epoch, and it must returns two
+values: the trained *model* and the *training* loss. The method returns `true`
+or `false` depending in if the stopping criterion is satisfied or not.
+
+```Lua
+> while train_func:execute(function()
+               local tr = trainer:train_dataset(datosentrenar)
+               return trainer,tr
+             end) do
+  print(train_func:get_state_string())
+end
+```
+
+The following additional methods are defined:
+
+- `train_func:set_param(name,value)`: modifies the value of a parameter
+  previously given at the constructor (or used with its default value).
+  
+- `value = train_func:get_param(name)`: returns the value of a parameter
+  previously given at the constructor (or used with its default value).
+  
+- `epoch,tr_loss,tr_improvement,last=train_func:get_state()`: this method
+  returns the internal state of the object. `last` is the trained model returned
+  by the last call to *epoch function*.
+  
+- `state = train_func:get_state_table()`: returns a table with the following
+  fields:
+    - `state.current_epoch`: the current epoch.
+    - `state.train_error`: the train loss at last epoch.
+    - `state.train_improvement`: the train loss relative improvement.
+    - `state.last`: the trained model returned by the last call to *epoch
+      function*.
+
+- `string = train_func:get_state_string()`: returns a string for printing
+  purposes, with the following format:
+  
+```Lua
+  string.format("%5d %.6f    %.6f",
+                state.current_epoch,
+                state.train_error,
+                state.train_improvement)
+```
+
+- `string = train_func:to_lua_string( [format='binary'] )`: returns a string
+  with a serialization of the object.
+  
+- `train_func:save(filename [, format='binary' [, extra=nil ] ])`: saves the
+  state of the object in the given filename, using the given
+  format. Additionally, a table with extra data could be received, and it will
+  be serialized together with the object. The `extra` table could contain any
+  standard Lua data type, or objects which has implemented the
+  `to_lua_string(format)` method. **Note** that this method saves the full state,
+  including the last trained model returned in *epoch function*.
+  
+- `train_func,extra = train_func:load(filename)`: loads a previously saved
+  object at the given filename. Additionally, a table with extra data will be
+  returned if it was saved previously. **Note** that this method loads the full
+  state, including the last trained model returned in *epoch function*.
+
+Finally, here is a code example showing how to use this class:
+
+```Lua
+> trainer    = trainable.supervised_trainer(thenet, ann.loss.mse(), 64)
+> train_func = trainable.train_wo_validation{ max_epochs = 100 }
+> while train_func:execute(function()
+               local tr = trainer:train_dataset(training_data)
+               return trainer,tr
+             end) do
+  print(train_func:get_state_string())
+  train_func:save("training.lua", "binary", { shuffle=training_data.shuffle })
+end
+```
+
+The following is an example of loading previously saved object:
+
+```Lua
+> train_func,extra      = trainable.train_wo_validation.load("training.lua")
+> trainer               = train_func:get_state_table().last
+> thenet                = trainer:get_component()
+> training_data.shuffle = extra.shuffle
+> while train_func:execute(function()
+               local tr = trainer:train_dataset(training_data)
+               return trainer,tr
+             end) do
+  print(train_func:get_state_string())
+  train_func:save("training.lua", "binary", { shuffle=training_data.shuffle })
+end
+```
+
+### `trainable.train_holdout_validation` class
+
+```Lua
+> trainer    = trainable.supervised_trainer(thenet, ann.loss.mse(), 64)
+> criterion  = trainable.stopping_criteria.make_max_epochs_wo_imp_relative(2)
+> train_func = trainable.train_holdout_validation{
+                 stopping_criterion = criterion,
+                 max_epochs         = max_epochs
+               }
+> while train_func:execute(function()
+               local tr = trainer:train_dataset(training_data)
+               local va = trainer:validate_dataset(validation_data)
+               return trainer,tr,va
+             end) do
+  print(train_func:get_state_string())
+  local state = train_func:get_state_table()
+  if state.best_epoch == state.current_epoch then
+    train_func:save("training.lua", "binary", {shuffle=training_data.shuffle})
+  end
+end
+```
 
 ## Code snippets for hand manipulation of ANN components
 
