@@ -254,36 +254,34 @@ The final snippet code train the MLP using holdout-validation, following a
 stopping criterion which depends on the relative value between
 current_epoch/best_validation_epoch: when this proportion is greater than 2 the
 training is stopped (that is, MLP training will stop at 200 epochs if the last
-best validation epoch is greater than 100; MLP training will stop at 400 epochs
-if the last best validation epoch is greater than 200). Stopping criterion is
-selected using function helper
+best validation epoch is at epoch 100; MLP training will stop at 400 epochs if
+the last best validation epoch is at epoch 200). Stopping criterion is selected
+using function helper
 `trainable.stopping_criteria.make_max_epochs_wo_imp_relative`, and the MLP is
-trained using the function `ann.train_holdout_validation`. This last function
+trained using the class `trainable.train_holdout_validation`. This last class
 receives a table which fields are self-explanatory, and follows a
-holdout-validation algorithm, and after each epoch executes `update_function` for
-output facilities and other kind of computation that the user will need.
+holdout-validation algorithm in its `execute` method, and after each epoch
+`get_state_string` method is used for output facilities.
 
 ```Lua
+print("# Epoch  Training  Validation  BestEpoch  BestValidation")
+stopping_criterion =
+  trainable.stopping_criteria.make_max_epochs_wo_imp_relative(2)
+train_func = trainable.train_holdout_validation{
+    min_epochs         = 4,
+    max_epochs         = 1000,
+    stopping_criterion = stopping_criterion,
+}
 clock = util.stopwatch()
 clock:go()
-print("# Epoch Training  Validation")
-stopping_criterion = trainable.stopping_criteria.make_max_epochs_wo_imp_relative(2)
-result = trainer:train_holdout_validation{ training_table     = training_data,
-                                           validation_table   = validation_data,
-                                           min_epochs         = 4,
-                                           max_epochs         = 1000,
-                                           stopping_criterion = stopping_criterion,
-                                           update_function    =
-                                             function(t) printf("%4d %.6f %.6f (%4d %.6f)\n",
-                                                                t.current_epoch,
-                                                                t.train_error,
-                                                                t.validation_error,
-                                                                t.best_epoch,
-                                                                t.best_val_error) end }
--- validation_function = 
---   function(thenet, t)
---     return thenet:validate_dataset(t)
---   end
+epoch_function = function()
+                   local tr_loss = trainer:train_dataset(training_data)
+                   local va_loss = trainer:validate_dataset(validation_data)
+                   return trainer,tr_loss,va_loss
+				 end
+while train_func:execute(epoch_function) do
+  print(train_func:get_state_string())
+end
 clock:stop()
 cpu,wall   = clock:read()
 num_epochs = result.last_epoch

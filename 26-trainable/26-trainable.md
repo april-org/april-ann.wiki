@@ -826,6 +826,10 @@ end
 
 ### `trainable.train_holdout_validation` class
 
+**Note** that the `stopping_criterion` field is serialized by `save` method
+storing the function bytecode plus its upvalues, in order to `load` it in the
+same state.
+
 ```Lua
 > trainer    = trainable.supervised_trainer(thenet, ann.loss.mse(), 64)
 > criterion  = trainable.stopping_criteria.make_max_epochs_wo_imp_relative(2)
@@ -844,6 +848,48 @@ end
     train_func:save("training.lua", "binary", {shuffle=training_data.shuffle})
   end
 end
+```
+
+## Stopping criteria
+
+For holdout-validation scheme, exists two predefined stopping criteria, which
+are function builders (they return the function used as criterion):
+
+- `trainable.stopping_criteria.make_max_epochs_wo_imp_absolute`: which
+  receives a constant indicating the maximum number of epochs without improve
+  validation. A tipical value is between 10 and 20, depending in the task.
+
+- `trainable.stopping_criteria.make_max_epochs_wo_imp_relative`: which
+  receives a constant indicating the maximum value for
+  current_epoch/best_epoch. A tipical value for this is 2.
+
+This two criteria could be used as this:
+
+```Lua
+train_func = trainable.train_holdout_validation{
+  ...
+  stopping_criterion = trainable.stopping_criteria.make_max_epochs_wo_imp_relative(2),
+  ...
+}
+```
+
+Also you can create your own stopping criterion, which is a function which
+receives a table:
+
+```Lua
+train_func = trainable.train_holdout_validation{
+  ...
+  stopping_criterion = function(t)
+    -- t contains this fields:
+    --   * current_epoch
+    --   * best_epoch
+    --   * best_val_error
+    --   * train_error
+    --   * validation_error
+    return true IF STOPPING CRITERIA(t) IS TRUE
+  end,
+  ...
+}
 ```
 
 ## Code snippets for hand manipulation of ANN components

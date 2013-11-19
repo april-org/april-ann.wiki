@@ -102,7 +102,8 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#trainable-package"><span class="toc-section-number">10</span> <code>trainable</code> package</a><ul>
 <li><a href="#the-supervised-trainer-class"><span class="toc-section-number">10.1</span> The supervised trainer class</a></li>
 <li><a href="#training-function-loop-classes"><span class="toc-section-number">10.2</span> Training function loop classes</a></li>
-<li><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="toc-section-number">10.3</span> Code snippets for hand manipulation of ANN components</a></li>
+<li><a href="#stopping-criteria-1"><span class="toc-section-number">10.3</span> Stopping criteria</a></li>
+<li><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="toc-section-number">10.4</span> Code snippets for hand manipulation of ANN components</a></li>
 </ul></li>
 <li><a href="#random-package"><span class="toc-section-number">11</span> <code>random</code> package</a></li>
 <li><a href="#matlab-package"><span class="toc-section-number">12</span> <code>matlab</code> package</a><ul>
@@ -270,27 +271,25 @@ april_list<span class="ot">()</span></code></pre>
   <span class="kw">input_dataset</span>  <span class="ot">=</span> <span class="kw">val_input</span><span class="ot">,</span>
   <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">val_output</span><span class="ot">,</span>
 <span class="ot">}</span></code></pre>
-<p>The final snippet code train the MLP using holdout-validation, following a stopping criterion which depends on the relative value between current_epoch/best_validation_epoch: when this proportion is greater than 2 the training is stopped (that is, MLP training will stop at 200 epochs if the last best validation epoch is greater than 100; MLP training will stop at 400 epochs if the last best validation epoch is greater than 200). Stopping criterion is selected using function helper <code>trainable.stopping_criteria.make_max_epochs_wo_imp_relative</code>, and the MLP is trained using the function <code>ann.train_holdout_validation</code>. This last function receives a table which fields are self-explanatory, and follows a holdout-validation algorithm, and after each epoch executes <code>update_function</code> for output facilities and other kind of computation that the user will need.</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="fu">clock</span> <span class="ot">=</span> <span class="kw">util</span><span class="ot">.</span>stopwatch<span class="ot">()</span>
+<p>The final snippet code train the MLP using holdout-validation, following a stopping criterion which depends on the relative value between current_epoch/best_validation_epoch: when this proportion is greater than 2 the training is stopped (that is, MLP training will stop at 200 epochs if the last best validation epoch is at epoch 100; MLP training will stop at 400 epochs if the last best validation epoch is at epoch 200). Stopping criterion is selected using function helper <code>trainable.stopping_criteria.make_max_epochs_wo_imp_relative</code>, and the MLP is trained using the class <code>trainable.train_holdout_validation</code>. This last class receives a table which fields are self-explanatory, and follows a holdout-validation algorithm in its <code>execute</code> method, and after each epoch <code>get_state_string</code> method is used for output facilities.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="fu">print</span><span class="ot">(</span><span class="st">&quot;# Epoch  Training  Validation  BestEpoch  BestValidation&quot;</span><span class="ot">)</span>
+<span class="kw">stopping_criterion</span> <span class="ot">=</span>
+  <span class="kw">trainable</span><span class="ot">.</span><span class="kw">stopping_criteria</span><span class="ot">.</span>make_max_epochs_wo_imp_relative<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
+<span class="kw">train_func</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>train_holdout_validation<span class="ot">{</span>
+    <span class="kw">min_epochs</span>         <span class="ot">=</span> <span class="dv">4</span><span class="ot">,</span>
+    <span class="kw">max_epochs</span>         <span class="ot">=</span> <span class="dv">1000</span><span class="ot">,</span>
+    <span class="kw">stopping_criterion</span> <span class="ot">=</span> <span class="kw">stopping_criterion</span><span class="ot">,</span>
+<span class="ot">}</span>
+<span class="fu">clock</span> <span class="ot">=</span> <span class="kw">util</span><span class="ot">.</span>stopwatch<span class="ot">()</span>
 <span class="fu">clock</span>:go<span class="ot">()</span>
-<span class="fu">print</span><span class="ot">(</span><span class="st">&quot;# Epoch Training  Validation&quot;</span><span class="ot">)</span>
-<span class="kw">stopping_criterion</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span><span class="kw">stopping_criteria</span><span class="ot">.</span>make_max_epochs_wo_imp_relative<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
-<span class="kw">result</span> <span class="ot">=</span> <span class="kw">trainer</span>:train_holdout_validation<span class="ot">{</span> <span class="kw">training_table</span>     <span class="ot">=</span> <span class="kw">training_data</span><span class="ot">,</span>
-                                           <span class="kw">validation_table</span>   <span class="ot">=</span> <span class="kw">validation_data</span><span class="ot">,</span>
-                                           <span class="kw">min_epochs</span>         <span class="ot">=</span> <span class="dv">4</span><span class="ot">,</span>
-                                           <span class="kw">max_epochs</span>         <span class="ot">=</span> <span class="dv">1000</span><span class="ot">,</span>
-                                           <span class="kw">stopping_criterion</span> <span class="ot">=</span> <span class="kw">stopping_criterion</span><span class="ot">,</span>
-                                           <span class="kw">update_function</span>    <span class="ot">=</span>
-                                             <span class="kw">function</span><span class="ot">(</span><span class="kw">t</span><span class="ot">)</span> printf<span class="ot">(</span><span class="st">&quot;%4d %.6f %.6f (%4d %.6f)</span><span class="ot">\n</span><span class="st">&quot;</span><span class="ot">,</span>
-                                                                <span class="kw">t</span><span class="ot">.</span><span class="kw">current_epoch</span><span class="ot">,</span>
-                                                                <span class="kw">t</span><span class="ot">.</span><span class="kw">train_error</span><span class="ot">,</span>
-                                                                <span class="kw">t</span><span class="ot">.</span><span class="kw">validation_error</span><span class="ot">,</span>
-                                                                <span class="kw">t</span><span class="ot">.</span><span class="kw">best_epoch</span><span class="ot">,</span>
-                                                                <span class="kw">t</span><span class="ot">.</span><span class="kw">best_val_error</span><span class="ot">)</span> <span class="kw">end</span> <span class="ot">}</span>
-<span class="co">-- validation_function = </span>
-<span class="co">--   function(thenet, t)</span>
-<span class="co">--     return thenet:validate_dataset(t)</span>
-<span class="co">--   end</span>
+<span class="kw">epoch_function</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">()</span>
+                   <span class="kw">local</span> <span class="kw">tr_loss</span> <span class="ot">=</span> <span class="kw">trainer</span>:train_dataset<span class="ot">(</span><span class="kw">training_data</span><span class="ot">)</span>
+                   <span class="kw">local</span> <span class="kw">va_loss</span> <span class="ot">=</span> <span class="kw">trainer</span>:validate_dataset<span class="ot">(</span><span class="kw">validation_data</span><span class="ot">)</span>
+                   <span class="kw">return</span> <span class="kw">trainer</span><span class="ot">,</span><span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">va_loss</span>
+                 <span class="kw">end</span>
+<span class="kw">while</span> <span class="kw">train_func</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">epoch_function</span><span class="ot">)</span> <span class="kw">do</span>
+  <span class="fu">print</span><span class="ot">(</span><span class="kw">train_func</span>:get_state_string<span class="ot">())</span>
+<span class="kw">end</span>
 <span class="fu">clock</span>:stop<span class="ot">()</span>
 <span class="kw">cpu</span><span class="ot">,</span><span class="kw">wall</span>   <span class="ot">=</span> <span class="fu">clock</span>:<span class="fu">read</span><span class="ot">()</span>
 <span class="kw">num_epochs</span> <span class="ot">=</span> <span class="kw">result</span><span class="ot">.</span><span class="kw">last_epoch</span>
@@ -1581,170 +1580,9 @@ april_help<span class="ot">(</span><span class="st">&quot;ann.components.base.bu
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.5</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="kw">LAST_ACTF_NAME</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span></code></pre>
 <h2 id="supervised-trainer-description"><a href="#supervised-trainer-description"><span class="header-section-number">6.3</span> Supervised trainer description</a></h2>
-<h3 id="training-facilities-and-algorithms"><a href="#training-facilities-and-algorithms"><span class="header-section-number">6.3.1</span> Training facilities and algorithms</a></h3>
-<p><strong>NOTE</strong> that this functions receive a <code>trainer</code> prepared to train, so you must properly setup it using <code>set_option</code> functions.</p>
-<p>The <code>trainable.supervised_trainer</code> object implements a lot of methods to train ANNs automatically. See <code>april_help(&quot;trainable.supervised_trainer&quot;)</code> for more details.</p>
-<p>Two training methods are implemented:</p>
-<ul>
-<li><code>train_wo_validation</code>: Trains an ANN without validation, for a minimum number of epochs and until the improvement in training was less than a given value. It receives a table and returns the BEST ann found during training:</li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">best</span> <span class="ot">=</span> <span class="kw">trainer</span>:train_wo_validation<span class="ot">{</span>
-  <span class="kw">min_epochs</span> <span class="ot">=</span>   <span class="dv">10</span><span class="ot">,</span>
-  <span class="kw">max_epochs</span> <span class="ot">=</span> <span class="dv">1000</span><span class="ot">,</span>
-  <span class="kw">training_table</span> <span class="ot">=</span> <span class="ot">{</span> <span class="kw">input_dataset</span>  <span class="ot">=</span> <span class="kw">train_input_dataset</span><span class="ot">,</span>
-                     <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">train_output_dataset</span> <span class="ot">},</span>
-  <span class="kw">percentage_stopping_criterion</span> <span class="ot">=</span> <span class="dv">0.01</span><span class="ot">,</span> <span class="co">-- 1%</span>
-  <span class="kw">update_function</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">t</span><span class="ot">)</span>
-     <span class="co">-- table t = { current_epoch, train_error, train_improvement, train_params }</span>
-     printf<span class="ot">(</span><span class="st">&quot;%d %f (%f) max epochs: %d</span><span class="ot">\n</span><span class="st">&quot;</span><span class="ot">,</span>
-            <span class="kw">t</span><span class="ot">.</span><span class="kw">current_epoch</span><span class="ot">,</span> <span class="kw">t</span><span class="ot">.</span><span class="kw">train_error</span><span class="ot">,</span> 
-            <span class="kw">t</span><span class="ot">.</span><span class="kw">train_improvement</span><span class="ot">,</span> <span class="kw">train_params</span><span class="ot">.</span><span class="kw">max_epochs</span><span class="ot">)</span>
-     <span class="co">-- t.train_params is the table that you use to execute train_wo_validation</span>
-     <span class="co">-- function</span>
-  <span class="kw">end</span><span class="ot">,</span>
-<span class="ot">}</span>
-<span class="co">-- best is an instance of trainable.supervised_trainer</span></code></pre>
-<ul>
-<li><code>ann.train_holdout_validation</code>: Trains an ANN object using a training partition and a validation partition. Training is performed during a minimum number of epochs until certain stopping criterion is accomplished over the validation partition. It recieves a table and returns another table:</li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">training_data</span> <span class="ot">=</span> <span class="ot">{</span>
-  <span class="kw">input_dataset</span>  <span class="ot">=</span> <span class="kw">training_input_dataset</span><span class="ot">,</span>
-  <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">training_output_dataset</span><span class="ot">,</span>
-  <span class="kw">shuffle</span>        <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="kw">SEED</span><span class="ot">),</span> <span class="co">-- SEED is a number</span>
-  <span class="kw">replacement</span>    <span class="ot">=</span> <span class="kw">nil</span><span class="ot">,</span>          <span class="co">-- if needed</span>
-<span class="ot">}</span>
-<span class="kw">validation_data</span> <span class="ot">=</span> <span class="ot">{</span>
-  <span class="kw">input_dataset</span>  <span class="ot">=</span> <span class="kw">validation_input_dataset</span><span class="ot">,</span>
-  <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">validation_output_dataset</span>
-<span class="ot">}</span>
-<span class="kw">result</span> <span class="ot">=</span> <span class="kw">trainer</span>:train_holdout_validation<span class="ot">{</span>
-  <span class="kw">training_table</span>     <span class="ot">=</span> <span class="kw">training_data</span><span class="ot">,</span>
-  <span class="kw">validation_table</span>   <span class="ot">=</span> <span class="kw">validation_data</span><span class="ot">,</span>
-  <span class="kw">min_epochs</span>         <span class="ot">=</span> <span class="dv">4</span><span class="ot">,</span>
-  <span class="kw">max_epochs</span>         <span class="ot">=</span> <span class="dv">1000</span><span class="ot">,</span>
-  <span class="kw">stopping_criterion</span> <span class="ot">=</span> <span class="kw">FUNCTION</span> <span class="kw">EXPLAINED</span> <span class="kw">BELOW</span><span class="ot">,</span>
-  <span class="kw">update_function</span>    <span class="ot">=</span>
-  <span class="kw">function</span><span class="ot">(</span><span class="kw">t</span><span class="ot">)</span> printf<span class="ot">(</span><span class="st">&quot;%4d %.6f %.6f (%4d %.6f) max epochs: %d</span><span class="ot">\n</span><span class="st">&quot;</span><span class="ot">,</span>
-                     <span class="kw">t</span><span class="ot">.</span><span class="kw">current_epoch</span><span class="ot">,</span>
-                     <span class="kw">t</span><span class="ot">.</span><span class="kw">train_error</span><span class="ot">,</span>
-                     <span class="kw">t</span><span class="ot">.</span><span class="kw">validation_error</span><span class="ot">,</span>
-                     <span class="kw">t</span><span class="ot">.</span><span class="kw">best_epoch</span><span class="ot">,</span>
-                     <span class="kw">t</span><span class="ot">.</span><span class="kw">best_val_error</span><span class="ot">,</span>
-                     <span class="kw">t</span><span class="ot">.</span><span class="kw">train_params</span><span class="ot">.</span><span class="kw">max_epochs</span><span class="ot">)</span>
-     <span class="co">-- t.train_params is the table that you use to execute train_crossvalidation</span>
-     <span class="co">-- function</span>
-  <span class="kw">end</span><span class="ot">,</span>
-  <span class="kw">validation_function</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">thenet</span><span class="ot">,</span> <span class="kw">val_table</span><span class="ot">)</span>
-                          <span class="co">-- by default is this. IT IS AN OPTIONAL FUNCTION</span>
-                          <span class="kw">return</span> <span class="kw">thenet</span>:validate_dataset<span class="ot">(</span><span class="kw">val_table</span><span class="ot">)</span>
-                        <span class="kw">end</span>
-<span class="ot">}</span>
-<span class="fu">print</span><span class="ot">(</span><span class="kw">result</span><span class="ot">.</span><span class="kw">best</span><span class="ot">,</span> <span class="kw">result</span><span class="ot">.</span><span class="kw">best_val_error</span><span class="ot">,</span> <span class="kw">result</span><span class="ot">.</span><span class="kw">best_epoch</span><span class="ot">,</span>
-      <span class="kw">result</span><span class="ot">.</span><span class="kw">last_train_error</span><span class="ot">,</span> <span class="kw">result</span><span class="ot">.</span><span class="kw">last_val_error</span><span class="ot">,</span> <span class="kw">result</span><span class="ot">.</span><span class="kw">last_epoch</span><span class="ot">)</span>
-<span class="co">-- result.best is an instance of trainable.supervised_trainer</span></code></pre>
-<h3 id="custom-training-and-validation-functions"><a href="#custom-training-and-validation-functions"><span class="header-section-number">6.3.2</span> Custom training and validation functions</a></h3>
-<p>Previous methods allow the definition of custom training and validation functions. The parameters table allows the definition of fields:</p>
-<ul>
-<li><code>training_function(trainer,training_table)</code>: it is a Lua function which receives as parameter the trainer and the field <code>training_table</code>. Nevertheless, you could simply ignore the function parameters implementing a closure which uses your own training data (it is recomended to not ignore the trainer parameter).</li>
-<li><code>validation_function(trainer, validation_table)</code>: it is a Lua function which receives as parameter the trainer and the field <code>validation_table</code>. As before, you coudl implement a closure and use your own validation data, but it is better to not ignore the trainer parameter.</li>
-</ul>
-<p>By default, the training and validation functions are <code>trainable.supervised_trainer.train_dataset</code> and <code>trainable.supervised_trainer.validate_dataset</code> respectively. The next example show how to develop sequential trainining and validation functions over datasets.</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">training_function</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">trainer</span><span class="ot">,</span> <span class="kw">tr_table</span><span class="ot">)</span>
-  <span class="co">-- ANNs work over dataset.token, we need a wrapper to convert dataset.matrix</span>
-  <span class="co">-- into dataset.token</span>
-  <span class="kw">local</span> <span class="kw">input_dataset</span>  <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span><span class="kw">token</span><span class="ot">.</span>wrapper<span class="ot">(</span><span class="kw">tr_table</span><span class="ot">.</span><span class="kw">input_dataset</span><span class="ot">)</span>
-  <span class="kw">local</span> <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span><span class="kw">token</span><span class="ot">.</span>wrapper<span class="ot">(</span><span class="kw">tr_table</span><span class="ot">.</span><span class="kw">output_dataset</span><span class="ot">)</span>
-  <span class="kw">local</span> <span class="kw">bunch_size</span>     <span class="ot">=</span> <span class="kw">tr_table</span><span class="ot">.</span><span class="kw">bunch_size</span> <span class="kw">or</span> <span class="kw">trainer</span><span class="ot">.</span><span class="kw">bunch_size</span> <span class="kw">or</span> <span class="dv">32</span>
-  <span class="kw">local</span> <span class="kw">nump</span>           <span class="ot">=</span> <span class="kw">input_dataset</span>:numPatterns<span class="ot">()</span>
-  <span class="kw">self</span><span class="ot">.</span><span class="kw">loss_function</span>:reset<span class="ot">()</span>
-  <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,</span><span class="kw">input_dataset</span>:numPatterns<span class="ot">(),</span><span class="kw">bunch_size</span> <span class="kw">do</span>
-    <span class="kw">local</span> <span class="kw">last</span> <span class="ot">=</span> <span class="fu">math.min</span><span class="ot">(</span><span class="kw">i</span><span class="ot">+</span><span class="kw">bunch_size</span><span class="ot">-</span><span class="dv">1</span><span class="ot">,</span> <span class="kw">nump</span><span class="ot">)</span>
-    <span class="kw">local</span> <span class="kw">bunch_indexes</span> <span class="ot">=</span> <span class="ot">{}</span>
-    <span class="kw">for</span> <span class="kw">j</span><span class="ot">=</span><span class="kw">i</span><span class="ot">,</span><span class="kw">last</span> <span class="kw">do</span> <span class="fu">table.insert</span><span class="ot">(</span><span class="kw">bunch_indexes</span><span class="ot">,</span> <span class="kw">j</span><span class="ot">)</span> <span class="kw">end</span>
-    <span class="co">-- two bunches of patterns</span>
-    <span class="kw">local</span> <span class="kw">input_bunch</span>  <span class="ot">=</span> <span class="kw">input_dataset</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch_indexes</span><span class="ot">)</span>
-    <span class="kw">local</span> <span class="kw">output_bunch</span> <span class="ot">=</span> <span class="kw">output_dataset</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch_indexes</span><span class="ot">)</span>
-    <span class="co">-- we use the trainer method train_step</span>
-    <span class="kw">trainer</span>:train_step<span class="ot">(</span><span class="kw">input_bunch</span><span class="ot">,</span> <span class="kw">output_bunch</span><span class="ot">)</span>
-    <span class="co">-- It is better to collectgarbage every K patterns</span>
-    <span class="kw">if</span> <span class="kw">i</span>%<span class="dv">100</span> <span class="ot">==</span> <span class="dv">0</span> <span class="kw">then</span> <span class="fu">collectgarbage</span><span class="ot">(</span><span class="st">&quot;collect&quot;</span><span class="ot">)</span> <span class="kw">end</span>
-  <span class="kw">end</span>
-  <span class="fu">collectgarbage</span><span class="ot">(</span><span class="st">&quot;collect&quot;</span><span class="ot">)</span>
-  <span class="co">-- it is important to return the LOSS of the epoch</span>
-  <span class="kw">return</span> <span class="kw">trainer</span><span class="ot">.</span><span class="kw">loss_function</span>:get_accum_loss<span class="ot">()</span>
-<span class="kw">end</span>
-
-<span class="kw">validation_function</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">trainer</span><span class="ot">,</span> <span class="kw">va_table</span><span class="ot">)</span>
-  <span class="co">-- ANNs work over dataset.token, we need a wrapper to convert dataset.matrix</span>
-  <span class="co">-- into dataset.token</span>
-  <span class="kw">local</span> <span class="kw">input_dataset</span>  <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span><span class="kw">token</span><span class="ot">.</span>wrapper<span class="ot">(</span><span class="kw">va_table</span><span class="ot">.</span><span class="kw">input_dataset</span><span class="ot">)</span>
-  <span class="kw">local</span> <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span><span class="kw">token</span><span class="ot">.</span>wrapper<span class="ot">(</span><span class="kw">va_table</span><span class="ot">.</span><span class="kw">output_dataset</span><span class="ot">)</span>
-  <span class="kw">local</span> <span class="kw">bunch_size</span>     <span class="ot">=</span> <span class="kw">va_table</span><span class="ot">.</span><span class="kw">bunch_size</span> <span class="kw">or</span> <span class="kw">trainer</span><span class="ot">.</span><span class="kw">bunch_size</span> <span class="kw">or</span> <span class="dv">32</span>
-  <span class="kw">local</span> <span class="kw">nump</span>           <span class="ot">=</span> <span class="kw">input_dataset</span>:numPatterns<span class="ot">()</span>
-  <span class="kw">self</span><span class="ot">.</span><span class="kw">loss_function</span>:reset<span class="ot">()</span>
-  <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,</span><span class="kw">input_dataset</span>:numPatterns<span class="ot">(),</span><span class="kw">bunch_size</span> <span class="kw">do</span>
-    <span class="kw">local</span> <span class="kw">last</span> <span class="ot">=</span> <span class="fu">math.min</span><span class="ot">(</span><span class="kw">i</span><span class="ot">+</span><span class="kw">bunch_size</span><span class="ot">-</span><span class="dv">1</span><span class="ot">,</span> <span class="kw">nump</span><span class="ot">)</span>
-    <span class="kw">local</span> <span class="kw">bunch_indexes</span> <span class="ot">=</span> <span class="ot">{}</span>
-    <span class="kw">for</span> <span class="kw">j</span><span class="ot">=</span><span class="kw">i</span><span class="ot">,</span><span class="kw">last</span> <span class="kw">do</span> <span class="fu">table.insert</span><span class="ot">(</span><span class="kw">bunch_indexes</span><span class="ot">,</span> <span class="kw">j</span><span class="ot">)</span> <span class="kw">end</span>
-    <span class="co">-- two bunches of patterns</span>
-    <span class="kw">local</span> <span class="kw">input_bunch</span>  <span class="ot">=</span> <span class="kw">input_dataset</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch_indexes</span><span class="ot">)</span>
-    <span class="kw">local</span> <span class="kw">output_bunch</span> <span class="ot">=</span> <span class="kw">output_dataset</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch_indexes</span><span class="ot">)</span>
-    <span class="co">-- we use the trainer method validate_step</span>
-    <span class="kw">trainer</span>:validate_step<span class="ot">(</span><span class="kw">input_bunch</span><span class="ot">,</span> <span class="kw">output_bunch</span><span class="ot">)</span>
-     <span class="co">-- It is better to collectgarbage every K patterns</span>
-    <span class="kw">if</span> <span class="kw">i</span>%<span class="dv">100</span> <span class="ot">==</span> <span class="dv">1</span> <span class="kw">then</span> <span class="fu">collectgarbage</span><span class="ot">(</span><span class="st">&quot;collect&quot;</span><span class="ot">)</span> <span class="kw">end</span>
-  <span class="kw">end</span>
-  <span class="fu">collectgarbage</span><span class="ot">(</span><span class="st">&quot;collect&quot;</span><span class="ot">)</span>
-   <span class="co">-- it is important to return the LOSS of the epoch</span>
-  <span class="kw">return</span> <span class="kw">trainer</span><span class="ot">.</span><span class="kw">loss_function</span>:get_accum_loss<span class="ot">()</span>
-<span class="kw">end</span>
-
-<span class="kw">result</span> <span class="ot">=</span> <span class="kw">trainer</span>:train_holdout_validation<span class="ot">{</span>
-  <span class="ot">...</span>
-  <span class="kw">training_function</span> <span class="ot">=</span> <span class="kw">training_function</span><span class="ot">,</span>
-  <span class="kw">validation_function</span> <span class="ot">=</span> <span class="kw">validation_function</span><span class="ot">,</span>
-  <span class="ot">...</span>
-<span class="ot">}</span></code></pre>
-<p>More sophisticated functions could be developed if you change <code>train_step</code> and <code>validate_step</code> by your own functions. Please, if you want to do custom development, first read carefully the ANNs from scratch documentation and the <code>packages/ann/trainable/trainable.lua</code> script.</p>
-<p>One easy possibility is to use different loss function in validation, as for example compute classification error, using method <code>use_dataset</code>:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">validation_function</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">trainer</span><span class="ot">,</span> <span class="kw">va_table</span><span class="ot">)</span>
-  <span class="kw">local</span> <span class="kw">hyp_dataset</span> <span class="ot">=</span> <span class="kw">trainer</span>:use_dataset<span class="ot">{</span> <span class="kw">input_dataset</span> <span class="ot">=</span> <span class="kw">va_table</span><span class="ot">.</span><span class="kw">input_dataset</span> <span class="ot">}</span>
-  <span class="kw">local</span> <span class="kw">num_errors</span> <span class="ot">=</span> <span class="dv">0</span>
-  <span class="kw">for</span> <span class="kw">ipat</span><span class="ot">,</span><span class="kw">pat</span> <span class="kw">in</span> <span class="kw">hyp_dataset</span>:patterns<span class="ot">()</span> <span class="kw">do</span>
-    <span class="kw">local</span> <span class="kw">_</span><span class="ot">,</span><span class="kw">hyp</span> <span class="ot">=</span> <span class="kw">table</span><span class="ot">.</span>max<span class="ot">(</span><span class="kw">pat</span><span class="ot">)</span>
-    <span class="kw">local</span> <span class="kw">_</span><span class="ot">,</span><span class="kw">tgt</span> <span class="ot">=</span> <span class="kw">table</span><span class="ot">.</span>max<span class="ot">(</span> <span class="kw">va_table</span><span class="ot">.</span><span class="kw">output_dataset</span>:getPattern<span class="ot">(</span><span class="kw">ipat</span><span class="ot">)</span> <span class="ot">)</span>
-    <span class="kw">if</span> <span class="kw">hyp</span> <span class="ot">~=</span> <span class="kw">tgt</span> <span class="kw">then</span> <span class="kw">num_errors</span> <span class="ot">=</span> <span class="kw">num_errors</span> <span class="ot">+</span> <span class="dv">1</span> <span class="kw">end</span>
-  <span class="kw">end</span>
-  <span class="kw">return</span> <span class="kw">num_errors</span> <span class="ot">/</span> <span class="kw">va_table</span><span class="ot">.</span><span class="kw">input_dataset</span>:numPatterns<span class="ot">()</span>
-<span class="kw">end</span></code></pre>
-<h3 id="stopping-criteria"><a href="#stopping-criteria"><span class="header-section-number">6.3.3</span> Stopping criteria</a></h3>
-<p>For holdout-validation scheme, exists two predefined stopping criteria, which are function builders (they return the function used as criterion):</p>
-<ul>
-<li><p><code>trainable.stopping_criteria.make_max_epochs_wo_imp_absolute</code>: which receives a constant indicating the maximum number of epochs without improve validation. A tipical value is between 10 and 20, depending in the task.</p></li>
-<li><p><code>trainable.stopping_criteria.make_max_epochs_wo_imp_relative</code>: which receives a constant indicating the maximum value for current_epoch/best_epoch. A tipical value for this is 2.</p></li>
-</ul>
-<p>This two criteria could be used as this:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">result</span> <span class="ot">=</span> <span class="kw">trainer</span>:train_holdout_validation<span class="ot">{</span>
-  <span class="ot">...</span>
-  <span class="kw">stopping_criterion</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span><span class="kw">stopping_criteria</span><span class="ot">.</span>make_max_epochs_wo_imp_relative<span class="ot">(</span><span class="dv">2</span><span class="ot">),</span>
-  <span class="ot">...</span>
-<span class="ot">}</span></code></pre>
-<p>Also you can create your own stopping criterion, which is a function which receives a table:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">result</span> <span class="ot">=</span> <span class="kw">trainer</span>:train_holdout_validation<span class="ot">{</span>
-  <span class="kw">ann</span> <span class="ot">=</span> <span class="kw">thenet</span><span class="ot">,</span>
-  <span class="ot">...</span>
-  <span class="kw">stopping_criterion</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">t</span><span class="ot">)</span>
-    <span class="co">-- t contains this fields:</span>
-    <span class="co">--   * current_epoch</span>
-    <span class="co">--   * best_epoch</span>
-    <span class="co">--   * best_val_error</span>
-    <span class="co">--   * train_error</span>
-    <span class="co">--   * validation_error</span>
-    <span class="co">--   * train_params</span>
-    <span class="kw">return</span> <span class="kw">true</span> <span class="kw">IF</span> <span class="kw">ANY</span> <span class="kw">CRITERIA</span> <span class="kw">USING</span> <span class="kw">t</span> <span class="kw">TABLE</span> <span class="kw">FIELDS</span>
-  <span class="kw">end</span><span class="ot">,</span>
-  <span class="ot">...</span>
-<span class="ot">}</span></code></pre>
+<p>See the documentation for <code>trainable</code> package.</p>
+<h3 id="stopping-criteria"><a href="#stopping-criteria"><span class="header-section-number">6.3.1</span> Stopping criteria</a></h3>
+<p>See the documentation for <code>trainable</code> package.</p>
 <h2 id="ann-package-reference"><a href="#ann-package-reference"><span class="header-section-number">6.4</span> <code>ann</code> package reference</a></h2>
 <p>ANNs are implemented as a composition of components which implements define the three main operations of an ANN: forward step (compute outputs) and backprop step (gradient computation), and update step (update the weights). All components are child classes of <code>ann.components.base</code>. See <code>april_help(&quot;ann.components.base&quot;)</code> for on-line documentation.</p>
 <p>Two main remarks before continue following sections. The components has two special properties:</p>
@@ -2821,6 +2659,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
   <span class="kw">train_func</span>:save<span class="ot">(</span><span class="st">&quot;training.lua&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">,</span> <span class="ot">{</span> <span class="kw">shuffle</span><span class="ot">=</span><span class="kw">training_data</span><span class="ot">.</span><span class="kw">shuffle</span> <span class="ot">})</span>
 <span class="kw">end</span></code></pre>
 <h3 id="trainable.train_holdout_validation-class"><a href="#trainable.train_holdout_validation-class"><span class="header-section-number">10.2.2</span> <code>trainable.train_holdout_validation</code> class</a></h3>
+<p><strong>Note</strong> that the <code>stopping_criterion</code> field is serialized by <code>save</code> method storing the function bytecode plus its upvalues, in order to <code>load</code> it in the same state.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">trainer</span>    <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">thenet</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">(),</span> <span class="dv">64</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">criterion</span>  <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span><span class="kw">stopping_criteria</span><span class="ot">.</span>make_max_epochs_wo_imp_relative<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">train_func</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>train_holdout_validation<span class="ot">{</span>
@@ -2838,7 +2677,33 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
     <span class="kw">train_func</span>:save<span class="ot">(</span><span class="st">&quot;training.lua&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">,</span> <span class="ot">{</span><span class="kw">shuffle</span><span class="ot">=</span><span class="kw">training_data</span><span class="ot">.</span><span class="kw">shuffle</span><span class="ot">})</span>
   <span class="kw">end</span>
 <span class="kw">end</span></code></pre>
-<h2 id="code-snippets-for-hand-manipulation-of-ann-components"><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="header-section-number">10.3</span> Code snippets for hand manipulation of ANN components</a></h2>
+<h2 id="stopping-criteria-1"><a href="#stopping-criteria-1"><span class="header-section-number">10.3</span> Stopping criteria</a></h2>
+<p>For holdout-validation scheme, exists two predefined stopping criteria, which are function builders (they return the function used as criterion):</p>
+<ul>
+<li><p><code>trainable.stopping_criteria.make_max_epochs_wo_imp_absolute</code>: which receives a constant indicating the maximum number of epochs without improve validation. A tipical value is between 10 and 20, depending in the task.</p></li>
+<li><p><code>trainable.stopping_criteria.make_max_epochs_wo_imp_relative</code>: which receives a constant indicating the maximum value for current_epoch/best_epoch. A tipical value for this is 2.</p></li>
+</ul>
+<p>This two criteria could be used as this:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">train_func</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>train_holdout_validation<span class="ot">{</span>
+  <span class="ot">...</span>
+  <span class="kw">stopping_criterion</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span><span class="kw">stopping_criteria</span><span class="ot">.</span>make_max_epochs_wo_imp_relative<span class="ot">(</span><span class="dv">2</span><span class="ot">),</span>
+  <span class="ot">...</span>
+<span class="ot">}</span></code></pre>
+<p>Also you can create your own stopping criterion, which is a function which receives a table:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">train_func</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>train_holdout_validation<span class="ot">{</span>
+  <span class="ot">...</span>
+  <span class="kw">stopping_criterion</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">t</span><span class="ot">)</span>
+    <span class="co">-- t contains this fields:</span>
+    <span class="co">--   * current_epoch</span>
+    <span class="co">--   * best_epoch</span>
+    <span class="co">--   * best_val_error</span>
+    <span class="co">--   * train_error</span>
+    <span class="co">--   * validation_error</span>
+    <span class="kw">return</span> <span class="kw">true</span> <span class="kw">IF</span> <span class="kw">STOPPING</span> CRITERIA<span class="ot">(</span><span class="kw">t</span><span class="ot">)</span> <span class="kw">IS</span> <span class="kw">TRUE</span>
+  <span class="kw">end</span><span class="ot">,</span>
+  <span class="ot">...</span>
+<span class="ot">}</span></code></pre>
+<h2 id="code-snippets-for-hand-manipulation-of-ann-components"><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="header-section-number">10.4</span> Code snippets for hand manipulation of ANN components</a></h2>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">function</span> my_train_function<span class="ot">(</span><span class="kw">ann_component</span><span class="ot">,</span>
                            <span class="kw">input_dataset_matrix</span><span class="ot">,</span> <span class="kw">output_dataset_matrix</span><span class="ot">,</span>
                            <span class="kw">rnd</span><span class="ot">,</span> <span class="kw">bunch_size</span><span class="ot">,</span>
