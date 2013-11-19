@@ -332,8 +332,8 @@ See the documentation for `trainable` package.
 ## `ann` package reference
 
 ANNs are implemented as a composition of components which implements define the
-three main operations of an ANN: forward step (compute outputs) and backprop
-step (gradient computation), and update step (update the weights).
+three main operations of an ANN: forward step (compute outputs), backprop
+step (neuron gradient computation), and gradient computation step (weight gradients).
 All components are child classes of `ann.components.base`.
 See `april_help("ann.components.base")` for on-line documentation.
 
@@ -378,11 +378,21 @@ All components has defined the following basic properties, which are tokens: inp
 error_input, and error_output. Four are the basic methods to train the components:
 
 - `table,table,component = build()`: this method reserves memory for weights and prepares the component to work with.
+
 - `reset()`: it releases all the tokens internally allocated (or given by Lua).
+
 - `token=forward(token[, boolean])`: it receives an input token and returns the output token.
-- `token=backprop(token)`: it receives an error input token (gradient), and returns the output error token (gradient).
-- `update()`: updates internal weights and parameters of the component using the tokens given and produced
-at `forward` and `backprop` methods.
+
+- `token=backprop(token)`: it receives an error input token (gradient), and
+  returns the output error token (gradient).
+
+- `gradients=compute_gradients( [gradients] )`: compute the weight gradients, by
+using the data stored at the components (input/output tokens, input/output error
+tokens), given and produced during `forward` and `backprop`
+methods. Additionally, it receives a dictionary with previously computed
+gradients, which will be used to store the data avoiding the allocation of new
+memory. The method returns a dictionary (table) with the gradients computed for
+each connection weights object.
 
 Combining this methods with loss functions a component could be trained following this basic example.
 A linear component is trained to follow OR function, for input=[0,1] and target output=[1].
@@ -407,7 +417,7 @@ By default the weights are not initialized, so they contains memory trash.
 > print(output_error:get_matrix())
 6.61649e-31 -4.5566e-41
 # Matrix of size [1,2] in col_major [0xb01630 data= 0xad7bc0]
-> grad = c:compute_gradients() -- update the weights
+> grad = c:compute_gradients() -- compute gradients
 > o:execute(function() return grad,1,output_error end, c:copy_weights())
 > output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})))
 > print(output_token:get_matrix()) -- the output is closer to 1
