@@ -60,11 +60,11 @@ thenet = ann.mlp.all_all.generate("256 inputs 128 tanh 10 log_softmax")
 -- using the multi-class cross-entropy loss function (for 10 output units),
 -- and using a bunch_size of 32. Loss function and bunch_size are optional.
 trainer = trainable.supervised_trainer(thenet,
-				       ann.loss.multi_class_cross_entropy(10),
-				       32,
-					   -- this last parameter is optional, by default is
-					   -- SGD => Stochastig Gradient Descent
-					   ann.optimizer.sgd())
+                       ann.loss.multi_class_cross_entropy(10),
+                       32,
+                       -- this last parameter is optional, by default is
+                       -- SGD => Stochastig Gradient Descent
+                       ann.optimizer.sgd())
 
 -- builds the component contained into trainer object
 trainer:build()
@@ -84,15 +84,15 @@ name. The next code iterates over all components:
 
 ```Lua
 > for name,c in trainer:iterate_components() do print(name,c) end
-actf1	instance 0x7fc3e94850a0 of ann.components.base
-actf2	instance 0x7fc3e9485550 of ann.components.base
-b1	instance 0x7fc3e9484f80 of ann.components.base
-b2	instance 0x7fc3e9485410 of ann.components.base
-c1	instance 0x7fc3e9484a10 of ann.components.base
-layer1	instance 0x7fc3e9484e80 of ann.components.base
-layer2	instance 0x7fc3e9485310 of ann.components.base
-w1	instance 0x7fc3e9484ee0 of ann.components.base
-w2	instance 0x7fc3e9485370 of ann.components.base
+actf1   instance 0x7fc3e94850a0 of ann.components.base
+actf2   instance 0x7fc3e9485550 of ann.components.base
+b1  instance 0x7fc3e9484f80 of ann.components.base
+b2  instance 0x7fc3e9485410 of ann.components.base
+c1  instance 0x7fc3e9484a10 of ann.components.base
+layer1  instance 0x7fc3e9484e80 of ann.components.base
+layer2  instance 0x7fc3e9485310 of ann.components.base
+w1  instance 0x7fc3e9484ee0 of ann.components.base
+w2  instance 0x7fc3e9485370 of ann.components.base
 ```
 
 The MLP is composed by 9 components, two activation functions (actf1 and actf2),
@@ -105,10 +105,10 @@ It is also possible to iterate over all weigths names:
 
 ```Lua
 > for name,connections in trainer:iterate_weights() do print(name,connections) end
-b1	instance 0x7f8563c11630 of ann.connections
-b2	instance 0x7f8563c120c0 of ann.connections
-w1	instance 0x7f8563c11500 of ann.connections
-w2	instance 0x7f8563c111a0 of ann.connections
+b1  instance 0x7f8563c11630 of ann.connections
+b2  instance 0x7f8563c120c0 of ann.connections
+w1  instance 0x7f8563c11500 of ann.connections
+w2  instance 0x7f8563c111a0 of ann.connections
 ```
 
 So, our MLP contains two bias vectors (b1 and b2, corresponding with b1 and b2
@@ -157,7 +157,7 @@ thenet = ann.mlp.all_all.load("net_filename.net")
 -- parameter
 trainer = trainable.supervised_trainer(thenet,
                                        ann.loss.mse(thenet:get_output_size()),
-				       32)
+                       32)
 ```
 
 #### Save and load via `trainable.supervised_trainer` ####
@@ -415,7 +415,7 @@ By default the weights are not initialized, so they contains memory trash.
                                   tokens.matrix(matrix.col_major(1,1,{1}))))
               grad = c:compute_gradients(grad)
               return grad,1,output_error
-			end, c:copy_weights())
+            end, c:copy_weights())
 > output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})))
 > print(output_token:get_matrix()) -- the output is closer to 1
 0.2
@@ -580,14 +580,14 @@ Basically this two functions are like the following code:
 function save(c, filename)
   local f =  io.open(filename, "w")
   f:write(string.format("return %s:build{ weights={\n %s\n}\n}\n",
-			c:to_lua_string(),
-			table.concat(
+            c:to_lua_string(),
+            table.concat(
                           table.linearize(
                             table.map2(c:copy_weights(),
-				       function(k,v)
-				         return string.format("[%q] = %s",
+                       function(k,v)
+                         return string.format("[%q] = %s",
                                                               k,v:to_lua_string())
-				       end)), ",\n")))
+                       end)), ",\n")))
   f:close()
 end
 
