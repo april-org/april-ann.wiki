@@ -406,19 +406,16 @@ By default the weights are not initialized, so they contains memory trash.
 > c:build() -- allocates memory for weights, and checks components integrity
 > l:reset() -- set to zero all the things
 > c:reset() -- set to zero all the things
-> -- the true indicates training
-> output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})), true)
-> print(output_token:get_matrix())
--6.61649e-31
-# Matrix of size [1,1] in col_major [0xb01050 data= 0xad4a80]
-> -- gradient with desired output 1
-> output_error=c:backprop(l:gradient(output_token,
->>                        tokens.matrix(matrix.col_major(1,1,{1}))))
-> print(output_error:get_matrix())
-6.61649e-31 -4.5566e-41
-# Matrix of size [1,2] in col_major [0xb01630 data= 0xad7bc0]
-> grad = c:compute_gradients() -- compute gradients
-> o:execute(function() return grad,1,output_error end, c:copy_weights())
+> o:execute(function()
+              -- the true indicates training
+              output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})),
+                                     true)
+              -- gradient with desired output 1
+              output_error=c:backprop(l:gradient(output_token,
+                                  tokens.matrix(matrix.col_major(1,1,{1}))))
+              grad = c:compute_gradients(grad)
+              return grad,1,output_error
+			end, c:copy_weights())
 > output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})))
 > print(output_token:get_matrix()) -- the output is closer to 1
 0.2
