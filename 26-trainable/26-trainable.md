@@ -882,8 +882,7 @@ end
 - `value = train_func:get_param(name)`: returns the value of a parameter
   previously given at the constructor (or used with its default value).
   
--
-  `epoch,tr_loss,va_loss,best_epoch,best_va_loss,best,last=train_func:get_state()`:
+- `epoch,tr_loss,va_loss,best_epoch,best_va_loss,best,last=train_func:get_state()`:
   this method returns the internal state of the object, where `best` is the
   model at the best validation loss epoch and `last` is the trained model
   returned by the last call to *epoch function*.
