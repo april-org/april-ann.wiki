@@ -709,35 +709,33 @@ This method returns the `output_dataset` with the produced data.
 
 ### `trainable.train_wo_validation` class
 
-This class implements the training function without validation, using a
-stopping criterion based on percentage of improvement in training or
-in number of epochs.
+This class implements the training function without validation, using a stopping
+criterion based on percentage of improvement in training or in number of
+epochs. The following **methods** are defined:
 
-The **constructor** receives a table with the following fields:
-
-- `min_epochs=1`: the minimum number of epochs of the training. It is
-  **optional**.
-
-- `max_epochs`: the maximum number of epochs of the training, if
-  `min_epochs==max_epochs` then stopping criteria will be number of epochs.
-  
-- `percentage_stopping_criterion=0.01`: a number in range `[0,1]` indicating the
-  threshold for the percentage of improvement in training loss between two
-  consecutive epochs. If the train loss improvement is less than this number,
-  the training will stops. It is an **optional** field.
-  
-- `first_epoch=1`: indicates the number of the first epoch. It is **optional**.
+- `train_func = trainable.train_wo_validation{ ... }`: the constructor,
+  which receives a table with the following fields:
+    - `min_epochs=1`: the minimum number of epochs of the training. It is
+	  **optional**.
+    - `max_epochs`: the maximum number of epochs of the training, if
+      `min_epochs==max_epochs` then stopping criteria will be number of epochs.
+    - `percentage_stopping_criterion=0.01`: a number in range `[0,1]` indicating the
+      threshold for the percentage of improvement in training loss between two
+      consecutive epochs. If the train loss improvement is less than this number,
+      the training will stops. It is an **optional** field.  
+    - `first_epoch=1`: indicates the number of the first epoch. It is **optional**.
 
 ```Lua
 > -- instance using percentage_stopping_criterion=0.01 (default value)
 > train_func = trainable.train_wo_validation{ max_epochs = 100 }
 ```
 
-The most important method is `boolean=train_func:execute(epoch_function)`, which
-receives an *epoch function*. The epoch function is a closure which has the
-responsibility of perform training with one epoch, and it must returns two
-values: the trained *model* and the *training* loss. The method returns `true`
-or `false` depending in if the stopping criterion is satisfied or not.
+- `boolean = train_func:execute(epoch_function)`: executes one epoch step.  It
+  is the most important method. It receives an *epoch function*, which is a
+  closure with the responsibility of perform training with one epoch, and it
+  must returns two values: the trained *model* and the *training* loss. The
+  method returns `true` or `false` depending in if the stopping criterion is
+  satisfied or not.
 
 ```Lua
 > while train_func:execute(function()
@@ -747,8 +745,6 @@ or `false` depending in if the stopping criterion is satisfied or not.
   print(train_func:get_state_string())
 end
 ```
-
-The following additional methods are defined:
 
 - `train_func:set_param(name,value)`: modifies the value of a parameter
   previously given at the constructor (or used with its default value).
@@ -789,10 +785,11 @@ The following additional methods are defined:
   `to_lua_string(format)` method. **Note** that this method saves the full state,
   including the last trained model returned in *epoch function*.
   
-- `train_func,extra = train_func:load(filename)`: loads a previously saved
-  object at the given filename. Additionally, a table with extra data will be
-  returned if it was saved previously. **Note** that this method loads the full
-  state, including the last trained model returned in *epoch function*.
+- `train_func,extra = trainable.train_wo_validation.load(filename)`: loads a
+  previously saved object at the given filename. Additionally, a table with
+  extra data will be returned if it was saved previously. **Note** that this
+  method loads the full state, including the last trained model returned in
+  *epoch function*.
 
 Finally, here is a code example showing how to use this class:
 
