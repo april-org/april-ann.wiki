@@ -716,7 +716,7 @@ epochs. The following **methods** are defined:
 - `train_func = trainable.train_wo_validation{ ... }`: the constructor,
   which receives a table with the following fields:
     - `min_epochs=1`: the minimum number of epochs of the training. It is
-	  **optional**.
+      **optional**.
     - `max_epochs`: the maximum number of epochs of the training, if
       `min_epochs==max_epochs` then stopping criteria will be number of epochs.
     - `percentage_stopping_criterion=0.01`: a number in range `[0,1]` indicating the
@@ -823,9 +823,116 @@ end
 
 ### `trainable.train_holdout_validation` class
 
-**Note** that the `stopping_criterion` field is serialized by `save` method
-storing the function bytecode plus its upvalues, in order to `load` it in the
-same state.
+This class implements the training function with a holdout validation set, using
+a stopping criterion based on validation or error in number of epochs.  This
+object follows the [Pocket Algorithm](http://en.wikipedia.org/wiki/Perceptron),
+so, it keeps the model which has the best validation loss during the training.
+A tolerance in the relative error could be used to decided a minimum improvement
+to take the model as the best. The following **methods** are defined:
+
+- `train_func = trainable.train_wo_validation{ ... }`: the constructor,
+  which receives a table with the following fields:
+    - `min_epochs=1`: the minimum number of epochs of the training. It is
+      **optional**.
+    - `max_epochs`: the maximum number of epochs of the training, if
+      `min_epochs==max_epochs` then stopping criteria will be number of epochs.
+    - `epochs_wo_validation=0`: the number of epochs where validation loss is
+      ignored, so the best model is the last given.  It is **optional**.
+    - `stopping_criterion=function() return false end`: a stopping criterion
+      function. It will be used to determine when the training must be stopped.
+      The given function is called given it a table with the output of
+      `get_state_table()` method.  It is **optional**. Basic criterion functions
+      are defined in `trainable` table, and described below this section.
+    - `first_epoch=1`: indicates the number of the first epoch. It is **optional**.
+    - `tolerance=0`: the `tolerance>=0` is the minimum relative difference
+      to take the current validation loss as the best. It is **optional**.
+
+```Lua
+> criterion  = trainable.stopping_criteria.make_max_epochs_wo_imp_relative(2)
+> train_func = trainable.train_holdout_validation{
+                 stopping_criterion = criterion,
+                 max_epochs         = max_epochs
+               }
+```
+
+- `boolean = train_func:execute(epoch_function)`: executes one epoch step.  It
+  is the most important method. It receives an *epoch function*, which is a
+  closure with the responsibility of perform training with one epoch, and it
+  must returns three values: the trained *model*, the *training* loss and the
+  *validation* loss. The method returns `true` or `false` depending in if the
+  stopping criterion is satisfied or not.
+
+```Lua
+> while train_func:execute(function()
+               local tr = trainer:train_dataset(training_data)
+               local va = trainer:validate_dataset(validation_data)
+               return trainer,tr,va
+             end) do
+  print(train_func:get_state_string())
+  local state = train_func:get_state_table()
+  if state.best_epoch == state.current_epoch then
+    train_func:save("training.lua", "binary", {shuffle=training_data.shuffle})
+  end
+end
+```
+
+- `train_func:set_param(name,value)`: modifies the value of a parameter
+  previously given at the constructor (or used with its default value).
+  
+- `value = train_func:get_param(name)`: returns the value of a parameter
+  previously given at the constructor (or used with its default value).
+  
+-
+  `epoch,tr_loss,va_loss,best_epoch,best_va_loss,best,last=train_func:get_state()`:
+  this method returns the internal state of the object, where `best` is the
+  model at the best validation loss epoch and `last` is the trained model
+  returned by the last call to *epoch function*.
+  
+- `state = train_func:get_state_table()`: returns a table with the following
+  fields:
+    - `state.current_epoch`: the current epoch.
+    - `state.train_error`: the train loss at last epoch.
+    - `state.validation_error`: the validation loss at last epoch.
+    - `state.best_epoch`: the epoch where the best validation loss where found.
+    - `state.best_val_error`: the validation loss at the best epoch.
+    - `state.best`: the trained model which achieves the best validation error.
+    - `state.last`: the trained model returned by the last call to *epoch
+      function*.
+
+- `string = train_func:get_state_string()`: returns a string for printing
+  purposes, with the following format:
+  
+```Lua
+  string.format("%5d %.6f %.6f    %5d %.6f",
+                state.current_epoch,
+                state.train_error,
+                state.validation_error,
+                state.best_epoch,
+                state.best_val_error)
+```
+
+- `string = train_func:to_lua_string( [format='binary'] )`: returns a string
+  with a serialization of the object.
+  
+- `train_func:save(filename [, format='binary' [, extra=nil ] ])`: saves the
+  state of the object in the given filename, using the given
+  format. Additionally, a table with extra data could be received, and it will
+  be serialized together with the object. The `extra` table could contain any
+  standard Lua data type, or objects which has implemented the
+  `to_lua_string(format)` method. **Note** that this method saves the full
+  state, including the last trained model returned in *epoch function*, and the
+  best trained model. **Note** that the `stopping_criterion` field is
+  serialized by `save` method storing the function bytecode plus its upvalues,
+  in order to `load` it in the same state.
+
+- `train_func,extra = trainable.train_holdout_validation.load(filename)`: loads
+  a previously saved object at the given filename. Additionally, a table with
+  extra data will be returned if it was saved previously. **Note** that this
+  method loads the full state, including the last trained model returned in
+  *epoch function*, the best trained model, and the `stopping_criterion`
+  function with its upvalues.
+
+Finally, here is a code example showing how to use this class:
 
 ```Lua
 > trainer    = trainable.supervised_trainer(thenet, ann.loss.mse(), 64)
