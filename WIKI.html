@@ -1844,7 +1844,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p>The interface of loss functions is the following:</p>
 <ul>
 <li><p><code>loss,loss_matrix = loss:compute_loss(input,target)</code>: this method computes the loss between two <code>tokens</code>, the <code>input</code> and the <code>target</code>. Normally they are <code>tokens.matrix</code> containing a bi-dimensional <code>matrix</code> with size NxM, where N is the number of patterns in the bunch (mini-batch), and M is the number of outputs in the ANN component. The method returns two values, the <code>loss</code>, which is a number with the mean loss in the given bunch of patterns. The <code>loss_matrix</code>, which is a one-dimensional <code>matrix</code> of size N containing the loss for every pattern. In some cases, as for example in FMeasure-based loss functions, this loss <code>matrix</code> is of size 1, because the loss function is computed over the bunch of patterns, and is not separable.</p></li>
-<li><p><code>gradient = loss:compute_loss(input,target)</code>: this method computes the gradient of the loss between the two <code>input</code> and the <code>target</code>. It returns a <code>tokens.matrix</code> containing a bi-dimensional matrix with size NxM. Each component of this <code>matrix</code> is the partial derivative ANN outputs respect to the loss function.</p></li>
+<li><p><code>gradient = loss:gradient(input,target)</code>: this method computes the gradient of the loss between the two <code>input</code> and the <code>target</code>. It returns a <code>tokens.matrix</code> containing a bi-dimensional matrix with size NxM. Each component of this <code>matrix</code> is the partial derivative ANN outputs respect to the loss function.</p></li>
 <li><p><code>loss,loss_matrix = loss:accum_loss(loss,loss_matrix)</code>: this method receives the output of <code>compute_loss</code> method, and accumulates the given loss in its internal state. It is useful to compute the loss of a large number of patterns.</p></li>
 <li><p><code>loss_matrix = loss:accum_loss(loss_matrix)</code>: this method is a specialization of the previous one, but receiving only the <code>loss_matrix</code>.</p></li>
 <li><p><code>mean,variance = loss:get_accum_loss()</code>: this method returns two numbers, the <code>mean</code> and the <code>variance</code> of the accumulated loss in the internal state of the loss function object.</p></li>
@@ -2593,24 +2593,27 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h4 id="deprecated-result-trainertrain_holdout_validation-..."><a href="#deprecated-result-trainertrain_holdout_validation-..."><span class="header-section-number">10.1.10.2</span> DEPRECATED <code>result = trainer:train_holdout_validation{ ... }</code></a></h4>
 <h2 id="training-function-loop-classes"><a href="#training-function-loop-classes"><span class="header-section-number">10.2</span> Training function loop classes</a></h2>
 <h3 id="trainable.train_wo_validation-class"><a href="#trainable.train_wo_validation-class"><span class="header-section-number">10.2.1</span> <code>trainable.train_wo_validation</code> class</a></h3>
-<p>This class implements the training function without validation, using a stopping criterion based on percentage of improvement in training or in number of epochs.</p>
-<p>The <strong>constructor</strong> receives a table with the following fields:</p>
+<p>This class implements the training function without validation, using a stopping criterion based on percentage of improvement in training or in number of epochs. The following <strong>methods</strong> are defined:</p>
 <ul>
-<li><p><code>min_epochs=1</code>: the minimum number of epochs of the training. It is <strong>optional</strong>.</p></li>
-<li><p><code>max_epochs</code>: the maximum number of epochs of the training, if <code>min_epochs==max_epochs</code> then stopping criteria will be number of epochs.</p></li>
-<li><p><code>percentage_stopping_criterion=0.01</code>: a number in range <code>[0,1]</code> indicating the threshold for the percentage of improvement in training loss between two consecutive epochs. If the train loss improvement is less than this number, the training will stops. It is an <strong>optional</strong> field.</p></li>
-<li><p><code>first_epoch=1</code>: indicates the number of the first epoch. It is <strong>optional</strong>.</p></li>
+<li><code>train_func = trainable.train_wo_validation{ ... }</code>: the constructor, which receives a table with the following fields:
+<ul>
+<li><code>min_epochs=1</code>: the minimum number of epochs of the training. It is <strong>optional</strong>.</li>
+<li><code>max_epochs</code>: the maximum number of epochs of the training, if <code>min_epochs==max_epochs</code> then stopping criteria will be number of epochs.</li>
+<li><code>percentage_stopping_criterion=0.01</code>: a number in range <code>[0,1]</code> indicating the threshold for the percentage of improvement in training loss between two consecutive epochs. If the train loss improvement is less than this number, the training will stops. It is an <strong>optional</strong> field.<br /></li>
+<li><code>first_epoch=1</code>: indicates the number of the first epoch. It is <strong>optional</strong>.</li>
+</ul></li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- instance using percentage_stopping_criterion=0.01 (default value)</span>
 <span class="ot">&gt;</span> <span class="kw">train_func</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>train_wo_validation<span class="ot">{</span> <span class="kw">max_epochs</span> <span class="ot">=</span> <span class="dv">100</span> <span class="ot">}</span></code></pre>
-<p>The most important method is <code>boolean=train_func:execute(epoch_function)</code>, which receives an <em>epoch function</em>. The epoch function is a closure which has the responsibility of perform training with one epoch, and it must returns two values: the trained <em>model</em> and the <em>training</em> loss. The method returns <code>true</code> or <code>false</code> depending in if the stopping criterion is satisfied or not.</p>
+<ul>
+<li><code>boolean = train_func:execute(epoch_function)</code>: executes one epoch step. It is the most important method. It receives an <em>epoch function</em>, which is a closure with the responsibility of perform training with one epoch, and it must returns two values: the trained <em>model</em> and the <em>training</em> loss. The method returns <code>true</code> or <code>false</code> depending in if the stopping criterion is satisfied or not.</li>
+</ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">while</span> <span class="kw">train_func</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
                <span class="kw">local</span> <span class="kw">tr</span> <span class="ot">=</span> <span class="kw">trainer</span>:train_dataset<span class="ot">(</span><span class="kw">datosentrenar</span><span class="ot">)</span>
                <span class="kw">return</span> <span class="kw">trainer</span><span class="ot">,</span><span class="kw">tr</span>
              <span class="kw">end</span><span class="ot">)</span> <span class="kw">do</span>
   <span class="fu">print</span><span class="ot">(</span><span class="kw">train_func</span>:get_state_string<span class="ot">())</span>
 <span class="kw">end</span></code></pre>
-<p>The following additional methods are defined:</p>
 <ul>
 <li><p><code>train_func:set_param(name,value)</code>: modifies the value of a parameter previously given at the constructor (or used with its default value).</p></li>
 <li><p><code>value = train_func:get_param(name)</code>: returns the value of a parameter previously given at the constructor (or used with its default value).</p></li>
@@ -2631,7 +2634,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <ul>
 <li><p><code>string = train_func:to_lua_string( [format='binary'] )</code>: returns a string with a serialization of the object.</p></li>
 <li><p><code>train_func:save(filename [, format='binary' [, extra=nil ] ])</code>: saves the state of the object in the given filename, using the given format. Additionally, a table with extra data could be received, and it will be serialized together with the object. The <code>extra</code> table could contain any standard Lua data type, or objects which has implemented the <code>to_lua_string(format)</code> method. <strong>Note</strong> that this method saves the full state, including the last trained model returned in <em>epoch function</em>.</p></li>
-<li><p><code>train_func,extra = train_func:load(filename)</code>: loads a previously saved object at the given filename. Additionally, a table with extra data will be returned if it was saved previously. <strong>Note</strong> that this method loads the full state, including the last trained model returned in <em>epoch function</em>.</p></li>
+<li><p><code>train_func,extra = trainable.train_wo_validation.load(filename)</code>: loads a previously saved object at the given filename. Additionally, a table with extra data will be returned if it was saved previously. <strong>Note</strong> that this method loads the full state, including the last trained model returned in <em>epoch function</em>.</p></li>
 </ul>
 <p>Finally, here is a code example showing how to use this class:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">trainer</span>    <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">thenet</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">(),</span> <span class="dv">64</span><span class="ot">)</span>
