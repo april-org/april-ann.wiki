@@ -1538,11 +1538,12 @@ april_help<span class="ot">(</span><span class="st">&quot;ann.components.base.bu
 <li><p><code>value = optimizer:get_option_of(layer_name, option_name)</code>: returns the option which is applicable to the given <code>layer_name</code>. If a <em>layerwise</em> option was previously defined, the method returns its value. Otherwise, the value of the <em>global</em> option will be returned.</p></li>
 </ul>
 <h4 id="ann.optimizer.sgd"><a href="#ann.optimizer.sgd"><span class="header-section-number">6.2.4.1</span> <code>ann.optimizer.sgd</code></a></h4>
-<p>Currently only one <code>optimizer</code> is implemented. It trains the neural network following the <em>Stochastic Grandient Descent</em> algorithm. It incorporates regularization and momentum hyperparameters. Its options are:</p>
+<p>Different <code>optimizer</code> objects are implemented. They train the neural network following different algorithms which rely in the computation of gradients done by ANN components. Them incorporate regularization and momentum hyperparameters. They options are algorithm dependentendt. In case of <em>Stochastic Gradient Descent</em>, the options are:</p>
 <ul>
 <li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights. This value is smoothed depending in the <code>bunch_size</code> and in the number <code>K</code> of times that a weight connections object is shared between different components. The smoothing value: <code>learning_rate/sqrt(bunch_size+K)</code></p></li>
 <li><p><code>momentum</code>: is a inertial hyperparameter which applies a portion of the weight update in the previous iteration.</p></li>
 <li><p><code>weight_decay</code>: a L2 regularization term.</p></li>
+<li><p><code>L1_norm</code>: a L1 regularization term.</p></li>
 <li><p><code>max_norm_penalty</code>: a constrain penalty based on the two-norm of the weights.</p></li>
 </ul>
 <p>The algorithm uses the following learning rule:</p>
@@ -1611,7 +1612,7 @@ april_help<span class="ot">(</span><span class="st">&quot;ann.components.base.bu
 <p>All components has defined the following basic properties, which are tokens: input, output, error_input, and error_output. Four are the basic methods to train the components:</p>
 <ul>
 <li><p><code>table,table,component = build()</code>: this method reserves memory for weights and prepares the component to work with.</p></li>
-<li><p><code>reset()</code>: it releases all the tokens internally allocated (or given by Lua).</p></li>
+<li><p><code>reset(iteration)</code>: it releases all the tokens internally allocated (or given by Lua), and receives the current iteration number. This iteration is not related with the training loop or epoch, it is related to <code>optimizer</code> objects which implement line search or similar (Conjugate Gradient or RProp).</p></li>
 <li><p><code>token=forward(token[, boolean])</code>: it receives an input token and returns the output token.</p></li>
 <li><p><code>token=backprop(token)</code>: it receives an error input token (gradient), and returns the output error token (gradient).</p></li>
 <li><p><code>gradients=compute_gradients( [gradients] )</code>: compute the weight gradients, by using the data stored at the components (input/output tokens, input/output error tokens), given and produced during <code>forward</code> and <code>backprop</code> methods. Additionally, it receives a dictionary with previously computed gradients, which will be used to store the data avoiding the allocation of new memory. The method returns a dictionary (table) with the gradients computed for each connection weights object.</p></li>

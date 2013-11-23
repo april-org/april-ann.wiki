@@ -251,9 +251,11 @@ by its name). Optimizers implement the following API:
 
 #### `ann.optimizer.sgd` 
 
-Currently only one `optimizer` is implemented. It trains the neural network
-following the *Stochastic Grandient Descent* algorithm. It incorporates
-regularization and momentum hyperparameters. Its options are:
+Different `optimizer` objects are implemented. They train the neural network
+following different algorithms which rely in the computation of gradients done
+by ANN components. Them incorporate regularization and momentum
+hyperparameters. They options are algorithm dependentendt. In case of
+*Stochastic Gradient Descent*, the options are:
 
 - `learning_rate`: the learning rate controls the portion of the gradient used
   to update the weights. This value is smoothed depending in the `bunch_size`
@@ -265,6 +267,8 @@ regularization and momentum hyperparameters. Its options are:
   update in the previous iteration.
   
 - `weight_decay`: a L2 regularization term.
+
+- `L1_norm`: a L1 regularization term.
 
 - `max_norm_penalty`: a constrain penalty based on the two-norm of the weights.
 
@@ -379,7 +383,10 @@ error_input, and error_output. Four are the basic methods to train the component
 
 - `table,table,component = build()`: this method reserves memory for weights and prepares the component to work with.
 
-- `reset()`: it releases all the tokens internally allocated (or given by Lua).
+- `reset(iteration)`: it releases all the tokens internally allocated (or given
+  by Lua), and receives the current iteration number. This iteration is not
+  related with the training loop or epoch, it is related to `optimizer` objects
+  which implement line search or similar (Conjugate Gradient or RProp).
 
 - `token=forward(token[, boolean])`: it receives an input token and returns the output token.
 
