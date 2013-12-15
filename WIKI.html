@@ -1885,44 +1885,52 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">()</span></code></pre>
 <p>The constructor could receive an <strong>optional</strong> parameter with the expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p>
 <p>This loss function computes the mean squared error between the given input/target patterns. It computes the following expression:</p>
-<pre><code>    1  --
-J = -- \  ( h_i^j - t_i^j )^2
-    2N /
-       --
-      i,j</code></pre>
+<!--
+J=\frac{1}{2N} \sum_{i,j} \left( h_i^j - t_i^j \right)^2
+-->
+
+<div class="figure">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKQAAAAtCAMAAAAX1DBjAAAANlBMVEX///8wMDAQEBBwcHDQ0NDw8PCwsLBQUFCgoKBgYGBAQEAgICAAAACQkJDAwMCAgIDg4OD////BkstMAAAAAXRSTlMAQObYZgAABBhJREFUWAnNWImSpCAMRQVF5fr/r91wBCKiDs5sdVO1KwMv4RGSkIax727cTrqLoZj3LvwfgAUwXG2HIqO16oD/CZQvjJmtS5V5Q3IWXWsEsJiJjO2xJOzpBUnZt0QiN8nMkm99u3xB0sB5vWkbT1K8d5MNkkqprbQd/lSKnJXY+8yQ9+OGKOhAWV94N0hqpQ46uNwUcfSGPz2aNgKipBth0322bJBki1J4MskMZnRokJYh8ySC6m8EiPHlGbRIilGlk8mL8Qm7esUefoXB3sU3A9bDCV2gG8MtkhDyqqaSnXLPvaRNzKYGH9cpgHk4zjgL7WmLzNhFTQ3/sIdQoZodpiy+JOPObM5mpsjcJwBVO4Y+jWSx586gihce0DKHUNncVBu3SMS0nwFDyZURY39zK0MIVkeTFp6y1YZMrXbgwpFFQ2XAmqUTZrv3FKKp1Z0v0sSGziEUhqpob8drNcFQBWDzOaQ1VW3aFpfrsVWplkvnuJkHZ3XgeemSzqybAS8sAFntx/zGJYG7ALdEW5GtZObTJpkGw+xiqaMB4c4M1jgKqHNJcUkf56mh+E++fDzlIRDLJAc4d78mN42toH5vKAqoSd66ZLiPG/+h8vDVY3Xv+FEkGVzSHk9Poi0w90WXJEprkr90SX/eLZ9EkiEvb+EGcRiy3GBLDmBj7GYALQwl3OdzcUmdN4iRSfZ23QWfazQk6VORU87bWlz5JAMVDiYLgFhyA5LLY2XSYECHTiktTkbjMeazJMQNbEQ0nCIpgh2BXQjAR1pqGm7T5cadERe+Jt6e/hqlpjvXEVEK86TPkvOgORPSXrJc7HQEWGI6bi7lEkEx2XWJILenjEtlZL4kDjtiDJcJR+w8U7ZdHjfzKilg6XK4FdTreD3Pc/QzWkadf4Tg7PknsDuGeLUp+JMA9lYsniXiiPG/B0QswDXzPsx4vopB7U6t6kUkRrAoARlVsUkSyTR2+BSAGw8TD3+IcNSxiNdM+oXjFRfkxFBxFLZQW6jnevikn0hmgOwvJ2KWErDoCHYi3rKtmO/8V9qFlkSlVnswRGN66zntKD8EP5vBihZu6UISSotTI+bbr+OkwYsOuf7i0UY380ydksQlqRmxTxLaizNLTJduQ8pknGDOdSAuSTff6r84tKCm/1EhcPTXQeBqFMmyLWJ0THQ+kiTZfjE++ZAA8/t/0AZMMUnj7eecRW/hcVLkV5YfgAMkvCIo5dw0Rkd5ynVHxf6m6W2lyuiVvMGX+op1uMKNwv8xRXb+Ouf8D15UZ6mv8iMJnf6KfinAyiPJVxCjJEp9RR5JKOAr+qS+yo8kX0GMkgj1VUw1V/UvhX+mHwqw1Sef8kjyGSaPq/rrqDySPMI/AuDm7hXlI5TOi8LtRx9JzoD3I/8AllQfymwIrnQAAAAASUVORK5CYII=" alt="MSE" /><p class="caption">MSE</p>
+</div>
 <p>Where <code>h_i^j</code> is the position <code>(i,j)</code> in the input matrix (pattern <code>i</code>, component <code>j</code>), and <code>t_i^j</code> is the same position at the target matrix.</p>
 <h2 id="mean-absolute-error-mae"><a href="#mean-absolute-error-mae"><span class="header-section-number">7.2</span> Mean absolute error (MAE)</a></h2>
 <p>This loss function is defined at the object <code>ann.loss.mae</code>:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mae<span class="ot">()</span></code></pre>
 <p>The constructor could receive an <strong>optional</strong> parameter with the expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p>
 <p>This loss function computes the mean absolute error between the given input/target patterns. It computes the following expression:</p>
-<pre><code>     1  --
-J = --- \  | h_i^j - t_i^j |
-    N*M /
-        --
-       i,j</code></pre>
+<!--
+J=\frac{1}{NM}\sum_{i,j} | h_i^j - t_i^j |
+-->
+
+<div class="figure">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJwAAAAtCAMAAABs8PKvAAAANlBMVEX///8QEBAwMDBwcHDQ0NDw8PCwsLBQUFCgoKBgYGBAQEAgICAAAACQkJDAwMCAgIDg4OD///88VYQ8AAAAAXRSTlMAQObYZgAAA6pJREFUWAntWNkSpCAMxANE5Pr/r90ECIKKx5QztVu1PoxAriY0gZGxhw8Xy0OL36lbY/Tvoj2OZP+De5yzaPBPZk5rrdZnga7W4sMEfGzWypzR2pROR6m0KgfK9lR2DtpX8gOTMNQCxyatx9rIdr4eyL3WOClcyUlv+26C453uea09DnU/9bg9HM6DV/KsuGs0wTGr9bxRT6ST1TAXdqt3KI9W3sFzMZtkbt2kB1f5WjuutQUC98Yp5VEwcZzR5InkxFijP13lFRq0en3MshhmndTQ3MYiECPKCZx758D0QLsKberEMH2GtOXmahOTFOUETp2SYLW9agmtj9Y8hOGatgs/nAH6tiFJSU7gdE3ZKwxt+az1AXlDGNF7ZwK+FuW8nZUFfiV5AmffoRxg5kA7StA6hRBmUJIZaC18ahDc295Zn+UJXEE53LjpWZ0/aI3drp4wFsL0sOBYh0a7R08BMElZnsCdUi6ckqc/5Dq8Tbc5J2AUwwTKuYptktJAdSxSjtwlcK9RDte1wTmBuFR9/Fp60jq7al8qJuGMFQXlTJ7N0bajSbXfQKz9gzkYoPB67TGtvlWDwdgDziRXTAG46dNLwB7GfBgXwWGVg/2A2HljQzDY6ZiSJFfMwEE3tRm6D386Yqp1yaoIDquc6A1kju9JmTQnNxRysBptUzc7t/HoxTMYZw5dWjzgdJEG2Sj9CC6oeUDIpWtGREGWo9Wdxy+pdEe3vkuG41Iu46i2S5D4X4URTBXz2UfP8spqr5dHhIiFPwWzpgsiLsqbuF+2GZEJeh3GV/Ukx8gNktdWWbxrmLBx2JiObjPG/4fC5vMSlqPfYOOOqkAdZpD5BrALhAMkr60OVcOgYRIDxaMR3rivgK5jWVTVTFUL39JNjSsKG8wFuAv5BiYH/newRFT6DFvQP7BjpRwc+buHts3G3btdAVlzcKAncLC/FTQlZwXlyrRRe7s/3kWVvOE+8FpmygEvZgbFvqTcVwLfcRo26dyvlGMu1PqScnf8fEMHKYfXHTrlAKtYYFFLyn0j7i2fMl40+sR+AV0btmtBuVuO3lfyQzcFdLE8pS4UIfiXOP9kP740p+IyRBx4yfMLborL0On5+UKoxy7Wy9DnnzseB71pkC877OpzyE2Hb6rlyw4cbK3/pm/Ge+aLLjtg1f4c8szle9rhsoO3XfjL8JNz9Qn0cBmasYi0P4c88fcFXazYfx/l4kRHe/I55Au5eOQSyJY/dzwy3Cn/AXdBHOcv4Ai3AAAAAElFTkSuQmCC" alt="MAE" /><p class="caption">MAE</p>
+</div>
 <p>Where <code>h_i^j</code> is the position <code>(i,j)</code> in the input matrix (pattern <code>i</code>, component <code>j</code>), and <code>t_i^j</code> is the same position at the target matrix.</p>
 <h2 id="cross-entropy"><a href="#cross-entropy"><span class="header-section-number">7.3</span> Cross entropy</a></h2>
 <p>This loss function is defined at the object <code>ann.loss.cross_entropy</code>:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>cross_entropy<span class="ot">()</span></code></pre>
 <p>The constructor could receive an <strong>optional</strong> parameter with the expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p>
 <p>This object is implemented to work <strong>only</strong> with <code>log_logistic</code> activation function. This loss function computes the cross entropy between the given input/target patterns, interpreting the ANN component output as a <strong>binomial</strong> distribution. It computes the following expression:</p>
-<pre><code>    1 --
-J = - \  - [ t_i^j  log h_i^j  +  (1 - t_i^j) log (1 - h_i^j) ]
-    N /
-      --
-     i,j</code></pre>
+<!--
+J = \frac{1}{N} \sum_{i,j} - \left[ t_i_j \log h_i^j + (1 - t_i_j) \log (1-h_i^j) \right]
+-->
+
+<div class="figure">
+<img src="data:image/png;base64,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" alt="CE" /><p class="caption">CE</p>
+</div>
 <p>Where <code>h_i^j</code> is the position <code>(i,j)</code> in the input matrix (pattern <code>i</code>, component <code>j</code>, in natural scale), and <code>t_i^j</code> is the same position at the target matrix.</p>
 <h2 id="multi-class-cross-entropy"><a href="#multi-class-cross-entropy"><span class="header-section-number">7.4</span> Multi-class cross entropy</a></h2>
 <p>This loss function is defined at the object <code>ann.loss.multi_class_cross_entropy</code>:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>multi_class_cross_entropy<span class="ot">()</span></code></pre>
 <p>The constructor could receive an <strong>optional</strong> parameter with the expected number of outputs at the ANN component. <em>If given</em>, it will be used as sanity check forcing to be equal to the given input/target sizes. <em>If not given</em>, the size check will be ignored.</p>
 <p>This object is implemented to work <strong>only</strong> with <code>log_softmax</code> activation function. This loss function computes the cross entropy between the given input/target patterns, interpreting the ANN component output as a <strong>multinomial</strong> distribution. It computes the following expression:</p>
-<pre><code>    1 --
-J = - \  - t_i^j  log h_i^j
-    N /
-      --
-     i,j</code></pre>
+<!--
+J = \frac{1}{N} \sum_{i,j} - t_i_j \log h_i^j
+-->
+
+<div class="figure">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJoAAAAtCAMAAABh7oLoAAAANlBMVEX///8QEBAwMDBwcHDQ0NDw8PCwsLBQUFCgoKBgYGBAQEAgICAAAACQkJDAwMCAgIDg4OD///88VYQ8AAAAAXRSTlMAQObYZgAAA35JREFUWAntWGuX4yAINYmaR/Hx/3/tgiaKqba23T72nPXDjBqFC1yBGSH6htKXvoMfP2WNgY8r7VVo/0PrdRU79+94DQC2PC64BNDMkk9OT14zAIarl8sGG994eT53SzhBEzOALC/bwZcbr636hZ2hqQFGVSqXU7l+ZaVs/+0zNGEB1tP1v0c2pW0U7h2OmzCtm2FyJRL3LPH91GKlnHfHa6GPEBjoD20COEIPu/Qp7Hj9KgJJZDZ/OkLgnqmQHumWhDYnFaPb0MYDkEhE3s60aWriHzTAKcj8a5zbitFNaAoOF6tkNCzXQjt2VoCbFBXerpu94kqE5rUNl63Wwkb9evTOBHSJarbi9Q5kQiHdDjur570dXQOanpWQGKxlFn7wkfTTtgiDb+Si5sMeRjV6rPuoKis35XCVQcoDomY0eU0N5DKkPf3e9soyIj/oo7TJ4JtUC/WR/Sh0m+FUE9ANh2mUj3aq7V7Ziw9pXwIVlguHFqjmEsuCoiephraPgS4FWmmPgUFx8X2pGJ89SgTNBWg4M5OQ+3PUhOrwYAi10MzrJtl89/GRnHvPBw94L1RwbSo+2WvoImPtkfomZJwHT4fJzRs6ee6v8oV/xHqk7HKbrdA3TqjFobpUfGLKHcmqTYs5M4KyGr4C+kBuNlit8K08Ncz9bDi7SQotNtSUio/FoueFn60yiAKTI0BEQFlNj4bMCHilzbBbAG0ssVRrWQSXlLFb93A/CPeR2qn4xPMhcnZFPCoaGajoaR3cfEMq++QvIamrkZkht7Ozi+aS3RbTEgpQzRQTvqiSUtHNXEJ7rnVM+0y5vzCY4ebSZN4UAOTiwxQpjK1QGPVi7G4u9hoLE56LkKn6Yto4SVOOvfOqmFR8yq+UbModTMXRzeft2tpgiqQ3k0O4rUf2ot+Lm++1Iaz41DSUe9HN5V59pZD8A4Yrpzos7FeDvZCKGFZ8Kl+f3tLoMYeFPEPjLjvm2aVPK3r8IrHfw8Ko9riMN90ID3MdGdXepOhhsUQ16lbK5POwmHdcWOLjHpt56x1Ke2T6aZgDtv5c0yP2zWf2DpG0/Fqw9w6RoIXSTJPfGLF1ISypS/wNYKx1yV3ij0DLrUvqEn8EGfIr//Fz6hK/DjG0LtSVivwviq+DigBC67JS2qh2id9HSem40SV+GZy0/F8UXwZTqkeqvadL/AN5+BxSisw/lwAAAABJRU5ErkJggg==" alt="CE" /><p class="caption">CE</p>
+</div>
 <p>Where <code>h_i^j</code> is the position <code>(i,j)</code> in the input matrix (pattern <code>i</code>, component <code>j</code>, in natural scale), and <code>t_i^j</code> is the same position at the target matrix.</p>
 <h2 id="macro-averaging-multi-class-f-measure"><a href="#macro-averaging-multi-class-f-measure"><span class="header-section-number">7.5</span> Macro averaging multi-class F-Measure</a></h2>
 <p>This loss function is defined at the object <code>ann.loss.batch_fmeasure_macro_avg</code>:</p>
@@ -1934,12 +1942,14 @@ J = - \  - t_i^j  log h_i^j
 <li><p><code>complement=false</code>: a boolean indicating if the input/target values must be computed complemented (1 - value), swapping positive and negative classes.</p></li>
 </ul>
 <p>This object is implemented to work with <code>logistic</code> or <code>softmax</code> activation function. This loss function computes the F-Measure between the given input/target patterns, interpreting the ANN component output as a <strong>multinomial</strong> distribution. It computes the following expression:</p>
-<pre><code>    1  --     (1+b^2) dot(h^j,t^j)
-J = -  \   -------------------------
-    M  /    sum(o^j) + b^2 sum(t^j)
-       --
-       j</code></pre>
-<p>Where <code>b</code> is the beta parameter of the F-mesaure, <code>dot(h^j,t^j)</code> is the dot product between column vectors with input/target values of class <code>j</code>, and <code>sum(o^j)</code> and <code>sum(t^j)</code> is the sum of all the elements in the column vectors.</p>
+<!--
+J = \frac{1}{M} \sum_j \frac{ (1 + b^2) h_j \cdot t_j }{ ( \sum o_j ) + b^2 ( \sum t_j ) }
+-->
+
+<div class="figure">
+<img src="data:image/png;base64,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" alt="FM" /><p class="caption">FM</p>
+</div>
+<p>Where <code>b</code> is the beta parameter of the F-mesaure, <code>h_j · t_j</code> is the dot product between column vectors with input/target values of class <code>j</code>, and <code>sum(o_j)</code> and <code>sum(t_j)</code> is the sum of all the elements in the column vectors.</p>
 <h2 id="micro-averaging-multi-class-f-measure"><a href="#micro-averaging-multi-class-f-measure"><span class="header-section-number">7.6</span> Micro averaging multi-class F-Measure</a></h2>
 <p>This loss function is defined at the object <code>ann.loss.batch_fmeasure_micro_avg</code>:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>batch_fmeasure_micro_avg<span class="ot">{</span> <span class="kw">beta</span><span class="ot">=</span><span class="dv">0.5</span> <span class="ot">}</span></code></pre>
@@ -1949,10 +1959,14 @@ J = -  \   -------------------------
 <li><p><code>beta=1</code>: the <code>b</code> parameter in the F-Measure expression below. By default it is set to 1.</p></li>
 <li><p><code>complement=false</code>: a boolean indicating if the input/target values must be computed complemented (1 - value), swapping positive and negative classes.</p></li>
 </ul>
-<p>This object is implemented to work with <code>logistic</code> activation function. This loss function computes the F-Measure between the given input/target patterns, interpreting the ANN component output as a <strong>binomial</strong> distribution. It computes the following expression:</p>
-<pre><code>        (1+b^2) dot(h,t)
-J =  ---------------------
-      sum(o) + b^2 sum(t)</code></pre>
+<p>This object is implemented to work with <code>logistic</code> activation function. This loss function computes the F-Measure between the given input/target patterns, interpreting the ANN component output as a <strong>binomial</strong> distribution. If it is used with <code>softmax</code> (<strong>multinomial</strong> distribution), then this function computes accuracy. It follows this expression:</p>
+<!--
+J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
+-->
+
+<div class="figure">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJYAAAAoCAMAAAArH/PVAAAANlBMVEX///8wMDAQEBBwcHDQ0NDw8PCwsLBQUFCgoKBgYGBAQEAgICAAAACQkJDAwMCAgIDg4OD////BkstMAAAAAXRSTlMAQObYZgAAA9lJREFUWAm9WAm2pCAMxHbFBbj/aScJCQZUevjfGd5rRYGiTEKg2ph/WQbfH/8Sv8Qeh/LN3fMInKyHFnfX+v670Y510LFfocMwAyOsLBN1H+a+PuyXrT0aa5y2Z5gD2WDxaC1jA15NTw9UVZfpyzeqrtVqsNDsjmPPemWWIN9B87DSnAOOMKaLVqP6edkj5/PFD2s2orucltiHQLcYToOYp8Opx/3OLq5i9BaCgl6hFfbgF2MC8I9Lkdw3dcEfBbPg7OpeMZf7xI+o0Fq2A6IqfPZ9j/aiWOvXxaSgY0ME1/l3aHl2V4WWhVgS9jQ/9e2AYjEIGt8KrSstj2WjazQChtaiQw/ZkPN9F3tMH/bcW6FlrrRoJhXyAWO7ZwLUiLQmfLFy2h9mDjIfF2kk+5vr8tWJ5CkIr7OgTXpIIbAWig0C4i28EvIDe6cIk8xasAK1sYyHhI9ZCyIeVqguuzOSRfRrqAeMioZ9i8LC+XnPsraiZWzvxUlxLgtk0LNTdxTWmj3tGQWl+Hg0LQev3ZPwNK2LXzagRK4KHFJpmClong2wczVl2jHzj+BU4M3y4CcZ+3Bf25bDVMTHA2p6PbbBp3F74zxTzTQJNVWWi+dSU63imkKrhvRqmwotStXx8uoUPwGrhhZst/+9xI9oDa2ffHrbmAXS76RC6zi92Ab0bu8VaM3wqxdQOvtn5bKBT4uV27BFmDoWIx2Ts/k+cUMQlc6xp4P4uHRFQmVpczPURBFkkmT8giVIg/ueg2jXmj8q+7CUSTzK59RAuzOctWC/irKjgkUSqIKkQLFKSseMm9r1cBpdWNrwq6sISpKxhkUhniPpOco6K52Bz+VlMz2TtJEWxd8YFkEsGStYfE7NkATx5i5Kx3g4G5UlHJ5OBo9nHBZBLBmfsZIEypDK6dTzqRVWHV7UY7EhdBicmaLR1ooiCFjRIeIZK0mgDEnRKKtydofA/RSphOze4/kgO6pqWiyCWDJWsEQCZUglF/V8QsHk+bF7w/xlkYWAUTa+iiCRjBUskUCCpBjcVhXUkafRgVh2NWsVIugZy4gE+ltaonRglyqOc4QQaCHIt9KHKSdSl1MEPWMZkUAZ0q2d4ktROvR/VdZvRA1kKUuhtElF0QrQRYmgZywjEihDSpA3FRbAo96k4tawzBP/ZYTSJhVFqxRBz1gigTKkBHlTYaVj1S7leIMcJZOhtElF0ypEUAWL4TOkBHlTiUoH/xmScvkjMJc2ir+MkPtXrBxJht3eUelMq+Oy+G7Pdj1IaMVauEWJL79gNSABp8Go8yHkpjx9mRZpU8eKSH8AZ8sniU5AplUAAAAASUVORK5CYII=" alt="FM" /><p class="caption">FM</p>
+</div>
 <p>Where <code>b</code> is the beta parameter of the F-mesaure, <code>dot(h,t)</code> is the dot product between the input/target matrices re-interpreted as two column vectors, and <code>sum(o)</code> and <code>sum(t)</code> is the sum of all the elements in the matrices.</p>
 <h2 id="zero-one-loss-function"><a href="#zero-one-loss-function"><span class="header-section-number">7.7</span> Zero-one loss function</a></h2>
 <p>This loss function is defined at the object <code>ann.loss.zero_one</code>:</p>

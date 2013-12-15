@@ -90,7 +90,7 @@ input/target patterns. It computes the following expression:
 J=\frac{1}{2N} \sum_{i,j} \left( h_i^j - t_i^j \right)^2
 -->
 
-<img src="http://mathurl.com/l6tb755.png" />
+![MSE](images/l6tb755.png)
 
 Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`, component
 `j`), and `t_i^j` is the same position at the target matrix.
@@ -116,7 +116,7 @@ input/target patterns. It computes the following expression:
 J=\frac{1}{NM}\sum_{i,j} | h_i^j - t_i^j |
 -->
 
-<img src="http://mathurl.com/lyp7tdk.png" />
+![MAE](images/lyp7tdk.png)
 
 Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`, component
 `j`), and `t_i^j` is the same position at the target matrix.
@@ -143,7 +143,7 @@ distribution. It computes the following expression:
 J = \frac{1}{N} \sum_{i,j} - \left[ t_i_j \log h_i^j + (1 - t_i_j) \log (1-h_i^j) \right]
 -->
 
-<img src="http://mathurl.com/l9m2euz.png" />
+![CE](images/l9m2euz.png)
 
 Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`,
 component `j`, in natural scale), and `t_i^j` is the same position at the target
@@ -171,7 +171,7 @@ input/target patterns, interpreting the ANN component output as a
 J = \frac{1}{N} \sum_{i,j} - t_i_j \log h_i^j
 -->
 
-<img src="http://mathurl.com/kes9gq3.png" />
+![CE](images/kes9gq3.png)
 
 Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`,
 component `j`, in natural scale), and `t_i^j` is the same position at the target
@@ -207,7 +207,7 @@ input/target patterns, interpreting the ANN component output as a
 J = \frac{1}{M} \sum_j \frac{ (1 + b^2) h_j \cdot t_j }{ ( \sum o_j ) + b^2 ( \sum t_j ) }
 -->
 
-<img src="http://mathurl.com/pkoh86g.png" />
+![FM](images/pkoh86g.png)
 
 Where `b` is the beta parameter of the F-mesaure, `h_j · t_j` is the dot
 product between column vectors with input/target values of class `j`, and
@@ -244,7 +244,7 @@ accuracy. It follows this expression:
 J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 -->
 
-<img src="http://mathurl.com/p6d4wfl.png" />
+![FM](images/p6d4wfl.png)
 
 Where `b` is the beta parameter of the F-mesaure, `dot(h,t)` is the dot product
 between the input/target matrices re-interpreted as two column vectors, and
