@@ -1,5 +1,3 @@
-<script type="text/javascript" src="http://latex.codecogs.com/latexit.js"></script>
-
 Related with module `require("aprilann.ann.loss")`.
 
 This package defines the loss functions included in April-ANN. All loss
@@ -88,20 +86,11 @@ check will be ignored.
 This loss function computes the mean squared error between the given
 input/target patterns. It computes the following expression:
 
-<div lang="latex">
-J = \frac{1}{2N} \sum_{i,j} \left( h_i^j - t_i^j \right)^2
-</div>
+<!--
+J=\frac{1}{2N} \sum_{i,j} \left( h_i^j - t_i^j \right)^2
+-->
 
-![MSE](http://latex.codecogs.com/gif.latex?J+%3D+%5Cfrac%7B1%7D%7B2N%7D+%5Csum_%7Bi%2Cj%7D+%5Cleft%28+h_i%5Ej+-+t_i%5Ej+%5Cright%29%5E2)
-
-
-```
-    1  --
-J = -- \  ( h_i^j - t_i^j )^2
-    2N /
-       --
-      i,j
-```
+<img src="http://www.sciweavers.org/tex2img.php?eq=J%3D%5Cfrac%7B1%7D%7B2N%7D%5Csum_%7Bi%2Cj%7D%28h_i%5Ej-t_i%5Ej%29%5E2&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="J=1/2N*\sum \left( h_i^j - t_i^j \right)^2" />
 
 Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`, component
 `j`), and `t_i^j` is the same position at the target matrix.
@@ -122,13 +111,12 @@ check will be ignored.
 This loss function computes the mean absolute error between the given
 input/target patterns. It computes the following expression:
 
-```
-     1  --
-J = --- \  | h_i^j - t_i^j |
-    N*M /
-        --
-       i,j
-```
+
+<!--
+J=\frac{1}{NM}\sum_{i,j} | h_i^j - t_i^j |
+-->
+
+<img src="http://www.sciweavers.org/tex2img.php?eq=J%3D%5Cfrac%7B1%7D%7BNM%7D%5Csum_%7Bi%2Cj%7D%20%7C%20h_i%5Ej%20-%20t_i%5Ej%20%7C&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="J=1/NM\sum_{i,j} | h_i^j - t_i^j |" />
 
 Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`, component
 `j`), and `t_i^j` is the same position at the target matrix.
@@ -151,13 +139,11 @@ function. This loss function computes the cross entropy between the given
 input/target patterns, interpreting the ANN component output as a **binomial**
 distribution. It computes the following expression:
 
-```
-    1 --
-J = - \  - [ t_i^j  log h_i^j  +  (1 - t_i^j) log (1 - h_i^j) ]
-    N /
-      --
-     i,j
-```
+<!--
+J = \frac{1}{N} \sum_{i,j} - \left[ t_i_j \log h_i^j + (1 - t_i_j) \log (1-h_i^j) \right]
+-->
+
+<img src="http://www.sciweavers.org/tex2img.php?eq=J%20%3D%20%5Cfrac%7B1%7D%7BN%7D%20%5Csum_%7Bi%2Cj%7D%20-%20%5Cleft%5B%20t_i_j%20%5Clog%20h_i%5Ej%20%2B%20%281%20-%20t_i_j%29%20%5Clog%20%281-h_i%5Ej%29%20%5Cright%5D%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="J = \frac{1}{N} \sum_{i,j} - \left[ t_i_j \log h_i^j + (1 - t_i_j) \log (1-h_i^j) \right]" />
 
 Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`,
 component `j`, in natural scale), and `t_i^j` is the same position at the target
@@ -181,13 +167,11 @@ function. This loss function computes the cross entropy between the given
 input/target patterns, interpreting the ANN component output as a
 **multinomial** distribution. It computes the following expression:
 
-```
-    1 --
-J = - \  - t_i^j  log h_i^j
-    N /
-      --
-     i,j
-```
+<!--
+J = \frac{1}{N} \sum_{i,j} - t_i_j \log h_i^j
+-->
+
+<img src="http://www.sciweavers.org/tex2img.php?eq=J%20%3D%20%5Cfrac%7B1%7D%7BN%7D%20%5Csum_%7Bi%2Cj%7D%20-%20t_i_j%20%5Clog%20h_i%5Ej%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="J = \frac{1}{N} \sum_{i,j} - t_i_j \log h_i^j"  />
 
 Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`,
 component `j`, in natural scale), and `t_i^j` is the same position at the target
@@ -219,15 +203,13 @@ function. This loss function computes the F-Measure between the given
 input/target patterns, interpreting the ANN component output as a
 **multinomial** distribution. It computes the following expression:
 
-```
-    1  --     (1+b^2) dot(h^j,t^j)
-J = -  \   -------------------------
-    M  /    sum(o^j) + b^2 sum(t^j)
-       --
-       j
-```
+<!--
+J = \frac{1}{M} \sum_j \frac{ (1 + b^2) h^j \cdot t^j }{ ( \sum o^j ) + b^2 ( \sum t_j ) }
+-->
 
-Where `b` is the beta parameter of the F-mesaure, `dot(h^j,t^j)` is the dot
+<img src="http://www.sciweavers.org/tex2img.php?eq=J%20%3D%20%5Cfrac%7B1%7D%7BM%7D%20%5Csum_j%20%5Cfrac%7B%20%281%20%2B%20b%5E2%29%20h%5Ej%20%5Ccdot%20t%5Ej%20%7D%7B%20%28%20%5Csum%20o%5Ej%20%29%20%2B%20b%5E2%20%28%20%5Csum%20t%5Ej%20%29%20%7D%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="J = \frac{1}{M} \sum_j \frac{ (1 + b^2) h^j \cdot t^j }{ ( \sum o^j ) + b^2 ( \sum t^j ) }" />
+
+Where `b` is the beta parameter of the F-mesaure, `h^j · t^j` is the dot
 product between column vectors with input/target values of class `j`, and
 `sum(o^j)` and `sum(t^j)` is the sum of all the elements in the column vectors.
 
@@ -257,11 +239,11 @@ loss function computes the F-Measure between the given input/target patterns,
 interpreting the ANN component output as a **binomial** distribution. It
 computes the following expression:
 
-```
-        (1+b^2) dot(h,t)
-J =  ---------------------
-      sum(o) + b^2 sum(t)
-```
+<!--
+J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
+-->
+
+<img src="http://www.sciweavers.org/tex2img.php?eq=J%20%3D%20%5Cfrac%7B%20%281%2Bb%5E2%29%20h%20%5Ccdot%20t%20%7D%7B%20%28%5Csum%20o%29%20%2B%20b%5E2%20%28%5Csum%20t%29%20%7D%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }" />
 
 Where `b` is the beta parameter of the F-mesaure, `dot(h,t)` is the dot product
 between the input/target matrices re-interpreted as two column vectors, and
