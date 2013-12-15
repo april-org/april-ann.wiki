@@ -90,7 +90,7 @@ input/target patterns. It computes the following expression:
 J = \frac{1}{2N} \sum_{i,j} \left( h_i^j - t_i^j \right)^2
 -->
 
-<img src=http://latex.codecogs.com/gif.latex?J+%3D+%5Cfrac%7B1%7D%7B2N%7D+%5Csum_%7Bi%2Cj%7D+%5Cleft%28+h_i%5Ej+-+t_i%5Ej+%5Cright%29%5E2" border="1"/>
+![alt=MSE](http://latex.codecogs.com/gif.latex?J+%3D+%5Cfrac%7B1%7D%7B2N%7D+%5Csum_%7Bi%2Cj%7D+%5Cleft%28+h_i%5Ej+-+t_i%5Ej+%5Cright%29%5E2)
 
 
 ```
