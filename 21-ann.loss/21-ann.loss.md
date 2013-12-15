@@ -143,7 +143,7 @@ distribution. It computes the following expression:
 J = \frac{1}{N} \sum_{i,j} - \left[ t_i_j \log h_i^j + (1 - t_i_j) \log (1-h_i^j) \right]
 -->
 
-<img src="http://www.sciweavers.org/tex2img.php?eq=J%20%3D%20%5Cfrac%7B1%7D%7BN%7D%20%5Csum_%7Bi%2Cj%7D%20-%20%5Cleft%5B%20t_i_j%20%5Clog%20h_i%5Ej%20%2B%20%281%20-%20t_i_j%29%20%5Clog%20%281-h_i%5Ej%29%20%5Cright%5D%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="J = \frac{1}{N} \sum_{i,j} - \left[ t_i_j \log h_i^j + (1 - t_i_j) \log (1-h_i^j) \right]" />
+<img src="http://www.sciweavers.org/tex2img.php?eq=J%20%3D%20%5Cfrac%7B1%7D%7BN%7D%20%5Csum_%7Bi%2Cj%7D%20-%20%5Cleft%5B%20t_i_j%20%5Clog%20h_i%5Ej%20%2B%20%281%20-%20t_i_j%29%20%5Clog%20%281-h_i%5Ej%29%20%5Cright%5D%0A&bc=White&fc=Black&im=jpg&fs=12&ff=arev&edit=0" align="center" border="0" alt="J = \frac{1}{N} \sum_{i,j} - \left[ t_i_j \log h_i^j + (1 - t_i_j) \log (1-h_i^j) \right]" width="343" height="51" />
 
 Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`,
 component `j`, in natural scale), and `t_i^j` is the same position at the target
