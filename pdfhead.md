@@ -4,6 +4,6 @@
   ![APRIL-ANN](images/april.png) ![Lua](images/lualogo.png)    
   &nbsp;     
   &nbsp;     
-  v0.3.0-beta
+  v0.3.1-beta
 % ALL AUTHORS
-% 2013 (c)
+% 2014 (c)
