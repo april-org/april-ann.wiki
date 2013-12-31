@@ -56,25 +56,29 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#matrix-level-operations"><span class="toc-section-number">2.12</span> Matrix level operations</a></li>
 <li><a href="#other-kind-of-matrices"><span class="toc-section-number">2.13</span> Other kind of matrices</a></li>
 </ul></li>
-<li><a href="#dataset-package"><span class="toc-section-number">3</span> <code>dataset</code> package</a><ul>
-<li><a href="#dataset.matrix"><span class="toc-section-number">3.1</span> <code>dataset.matrix</code></a></li>
-<li><a href="#dataset.identity"><span class="toc-section-number">3.2</span> <code>dataset.identity</code></a></li>
-<li><a href="#dataset.indexed"><span class="toc-section-number">3.3</span> <code>dataset.indexed</code></a></li>
-<li><a href="#dataset.index_filter"><span class="toc-section-number">3.4</span> <code>dataset.index_filter</code></a></li>
-<li><a href="#dataset.join"><span class="toc-section-number">3.5</span> <code>dataset.join</code></a></li>
-<li><a href="#dataset.union"><span class="toc-section-number">3.6</span> <code>dataset.union</code></a></li>
-<li><a href="#dataset.slice"><span class="toc-section-number">3.7</span> <code>dataset.slice</code></a></li>
-<li><a href="#dataset.deriv"><span class="toc-section-number">3.8</span> <code>dataset.deriv</code></a></li>
-<li><a href="#dataset.contextualizer"><span class="toc-section-number">3.9</span> <code>dataset.contextualizer</code></a></li>
-<li><a href="#dataset.split"><span class="toc-section-number">3.10</span> <code>dataset.split</code></a></li>
-<li><a href="#dataset.perturbation"><span class="toc-section-number">3.11</span> <code>dataset.perturbation</code></a></li>
-<li><a href="#dataset.salt_noise"><span class="toc-section-number">3.12</span> <code>dataset.salt_noise</code></a></li>
-<li><a href="#dataset.sub_and_div_normalization"><span class="toc-section-number">3.13</span> <code>dataset.sub_and_div_normalization</code></a></li>
+<li><a href="#tokens-package"><span class="toc-section-number">3</span> <code>tokens</code> package</a><ul>
+<li><a href="#introduction-2"><span class="toc-section-number">3.1</span> Introduction</a></li>
+<li><a href="#abstract-class-tokens.base"><span class="toc-section-number">3.2</span> Abstract class: <code>tokens.base</code></a></li>
+<li><a href="#token-types"><span class="toc-section-number">3.3</span> Token types</a></li>
 </ul></li>
-<li><a href="#the-token-dataset-dataset.token"><span class="toc-section-number">4</span> The token dataset: <code>dataset.token</code></a><ul>
-<li><a href="#my-own-lua-dataset.token"><span class="toc-section-number">4.1</span> My own Lua <code>dataset.token</code></a></li>
+<li><a href="#dataset-package"><span class="toc-section-number">4</span> <code>dataset</code> package</a><ul>
+<li><a href="#dataset.matrix"><span class="toc-section-number">4.1</span> <code>dataset.matrix</code></a></li>
+<li><a href="#dataset.identity"><span class="toc-section-number">4.2</span> <code>dataset.identity</code></a></li>
+<li><a href="#dataset.indexed"><span class="toc-section-number">4.3</span> <code>dataset.indexed</code></a></li>
+<li><a href="#dataset.index_filter"><span class="toc-section-number">4.4</span> <code>dataset.index_filter</code></a></li>
+<li><a href="#dataset.join"><span class="toc-section-number">4.5</span> <code>dataset.join</code></a></li>
+<li><a href="#dataset.union"><span class="toc-section-number">4.6</span> <code>dataset.union</code></a></li>
+<li><a href="#dataset.slice"><span class="toc-section-number">4.7</span> <code>dataset.slice</code></a></li>
+<li><a href="#dataset.deriv"><span class="toc-section-number">4.8</span> <code>dataset.deriv</code></a></li>
+<li><a href="#dataset.contextualizer"><span class="toc-section-number">4.9</span> <code>dataset.contextualizer</code></a></li>
+<li><a href="#dataset.split"><span class="toc-section-number">4.10</span> <code>dataset.split</code></a></li>
+<li><a href="#dataset.perturbation"><span class="toc-section-number">4.11</span> <code>dataset.perturbation</code></a></li>
+<li><a href="#dataset.salt_noise"><span class="toc-section-number">4.12</span> <code>dataset.salt_noise</code></a></li>
+<li><a href="#dataset.sub_and_div_normalization"><span class="toc-section-number">4.13</span> <code>dataset.sub_and_div_normalization</code></a></li>
 </ul></li>
-<li><a href="#tokens-package"><span class="toc-section-number">5</span> <code>tokens</code> package</a></li>
+<li><a href="#the-token-dataset-dataset.token"><span class="toc-section-number">5</span> The token dataset: <code>dataset.token</code></a><ul>
+<li><a href="#my-own-lua-dataset.token"><span class="toc-section-number">5.1</span> My own Lua <code>dataset.token</code></a></li>
+</ul></li>
 <li><a href="#ann-package"><span class="toc-section-number">6</span> <code>ann</code> package</a><ul>
 <li><a href="#ann-components"><span class="toc-section-number">6.1</span> ANN components</a></li>
 <li><a href="#the-easy-way-all-all-mlp"><span class="toc-section-number">6.2</span> The easy way: all-all MLP</a></li>
@@ -1201,7 +1205,78 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">#</span> <span class="kw">MatrixChar</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="ot">[</span><span class="dv">0x12c3310</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x12c3410</span><span class="ot">]</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="fu">unpack</span><span class="ot">(</span><span class="kw">m</span>:to_string_table<span class="ot">())</span>
 <span class="kw">ho</span>  <span class="kw">la</span></code></pre>
-<h1 id="dataset-package"><a href="#dataset-package"><span class="header-section-number">3</span> <code>dataset</code> package</a></h1>
+<h1 id="tokens-package"><a href="#tokens-package"><span class="header-section-number">3</span> <code>tokens</code> package</a></h1>
+<h2 id="introduction-2"><a href="#introduction-2"><span class="header-section-number">3.1</span> Introduction</a></h2>
+<p>Package <code>tokens</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.tokens&quot;)</code>.</p>
+<p>A <code>Token</code> is an abstract C++ class which has different specializations for different tasks and purposes. This class and its specializations are binded to Lua, allowing Lua scripts to be a glue language between C++ algorithms which are developed over the <code>Token</code> abstraction.</p>
+<p>In this way, the current implementation of Artificial Neural Networks (ANNs) receives as input a token and produce a as output a token. Normally, for ANNs, this token contains a <code>matrix</code>, but it is also possible to wrap vectors of tokens and sparse vectors. Every ANN component checks the token type, and specialized computations could be done depending in the token type.</p>
+<h2 id="abstract-class-tokens.base"><a href="#abstract-class-tokens.base"><span class="header-section-number">3.2</span> Abstract class: <code>tokens.base</code></a></h2>
+<p>This class defines the basic interface shared for all token types. It is an abstract class which couldn't be instantiated in Lua. If you try, you will see the following message:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">tokens</span><span class="ot">.</span>base<span class="ot">()</span>
+<span class="kw">tokens</span><span class="ot">.</span><span class="kw">base</span>:<span class="kw">tokens</span><span class="ot">.</span><span class="kw">base</span>: <span class="kw">Abstract</span> <span class="kw">class</span>!!!
+<span class="kw">stack</span> <span class="kw">traceback</span>:
+    <span class="ot">[</span><span class="kw">C</span><span class="ot">]</span>: <span class="kw">in</span> <span class="kw">function</span> <span class="st">'base'</span>
+    <span class="kw">stdin</span>:<span class="dv">1</span>: <span class="kw">in</span> <span class="kw">main</span> <span class="kw">chunk</span>
+    <span class="ot">[</span><span class="kw">C</span><span class="ot">]</span>: <span class="kw">in</span> ?</code></pre>
+<p>Usually, C++ method calls return an instance to the class <code>tokens.base</code>, but in some cases it is possible to transform the generic reference to any of the child classes, or in other cases, it is possible to retrieve the contained data.</p>
+<h3 id="interface-methods"><a href="#interface-methods"><span class="header-section-number">3.2.1</span> Interface methods</a></h3>
+<p>The following methods are in the generic interface of <code>tokens.base</code> class.</p>
+<h4 id="token-tclone"><a href="#token-tclone"><span class="header-section-number">3.2.1.1</span> <code>token = t:clone()</code></a></h4>
+<p>The method clone is implemented in all the tokens, and returns a <strong>deep copy</strong> of the caller.</p>
+<h4 id="token-tget_matrix"><a href="#token-tget_matrix"><span class="header-section-number">3.2.1.2</span> <code>token = t:get_matrix()</code></a></h4>
+<p>If the caller token is a token matrix, it will be transformed and the underlying <code>matrix</code> will be retrieved and returned. Otherwise, this method returns a <code>nil</code>.</p>
+<h4 id="token-tconvert_to_bunch_vector"><a href="#token-tconvert_to_bunch_vector"><span class="header-section-number">3.2.1.3</span> <code>token = t:convert_to_bunch_vector()</code></a></h4>
+<p>Converts the caller token in a vector of tokens (bunch of tokens), if it is possible, and returns a reference to the specialized class. If the caller couldn't be converted, the method returns <code>nil</code>.</p>
+<h4 id="token-tconvert_to_sparse"><a href="#token-tconvert_to_sparse"><span class="header-section-number">3.2.1.4</span> <code>token = t:convert_to_sparse()</code></a></h4>
+<p>Converts the caller token in a sparse vector token, if it is possible, and returns a reference to the specialized class. If the caller couldn't be converted, the method returns <code>nil</code>.</p>
+<h2 id="token-types"><a href="#token-types"><span class="header-section-number">3.3</span> Token types</a></h2>
+<h3 id="token-matrix-tokens.matrix"><a href="#token-matrix-tokens.matrix"><span class="header-section-number">3.3.1</span> Token matrix: <code>tokens.matrix</code></a></h3>
+<p>This is the most important token in ANNs. Basically it is a wrapper over a <code>matrix</code>. It is possible to retrieve the underlying <code>matrix</code> by calling the method <code>t:get_matrix()</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">)</span>:linear<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m</span>
+ <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>         
+ <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>           <span class="dv">7</span>         
+ <span class="dv">8</span>           <span class="dv">9</span>           <span class="dv">10</span>          <span class="dv">11</span>        
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x10485b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xf097c0</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="kw">tokens</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>
+<span class="kw">instance</span> <span class="dv">0xee2490</span> <span class="kw">of</span> <span class="kw">tokens</span><span class="ot">.</span><span class="kw">matrix</span>
+<span class="ot">&gt;</span> <span class="kw">m2</span> <span class="ot">=</span> <span class="kw">t</span>:get_matrix<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m2</span>
+ <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>         
+ <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>           <span class="dv">7</span>         
+ <span class="dv">8</span>           <span class="dv">9</span>           <span class="dv">10</span>          <span class="dv">11</span>        
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x10485b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xf097c0</span><span class="ot">]</span></code></pre>
+<h3 id="token-bunch-vector-tokens.vector.bunch"><a href="#token-bunch-vector-tokens.vector.bunch"><span class="header-section-number">3.3.2</span> Token bunch vector: <code>tokens.vector.bunch</code></a></h3>
+<p>The token bunch vector is an array of tokens. Some ANN components allow to receive a vector of tokens which could contain sparse vectors.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="kw">tokens</span><span class="ot">.</span><span class="kw">vector</span><span class="ot">.</span>bunch<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="kw">tokens</span><span class="ot">.</span><span class="kw">vector</span><span class="ot">.</span>bunch<span class="ot">(</span><span class="dv">10</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="kw">tokens</span><span class="ot">.</span><span class="kw">vector</span><span class="ot">.</span>bunch<span class="ot">{</span> <span class="kw">t1</span><span class="ot">,</span> <span class="kw">t2</span><span class="ot">,</span> <span class="ot">...</span> <span class="ot">}</span></code></pre>
+<h4 id="t-tclear"><a href="#t-tclear"><span class="header-section-number">3.3.2.1</span> <code>t = t:clear()</code></a></h4>
+<h4 id="number-tsize"><a href="#number-tsize"><span class="header-section-number">3.3.2.2</span> <code>number = t:size()</code></a></h4>
+<h4 id="t-tsetposition-token"><a href="#t-tsetposition-token"><span class="header-section-number">3.3.2.3</span> <code>t = t:set(position, token)</code></a></h4>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>:set<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span> <span class="kw">tokens</span><span class="ot">.</span>matrix<span class="ot">(</span>matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:linear<span class="ot">()))</span></code></pre>
+<h4 id="t-tpush_backtoken"><a href="#t-tpush_backtoken"><span class="header-section-number">3.3.2.4</span> <code>t = t:push_back(token)</code></a></h4>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>:push_back<span class="ot">(</span><span class="kw">tokens</span><span class="ot">.</span>matrix<span class="ot">(</span>matrix<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()))</span></code></pre>
+<h4 id="token-tatposition"><a href="#token-tatposition"><span class="header-section-number">3.3.2.5</span> <code>token = t:at(position)</code></a></h4>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>:at<span class="ot">(</span><span class="dv">1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>:at<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span></code></pre>
+<h4 id="lua-iterator-titerate"><a href="#lua-iterator-titerate"><span class="header-section-number">3.3.2.6</span> <code>lua iterator = t:iterate()</code></a></h4>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">,</span><span class="kw">v</span> <span class="kw">in</span> <span class="kw">t</span>:iterate<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">end</span></code></pre>
+<h3 id="token-sparse-vector-tokens.vector.sparse"><a href="#token-sparse-vector-tokens.vector.sparse"><span class="header-section-number">3.3.3</span> Token sparse vector: <code>tokens.vector.sparse</code></a></h3>
+<p>The token bunch vector is an array of pairs (key,value), where the key is an integer index and the value is a number (float). It is useful to represent sparse inputs in ANNs. Some ANN components allow to use this kind of token to reduce the computation effort.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="kw">tokens</span><span class="ot">.</span><span class="kw">vector</span><span class="ot">.</span>sparse<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="kw">tokens</span><span class="ot">.</span><span class="kw">vector</span><span class="ot">.</span>sparse<span class="ot">(</span><span class="dv">10</span><span class="ot">)</span></code></pre>
+<h4 id="t-tsetposition-index-value"><a href="#t-tsetposition-index-value"><span class="header-section-number">3.3.3.1</span> <code>t = t:set(position, index, value)</code></a></h4>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>:set<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">0.5</span><span class="ot">)</span></code></pre>
+<h4 id="t-tpush_backindex-value"><a href="#t-tpush_backindex-value"><span class="header-section-number">3.3.3.2</span> <code>t = t:push_back(index, value)</code></a></h4>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>:push_back<span class="ot">(</span><span class="dv">10</span><span class="ot">,</span> <span class="ot">-</span><span class="dv">2</span><span class="ot">)</span></code></pre>
+<h4 id="indexvalue-tatposition"><a href="#indexvalue-tatposition"><span class="header-section-number">3.3.3.3</span> <code>index,value = t:at(position)</code></a></h4>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>:at<span class="ot">(</span><span class="dv">1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>:at<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span></code></pre>
+<h4 id="lua-iterator-titerate-1"><a href="#lua-iterator-titerate-1"><span class="header-section-number">3.3.3.4</span> <code>lua iterator = t:iterate()</code></a></h4>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">,</span><span class="kw">v</span> <span class="kw">in</span> <span class="kw">t</span>:iterate<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span><span class="ot">,</span> <span class="kw">v</span><span class="ot">[</span><span class="dv">1</span><span class="ot">],</span> <span class="kw">v</span><span class="ot">[</span><span class="dv">2</span><span class="ot">])</span> <span class="kw">end</span></code></pre>
+<h1 id="dataset-package"><a href="#dataset-package"><span class="header-section-number">4</span> <code>dataset</code> package</a></h1>
 <p>Package <code>dataset</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.dataset&quot;)</code>.</p>
 <p>The <code>dataset</code> table is a namespace and a Lua abstract class which adds an abstraction layer of set of patterns to the multi-dimensional matrices. It is also possible to do patterns pre-processing and, union and join operations of different datasets, an identity matrix dataset, and so on.</p>
 <p>Every dataset implements following methods:</p>
@@ -1217,7 +1292,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <li><code>ds:normalize_mean_deviation()</code>, it receives two tables of patternSize length, the first with means, and the second with standard deviations, and the method normalizes the data substracting mean and dividing by standard deviation.</li>
 <li><code>matrix = ds:toMatrix()</code>, it returns a new allocated bi-dimensional <code>matrix</code> object which contains all dataset patterns (numPatterns rows and patternSize columns).</li>
 </ul>
-<h2 id="dataset.matrix"><a href="#dataset.matrix"><span class="header-section-number">3.1</span> <code>dataset.matrix</code></a></h2>
+<h2 id="dataset.matrix"><a href="#dataset.matrix"><span class="header-section-number">4.1</span> <code>dataset.matrix</code></a></h2>
 <p>This is the most important kind of dataset, allowing to create patterns moving a multi-dimensional window through a <code>matrix</code> object:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">xor_in</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span> <span class="ot">{</span><span class="dv">0</span><span class="ot">,</span><span class="dv">0</span><span class="ot">,</span>
                       <span class="dv">0</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span>
@@ -1283,7 +1358,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="kw">end</span>
 <span class="co">-- which could be used as this</span>
 <span class="kw">ds_input</span><span class="ot">,</span><span class="kw">ds_output</span> <span class="ot">=</span> dataset_pair<span class="ot">(</span><span class="kw">m_xor</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">)</span></code></pre>
-<h2 id="dataset.identity"><a href="#dataset.identity"><span class="header-section-number">3.2</span> <code>dataset.identity</code></a></h2>
+<h2 id="dataset.identity"><a href="#dataset.identity"><span class="header-section-number">4.2</span> <code>dataset.identity</code></a></h2>
 <p>This <code>dataset</code> represents the traversing of an identity <code>matrix</code>. It receives as first argument the number of patterns (which is at the same time the patternSize), a second <strong>optional</strong> argument which is the value of zero (by default is <code>0.0</code>), and a third <strong>optional</strong> argument with the value of one (default is <code>1.0</code>).</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">ds_eye</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>identity<span class="ot">(</span><span class="dv">5</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">ds_eye</span>:toMatrix<span class="ot">())</span>
@@ -1302,7 +1377,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">0</span>         
  <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x129f930</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x12fb470</span><span class="ot">]</span></code></pre>
-<h2 id="dataset.indexed"><a href="#dataset.indexed"><span class="header-section-number">3.3</span> <code>dataset.indexed</code></a></h2>
+<h2 id="dataset.indexed"><a href="#dataset.indexed"><span class="header-section-number">4.3</span> <code>dataset.indexed</code></a></h2>
 <p>The <code>dataset.indexed</code> allows to map indexes with patterns. It is useful to specify the output of a classification task, in which case the underlying <code>dataset</code> will be the association of ANN output for each of the classes. Another possibility is to use <code>dataset.indexed</code> to select a random set of patterns from the underlying <code>dataset</code>. <strong>NOTE</strong> that <code>dataset.indexed</code> uses float numbers to represent the indices, so the maximum integer number which could be indexed is <code>16777216</code>. If you need more resolution, use <code>dataset.index_filter</code> (which is less general than this).</p>
 <p>The constructor receives 2 arguments, the first is the base <code>dataset</code>. The second is a table array with as many <code>dataset</code> objects as <code>patternSize()</code> of the base <code>dataset</code>, acting every one of this as a dictionary. The <code>patternSize()</code> of the resulting <code>dataset.indexed</code> object is equals to the sum of the <code>patternSize()</code> of all the dictionaries.</p>
 <p>Following code is an example for a classification task ANN output:</p>
@@ -1319,7 +1394,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="kw">m_base</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">)</span>:uniform<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">100</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="kw">ds_base</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m_base</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">indexed_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>indexed<span class="ot">(</span> <span class="kw">ds_base</span><span class="ot">,</span> <span class="ot">{</span> <span class="kw">dict</span> <span class="ot">})</span></code></pre>
-<h2 id="dataset.index_filter"><a href="#dataset.index_filter"><span class="header-section-number">3.4</span> <code>dataset.index_filter</code></a></h2>
+<h2 id="dataset.index_filter"><a href="#dataset.index_filter"><span class="header-section-number">4.4</span> <code>dataset.index_filter</code></a></h2>
 <p>The <code>dataset.index_filter</code> is like <code>dataset.indexed</code> but only for the case of indexing a random subset of patterns from a given base <code>dataset</code>, which receives as first argument. As second argument, a vector of unsigned integers (<code>util.vector_uint</code>) is expected.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- a dataset with 100 patterns of size 5, randomized at range [0,1]</span>
 <span class="ot">&gt;</span> <span class="kw">base_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span>matrix<span class="ot">(</span><span class="dv">100</span><span class="ot">,</span><span class="dv">5</span><span class="ot">)</span>:uniformf<span class="ot">())</span>
@@ -1344,19 +1419,19 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">0.4136</span>      <span class="dv">0.734821</span>    <span class="dv">0.212726</span>    <span class="dv">0.314356</span>    <span class="dv">0.50499</span>   
  <span class="dv">0.662668</span>    <span class="dv">0.584882</span>    <span class="dv">0.457253</span>    <span class="dv">0.325801</span>    <span class="dv">0.217475</span>  
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x12a2710</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x13eaa10</span><span class="ot">]</span></code></pre>
-<h2 id="dataset.join"><a href="#dataset.join"><span class="header-section-number">3.5</span> <code>dataset.join</code></a></h2>
+<h2 id="dataset.join"><a href="#dataset.join"><span class="header-section-number">4.5</span> <code>dataset.join</code></a></h2>
 <p>The <code>dataset.join</code> object <em>joins</em> the outputs from several <code>dataset</code> objects which has the same <code>numPatterns</code>. The <code>patternSize</code> of the resulting <code>dataset</code> is equals to the sum of every <code>patternSize</code> of its components. It requieres as argument a table with the <code>datasets</code> which you want to join.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- ds1, ds2 and ds3 are three datasets with the same numPatterns</span>
 <span class="ot">&gt;</span> <span class="kw">join_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>join<span class="ot">{</span> <span class="kw">ds1</span><span class="ot">,</span> <span class="kw">ds2</span><span class="ot">,</span> <span class="kw">ds3</span> <span class="ot">}</span></code></pre>
-<h2 id="dataset.union"><a href="#dataset.union"><span class="header-section-number">3.6</span> <code>dataset.union</code></a></h2>
+<h2 id="dataset.union"><a href="#dataset.union"><span class="header-section-number">4.6</span> <code>dataset.union</code></a></h2>
 <p>This <code>dataset</code> allows to convert several <code>dataset</code> objects with the same <code>patternSize</code> as they were one unique <code>dataset</code> which its <code>numPatterns</code> is equals to the sum of all the <code>numPatterns</code> of every given dataset. It receives only one argument, a table with the <code>dataset</code> which will be unionized.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- ds1, ds2 and ds3 are datasets with the same patternSize</span>
 <span class="ot">&gt;</span> <span class="kw">union_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>union<span class="ot">{</span> <span class="kw">ds1</span><span class="ot">,</span> <span class="kw">ds2</span><span class="ot">,</span> <span class="kw">ds3</span> <span class="ot">}</span></code></pre>
-<h2 id="dataset.slice"><a href="#dataset.slice"><span class="header-section-number">3.7</span> <code>dataset.slice</code></a></h2>
+<h2 id="dataset.slice"><a href="#dataset.slice"><span class="header-section-number">4.7</span> <code>dataset.slice</code></a></h2>
 <p>The <code>dataset.slice</code> is useful to extract a contiguous subset of patterns from a given <code>dataset</code> (for more general subsets use <code>dataset.indexed</code> or <code>dataset.index_filter</code>). It requieres 3 arguments. The first is the base <code>dataset</code>. The second and third arguments are the initial and final indices of the patterns which form the subset (first valid index is 1, and last valid index is numPatterns() of base <code>dataset</code>).</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- slice with 100 patterns, from 101 to 200</span>
 <span class="ot">&gt;</span> <span class="kw">slice_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>slice<span class="ot">(</span><span class="kw">base_ds</span><span class="ot">,</span> <span class="dv">101</span><span class="ot">,</span> <span class="dv">200</span><span class="ot">)</span></code></pre>
-<h2 id="dataset.deriv"><a href="#dataset.deriv"><span class="header-section-number">3.8</span> <code>dataset.deriv</code></a></h2>
+<h2 id="dataset.deriv"><a href="#dataset.deriv"><span class="header-section-number">4.8</span> <code>dataset.deriv</code></a></h2>
 <p>The <code>dataset.deriv</code> receives a dataset and outputs the original data, the first derivative, or the second derivative, depending on the parameters received. It receives a table with a maximum of four fields:</p>
 <ul>
 <li><code>dataset</code>: the base dataset, which contains data for derivative computation.</li>
@@ -1366,7 +1441,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- ds is the base dataset</span>
 <span class="ot">&gt;</span> <span class="kw">only_first_deriv_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>deriv<span class="ot">{</span> <span class="kw">dataset</span><span class="ot">=</span><span class="kw">ds</span><span class="ot">,</span> <span class="kw">deriv0</span><span class="ot">=</span><span class="kw">false</span><span class="ot">,</span> <span class="kw">deriv1</span><span class="ot">=</span><span class="kw">true</span><span class="ot">,</span> <span class="kw">deriv2</span><span class="ot">=</span><span class="kw">false</span> <span class="ot">}</span></code></pre>
-<h2 id="dataset.contextualizer"><a href="#dataset.contextualizer"><span class="header-section-number">3.9</span> <code>dataset.contextualizer</code></a></h2>
+<h2 id="dataset.contextualizer"><a href="#dataset.contextualizer"><span class="header-section-number">4.9</span> <code>dataset.contextualizer</code></a></h2>
 <p>The <code>contextualizer</code> is a <code>dataset</code> which adds context from the adjacent patterns (left and right). If any of the adjacent patterns is out of the base <code>dataset</code> size, it fills it with the first or the last pattern. The constructor receives four arguments:</p>
 <ol style="list-style-type: decimal">
 <li>The base <code>dataset</code>.</li>
@@ -1380,7 +1455,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>         
  <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>           <span class="dv">0</span>           <span class="dv">1</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">6</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x18357b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x18358b0</span><span class="ot">]</span></code></pre>
-<h2 id="dataset.split"><a href="#dataset.split"><span class="header-section-number">3.10</span> <code>dataset.split</code></a></h2>
+<h2 id="dataset.split"><a href="#dataset.split"><span class="header-section-number">4.10</span> <code>dataset.split</code></a></h2>
 <p>This <code>dataset</code> allows to select a subset of the components of patterns produced by another <code>dataset</code>. So, the resulting <code>dataset</code> will have the same number of patterns, but different pattern size. The subset is an interval of the base <code>dataset</code>. It receives three positional arguments:</p>
 <ol style="list-style-type: decimal">
 <li>The base <code>dataset</code>.</li>
@@ -1395,9 +1470,9 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">1</span>         
  <span class="dv">0</span>           <span class="dv">0</span>           <span class="dv">0</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xcb0f80</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xcb1080</span><span class="ot">]</span></code></pre>
-<h2 id="dataset.perturbation"><a href="#dataset.perturbation"><span class="header-section-number">3.11</span> <code>dataset.perturbation</code></a></h2>
-<h2 id="dataset.salt_noise"><a href="#dataset.salt_noise"><span class="header-section-number">3.12</span> <code>dataset.salt_noise</code></a></h2>
-<h2 id="dataset.sub_and_div_normalization"><a href="#dataset.sub_and_div_normalization"><span class="header-section-number">3.13</span> <code>dataset.sub_and_div_normalization</code></a></h2>
+<h2 id="dataset.perturbation"><a href="#dataset.perturbation"><span class="header-section-number">4.11</span> <code>dataset.perturbation</code></a></h2>
+<h2 id="dataset.salt_noise"><a href="#dataset.salt_noise"><span class="header-section-number">4.12</span> <code>dataset.salt_noise</code></a></h2>
+<h2 id="dataset.sub_and_div_normalization"><a href="#dataset.sub_and_div_normalization"><span class="header-section-number">4.13</span> <code>dataset.sub_and_div_normalization</code></a></h2>
 <p>This <code>dataset</code> applies <em>on-the-fly</em> a subtraction and division normalization, as for example a zero-mean one-standard-deviation normalization. So, for a <code>dataset</code> with <code>N</code> patternSize, given a vector of sub values <code>s1, s2, ..., sN</code>, and a vector of div values <code>d1, d2, ..., dN</code>, a <code>ds:getPattern(i)</code> of the resulting <code>dataset</code> will produce a pattern with <code>(v1-s1)/d1, (v2-s2)/d2, ..., (vN-sN)/dN</code>, being <code>vj</code> the <code>j</code> component of pattern <code>i</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">eye_ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>identity<span class="ot">(</span><span class="dv">5</span><span class="ot">,</span><span class="dv">0</span><span class="ot">,</span><span class="dv">1</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">sub</span><span class="ot">,</span><span class="kw">div</span> <span class="ot">=</span> <span class="ot">{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,-</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,-</span><span class="dv">1</span><span class="ot">},{</span><span class="dv">0.1</span><span class="ot">,</span><span class="dv">0.1</span><span class="ot">,</span><span class="dv">0.1</span><span class="ot">,</span><span class="dv">0.1</span><span class="ot">,</span><span class="dv">0.1</span><span class="ot">}</span>
@@ -1409,8 +1484,8 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">-</span><span class="dv">10</span>         <span class="ot">-</span><span class="dv">20</span>          <span class="dv">10</span>         <span class="ot">-</span><span class="dv">10</span>          <span class="dv">10</span>        
 <span class="ot">-</span><span class="dv">10</span>         <span class="ot">-</span><span class="dv">20</span>          <span class="dv">10</span>         <span class="ot">-</span><span class="dv">20</span>          <span class="dv">20</span>        
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xf47d70</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xcfa060</span><span class="ot">]</span></code></pre>
-<h1 id="the-token-dataset-dataset.token"><a href="#the-token-dataset-dataset.token"><span class="header-section-number">4</span> The token dataset: <code>dataset.token</code></a></h1>
-<h2 id="my-own-lua-dataset.token"><a href="#my-own-lua-dataset.token"><span class="header-section-number">4.1</span> My own Lua <code>dataset.token</code></a></h2>
+<h1 id="the-token-dataset-dataset.token"><a href="#the-token-dataset-dataset.token"><span class="header-section-number">5</span> The token dataset: <code>dataset.token</code></a></h1>
+<h2 id="my-own-lua-dataset.token"><a href="#my-own-lua-dataset.token"><span class="header-section-number">5.1</span> My own Lua <code>dataset.token</code></a></h2>
 <p>It is possible to develop Lua <code>dataset</code> classes which has to complain interface of <code>dataset.token</code> class. The unique restriction is that your Lua <code>dataset</code> couldn't be used as input to other C++ <code>dataset</code> objects. However, the Lua <code>dataset</code> can use C++ objects or Lua objects without making any distinction.</p>
 <p>The following is a piece of a pure Lua <code>dataset.token</code> which replicates the behavior of <code>dataset.join</code>, but using tokens. <code>token_matrix</code> type is needed for instances which you want to join.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua">class<span class="ot">(</span><span class="st">&quot;utilities.ds_join&quot;</span><span class="ot">)</span>
@@ -1463,7 +1538,6 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
   <span class="kw">end</span>
   <span class="kw">return</span> <span class="kw">tokens</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
 <span class="kw">end</span></code></pre>
-<h1 id="tokens-package"><a href="#tokens-package"><span class="header-section-number">5</span> <code>tokens</code> package</a></h1>
 <h1 id="ann-package"><a href="#ann-package"><span class="header-section-number">6</span> <code>ann</code> package</a></h1>
 <p>Several packages contain neural networks stuff: <code>require(&quot;aprilann.ann&quot;)</code>, <code>require(&quot;aprilann.ann.loss&quot;)</code>, <code>require(&quot;aprilann.ann.optimizer&quot;)</code>, <code>require(&quot;aprilann.trainable&quot;)</code>.</p>
 <p>This page describe the utilities to build and train ANNs. Four main sections are written: a desciprion of ANN concepts in April-ANN, the easy building procedure for MLPs, the training helpers, and finally the full description of the <code>aprilann.ann</code> package.</p>

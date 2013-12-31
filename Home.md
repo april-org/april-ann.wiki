@@ -3,8 +3,8 @@ Welcome to the April-ANN wiki! Available in [PDF format](https://rawgithub.com/w
 
 1. [Introduction to April-ANN](wiki/01-Intro)
 2. Package [matrix](wiki/02-matrix) description and reference
+3. Package [tokens](wiki/03-tokens) description and reference
 10. Package [dataset](wiki/10-dataset) description and reference
-11. Package [tokens](wiki/11-tokens) description and reference
 20. Package [ann](wiki/20-ann) description and reference
     21. Package [ann.loss](wiki/21-ann.loss) description and reference
     22. Package [ann.optimizer](wiki/22-ann.optimizer) description and reference
