@@ -1,3 +1,5 @@
+## Introduction
+
 Package `autoencoders` could be loaded via the standalone binary, or in Lua with
 `require("aprilann.autoencoders)`.
 

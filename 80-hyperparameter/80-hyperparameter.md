@@ -1,3 +1,5 @@
+## Introduction
+
 Currently, the most widely used hyperparameter optimization technique is grid
 search. Recently, random search is proposed as an easy method which could obtain
 interesting good results (competitive with grid search, even better in some

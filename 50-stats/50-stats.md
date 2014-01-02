@@ -1,3 +1,5 @@
+## Introduction
+
 Package `stats` could be loaded via the standalone binary, or in Lua with
 `require("aprilann.stats)`.
 

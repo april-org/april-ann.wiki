@@ -1408,6 +1408,138 @@ It returns a number.
 14.282856941223
 ```
 
+## Matrix dictionary (hash set): `matrix.dict`
+
+The class `matrix.dict` is a C++ binded class, which allows to store several
+matrices in a hash set. They are indexed by *strings*, and basic component-wise
+math operations are implemented, allowing to operate between two `matrix.dict`
+instances.
+
+### `obj = matrix.dict( [table] )`
+
+The constructor allows to build an empty matrix dictionary, or could receive
+a Lua table with the dictionary fields.
+
+```Lua
+> obj = matrix.dict() -- an empty dictionary
+> obj = matrix.dict{ a = matrix(2,3):linear() }
+> = type( obj('a') )
+matrix
+```
+
+### `matrix = obj(name)`
+
+Returns the `matrix` stored with the given `name` string, by using the `__call`
+metamethod. If the given `name` is not associated with any `matrix`, `nil` will
+be returned.
+
+### `matrix = obj:find(name)`
+
+Equivalent to the previous one.
+
+### `obj[name] = matrix`
+
+Allows to modify the `matrix` associated with the given `name`.
+
+### `obj = obj:insert(name, matrix)`
+
+Equivalent to the previous one. Returns the caller object`
+
+### `table = obj:keys()`
+
+Returns a table will all the string keys of the dictionary.
+
+### `Lua iterator = obj:iterate()`
+
+Retruns a Lua iterator, which allows to perform loops over all the matrices:
+
+```Lua
+> for key,mat in obj:iterate() do print(key) print(mat) end
+```
+
+### `Lua iterator = pairs(obj)`
+
+The same as the previous one.
+
+```Lua
+> for key,mat in pairs(obj) do print(key) print(mat) end
+```
+
+### `string = obj:to_lua_string(format)`
+
+Returns a callable Lua string which builds a serialized copy of the caller
+object. It receives a `format` string, which could be `ascii` or `binary`.
+
+### `another = obj:clone()`
+
+Returns a deep copy of the caller object.
+
+### `another = obj:clone_only_dims()`
+
+Returns a deep copy of the caller object, **but** without copying the matrix
+data content, only cloning the matrix dimension sizes.
+
+### Implemented operations
+
+The following list of operations are implemented to be executed over all the
+contained matrices:
+
+- `number = obj:size()`
+
+- `obj = obj:fill(number)`
+
+- `obj = obj:ones()`
+
+- `obj = obj:zeros()`
+
+- `obj = obj:axpy(number, matrix.dict)`
+
+- `number = obj:dot(matrix.dict)`
+
+- `obj = obj:copy(matrix.dict)`
+
+- `obj = obj:scalar_add(number)`
+
+- `obj = obj:complement()`
+
+- `obj = obj:pow(number)`
+
+- `obj = obj:scal(number)`
+
+- `obj = obj:inv()`
+
+- `obj = obj:sqrt()`
+
+- `obj = obj:exp()`
+
+- `obj = obj:plogp()`
+
+- `obj = obj:log1p()`
+
+- `obj = obj:cos()`
+
+- `obj = obj:cosh()`
+
+- `obj = obj:acos()`
+
+- `obj = obj:acosh()`
+
+- `obj = obj:tan()`
+
+- `obj = obj:tanh()`
+
+- `obj = obj:atan()`
+
+- `obj = obj:atanh()`
+
+- `obj = obj:sin()`
+
+- `obj = obj:sinh()`
+
+- `obj = obj:asin()`
+
+- `obj = obj:asinh()`
+
 ## Other kind of matrices
 
 Currently is possible to use complex, double, int32 and char matrices, supporting load and save,

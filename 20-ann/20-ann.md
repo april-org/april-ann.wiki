@@ -1,3 +1,5 @@
+## Introduction
+
 Several packages contain neural networks stuff: `require("aprilann.ann")`,
 `require("aprilann.ann.loss")`, `require("aprilann.ann.optimizer")`,
 `require("aprilann.trainable")`.
@@ -22,8 +24,8 @@ component is identified by a name string (which will be automatically generated
 if not given). The name must be unique. Some components contains weights in
 their core, which are estimated by gradient descent algorithm
 (backpropagation). Connection weights objects are identified by a weights name
-parameter, which could be reused. If two components have the same weights name,
-then they share the same connections object.
+parameter, which could be reused. If two components have the **same** weights
+name, then they **share** the same connections object.
 
 All components have an input and output size, which defines the number of weights
 (if needed) and the fan-in/fan-out of the component. Components need to be
@@ -345,9 +347,9 @@ Two main remarks before continue following sections. The components has two spec
 
 - name: is a string which identifies the component in a unique manner, is forbidden that two
 components sharing the same name.
-- weights_name: is a string which identifies the connections (weights or biases) of the component.
-This name could be share by different components, which means that they share the same connections
-object.
+- weights_name: is a string which identifies the connections (weights or biases)
+of the component.  This name could be share by different components, which means
+that they **share** the same connections object.
 
 ### Tokens and matrices
 
@@ -358,21 +360,22 @@ for ANNs:
 
 - `tokens.vector.sparse` is a token which represents an sparse array.
 
-Here we present the `tokens.matrix` abstraction, which could be constructed as follows:
+The `tokens.matrix` abstraction could be constructed as follows:
 
 ```Lua
 > m = matrix.col_major(2,2,{1,2,3,4})
 > t = tokens.matrix(m)
-> print(t)
+> = t
 instance 0xc218b0 of tokens.matrix
-> print(t:get_matrix())
+> = t:get_matrix()
 1 2
 3 4
 # Matrix of size [2,2] in col_major [0x1450440 data= 0x13ebdb0]
 ```
 
-For simplicity, any token instance has the method `get_matrix()` defined, which returns
-the underlying matrix or `nil` in case of a the given token is not a `tokens.matrix` instance.
+For simplicity, any token instance has the method `get_matrix()` defined, which
+returns the underlying matrix or `nil` in case of a the given token is not a
+`tokens.matrix` instance.
 
 **NOTE** that ANN components work with `col_major` matrices.
 
@@ -388,22 +391,28 @@ error_input, and error_output. Four are the basic methods to train the component
   related with the training loop or epoch, it is related to `optimizer` objects
   which implement line search or similar (Conjugate Gradient or RProp).
 
-- `token=forward(token[, boolean])`: it receives an input token and returns the output token.
+- `token=forward(token[, boolean])`: it receives an input token and returns the
+  output token. For simplicity, it is possible to give a `matrix` instead of a
+  `token`, and the method will wrap automatically the given `matrix`. In any
+  case, the returned value is a `token`.
 
 - `token=backprop(token)`: it receives an error input token (gradient), and
-  returns the output error token (gradient).
+  returns the output error token (gradient). For simplicity, it is possible to
+  give a `matrix` instead of a `token`, and the method will wrap automatically
+  the given `matrix`. In any case, the returned value is a `token`.
 
 - `gradients=compute_gradients( [gradients] )`: compute the weight gradients, by
 using the data stored at the components (input/output tokens, input/output error
 tokens), given and produced during `forward` and `backprop`
-methods. Additionally, it receives a dictionary with previously computed
+methods. Additionally, it receives a `matrix.dict` with previously computed
 gradients, which will be used to store the data avoiding the allocation of new
-memory. The method returns a dictionary (table) with the gradients computed for
+memory. The method returns a `matrix.dict` with the gradients computed for
 each connection weights object.
 
-Combining this methods with loss functions a component could be trained following this basic example.
-A linear component is trained to follow OR function, for input=[0,1] and target output=[1].
-By default the weights are not initialized, so they contains memory trash.
+Combining this methods with loss functions a component could be trained
+following this basic example.  A linear component is trained to follow OR
+function, for input=[0,1] and target output=[1].  By default the weights are not
+initialized, so they contains memory trash.
 
 ```Lua
 > o = ann.optimizer.gsd() -- the optimizer
@@ -415,15 +424,16 @@ By default the weights are not initialized, so they contains memory trash.
 > c:reset() -- set to zero all the things
 > o:execute(function()
               -- the true indicates training
-              output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})),
-                                     true)
+              output_token=c:forward(matrix.col_major(1,2,{0,1}), true)
               -- gradient with desired output 1
               output_error=c:backprop(l:gradient(output_token,
-                                  tokens.matrix(matrix.col_major(1,1,{1}))))
+                                                 matrix.col_major(1,1,{1})))
               grad = c:compute_gradients(grad)
-              return grad,1,output_error
+              return l:compute_loss(output_token,
+			                        matrix.col_major(1,1,{1}),
+                     grad
             end, c:copy_weights())
-> output_token=c:forward(tokens.matrix( matrix.col_major(1,2,{0,1})))
+> output_token=c:forward(matrix.col_major(1,2,{0,1}))
 > print(output_token:get_matrix()) -- the output is closer to 1
 0.2
 # Matrix of size [1,1] in col_major [0xb01ce0 data= 0xad97d0]
@@ -451,106 +461,91 @@ The `c:build()` call executes recursively the build method of all the components
 This method returns two tables:
 
 ```Lua
-> weights_table, components_table, caller_component = c:build()
+> caller_component, weights_dict, components_table = c:build()
 ```
 
-The `weights_table` is indexed by each weigth_name and contains a connections object (explained latter), which is useful to initialize the value of the weights.
+The `caller_component` is the component `c` in this case.
 
-The `components_table` is indexed by each name (component name) and contains a reference to the
-component instance, which is useful to initialize hyper-parameter and other stuff in a component-wise
-manner.
+The `weights_dict` is a `matrix.dict` instance, which indexes name (weight
+name) strings with weight matrices.
 
-The `caller_component` is the component `c` in this case, but this argument could be ignored.
+The `components_table` is a Lua table indexed by each name (component name) and
+contains a reference to the component instance, which is useful to initialize
+hyper-parameter and other stuff in a component-wise manner.
+
+#### Input/output sizes
+
+- `number = c:get_input_size()`: returns the size of the input for the caller
+  component. In case of unknown input size, a zero will be returned.
+  
+- `number = c:get_output_size()`: returns the size of the output for the caller
+  component. In case of unknown output size, a zero will be returned.
+
+- `table = c:precompute_output_size( [table] )`: allows to compute the output
+  size shape, given an input shape. It is useful to be combined with
+  convolutional ANNs, in order to ask for the output shape size of the
+  convolution. The given `table` must complains the expected input shape of the
+  component (normally is one dimension, but with CNNs it could be
+  multi-dimensional). The returned `table` will contain as many dimensions as
+  the produced by the caller component (idem as for input).
 
 #### Back-propagation computation methods
 
-- `token = c:forward( token [, boolean] )` receives a token and an optional boolean (by default false).
-The boolean indicates if this forward is during training or not, because some components has an
-special behavior during training. It returns a token with the output computation of the caller component.
-- `token = c:backprop( token )` receives a token with the input error (gradient of each output
-neuron), and returns another token with the output error (gradient of each input neuron).
+- `token = c:forward( token [, boolean] )` receives a token and an optional
+boolean (by default false).  The boolean indicates if this forward is during
+training or not, because some components has an special behavior during
+training. It returns a token with the output computation of the caller
+component. For simplicity, it is possible to give a `matrix` instead of a
+`token`, and the method will wrap automatically the given `matrix`. In any case,
+the returned value is a `token`.
+
+- `token = c:backprop( token )` receives a token with the input error (gradient
+of each output neuron), and returns another token with the output error
+(gradient of each input neuron).  For simplicity, it is possible to give a
+`matrix` instead of a `token`, and the method will wrap automatically the given
+`matrix`. In any case, the returned value is a `token`.
+
 - `gradients = c:compute_gradients( gradients )` returns the weight gradients
   computed using the tokens given at `forward` and `backprop` methods.
+  
 - `c:reset()` releases the retained tokens in `forward` and `backprop` steps.
-
-#### Parameters get and set
-
-- `c:set_option( name, value )` sets the option given its name string to the
-given value. Different components has different options, but the most important
-are: dropout_factor, dropout_seed. Not all components implements all of this
-options.
-- `value = c:get_option( name )` returns the value assigned to the given option name.
-- `boolean = c:has_option( name )` asks to a component if it has implemented the given option name.
 
 #### Getters of produced and retained tokens
 
-During `forward` and `backprop` steps the components compute outputs and error outputs (gradients),
-and retain the input and error input (gradients) tokens. Before call `reset` method, you could
-ask the component for its retained tokens:
+During `forward` and `backprop` steps the components compute outputs and error
+outputs (gradients), and retain the input and error input (gradients)
+tokens. Before call `reset` method, you could ask the component for its retained
+tokens:
 
 - `token = c:get_input()` returns the token given as input at `forward` method.
-- `token = c:get_output()` returns the token computed as output by `forward` method.
-- `token = c:get_error_input()` retruns the token given as error input at `backprop` method.
-- `token = c:get_error_output()` returns the token computed as error output by `backprop` method.
 
-### Connection weigths object: weights matrices and bias vectors
+- `token = c:get_output()` returns the token computed as output by `forward`
+  method.
 
-Components which require weights has internally an `ann.connections` instance.
-This object are reserved calling the build method of the components (or using
-the build method of a trainer), and are identified by the weigths_name property,
-so components with the same weigths_name share the same connections object.
+- `token = c:get_error_input()` retruns the token given as error input at
+  `backprop` method.
 
-This objects are basically pure data (with minimum logic), and are defined
-by an OUTPUTxINPUT size (output rows, input columns), so:
+- `token = c:get_error_output()` returns the token computed as error output by
+  `backprop` method.
 
-- Bias vectors: has INPUT=1 and OUTPUT=number of neurons.
+### Weights matrices and bias vectors
+
+Components which require weights has internally a `matrix` instance in
+`col_major` format. This object is allocated calling the build method of the
+components (or using the build method of a trainer), and is identified by the
+weigths_name property, so components with the **same** weigths_name **share**
+the same connections object.
+
+This matrices are defined with OUTPUTxINPUT size (output rows, input columns),
+so:
+
+- Bias vectors: has INPUT=1 and OUTPUT=number of neurons, and they are a column
+  vector.
 
 - Weight matrices: contain OUTPUTSxINPUTS weights.
 
-Each of this objects complain the following interface:
-
-```Lua
--- previous linear component example
-c = ann.components.hyperplane{ input=2, output=1 }
-weights_table = c:build()
-rnd = random(1234) -- for weights random initialization
-for _,cnn in pairs(weights_table) do
-  -- randomize_weights initialize the weights following uniform distribution
-  -- at range [inf, sup]
-  cnn:randomize_weights{
-    random = rnd,
-    inf = -0.1,
-    sup =  0.1,
-  }
-end
-
--- OTHER METHODS
--- cnn is a connection object in Lua
-local cnn_clone = cnn:clone() -- returns a deep copy of cnn object
-cnn:load{
-  w = weights_matrix (in row major),
-  oldw = another_weights_matrix (in row major),
-  first_pos = where is the first weight at the given matrix,
-  column_size = the size of a column in the cnn object (internally, matrixes are stored in column major)
-}
-local w,oldw,size = cnn:copy_to() -- copies the weights to matrices and return them
-                                  -- and the number of weights
-local size = cnn:size() -- number of weights in the object
-local input_size = cnn:get_input_size()
-local output_size = cnn:get_output_size()
-
-local w,oldw = cnn:matrix() -- returns a reference to the internal matrices (in col_major)
--- of the connections object. BE CAREFUL, any change in this matrices modifies directly the
--- weights of your ANN components
-
--- method to_lua_string() returns a string which contains Lua instruction necessary to
--- construct the caller connections object
-print(cnn:to_lua_string())
-```
-
 Connections are stored internally at column major, but externally they are
-viewed as row major. Therefore, the loaded and returned weights matrices has
-this format:
+viewed as row major. Therefore, the weights matrices has this format:
 
 ```
 w(i1,o1)  w(i2,o1)  w(i3,o1)  ...
@@ -570,44 +565,17 @@ The best way to save a component is by using an instance of `trainable.supervise
 > c = trainable.supervised_trainer.load("ann.net"):get_component()
 ```
 
-However
-it is possible to save the components *in their own* using the methods `to_lua_string()`, which return
-a Lua string with the composition necessary to construct the objects, and the method `c:copy_weights()`
-which returns the same weights_table as the `build` method. The Lua string and the weights could be
+However, it is possible to save the components *in their own* using the methods
+`to_lua_string()`, which return a Lua string with the composition necessary to
+construct the objects, and the method `c:copy_weights()` which returns the same
+weights_table as the `build` method. The Lua string and the weights could be
 stored at a file, and loaded after.
 
 The following functions implement this functionality:
 
 - `ann.save(component, filename)`
+
 - `component = ann.load(filename)`
-
-Basically this two functions are like the following code:
-
-```Lua
-function save(c, filename)
-  local f =  io.open(filename, "w")
-  f:write(string.format("return %s:build{ weights={\n %s\n}\n}\n",
-            c:to_lua_string(),
-            table.concat(
-                          table.linearize(
-                            table.map2(c:copy_weights(),
-                       function(k,v)
-                         return string.format("[%q] = %s",
-                                                              k,v:to_lua_string())
-                       end)), ",\n")))
-  f:close()
-end
-
-c = ann.components.hyperplane{ input=10, output=10 }
-c:build()
-save(c, "jaja.net")
-
--- The load is simple using dofile function. Note that the jaja.net file returns
--- build method outputs, which are three things: a table with connections, a
--- table with components, the caller component
-_,_,c = dofile("jaja.net")
-print(c)
-```
 
 ## Components list
 
@@ -629,15 +597,16 @@ print(c)
 
 ### Convolutional components
 
-This components are used to build Convolutional Neural Networks. This components work
-with input matrices at `col_major` order. If you use `dataset.matrix`, your patterns
-will be flattened at converted into a one dimensional matrix. This forces to add
-a `rewrap` components at the beginning of your ANN. Besides, the dimensions ordering is
-backwards, so if your `dataset.matrix` is working with images of 20x30 pixels, your need
-to rewrap the images to 1x30x20 pixels (the first dimension is the number of planes). If you
-have a RGB color image, be sure that your `row_major` matrix is of 20x30x3, so
-your ANN rewraps it to 3x30x20 (having 3 input planes). Follows an example of a FULL CNN
-for MNIST task (28x28 pixels, images of digits):
+This components are used to build Convolutional Neural Networks. This components
+work with input matrices at `col_major` order. If you use `dataset.matrix`, your
+patterns will be flattened at converted into a one dimensional matrix. This
+forces to add a `rewrap` components at the beginning of your ANN. Besides, the
+dimensions ordering is backwards, so if your `dataset.matrix` is working with
+images of 20x30 pixels, your need to rewrap the images to 1x30x20 pixels (the
+first dimension is the number of planes). If you have a RGB color image, be sure
+that your `row_major` matrix is of 20x30x3, so your ANN rewraps it to 3x30x20
+(having 3 input planes). Follows an example of a FULL CNN for MNIST task (28x28
+pixels, images of digits):
 
 ```Lua
 -- tables for the CNN configuration
@@ -647,12 +616,6 @@ maxp1   = {1, 2, 2}
 conv2   = {nconv1, 5, 5,} nconv2=50
 maxp2   = {1, 2, 2}
 hidden  = 500
-
--- sizes of each convolution component output
-sz1 = { ishape[2] - conv1[2] + 1,    ishape[3] - conv1[3] + 1 }
-sz2 = { math.floor(sz1_1/maxp1[2]),  math.floor(sz2_1/maxp1[3]) }
-sz3 = { sz1_2 - conv2[2] + 1,        sz2_2 - conv2[3] + 1 }
-sz4 = { math.floor(sz1_3/maxp2[2]),  math.floor(sz2_3/maxp2[3]) }
 
 thenet = ann.components.stack():
 push( ann.components.rewrap{ size=ishape } ):
@@ -664,8 +627,14 @@ push( ann.components.convolution{ kernel=conv2, n=nconv2 } ):
 push( ann.components.convolution_bias{ n=nconv2, ndims=#conv2 } ):
 push( ann.components.actf.tanh() ):
 push( ann.components.max_pooling{ kernel=maxp2 } ):
-push( ann.components.flatten() ):
-push( ann.components.hyperplane{ input=sz4[1]*sz4[2]*nconv2, output=hidden } ):
+push( ann.components.flatten() )
+
+-- using the method precompute_output_size, it is possible to know
+-- the size of the convolution after the flatten operation
+local conv_size = thenet:precompute_output_size()[1]
+
+thenet:
+push( ann.components.hyperplane{ input=conv_size, output=hidden } ):
 push( ann.components.actf.tanh() ):
 push( ann.components.hyperplane{ input=hidden, output= 10 } ):
 push( ann.components.actf.log_softmax() )

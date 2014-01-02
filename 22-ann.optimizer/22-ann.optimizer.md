@@ -1,3 +1,5 @@
+## Introduction
+
 Related with the module `require("aprilann.ann.optimizer")`.
 
 The optimizer is an object which implements the learning algorithm. Every class
@@ -7,76 +9,68 @@ depending in the selected optimizer. This learning hyperparameters are known as
 the ANN), or **layerwise** (to a concrete connection weights object, identified
 by its name). Optimizers implement the following API:
 
-- `other = optimizer:clone()`: returns a deep copy of the caller object.
+### Interface of `ann.optimizer` classes
 
-- `value = optimizer:get_option(name)`: return the *global* value of a given
-  learning option name.
+#### `other = opt:clone()`
 
-- `optimizer:set_option(name, value)`: sets the *global* value of a given
-  learning option name.
-  
-- `optimizer:set_layerwise_option(layer_name, option_name, value)`: sets a
-  *layerwise* option.
-  
-- `value = optimizer:get_layerwise_option(layer_name, option_name)`: returns the
-  *layerwise* option of the given.
-  
-- `value = optimizer:get_option_of(layer_name, option_name)`: returns the option
-  which is applicable to the given `layer_name`. If a *layerwise* option was
-  previously defined, the method returns its value. Otherwise, the value of the
-  *global* option will be returned.
+Returns a deep copy of the caller object.
 
-- `loss,loss_matrix,gradients = optimizer:execute(eval_function,cnn_table)`:
-  this is the core function of optimizer objects. It receives two parameters,
-  and return the same values as returned by `eval_function`. The parameters are:
+#### `value = opt:get_option(option)`
+
+Return the *global* value of a given learning `option` name.
+
+#### `opt:set_option(option, value)`
+
+Sets the *global* value of a given learning `option` name.
   
-     - `eval_function` is a Lua function which returns at least the first two
-        parameters of the list below. This function could return more
-        values, all of them will be returned by the call to execute:
+#### `opt:set_layerwise_option(layer, option, value)`
+
+Sets a *layerwise* `option` for the given `layer` name.
+  
+#### `value = opt:get_layerwise_option(layer, option)`
+
+Returns the *layerwise* `option` of the given `layer` name.
+  
+#### `value = opt:get_option_of(layer, option)`
+
+Returns the option which is applicable to the given `layer` name. If a
+*layerwise* option was previously defined, the method returns its
+value. Otherwise, the value of the *global* option will be returned.
+
+#### `loss,gradients = opt:execute(eval,cnn)`
+
+This is the core function of optimizer objects. It receives two parameters, and
+return the same values as returned by `eval` function. The parameters are:
+  
+- `eval` is a Lua function which returns at least the first two
+  parameters of the list below. This function could return more values, all of
+  them will be returned by the call to execute:
           
-          1. The loss of a bunch of data (a mini-batch).
-        
-          2. A gradients table (as returned by ANN components method
-          `compute_gradients()`).
-        
-          3. The bunch-size, number of patterns at current mini-batch. By
-          default is `1`. This value is used by some optimizers to adapt the
-          learning speed.
-          
-          4. A loss matrix, with the loss per each bunch pattern. By default is
-          `nil`. This value is returned by the optimizer, but not used. In the
-          case of iterative optimizers, them return the loss matrix of the last
-          call to `eval_function`.
-          
-          5. An ANN component. By default is nil. Currently none optimizer uses
-          this value, but it could be useful in the future.
-
-      - `cnn_table` a table with the connection weight objects, as the
-        dictionary returned by ANN components method `copy_weights()`.
+    1. The loss of a bunch of data (a mini-batch).
   
+    2. A gradients matrix dictionary (as returned by ANN components method
+    `compute_gradients()`). It could be a `matrix`, a table of names=>`matrix`,
+    or a `matrix.dict` instance.
 
+- `cnn` a dictionary of matrices with the connection weight objects, as the
+  dictionary returned by ANN components method `copy_weights()`. It could be a
+  `matrix`, a table of names=>`matrix`, or a `matrix.dict` instance.
+  
 ## Trainer set and get of hyperparameters###
 
 The hyperparemters of `optimizer` objects can be modified by the `trainer`
 object:
 
-- `trainer:set_option(name,value)`: sets a global learning option value.
+- `trainer:set_option(option,value)`: sets a global learning option value.
 
-- `value=trainer:get_option(name)`: gets a global learning option value.
+- `value=trainer:get_option(option)`: gets a global learning option value.
 
-- `trainer:set_layerwise_option(layer_name_match,option_name,value)`: sets a
+- `trainer:set_layerwise_option(layer_match,option,value)`: sets a
   layerwise learning option value of all the connection weight objects whose
-  name *matches* the given `layer_name_match` Lua pattern string.
+  name *matches* the given `layer_match` Lua pattern string.
   
-- `value=trainer:get_option_of(layer_name,option_name)`: gets the option value
+- `value=trainer:get_option_of(layer,option)`: gets the option value
   applicable to the given layer.
-
-Additionally, some ANN components has some internal parameters which are
-configurable via `trainer` objects:
-
-- `trainer:set_component_option(component_name_match,option_name,value)`: sets
-  the option of a given `component_name_match` Lua pattern string.
-
 
 ```Lua
 trainer = trainable.supervised_trainer(ann_component, ann.loss.mse(),
@@ -91,31 +85,13 @@ trainer:set_option("L1_norm", number)
 trainer:set_layerwise_option("b.*", "weight_decay", 0.0)
 trainer:set_layerwise_option("b.*", "L1_norm", 0.0)
 trainer:set_layerwise_option("b.*", "max_norm_penalty", 0.0)
-
--- for dropout (see dropout http://www.cs.toronto.edu/~nitish/msc_thesis.pdf)
-
--- dropout is a very especial option, it modifies training, but also modifies
--- validation (or test) phase. Also it must be applied carefully to not apply
--- dropout at the output of your model. Dropout is applied to
--- activation_function_components. A function like this will help to not apply
--- it to the output activation function:
-trainer:set_component_option("actf.*", "dropout_seed",  number)
-trainer:set_component_option("actf.*", "dropout_factor", 0.5)
-trainer:set_component_option(last_actf_name, "dropout_factor", 0.0)
 ```
 
 ## Stochastic Gradient Descent
 
 The `ann.optimizer.sgd` class trains the neural network following the
 *Stochastic Grandient Descent* algorithm. It incorporates regularization and
-momentum hyperparameters. This optimizer needs that `eval_function` returns
-the following values:
-
-1. The loss of a bunch of data.
-
-2. A gradients table.
-
-3. The bunch-size.
+momentum hyperparameters.
 
 ```Lua
 > opt = ann.optimizer.sgd()
@@ -130,10 +106,7 @@ the following values:
 Its options are (default values are indicated with `=` symbol):
 
 - `learning_rate`: the learning rate controls the portion of the gradient used
-  to update the weights. This value is smoothed depending in the `bunch_size`
-  and in the number `K` of times that a weight connections object is shared
-  between different components. The smoothing value:
-  `learning_rate/sqrt(bunch_size+K)`
+  to update the weights.
 
 - `momentum=0`: is a inertial hyperparameter which applies a portion of the
   weight update in the previous iteration.
@@ -151,11 +124,10 @@ The algorithm uses the following learning rule:
 `w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')`
 
 where `w`, `w'` and `w''` are the weight values at next, current, and previous
-iterations; `lr'` is the `learning_rate` smoothed as explained above, and
-`grad(L)/grad(w')` is the gradient of the loss function at the given weight.
-After this learning rule, the constraint `max_norm_penalty` is applied, forcing
-the 2-norm of the input weights of every neuron to be less than the given
-parameter.
+iterations; `lr'` is the `learning_rate`, and `grad(L)/grad(w')` is the gradient
+of the loss function at the given weight.  After this learning rule, the
+constraint `max_norm_penalty` is applied, forcing the 2-norm of the input
+weights of every neuron to be less than the given parameter.
 
 ```Lua
 > opt = ann.optimizer.sgd() -- an instance

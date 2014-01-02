@@ -1,3 +1,5 @@
+## Introduction
+
 Package `util` could be loaded via the standalone binary, or in Lua with
 `require("aprilann.util)`. This package is the most important and dangerous. It
 extends standard Lua tables with new functionalities, and adds several utilities

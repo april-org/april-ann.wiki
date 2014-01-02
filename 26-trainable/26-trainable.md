@@ -1,3 +1,5 @@
+## Introduction
+
 Related with the module `require("aprilann.trainable")`
 
 This package is a powerful tool when you want to train ANNs following standard
@@ -49,21 +51,32 @@ The arguments of the constructor are positional, described here:
   *reference* to the given object. If not given, the default optimizer is
   `ann.optimizer.sgd()`.
   
+- Smooth flag: a boolean value indicating if the gradients must be smoothed.
+  In case of `true`, gradients will be multiplied by `1/sqrt(bunch_size+K)`,
+  being `K` the number of times the corresponding weights matrix is shared
+  across the ANN. By default this parameter is `true`.
+  
 ```Lua
-> -- without bunch-size, without loss function, using default optimizer
+> -- without bunch-size, without loss function,
+> -- using default optimizer, smooth is true
 > trainer = trainable.supervised_trainer(c)
-> -- without bunch-size, using default optimizer
+> -- without bunch-size, using default optimizer, smooth is true
 > trainer = trainable.supervised_trainer(c, ann.loss.mse())
-> -- using default optimizer
+> -- using default optimizer, smooth is true
 > trainer = trainable.supervised_trainer(c, ann.loss.mse(), 64)
-> -- all arguments given
+> -- smooth is true
 > trainer = trainable.supervised_trainer(c, ann.loss.mse(), 64,
                                          ann.optimizer.rprop())
+> -- all arguments given										 
+> trainer = trainable.supervised_trainer(c, ann.loss.mse(), 64,
+                                         ann.optimizer.rprop(), false)
 ```
 
 ### Get and set of loss function and optimizer
 
 #### `trainer:set_loss_function(loss)`
+
+#### `loss = trainer:get_loss_function()`
 
 #### `trainer:set_optimizer(optimizer)`
 
@@ -89,16 +102,24 @@ with the following **optional** fields:
 - `output`: a number with the output size of the model. Idem as previous field,
   but with ANN component output.
   
-- `weights`: a dictionary (table) with strings as keys and instances of
-  `ann.connections` as values. If given, the connection objects used by the
-  components will be taken from this dictionary, so, the sizes must be equals.
-  It could be used to initialize certain components with a given initial
-  parameters.
+- `weights`: a dictionary (table, or a `matrix.dict` instance) with strings as
+  keys and instances of `ann.connections` as values. If given, the connection
+  objects used by the components will be taken from this dictionary, so, the
+  sizes must be equals.  It could be used to initialize certain components with
+  a given initial parameters.
 
 ```Lua
 > trainer:build{
                  input = 10, output = 10,
                  weights = {
+                   w1 = ann.connections{ input=10, output=10 },
+                   b1 = ann.connections{ input=1,  output=10 },
+                 }
+               }
+> -- giving a matrix.dict instance, initialized using its constructor
+> trainer:build{
+                 input = 10, output = 10,
+                 weights = matrix.dict{
                    w1 = ann.connections{ input=10, output=10 },
                    b1 = ann.connections{ input=1,  output=10 },
                  }
@@ -235,20 +256,22 @@ to only the weights whom name matches the pattern.
 
 #### `number = trainer:weights(name)`
 
-This method returns the `ann.connections` object with the given `name`.
+This method returns the `matrix` object with the given `name`.
 
 ```Lua
-> = trainer:weights("w1")
-instance 0x11755d0 of ann.connections
-> = trainer:weights("b1")
-instance 0x10e56c0 of ann.connections
+> w1 = trainer:weights("w1")
+> = type(w1)
+matrix
+> b1 = trainer:weights("b1")
+> = type(b1)
+matrix
 ```
 
 #### `table = trainer:get_components_of(weights_name)`
 
 This method returns a table with `ann.components` objects which share the given
-`weights_name` connection weights. It returns a table because a connection weights object could be
-shared by more than one ANN components.
+`weights_name` connection weights. It returns a table because a connection
+weights object could be shared by more than one ANN components.
 
 ```Lua
 > iterator(ipairs( trainer:get_components_of("w1") )):apply(print)
@@ -265,9 +288,8 @@ method.
 
 ```Lua
 > weights_table = trainer:get_weights_table()
-> iterator(pairs(weights_table)):apply(print)
-b1  instance 0x10e56c0 of ann.connections
-w1  instance 0x11755d0 of ann.connections
+> print(weights_table)
+instance 0x1310a00 of matrix.dict
 ```
 
 #### `... = trainer:iterate_weights( [pattern=.*] )`
@@ -276,11 +298,11 @@ This method returns a Lua iterator function which iterates over all the
 connection weights which name matches the given `pattern`.
 
 ```Lua
-> for cnn_name,cnn in trainer:iterate_weights() do print(cnn_name,cnn) end
-b1  instance 0x10e56c0 of ann.connections
-w1  instance 0x11755d0 of ann.connections
-> iterator( trainer:iterate_weights("w.*") ):apply(print)
-w1  instance 0x11755d0 of ann.connections
+> for cnn_name,cnn in trainer:iterate_weights() do print(cnn_name) end
+b1
+w1
+> iterator( trainer:iterate_weights("w.*") ):select(1):apply(print)
+w1
 ```
 
 #### `number = trainer:norm2([pattern=.*])`
@@ -314,21 +336,15 @@ weights, as in the following example, which initializes to zero the bias
 connections:
 
 ```Lua
-> for _,cnn in trainer:iterate_weights("b.*") do
-    local b,oldb = cnn:matrix()
-    b:zeros()
-    oldb:zeros()
-  end
+> for _,cnn in trainer:iterate_weights("b.*") do cnn:zeros() end
 ```
 
-**REMEMBER** that connection weight objects has two matrices, the current
-weight values, and the previous iteration weight values.
+**REMEMBER** that connection weight objects are `matrix` instances.
 
 The following code shows at screen all the weight matrices:
 
 ```Lua
-> iterator(trainer:iterate_weights()):select(2):
-    call("matrix"):select(1):apply(print)
+> iterator(trainer:iterate_weights()):apply(print)
  0         
  0         
  0         

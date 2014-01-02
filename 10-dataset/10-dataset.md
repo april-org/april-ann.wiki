@@ -1,3 +1,5 @@
+## Introduction
+
 Package `dataset` could be loaded via the standalone binary, or in Lua with
 `require("aprilann.dataset")`.
 
