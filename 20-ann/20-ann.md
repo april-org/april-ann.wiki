@@ -106,11 +106,11 @@ contains weight matrixes.
 It is also possible to iterate over all weigths names:
 
 ```Lua
-> for name,connections in trainer:iterate_weights() do print(name,connections) end
-b1  instance 0x7f8563c11630 of ann.connections
-b2  instance 0x7f8563c120c0 of ann.connections
-w1  instance 0x7f8563c11500 of ann.connections
-w2  instance 0x7f8563c111a0 of ann.connections
+> for name,connections in trainer:iterate_weights() do print(name,type(connections)) end
+b1  matrix
+b2  matrix
+w1  matrix
+w2  matrix
 ```
 
 So, our MLP contains two bias vectors (b1 and b2, corresponding with b1 and b2

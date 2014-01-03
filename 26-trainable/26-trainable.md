@@ -103,7 +103,7 @@ with the following **optional** fields:
   but with ANN component output.
   
 - `weights`: a dictionary (table, or a `matrix.dict` instance) with strings as
-  keys and instances of `ann.connections` as values. If given, the connection
+  keys and instances of `matrix` (col_major) as values. If given, the connection
   objects used by the components will be taken from this dictionary, so, the
   sizes must be equals.  It could be used to initialize certain components with
   a given initial parameters.
@@ -112,6 +112,7 @@ with the following **optional** fields:
 > trainer:build{
                  input = 10, output = 10,
                  weights = {
+				   -- ann.connections allocates memory for weight matrices
                    w1 = ann.connections{ input=10, output=10 },
                    b1 = ann.connections{ input=1,  output=10 },
                  }
@@ -406,16 +407,16 @@ instance 0x1175430 of ann.components.base
 
 #### `object = trainer:get_weights_of(component_name)`
 
-This method returns the `ann.connections` object which belongs to the given
+This method returns the `matrix` object which belongs to the given
 `component_name`.
 
 ```Lua
 > = trainer:get_weights_of("hyperplane")
 nil
-> = trainer:get_weights_of("c-w1")
-instance 0x11755d0 of ann.connections
-> = trainer:get_weights_of("c-b1")
-instance 0x10e56c0 of ann.connections
+> = type( trainer:get_weights_of("c-w1") )
+matrix
+> = type( trainer:get_weights_of("c-b1") )
+matrix
 ```
 
 #### `... = trainer:iterate_components( [pattern=.*] )`
