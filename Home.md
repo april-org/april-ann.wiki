@@ -11,6 +11,8 @@ This documentation is also available in the following formats:
 
 - [HTML one-page](https://rawgithub.com/wiki/pakozm/april-ann/WIKI.html).
 
+### Wiki sections
+
 1. [Introduction to April-ANN](wiki/01-Intro)
 2. Package [matrix](wiki/02-matrix) description and reference
 3. Package [tokens](wiki/03-tokens) description and reference
