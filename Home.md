@@ -1,5 +1,15 @@
-Welcome to the April-ANN wiki! Available in [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/WIKI.pdf), and in
-[HTML one-page](https://rawgithub.com/wiki/pakozm/april-ann/WIKI.html).
+## April-ANN v0.3.1-alpha
+
+Welcome to the April-ANN wiki! The following sections are eternally
+incomplete. Please, don't hesitate to contact with us if you have any
+question. You can write an *issue* or an email:
+`francisco ( dot ) zamora ( at ) uch ( dot ) ceu (dot) es`
+
+This documentation is also available in the following formats:
+
+- [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/WIKI.pdf),
+
+- [HTML one-page](https://rawgithub.com/wiki/pakozm/april-ann/WIKI.html).
 
 1. [Introduction to April-ANN](wiki/01-Intro)
 2. Package [matrix](wiki/02-matrix) description and reference
@@ -24,7 +34,7 @@ Welcome to the April-ANN wiki! Available in [PDF format](https://rawgithub.com/w
 80. Tool [random search hyperparameter optimization](wiki/80-hyperparameter) description and reference
 99. [FAQ](wiki/99-FAQ)
 
-## Releases
+## Previous releases documentation
 
 - v0.3.0-beta WIKI
   [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.3.0-beta.pdf),
