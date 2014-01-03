@@ -137,6 +137,10 @@ machine.
 20    10    2
 ```
 
+## Functionality
+
+## Symbols
+
 ### Constants
 
 ### Scalars
@@ -145,5 +149,5 @@ machine.
 
 ### Other data types
 
-### Gradient descent learning
+## Gradient descent learning
 
