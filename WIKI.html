@@ -330,6 +330,22 @@ printf<span class="ot">(</span><span class="st">&quot;# CPU  total time: %.3f   
 printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quot;</span><span class="ot">,</span> <span class="kw">result</span><span class="ot">.</span><span class="kw">best_val_error</span><span class="ot">)</span></code></pre>
 <h2 id="final-remarks"><a href="#final-remarks"><span class="header-section-number">1.4</span> Final remarks</a></h2>
 <p>This introduction explains you the basic steps to write and execute scripts for pattern recognition using ANNs and the toolkit April-ANN. Please, feel free to use this scripts as initial template for yours ;)</p>
+<p>April-ANN has a lot of interesting features. The following list show the most important features, which are detailed in the following sections of this documentation:</p>
+<ul>
+<li><p>Multidimensional <code>matrix</code> library. It allows to perform efficient mathematical operations in Lua.</p></li>
+<li><p>Abstract token definition. A token represents <em>anything</em>, and is used in several parts of the toolkit for information interchange.</p></li>
+<li><p>Dataset abstraction. It has the ability to build powerful sliding windows over matrices. At the same time, it is possible to filter datasets producing new datasets on-the-fly. Two abstraction exists: standard <code>dataset</code>, and <code>dataset.token</code>.</p></li>
+<li><p>Artificial neural networks. Different packages are implemented to perform efficient training of ANNs. Three main concepts: ANN component, loss function and optimization algorithm.</p></li>
+<li><p>Trainable package. This package knows all the ANNs stuff, and is a good start point to work with ANNs. Implements a lot of useful code for intrspection, training and testing.</p></li>
+<li><p>Random package. The generation of pseudo-random numbers is in this package.</p></li>
+<li><p>Automatic differentiation. For more advanced machine learning, an experimental library for automatic differentiation has been added. It allows to specify totally more general models than ANNs abstraction, but with an important loss in efficiency. However, it is useful to do cool things for research with a little implementation effort, before implement them in ANNs.</p></li>
+<li><p>Matlab package. It allows to load (not save) matrices and data in <strong>MAT</strong> format. It stills in experimental phase, but the most important things are available.</p></li>
+<li><p>Statistics package. Look here for some statistics standard techniques. PCA, running mean and variance computation, pearson correlation, ...</p></li>
+<li><p>Complex numbers. In experimental phase, April-ANN allows to work with complex numbers, and complex matrices.</p></li>
+<li><p>Util package. It contains a lot of utilities for Lua script development.</p></li>
+<li><p>GZIO package. This is the binding of libZ for load/save of compressed files.</p></li>
+<li><p>Image and ImageIO packages. The class Image allows to work with color or gray images. The package ImageIO implements useful functions for generic read/write of images, depending in their extension.</p></li>
+</ul>
 <h1 id="matrix-package"><a href="#matrix-package"><span class="header-section-number">2</span> <code>matrix</code> package</a></h1>
 <h2 id="introduction-1"><a href="#introduction-1"><span class="header-section-number">2.1</span> Introduction</a></h2>
 <p>Package <code>matrix</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.matrix&quot;)</code>.</p>

@@ -292,7 +292,55 @@ printf("# Validation error: %f", result.best_val_error)
 
 ## Final remarks
 
-
 This introduction explains you the basic steps to write and execute scripts for
 pattern recognition using ANNs and the toolkit April-ANN. Please, feel free to
 use this scripts as initial template for yours ;)
+
+April-ANN has a lot of interesting features. The following list show the most
+important features, which are detailed in the following sections of this
+documentation:
+
+- Multidimensional `matrix` library. It allows to perform efficient mathematical
+  operations in Lua.
+  
+- Abstract token definition. A token represents *anything*, and is used in
+  several parts of the toolkit for information interchange.
+  
+- Dataset abstraction. It has the ability to build powerful sliding windows
+  over matrices. At the same time, it is possible to filter datasets producing
+  new datasets on-the-fly. Two abstraction exists: standard `dataset`, and
+  `dataset.token`.
+
+- Artificial neural networks. Different packages are implemented to perform
+  efficient training of ANNs. Three main concepts: ANN component, loss function
+  and optimization algorithm.
+  
+- Trainable package. This package knows all the ANNs stuff, and is a good start
+  point to work with ANNs. Implements a lot of useful code for intrspection,
+  training and testing.
+  
+- Random package. The generation of pseudo-random numbers is in this package.
+
+- Automatic differentiation. For more advanced machine learning, an experimental
+  library for automatic differentiation has been added. It allows to specify
+  totally more general models than ANNs abstraction, but with an important loss
+  in efficiency. However, it is useful to do cool things for research with a
+  little implementation effort, before implement them in ANNs.
+
+- Matlab package. It allows to load (not save) matrices and data in **MAT**
+  format. It stills in experimental phase, but the most important things are
+  available.
+  
+- Statistics package. Look here for some statistics standard techniques. PCA,
+  running mean and variance computation, pearson correlation, ...
+  
+- Complex numbers. In experimental phase, April-ANN allows to work with complex
+  numbers, and complex matrices.
+  
+- Util package. It contains a lot of utilities for Lua script development.
+
+- GZIO package. This is the binding of libZ for load/save of compressed files.
+
+- Image and ImageIO packages. The class Image allows to work with color or gray
+  images. The package ImageIO implements useful functions for generic read/write
+  of images, depending in their extension.
