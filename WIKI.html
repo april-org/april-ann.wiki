@@ -170,9 +170,11 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#introduction-18"><span class="toc-section-number">20.3</span> Introduction</a></li>
 <li><a href="#image-imageio.read-filename-img_format"><span class="toc-section-number">20.4</span> <code>Image = ImageIO.read( filename [, img_format] )</code></a></li>
 <li><a href="#imageio.write-image-filename-img_format"><span class="toc-section-number">20.5</span> <code>ImageIO.write( Image, filename [, img_format] )</code></a></li>
+<li><a href="#introduction-19"><span class="toc-section-number">20.6</span> Introduction</a></li>
+<li><a href="#affinetransform2d-class"><span class="toc-section-number">20.7</span> <code>AffineTransform2D</code> class</a></li>
 </ul></li>
 <li><a href="#hyperparameter-optimization-tool"><span class="toc-section-number">21</span> Hyperparameter Optimization tool</a><ul>
-<li><a href="#introduction-19"><span class="toc-section-number">21.1</span> Introduction</a></li>
+<li><a href="#introduction-20"><span class="toc-section-number">21.1</span> Introduction</a></li>
 <li><a href="#random-search-hyperparameter-optimization"><span class="toc-section-number">21.2</span> Random search hyperparameter optimization</a></li>
 </ul></li>
 <li><a href="#faq"><span class="toc-section-number">22</span> FAQ</a></li>
@@ -4225,8 +4227,20 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h2 id="imageio.write-image-filename-img_format"><a href="#imageio.write-image-filename-img_format"><span class="header-section-number">20.5</span> <code>ImageIO.write( Image, filename [, img_format] )</code></a></h2>
 <p>This function allows to write an image into a given <code>filename</code>. The <code>img_format</code> is <strong>optional</strong>, if not given, it will be extracted from the extension of the given <code>filename</code>. If given, it must be a string like <code>png</code>, <code>tiff</code> or <code>tif</code>. More formats will be supported in the future.</p>
 <p><code>AffineTransform2D</code> package</p>
+<h2 id="introduction-19"><a href="#introduction-19"><span class="header-section-number">20.6</span> Introduction</a></h2>
+<p>This package is avaialable as <code>require(&quot;aprilann.AffineTransform2D&quot;)</code>.</p>
+<h2 id="affinetransform2d-class"><a href="#affinetransform2d-class"><span class="header-section-number">20.7</span> <code>AffineTransform2D</code> class</a></h2>
+<h3 id="constructor-1"><a href="#constructor-1"><span class="header-section-number">20.7.1</span> Constructor</a></h3>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> AffineTransform2D<span class="ot">()</span>
+<span class="ot">&gt;</span> AffineTransform2D<span class="ot">(</span><span class="kw">matrix</span><span class="ot">)</span></code></pre>
+<h3 id="obj-objaccumulateother"><a href="#obj-objaccumulateother"><span class="header-section-number">20.7.2</span> <code>obj = obj:accumulate(other)</code></a></h3>
+<h3 id="obj-objrotateangle-center_x-center_y"><a href="#obj-objrotateangle-center_x-center_y"><span class="header-section-number">20.7.3</span> <code>obj = obj:rotate(angle [, center_x, center_y ])</code></a></h3>
+<h3 id="obj-objscalesx-sy"><a href="#obj-objscalesx-sy"><span class="header-section-number">20.7.4</span> <code>obj = obj:scale(sx, sy)</code></a></h3>
+<h3 id="obj-objtranslatex-y"><a href="#obj-objtranslatex-y"><span class="header-section-number">20.7.5</span> <code>obj = obj:translate(x, y)</code></a></h3>
+<h3 id="obj-objshearangle_x-angle_y"><a href="#obj-objshearangle_x-angle_y"><span class="header-section-number">20.7.6</span> <code>obj = obj:shear(angle_x, angle_y)</code></a></h3>
+<h3 id="dstxdsty-objtransformx-y"><a href="#dstxdsty-objtransformx-y"><span class="header-section-number">20.7.7</span> <code>dstx,dsty = obj:transform(x, y)</code></a></h3>
 <h1 id="hyperparameter-optimization-tool"><a href="#hyperparameter-optimization-tool"><span class="header-section-number">21</span> Hyperparameter Optimization tool</a></h1>
-<h2 id="introduction-19"><a href="#introduction-19"><span class="header-section-number">21.1</span> Introduction</a></h2>
+<h2 id="introduction-20"><a href="#introduction-20"><span class="header-section-number">21.1</span> Introduction</a></h2>
 <p>Currently, the most widely used hyperparameter optimization technique is grid search. Recently, random search is proposed as an easy method which could obtain interesting good results (competitive with grid search, even better in some tasks) <a href="http://jmlr.csail.mit.edu/papers/volume13/bergstra12a/bergstra12a.pdf">2012 Bergstra and Bengio</a>.</p>
 <h2 id="random-search-hyperparameter-optimization"><a href="#random-search-hyperparameter-optimization"><span class="header-section-number">21.2</span> Random search hyperparameter optimization</a></h2>
 <p>In April-ANN it is possible to do random search hyperparameter optimization using the script located at:</p>
