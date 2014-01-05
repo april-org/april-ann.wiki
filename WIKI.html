@@ -4205,7 +4205,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>This method returns the horizontal projection of the caller object.</p>
 <h3 id="matrix-imgprojection_v"><a href="#matrix-imgprojection_v"><span class="header-section-number">20.3.10</span> <code>matrix = img:projection_v()</code></a></h3>
 <p>This method returns the vertical projection of the caller object.</p>
-<h3 id="image-imgshear_hangle-unitsrad-white0.0"><a href="#image-imgshear_hangle-unitsrad-white0.0"><span class="header-section-number">20.3.11</span> `Image = img:shear_h(angle, [, units=&quot;rad&quot; [, WHITE=0.0 ] ] )</a></h3>
+<h3 id="image-imgshear_hangle-unitsrad-white0.0"><a href="#image-imgshear_hangle-unitsrad-white0.0"><span class="header-section-number">20.3.11</span> <code>Image = img:shear_h(angle, [, units=&quot;rad&quot; [, WHITE=0.0 ] ] )</code></a></h3>
 <p>This method returns an <code>Image</code> which is a <a href="https://en.wikipedia.org/wiki/Shear_mapping">shear transformation</a> with the given <code>angle</code>. Optionally, a <strong>second argument</strong> could be given indicating with the string <code>rad</code>, <code>deg</code> or <code>grad</code> the angle unit, by default it is <code>rad</code>. The <strong>thrird argument</strong> is also optional, and it indicates which pixel value is taken as white color, by default is <code>0.0</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">img_sh</span> <span class="ot">=</span> <span class="kw">img</span>:shear_h<span class="ot">(</span><span class="dv">0.1</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">ImageIO</span><span class="ot">.</span>write<span class="ot">(</span><span class="kw">img_sh</span><span class="ot">,</span> <span class="st">&quot;sheared.png&quot;</span><span class="ot">)</span></code></pre>
@@ -4217,7 +4217,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>This method copies the given <code>Image</code> in the given (dest_x,dest_y) position of the caller object.</p>
 <h3 id="image-imgsubstractimage"><a href="#image-imgsubstractimage"><span class="header-section-number">20.3.15</span> <code>Image = img:substract(Image)</code></a></h3>
 <p>This method applies image substraction.</p>
-<h3 id="ìmgthresholdlow-high"><a href="#ìmgthresholdlow-high"><span class="header-section-number">20.3.16</span> <code>ìmg:threshold(low, high)</code></a></h3>
+<h3 id="imgthresholdlow-high"><a href="#imgthresholdlow-high"><span class="header-section-number">20.3.16</span> <code>img:threshold(low, high)</code></a></h3>
 <p>This method transforms <strong>in-place</strong> the caller object with the given range for black/white thresholding.</p>
 <h3 id="image-imgrotate90cwparam"><a href="#image-imgrotate90cwparam"><span class="header-section-number">20.3.17</span> <code>Image = img:rotate90cw(param)</code></a></h3>
 <p>This method returns a new <code>Image</code> which is a rotation of 90º in clock-wise direction (if <code>param=1</code>) or in counter-clock-wise (if <code>param=-1</code>) of the caller object.</p>
@@ -4246,7 +4246,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><p><code>r,g,b = img_rgb:getpixel(x,y)</code></p></li>
 <li><p><code>img_rgb:putpixel(x,y, r,g,b)</code></p></li>
 <li><p><code>ImageRGB = img_rgb:clone()</code></p></li>
-<li><p>`ImageRGB = img_rgb:shear_h(angle, [, units=&quot;rad&quot; [, WHITE=0.0 ] ] )</p></li>
+<li><p><code>ImageRGB = img_rgb:shear_h(angle, [, units=&quot;rad&quot; [, WHITE=0.0 ] ] )</code></p></li>
 <li><p><code>img_rgb:shear_h_inplace(angle, [, units=&quot;rad&quot; [, WHITE=0.0 ] ] )</code></p></li>
 <li><p><code>img_rgb:copy(ImageRGB, dest_x, dest_y)</code></p></li>
 <li><p><code>ImageRGB = img_rgb:rotate90cw(param)</code></p></li>

@@ -103,7 +103,7 @@ This method returns the horizontal projection of the caller object.
 
 This method returns the vertical projection of the caller object.
 
-### `Image = img:shear_h(angle, [, units="rad" [, WHITE=0.0 ] ] )
+### `Image = img:shear_h(angle, [, units="rad" [, WHITE=0.0 ] ] )`
 
 This method returns an `Image` which is a
 [shear transformation](https://en.wikipedia.org/wiki/Shear_mapping) with the
@@ -137,7 +137,7 @@ of the caller object.
 
 This method applies image substraction.
 
-### `ìmg:threshold(low, high)`
+### `img:threshold(low, high)`
 
 This method transforms **in-place** the caller object with the given
 range for black/white thresholding.
@@ -202,7 +202,7 @@ interface:
 
 - `ImageRGB = img_rgb:clone()`
 
-- `ImageRGB = img_rgb:shear_h(angle, [, units="rad" [, WHITE=0.0 ] ] )
+- `ImageRGB = img_rgb:shear_h(angle, [, units="rad" [, WHITE=0.0 ] ] )`
 
 - `img_rgb:shear_h_inplace(angle, [, units="rad" [, WHITE=0.0 ] ] )`
 
