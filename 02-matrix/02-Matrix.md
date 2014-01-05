@@ -214,53 +214,6 @@ table must fit in `matrix` size. The caller `matrix` is returned.
 > a:copy_from_table({1,2,3, 4,5,6})
 ```
 
-### `matrix = m:fill(number)`
-
-This is an **in-place** method which sets all components to a given value.
-
-```Lua
-> a = matrix(2,3):fill(4) -- a 2x3 matrix filled with 4
-> = a
-4 4 4
-4 4 4
-# Matrix of size [2,3] in row_major [0x26ff9b0 data= 0x26ffa20]
-```
-
-### `matrix = m:zeros()`
-
-This is equivalent to `m:fill(0)`
-
-### `matrix = m:ones()`
-
-This is equivalent to `m:fill(1)`
-
-### `matrix = m:linear(start=0, step=1)`
-
-Initializes the matrix starting at the given index and using the given step.
-The index and the step is optional.
-
-```Lua
-> m = matrix(3,2,2):linear(1,2)
-> = m
-
-# pos [1,1,1]
-1 3
-5 7
-
-# pos [2,1,1]
-9 11
-13 15
-
-# pos [3,1,1]
-17 19
-21 23
-# Matrix of size [3,2,2] in row_major [0x149de00 data= 0x149daa0]
-> m = matrix(2,2):linear()
-> = m
-0 1
-2 3
-# Matrix of size [2,2] in row_major [0x149f110 data= 0x149f1e0]
-```
 ### `matrix = m:map(m1, m2, ..., function)`
 
 Maps the matrix values by a given list of matrices and a Lua map function. The
@@ -413,31 +366,52 @@ resulting matrix will be a clone or not.
 # Matrix of size [2,2] in row_major [0x2708a20 data= 0x2708ad0]
 ```
 
-### `matrix = m:diag(number)`
+### `matrix = m(s1, s2, ...)`
 
-This method sets the matrix diagonal components to a given value, modifying
-**in-place** the caller matrix. For any number of dimensions, the diagonal are
-whose components which positions are equals at all dimensions.
+A shortcut for *slicing*, using the `__call` metamethod. It is similar to Matlab
+or Octave slice operators. The call is parsed and converted into a `slice`
+method call, so, it is **slower** than using directly the `slice` method, but it
+is easier to understand. This operator receives a variable number of arguments,
+as many as dimensions has the caller `matrix` object. In every dimension
+position, three possible values could be given:
+
+- A number, indicating an exact dimension position: `m = m2(2,3)`
+
+- A table, with start and end positions in the dimension: `m = m2(2, {1,3})`
+
+- A string, with start and end positions in the dimension: `m = m2(2, '1:3')`
+
+The following examples are equivalent:
 
 ```Lua
-> a = matrix(3,3,3):ones():diag(5)
-> = a
+> = m2:slice({2,1},{1,3})
+ 4           5           6         
+# Matrix of size [1,3] in row_major [0xf44470 data= 0xdeae90]
+> = m2(2, {1,3})
+ 4           5           6         
+# Matrix of size [1,3] in row_major [0xf3c8d0 data= 0xdeae90]
+> = m2(2, '1:3')
+ 4           5           6         
+# Matrix of size [1,3] in row_major [0xe32dc0 data= 0xdeae90]
+```
 
-# pos [1,1,1]
-5 1 1
-1 1 1
-1 1 1
+It is possible to use the string shortcut to indicate a whole dimension, or only
+start/end positions:
 
-# pos [2,1,1]
-1 1 1
-1 5 1
-1 1 1
-
-# pos [3,1,1]
-1 1 1
-1 1 1
-1 1 5
-# Matrix of size [3,3,3] in row_major [0x1718f10 data= 0x1718d50]
+```Lua
+> = m2(':', '2:3')
+ 2           3         
+ 5           6         
+ 8           9         
+# Matrix of size [3,2] in row_major [0xef1260 data= 0xdeae90]
+> = m2('2:', '2:3')
+ 5           6         
+ 8           9         
+# Matrix of size [2,2] in row_major [0xe08f50 data= 0xdeae90]
+> = m2(':2', '2:3')
+ 2           3         
+ 5           6         
+# Matrix of size [2,2] in row_major [0xf04290 data= 0xdeae90]
 ```
 
 ### `matrix = matrix.join(dimension, m1, m2, ...)`
@@ -510,6 +484,102 @@ values to be in the given range [min,max]. The caller matrix is returned.
 # Matrix of size [3,3] in row_major [0x25cca30 data= 0x25ccf40]
 ```
 
+### `string = m:get_major_order()`
+
+Returns a `string` with the major order: `row_major` or `col_major`
+
+### `boolean = m:is_transposed()`
+
+Returns a `boolean` which indicates if the `matrix` is a transposition of
+another or not.
+
+### `boolean = m:is_contiguous()`
+
+Indicates if the matrix internal data is contiguous at memory.
+
+### `matrix = m:contiguous()`
+
+Returns a contiguous version of the caller matrix. If the matrix is contiguous,
+returns itself. Otherwise, returns a copy of the caller. **Note** that, if the
+matrix is a slice or a transposition of another matrix, therefore it could be
+non-contiguous.
+
+## Data initialization methods
+
+### `matrix = m:fill(number)`
+
+This is an **in-place** method which sets all components to a given value.
+
+```Lua
+> a = matrix(2,3):fill(4) -- a 2x3 matrix filled with 4
+> = a
+4 4 4
+4 4 4
+# Matrix of size [2,3] in row_major [0x26ff9b0 data= 0x26ffa20]
+```
+
+### `matrix = m:zeros()`
+
+This is equivalent to `m:fill(0)`
+
+### `matrix = m:ones()`
+
+This is equivalent to `m:fill(1)`
+
+### `matrix = m:linear(start=0, step=1)`
+
+Initializes the matrix starting at the given index and using the given step.
+The index and the step is optional.
+
+```Lua
+> m = matrix(3,2,2):linear(1,2)
+> = m
+
+# pos [1,1,1]
+1 3
+5 7
+
+# pos [2,1,1]
+9 11
+13 15
+
+# pos [3,1,1]
+17 19
+21 23
+# Matrix of size [3,2,2] in row_major [0x149de00 data= 0x149daa0]
+> m = matrix(2,2):linear()
+> = m
+0 1
+2 3
+# Matrix of size [2,2] in row_major [0x149f110 data= 0x149f1e0]
+```
+
+### `matrix = m:linspace(a=1, b=m:size())`
+
+Initializes the `matrix` with a linear space distribution. It receives
+two **optional** arguments, why default `a=1` and `b=m:size()`. It returns
+the caller `matrix`.
+
+```Lua
+> m = matrix(5):linspace(1,20)
+> = m
+ 1           5.75        10.5        15.25       20        
+# Matrix of size [5] in row_major [0x291f200 data= 0x291ecd0]
+```
+
+### `matrix = m:logspace(a=1, b=m:size(), base=10)`
+
+Initializes the `matrix` with a logarithmic distribution between `a` and `b`
+with the given logarithm `base`. It receives three **optional** arguments, why
+default `a=1`, `b=m:size()` and `base=10`. It returns the caller `matrix`.
+
+```Lua
+> m = matrix(5):logspace(0.001,0.1)
+> = m
+ 0.001       0.00316228  0.01        0.0316228   0.1       
+# Matrix of size [5] in row_major [0x291fed0 data= 0x291fd50]
+```
+
 ### `matrix = m:uniform(lower, upper [, random] )`
 
 This method initializes the matrix with random *integers* taken
@@ -540,26 +610,32 @@ uniformly from the given range of values:
 
 The random object is optional, but to ensure reproducibility it is recommended.
 
-### `string = m:get_major_order()`
+### `matrix = m:diag(number)`
 
-Returns a `string` with the major order: `row_major` or `col_major`
+This method sets the matrix diagonal components to a given value, modifying
+**in-place** the caller matrix. For any number of dimensions, the diagonal are
+whose components which positions are equals at all dimensions.
 
-### `boolean = m:is_transposed()`
+```Lua
+> a = matrix(3,3,3):ones():diag(5)
+> = a
 
-Returns a `boolean` which indicates if the `matrix` is a transposition of
-another or not.
+# pos [1,1,1]
+5 1 1
+1 1 1
+1 1 1
 
-### `boolean = m:is_contiguous()`
+# pos [2,1,1]
+1 1 1
+1 5 1
+1 1 1
 
-Indicates if the matrix internal data is contiguous at memory.
-
-### `matrix = m:contiguous()`
-
-Returns a contiguous version of the caller matrix. If the matrix is contiguous,
-returns itself. Otherwise, returns a copy of the caller. **Note** that, if the
-matrix is a slice or a transposition of another matrix, therefore it could be
-non-contiguous.
-
+# pos [3,1,1]
+1 1 1
+1 1 1
+1 1 5
+# Matrix of size [3,3,3] in row_major [0x1718f10 data= 0x1718d50]
+```
 
 ## Matrix serialization
 
