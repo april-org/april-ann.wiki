@@ -1332,7 +1332,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <li><code>matrix = m:img()</code> returns the imaginary part of the caller <code>matrixComplex</code>.</li>
 <li><code>matrix = m:abs()</code> returns the modulus of the polar form of <code>matrixComplex</code>.</li>
 <li><code>matrix = m:angle()</code> returns the angle of the polar form of <code>matrixComplex</code>.</li>
-<li><code>matrix = m:to_float()</code> converts the caller matrix in a <code>matrix</code> object which has one additional dimension. This additional dimension has always size 2, and keeps the real and imaginary parts of the caller <code>matrixComplex</code>. If the caller matrix is ordered in <code>row_major</code>, then the additional dimension will be the last, otherwise (<code>col_major</code> order), the additional dimension will be the first.</li>
+<li><code>matrix = m:to_float()</code> converts the caller matrix in a <code>matrix</code> object which has one additional dimension. This additional dimension has always size 2, and keeps the real and imaginary parts of the caller <code>matrixComplex</code>. If the caller matrix is ordered in <code>row_major</code>, then the additional dimension will be the last, otherwise (<code>col_major</code> order), the additional dimension will be the first. <strong>Note</strong> that the returned <code>matrix</code> and the <code>matrixComplex</code> caller references the same memory pointer.</li>
 </ul>
 <h3 id="matrixdouble"><a href="#matrixdouble"><span class="header-section-number">2.15.2</span> <code>matrixDouble</code></a></h3>
 <p><code>matrixDouble</code> is the type of matrices for double data. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
@@ -4241,7 +4241,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">img2</span>
 <span class="ot">#</span> <span class="kw">Image</span> 20x20<span class="ot">+</span><span class="dv">10</span><span class="ot">+</span><span class="dv">10</span> <span class="ot">[</span><span class="dv">0x2490810</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x25843e0</span><span class="ot">]</span></code></pre>
 <h3 id="matrix-imgmatrix"><a href="#matrix-imgmatrix"><span class="header-section-number">20.4.4</span> <code>matrix = img:matrix()</code></a></h3>
-<p>This method returns the underlying <code>matrix</code>.</p>
+<p>This method returns the underlying <code>matrix</code>. <strong>Be careful</strong> with this method, the memory is shared between the <code>Image</code> object and the returned <code>matrix</code> object.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m2</span> <span class="ot">=</span> <span class="kw">img</span>:matrix<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m2</span>
 <span class="ot">...</span>
@@ -4291,7 +4291,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h2 id="imagergb-class"><a href="#imagergb-class"><span class="header-section-number">20.5</span> <code>ImageRGB</code> class</a></h2>
 <p>This class is an instantiation of the same C++ template used for <code>Image</code> class. Both classes has similar methods.</p>
 <h3 id="constructor-imagergb-imagergbmatrix"><a href="#constructor-imagergb-imagergbmatrix"><span class="header-section-number">20.5.1</span> Constructor: <code>ImageRGB = ImageRGB(matrix)</code></a></h3>
-<p><code>ImageRGB</code> class could be loaded from a <code>matrix</code> with 3 dimensions. The last dimension of the <code>matrix</code> has size 3 for the componentes Red, Green, Blue. <strong>Be careful</strong> with this constructor, because it duplicates the memory need. Internally, <code>ImageRGB</code> work with a data structure different of <code>matrix</code>, and the given <code>matrix</code> is not shared between Lua and <code>ImageRGB</code>.</p>
+<p><code>ImageRGB</code> class could be loaded from a <code>matrix</code> with 3 dimensions. The last dimension of the <code>matrix</code> has size 3 for the componentes Red, Green, Blue. <strong>Be careful</strong> with this constructor, the memory is shared between the <code>ImageRGB</code> object and the given <code>matrix</code> object.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">img_rgb</span> <span class="ot">=</span> ImageRGB<span class="ot">(</span>matrix<span class="ot">(</span><span class="dv">100</span><span class="ot">,</span><span class="dv">100</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:linear<span class="ot">())</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">img_rgb</span>
 <span class="ot">#</span> <span class="kw">ImageRGB</span> 100x100<span class="ot">+</span><span class="dv">0</span><span class="ot">+</span><span class="dv">0</span> <span class="ot">[</span><span class="dv">0x2535700</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x251fc40</span><span class="ot">]</span></code></pre>
@@ -4314,7 +4314,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><p><code>ImageRGB,x,y = img_rgb:affine_transform(AffineTransform2D, r,g,b)</code></p></li>
 </ul>
 <h3 id="matrix-img_rgbmatrix"><a href="#matrix-img_rgbmatrix"><span class="header-section-number">20.5.3</span> <code>matrix = img_rgb:matrix()</code></a></h3>
-<p><strong>Be careful</strong> with this constructor, because it duplicates the memory need. Internally, <code>ImageRGB</code> work with a data structure different of <code>matrix</code>, and the returned <code>matrix</code> is not shared between Lua and <code>ImageRGB</code>.</p>
+<p>This method returns the underlying <code>matrix</code>. <strong>Be careful</strong> with this method, the memory is shared between the <code>ImageRGB</code> object and the returned <code>matrix</code> object.</p>
 <h3 id="image-img_rgbto_grayscale"><a href="#image-img_rgbto_grayscale"><span class="header-section-number">20.5.4</span> <code>Image = img_rgb:to_grayscale()</code></a></h3>
 <p>This method returns an instance of <code>Image</code>, transforming the 3 color components into a gray component.</p>
 <h2 id="useful-examples"><a href="#useful-examples"><span class="header-section-number">20.6</span> Useful examples</a></h2>

@@ -90,7 +90,9 @@ Similar to previous one, but given the crop using four arguments.
 
 ### `matrix = img:matrix()`
 
-This method returns the underlying `matrix`.
+This method returns the underlying `matrix`.  **Be careful** with this method,
+the memory is shared between the `Image` object and the returned `matrix`
+object.
 
 ```Lua
 > m2 = img:matrix()
@@ -203,9 +205,8 @@ Both classes has similar methods.
 
 `ImageRGB` class could be loaded from a `matrix` with 3 dimensions. The last
 dimension of the `matrix` has size 3 for the componentes Red, Green, Blue.
-**Be careful** with this constructor, because it duplicates the memory need.
-Internally, `ImageRGB` work with a data structure different of `matrix`, and
-the given `matrix` is not shared between Lua and `ImageRGB`.
+**Be careful** with this constructor, the memory is shared between the
+`ImageRGB` object and the given `matrix` object.
 
 ```Lua
 > img_rgb = ImageRGB(matrix(100,100,3):linear())
@@ -248,9 +249,9 @@ interface:
 
 ### `matrix = img_rgb:matrix()`
 
-**Be careful** with this constructor, because it duplicates the memory need.
-Internally, `ImageRGB` work with a data structure different of `matrix`, and
-the returned `matrix` is not shared between Lua and `ImageRGB`.
+This method returns the underlying `matrix`.
+**Be careful** with this method, the memory is shared between the
+`ImageRGB` object and the returned `matrix` object.
 
 ### `Image = img_rgb:to_grayscale()`
 

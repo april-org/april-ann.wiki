@@ -1663,6 +1663,8 @@ the caller matrix instance.
 dimension. This additional dimension has always size 2, and keeps the real and imaginary parts of the
 caller `matrixComplex`. If the caller matrix is ordered in `row_major`, then the additional dimension
 will be the last, otherwise (`col_major` order), the additional dimension will be the first.
+**Note** that the returned `matrix` and the `matrixComplex` caller references the
+same memory pointer.
 
 
 ### `matrixDouble`
