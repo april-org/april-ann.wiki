@@ -2,7 +2,17 @@
 
 This package is available with `require("aprilann.Image")`.
 
-Two globals are declared in this package: `Image` and `ImageRGB`.
+Two globals are declared in this package: `Image` and `ImageRGB`. Both classes
+represent its internal data using floats, in the case of `Image` with one float,
+in the case of `ImageRGB` with 3 floats (Red, Green, Blue). So, usually 8 bits
+per color images will be transformed to be the color `0=0.0` and the color
+`255=1.0`.
+
+## Serialization and deserialization
+
+It is possible to load an `ImageRGB` by using the package `ImageIO`. In the
+same way, it is possible to store an `Image` or `ImageRGB` using the package
+`ImageIO`.
 
 ## `Image` class
 
@@ -22,7 +32,7 @@ matrix with data, it is possible to load an `Image` with:
 > -- constructor for Image
 > img = Image(m)
 > = img
-instance 0x9e4f20 of Image
+# Image 100x100+0+0 [0x2490810 data= 0x25843e0]
 > -- you can see the image writing it with ImageIO
 > ImageIO.write(img, "gradient.png")
 ```
@@ -36,6 +46,8 @@ which **references** the given portion. The crop is given by using a string
 
 ```Lua
 > img2 = img:crop("20x20+10+10")
+> = img2
+# Image 20x20+10+10 [0x2490810 data= 0x25843e0]
 ```
 
 ### `Image = img:crop(width, height, offsetx, offsety)`
@@ -44,6 +56,8 @@ Similar to previous one, but given the crop using four arguments.
 
 ```Lua
 > img2 = img:crop(20, 20, 10, 10)
+> = img2
+# Image 20x20+10+10 [0x2490810 data= 0x25843e0]
 ```
 
 ### `matrix = img:matrix()`
@@ -54,10 +68,10 @@ This method returns the underlying `matrix`.
 > m2 = img:matrix()
 > = m2
 ...
-# Matrix of size [100,100] in row_major [0xc552a0 data= 0xc54e70]
+# Matrix of size [100,100] in row_major [0x2490810 data= 0x25843e0]
 > = m -- the matrix references the original
 ...
-# Matrix of size [100,100] in row_major [0xc552a0 data= 0xc54e70]
+# Matrix of size [100,100] in row_major [0x2490810 data= 0x25843e0]
 ```
 
 ### `width,height,offsetx,offsety = img:geometry()`
@@ -138,7 +152,7 @@ caller object.
 
 This method returns an image with the colors inverted.
 
-### `Image = img:remove_blank_coluns()`
+### `Image = img:remove_blank_columns()`
 
 ### `Image = img:add_rows(top, bottom, value)`
 
@@ -151,3 +165,76 @@ This method returns an image with the colors inverted.
 ### `ImageRGB = img:to_RGB()`
 
 ### `matrix = img:comb_lineal_forward(x, y, w, h, w2, h2, LinearCombConFloat)`
+
+## `ImageRGB` class
+
+This class is an instantiation of the same C++ template used for `Image` class.
+Both classes has similar methods.
+
+### Constructor: `ImageRGB = ImageRGB(matrix)`
+
+`ImageRGB` class could be loaded from a `matrix` with 3 dimensions. The last
+dimension of the `matrix` has size 3 for the componentes Red, Green, Blue.
+**Be careful** with this constructor, because it duplicates the memory need.
+Internally, `ImageRGB` work with a data structure different of `matrix`, and
+the given `matrix` is not shared between Lua and `ImageRGB`.
+
+```Lua
+> img_rgb = ImageRGB(matrix(100,100,3):linear())
+> = img_rgb
+# ImageRGB 100x100+0+0 [0x2535700 data= 0x251fc40]
+```
+
+### Methods shared with `Image` class
+
+The following methods are shared between both classes, and their has the same
+interface:
+
+- `ImageRGB = img_rgb:crop(string)`
+
+- `ImageRGB = img_rgb:crop(width, height, offsetx, offsety)`
+
+- `width,height,offsetx,offsety = img_rgb:geometry()`
+
+- `r,g,b = img_rgb:getpixel(x,y)`
+
+- `img_rgb:putpixel(x,y, r,g,b)`
+
+- `ImageRGB = img_rgb:clone()`
+
+- `ImageRGB = img_rgb:shear_h(angle, [, units="rad" [, WHITE=0.0 ] ] )
+
+- `img_rgb:shear_h_inplace(angle, [, units="rad" [, WHITE=0.0 ] ] )`
+
+- `img_rgb:copy(ImageRGB, dest_x, dest_y)`
+
+- `ImageRGB = img_rgb:rotate90cw(param)`
+
+- `ImageRGB = img_rgb:invert_colors()` 
+
+- `ImageRGB = img_rgb:convolution5x5(table [, r,g,b ])`
+
+- `ImageRGB = img_rgb:resize(x,y)`
+
+- `ImageRGB,x,y = img_rgb:affine_transform(AffineTransform2D, r,g,b)`
+
+### `matrix = img_rgb:matrix()`
+
+**Be careful** with this constructor, because it duplicates the memory need.
+Internally, `ImageRGB` work with a data structure different of `matrix`, and
+the returned `matrix` is not shared between Lua and `ImageRGB`.
+
+### `Image = img_rgb:to_grayscale()`
+
+This method returns an instance of `Image`, transforming the 3 color components
+into a gray component.
+
+## Useful examples
+
+A usual situation is to load a `matrix` from a PNG image (in RGB color, with
+0=BLACK, and 1=WHITE), but transform it to train ANNs in gray-scale with 1=BLACK
+and 0=WHITE.  This could be done by the following code:
+
+```Lua
+> img_matrix = ImageIO.read(filename):to_grayscale():invert_colors():matrix()
+```
