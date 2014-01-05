@@ -168,9 +168,10 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#image-package"><span class="toc-section-number">20</span> <code>Image</code> package</a><ul>
 <li><a href="#introduction-17"><span class="toc-section-number">20.1</span> Introduction</a></li>
 <li><a href="#serialization-and-deserialization"><span class="toc-section-number">20.2</span> Serialization and deserialization</a></li>
-<li><a href="#image-class"><span class="toc-section-number">20.3</span> <code>Image</code> class</a></li>
-<li><a href="#imagergb-class"><span class="toc-section-number">20.4</span> <code>ImageRGB</code> class</a></li>
-<li><a href="#useful-examples"><span class="toc-section-number">20.5</span> Useful examples</a></li>
+<li><a href="#visualization"><span class="toc-section-number">20.3</span> Visualization</a></li>
+<li><a href="#image-class"><span class="toc-section-number">20.4</span> <code>Image</code> class</a></li>
+<li><a href="#imagergb-class"><span class="toc-section-number">20.5</span> <code>ImageRGB</code> class</a></li>
+<li><a href="#useful-examples"><span class="toc-section-number">20.6</span> Useful examples</a></li>
 </ul></li>
 <li><a href="#imageio-package"><span class="toc-section-number">21</span> <code>ImageIO</code> package</a><ul>
 <li><a href="#introduction-18"><span class="toc-section-number">21.1</span> Introduction</a></li>
@@ -4204,9 +4205,21 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>Two globals are declared in this package: <code>Image</code> and <code>ImageRGB</code>. Both classes represent its internal data using floats, in the case of <code>Image</code> with one float, in the case of <code>ImageRGB</code> with 3 floats (Red, Green, Blue). So, usually 8 bits per color images will be transformed to be the color <code>0=0.0</code> and the color <code>255=1.0</code>.</p>
 <h2 id="serialization-and-deserialization"><a href="#serialization-and-deserialization"><span class="header-section-number">20.2</span> Serialization and deserialization</a></h2>
 <p>It is possible to load an <code>ImageRGB</code> by using the package <code>ImageIO</code>. In the same way, it is possible to store an <code>Image</code> or <code>ImageRGB</code> using the package <code>ImageIO</code>.</p>
-<h2 id="image-class"><a href="#image-class"><span class="header-section-number">20.3</span> <code>Image</code> class</a></h2>
+<h2 id="visualization"><a href="#visualization"><span class="header-section-number">20.3</span> Visualization</a></h2>
+<p>A tool module has been deployed to facilitate visualization of images and matrices. It depends on <strong>lgi</strong> binding library for Lua 5.2, and uses the GTK binding.</p>
+<pre><code>&gt; gtk = require &quot;tools.lgi.gtk&quot;
+&gt; gtk.show(&quot;sheared.png&quot;)</code></pre>
+<h3 id="gtk.showimg1-img2-..."><a href="#gtk.showimg1-img2-..."><span class="header-section-number">20.3.1</span> <code>gtk.show(img1, img2, ...)</code></a></h3>
+<p>This function allows to visualize images using GTK library. It receives a variable number of arguments, and every argument will be displayed in a different window. Every argument could be:</p>
+<ul>
+<li><p>A filename, opening the contained image.</p></li>
+<li><p>A <code>matrix</code>, which needs to be bi-dimensional. It will be converted to an <code>Image</code> and then showed.</p></li>
+<li><p>An <code>Image</code> or <code>ImageRGB</code>.</p></li>
+</ul>
+<p><strong>Note</strong> that the Lua command shell will be blocked after executing GTK main loop. Any of the created windows has an exit button to allow closing the GTK main loop.</p>
+<h2 id="image-class"><a href="#image-class"><span class="header-section-number">20.4</span> <code>Image</code> class</a></h2>
 <p>The <code>Image</code> class allows to work with gray-scale images. Every image contains an underlying <code>matrix</code> instance (floats).</p>
-<h3 id="constructor-img-imagematrix"><a href="#constructor-img-imagematrix"><span class="header-section-number">20.3.1</span> Constructor: <code>img = Image(matrix)</code></a></h3>
+<h3 id="constructor-img-imagematrix"><a href="#constructor-img-imagematrix"><span class="header-section-number">20.4.1</span> Constructor: <code>img = Image(matrix)</code></a></h3>
 <p>The constructor receives a <code>matrix</code> where the image is contained. This matrix must be <strong>simple</strong>, that is, contiguous in memory, and in <code>row_major</code>. Given a matrix with data, it is possible to load an <code>Image</code> with:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">100</span><span class="ot">,</span><span class="dv">100</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="co">-- make a gradient</span>
@@ -4215,19 +4228,19 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="ot">&gt;</span> <span class="kw">img</span> <span class="ot">=</span> Image<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">img</span>
 <span class="ot">#</span> <span class="kw">Image</span> 100x100<span class="ot">+</span><span class="dv">0</span><span class="ot">+</span><span class="dv">0</span> <span class="ot">[</span><span class="dv">0x2490810</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x25843e0</span><span class="ot">]</span>
-<span class="ot">&gt;</span> <span class="co">-- you can see the image writing it with ImageIO</span>
+<span class="ot">&gt;</span> <span class="co">-- you can see the image writing it with ImageIO or using the gtk module</span>
 <span class="ot">&gt;</span> <span class="kw">ImageIO</span><span class="ot">.</span>write<span class="ot">(</span><span class="kw">img</span><span class="ot">,</span> <span class="st">&quot;gradient.png&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="image-imgcropstring"><a href="#image-imgcropstring"><span class="header-section-number">20.3.2</span> <code>Image = img:crop(string)</code></a></h3>
+<h3 id="image-imgcropstring"><a href="#image-imgcropstring"><span class="header-section-number">20.4.2</span> <code>Image = img:crop(string)</code></a></h3>
 <p>This method allows to select a portion of an <code>Image</code>, and returns a new instance which <strong>references</strong> the given portion. The crop is given by using a string (like in <em>convert</em> command), with the following format: <code>&lt;width&gt;x&lt;height&gt;{+-}&lt;x&gt;{+-}&lt;y&gt;</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">img2</span> <span class="ot">=</span> <span class="kw">img</span>:crop<span class="ot">(</span><span class="st">&quot;20x20+10+10&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">img2</span>
 <span class="ot">#</span> <span class="kw">Image</span> 20x20<span class="ot">+</span><span class="dv">10</span><span class="ot">+</span><span class="dv">10</span> <span class="ot">[</span><span class="dv">0x2490810</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x25843e0</span><span class="ot">]</span></code></pre>
-<h3 id="image-imgcropwidth-height-offsetx-offsety"><a href="#image-imgcropwidth-height-offsetx-offsety"><span class="header-section-number">20.3.3</span> <code>Image = img:crop(width, height, offsetx, offsety)</code></a></h3>
+<h3 id="image-imgcropwidth-height-offsetx-offsety"><a href="#image-imgcropwidth-height-offsetx-offsety"><span class="header-section-number">20.4.3</span> <code>Image = img:crop(width, height, offsetx, offsety)</code></a></h3>
 <p>Similar to previous one, but given the crop using four arguments.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">img2</span> <span class="ot">=</span> <span class="kw">img</span>:crop<span class="ot">(</span><span class="dv">20</span><span class="ot">,</span> <span class="dv">20</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">img2</span>
 <span class="ot">#</span> <span class="kw">Image</span> 20x20<span class="ot">+</span><span class="dv">10</span><span class="ot">+</span><span class="dv">10</span> <span class="ot">[</span><span class="dv">0x2490810</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x25843e0</span><span class="ot">]</span></code></pre>
-<h3 id="matrix-imgmatrix"><a href="#matrix-imgmatrix"><span class="header-section-number">20.3.4</span> <code>matrix = img:matrix()</code></a></h3>
+<h3 id="matrix-imgmatrix"><a href="#matrix-imgmatrix"><span class="header-section-number">20.4.4</span> <code>matrix = img:matrix()</code></a></h3>
 <p>This method returns the underlying <code>matrix</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m2</span> <span class="ot">=</span> <span class="kw">img</span>:matrix<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m2</span>
@@ -4236,53 +4249,53 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m</span> <span class="co">-- the matrix references the original</span>
 <span class="ot">...</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">100</span><span class="ot">,</span><span class="dv">100</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2490810</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x25843e0</span><span class="ot">]</span></code></pre>
-<h3 id="widthheightoffsetxoffsety-imggeometry"><a href="#widthheightoffsetxoffsety-imggeometry"><span class="header-section-number">20.3.5</span> <code>width,height,offsetx,offsety = img:geometry()</code></a></h3>
+<h3 id="widthheightoffsetxoffsety-imggeometry"><a href="#widthheightoffsetxoffsety-imggeometry"><span class="header-section-number">20.4.5</span> <code>width,height,offsetx,offsety = img:geometry()</code></a></h3>
 <p>This method returns the geometry information of the image.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">img2</span>:geometry<span class="ot">()</span>
 <span class="dv">20</span>  <span class="dv">20</span>  <span class="dv">10</span>  <span class="dv">10</span></code></pre>
-<h3 id="number-imggetpixelxy"><a href="#number-imggetpixelxy"><span class="header-section-number">20.3.6</span> <code>number = img:getpixel(x,y)</code></a></h3>
+<h3 id="number-imggetpixelxy"><a href="#number-imggetpixelxy"><span class="header-section-number">20.4.6</span> <code>number = img:getpixel(x,y)</code></a></h3>
 <p>This method returns the given position (x,y) pixel value.</p>
-<h3 id="imgputpixelxynumber"><a href="#imgputpixelxynumber"><span class="header-section-number">20.3.7</span> <code>img:putpixel(x,y,number)</code></a></h3>
+<h3 id="imgputpixelxynumber"><a href="#imgputpixelxynumber"><span class="header-section-number">20.4.7</span> <code>img:putpixel(x,y,number)</code></a></h3>
 <p>This method assigns the given value at the given (x,y) pixel position.</p>
-<h3 id="image-imgclone"><a href="#image-imgclone"><span class="header-section-number">20.3.8</span> <code>Image = img:clone()</code></a></h3>
+<h3 id="image-imgclone"><a href="#image-imgclone"><span class="header-section-number">20.4.8</span> <code>Image = img:clone()</code></a></h3>
 <p>This method returns a <strong>deep-copy</strong> of the caller object.</p>
-<h3 id="matrix-imgprojection_h"><a href="#matrix-imgprojection_h"><span class="header-section-number">20.3.9</span> <code>matrix = img:projection_h()</code></a></h3>
+<h3 id="matrix-imgprojection_h"><a href="#matrix-imgprojection_h"><span class="header-section-number">20.4.9</span> <code>matrix = img:projection_h()</code></a></h3>
 <p>This method returns the horizontal projection of the caller object.</p>
-<h3 id="matrix-imgprojection_v"><a href="#matrix-imgprojection_v"><span class="header-section-number">20.3.10</span> <code>matrix = img:projection_v()</code></a></h3>
+<h3 id="matrix-imgprojection_v"><a href="#matrix-imgprojection_v"><span class="header-section-number">20.4.10</span> <code>matrix = img:projection_v()</code></a></h3>
 <p>This method returns the vertical projection of the caller object.</p>
-<h3 id="image-imgshear_hangle-unitsrad-white0.0"><a href="#image-imgshear_hangle-unitsrad-white0.0"><span class="header-section-number">20.3.11</span> <code>Image = img:shear_h(angle, [, units=&quot;rad&quot; [, WHITE=0.0 ] ] )</code></a></h3>
+<h3 id="image-imgshear_hangle-unitsrad-white0.0"><a href="#image-imgshear_hangle-unitsrad-white0.0"><span class="header-section-number">20.4.11</span> <code>Image = img:shear_h(angle, [, units=&quot;rad&quot; [, WHITE=0.0 ] ] )</code></a></h3>
 <p>This method returns an <code>Image</code> which is a <a href="https://en.wikipedia.org/wiki/Shear_mapping">shear transformation</a> with the given <code>angle</code>. Optionally, a <strong>second argument</strong> could be given indicating with the string <code>rad</code>, <code>deg</code> or <code>grad</code> the angle unit, by default it is <code>rad</code>. The <strong>thrird argument</strong> is also optional, and it indicates which pixel value is taken as white color, by default is <code>0.0</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">img_sh</span> <span class="ot">=</span> <span class="kw">img</span>:shear_h<span class="ot">(</span><span class="dv">0.1</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">ImageIO</span><span class="ot">.</span>write<span class="ot">(</span><span class="kw">img_sh</span><span class="ot">,</span> <span class="st">&quot;sheared.png&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="imgshear_h_inplaceangle-unitsrad-white0.0"><a href="#imgshear_h_inplaceangle-unitsrad-white0.0"><span class="header-section-number">20.3.12</span> <code>img:shear_h_inplace(angle, [, units=&quot;rad&quot; [, WHITE=0.0 ] ] )</code></a></h3>
+<h3 id="imgshear_h_inplaceangle-unitsrad-white0.0"><a href="#imgshear_h_inplaceangle-unitsrad-white0.0"><span class="header-section-number">20.4.12</span> <code>img:shear_h_inplace(angle, [, units=&quot;rad&quot; [, WHITE=0.0 ] ] )</code></a></h3>
 <p>This method applies the same transformation as the <code>img:shear_h(...)</code>, but instead of returning a new <code>Image</code>, the transformation is performed <strong>in-place</strong>.</p>
-<h3 id="whxy-imgmin_bounding_boxthreshold"><a href="#whxy-imgmin_bounding_boxthreshold"><span class="header-section-number">20.3.13</span> <code>w,h,x,y = img:min_bounding_box(threshold)</code></a></h3>
+<h3 id="whxy-imgmin_bounding_boxthreshold"><a href="#whxy-imgmin_bounding_boxthreshold"><span class="header-section-number">20.4.13</span> <code>w,h,x,y = img:min_bounding_box(threshold)</code></a></h3>
 <p>This method returns the bounding box of the caller object, using <code>threshold</code> for deciding when a value is considered as background or not.</p>
-<h3 id="imgcopyimage-dest_x-dest_y"><a href="#imgcopyimage-dest_x-dest_y"><span class="header-section-number">20.3.14</span> <code>img:copy(Image, dest_x, dest_y)</code></a></h3>
+<h3 id="imgcopyimage-dest_x-dest_y"><a href="#imgcopyimage-dest_x-dest_y"><span class="header-section-number">20.4.14</span> <code>img:copy(Image, dest_x, dest_y)</code></a></h3>
 <p>This method copies the given <code>Image</code> in the given (dest_x,dest_y) position of the caller object.</p>
-<h3 id="image-imgsubstractimage"><a href="#image-imgsubstractimage"><span class="header-section-number">20.3.15</span> <code>Image = img:substract(Image)</code></a></h3>
+<h3 id="image-imgsubstractimage"><a href="#image-imgsubstractimage"><span class="header-section-number">20.4.15</span> <code>Image = img:substract(Image)</code></a></h3>
 <p>This method applies image substraction.</p>
-<h3 id="imgthresholdlow-high"><a href="#imgthresholdlow-high"><span class="header-section-number">20.3.16</span> <code>img:threshold(low, high)</code></a></h3>
+<h3 id="imgthresholdlow-high"><a href="#imgthresholdlow-high"><span class="header-section-number">20.4.16</span> <code>img:threshold(low, high)</code></a></h3>
 <p>This method transforms <strong>in-place</strong> the caller object with the given range for black/white thresholding.</p>
-<h3 id="image-imgrotate90cwparam"><a href="#image-imgrotate90cwparam"><span class="header-section-number">20.3.17</span> <code>Image = img:rotate90cw(param)</code></a></h3>
+<h3 id="image-imgrotate90cwparam"><a href="#image-imgrotate90cwparam"><span class="header-section-number">20.4.17</span> <code>Image = img:rotate90cw(param)</code></a></h3>
 <p>This method returns a new <code>Image</code> which is a rotation of 90º in clock-wise direction (if <code>param=1</code>) or in counter-clock-wise (if <code>param=-1</code>) of the caller object.</p>
-<h3 id="image-imginvert_colors"><a href="#image-imginvert_colors"><span class="header-section-number">20.3.18</span> <code>Image = img:invert_colors()</code></a></h3>
+<h3 id="image-imginvert_colors"><a href="#image-imginvert_colors"><span class="header-section-number">20.4.18</span> <code>Image = img:invert_colors()</code></a></h3>
 <p>This method returns an image with the colors inverted.</p>
-<h3 id="image-imgremove_blank_columns"><a href="#image-imgremove_blank_columns"><span class="header-section-number">20.3.19</span> <code>Image = img:remove_blank_columns()</code></a></h3>
-<h3 id="image-imgadd_rowstop-bottom-value"><a href="#image-imgadd_rowstop-bottom-value"><span class="header-section-number">20.3.20</span> <code>Image = img:add_rows(top, bottom, value)</code></a></h3>
-<h3 id="image-imgconvolution5x5table-default_value"><a href="#image-imgconvolution5x5table-default_value"><span class="header-section-number">20.3.21</span> <code>Image = img:convolution5x5(table [, default_value ])</code></a></h3>
-<h3 id="image-imgresizexy"><a href="#image-imgresizexy"><span class="header-section-number">20.3.22</span> <code>Image = img:resize(x,y)</code></a></h3>
-<h3 id="imagexy-imgaffine_transformaffinetransform2d-default_value"><a href="#imagexy-imgaffine_transformaffinetransform2d-default_value"><span class="header-section-number">20.3.23</span> <code>Image,x,y = img:affine_transform(AffineTransform2D, default_value)</code></a></h3>
-<h3 id="imagergb-imgto_rgb"><a href="#imagergb-imgto_rgb"><span class="header-section-number">20.3.24</span> <code>ImageRGB = img:to_RGB()</code></a></h3>
-<h3 id="matrix-imgcomb_lineal_forwardx-y-w-h-w2-h2-linearcombconfloat"><a href="#matrix-imgcomb_lineal_forwardx-y-w-h-w2-h2-linearcombconfloat"><span class="header-section-number">20.3.25</span> <code>matrix = img:comb_lineal_forward(x, y, w, h, w2, h2, LinearCombConFloat)</code></a></h3>
-<h2 id="imagergb-class"><a href="#imagergb-class"><span class="header-section-number">20.4</span> <code>ImageRGB</code> class</a></h2>
+<h3 id="image-imgremove_blank_columns"><a href="#image-imgremove_blank_columns"><span class="header-section-number">20.4.19</span> <code>Image = img:remove_blank_columns()</code></a></h3>
+<h3 id="image-imgadd_rowstop-bottom-value"><a href="#image-imgadd_rowstop-bottom-value"><span class="header-section-number">20.4.20</span> <code>Image = img:add_rows(top, bottom, value)</code></a></h3>
+<h3 id="image-imgconvolution5x5table-default_value"><a href="#image-imgconvolution5x5table-default_value"><span class="header-section-number">20.4.21</span> <code>Image = img:convolution5x5(table [, default_value ])</code></a></h3>
+<h3 id="image-imgresizexy"><a href="#image-imgresizexy"><span class="header-section-number">20.4.22</span> <code>Image = img:resize(x,y)</code></a></h3>
+<h3 id="imagexy-imgaffine_transformaffinetransform2d-default_value"><a href="#imagexy-imgaffine_transformaffinetransform2d-default_value"><span class="header-section-number">20.4.23</span> <code>Image,x,y = img:affine_transform(AffineTransform2D, default_value)</code></a></h3>
+<h3 id="imagergb-imgto_rgb"><a href="#imagergb-imgto_rgb"><span class="header-section-number">20.4.24</span> <code>ImageRGB = img:to_RGB()</code></a></h3>
+<h3 id="matrix-imgcomb_lineal_forwardx-y-w-h-w2-h2-linearcombconfloat"><a href="#matrix-imgcomb_lineal_forwardx-y-w-h-w2-h2-linearcombconfloat"><span class="header-section-number">20.4.25</span> <code>matrix = img:comb_lineal_forward(x, y, w, h, w2, h2, LinearCombConFloat)</code></a></h3>
+<h2 id="imagergb-class"><a href="#imagergb-class"><span class="header-section-number">20.5</span> <code>ImageRGB</code> class</a></h2>
 <p>This class is an instantiation of the same C++ template used for <code>Image</code> class. Both classes has similar methods.</p>
-<h3 id="constructor-imagergb-imagergbmatrix"><a href="#constructor-imagergb-imagergbmatrix"><span class="header-section-number">20.4.1</span> Constructor: <code>ImageRGB = ImageRGB(matrix)</code></a></h3>
+<h3 id="constructor-imagergb-imagergbmatrix"><a href="#constructor-imagergb-imagergbmatrix"><span class="header-section-number">20.5.1</span> Constructor: <code>ImageRGB = ImageRGB(matrix)</code></a></h3>
 <p><code>ImageRGB</code> class could be loaded from a <code>matrix</code> with 3 dimensions. The last dimension of the <code>matrix</code> has size 3 for the componentes Red, Green, Blue. <strong>Be careful</strong> with this constructor, because it duplicates the memory need. Internally, <code>ImageRGB</code> work with a data structure different of <code>matrix</code>, and the given <code>matrix</code> is not shared between Lua and <code>ImageRGB</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">img_rgb</span> <span class="ot">=</span> ImageRGB<span class="ot">(</span>matrix<span class="ot">(</span><span class="dv">100</span><span class="ot">,</span><span class="dv">100</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:linear<span class="ot">())</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">img_rgb</span>
 <span class="ot">#</span> <span class="kw">ImageRGB</span> 100x100<span class="ot">+</span><span class="dv">0</span><span class="ot">+</span><span class="dv">0</span> <span class="ot">[</span><span class="dv">0x2535700</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x251fc40</span><span class="ot">]</span></code></pre>
-<h3 id="methods-shared-with-image-class"><a href="#methods-shared-with-image-class"><span class="header-section-number">20.4.2</span> Methods shared with <code>Image</code> class</a></h3>
+<h3 id="methods-shared-with-image-class"><a href="#methods-shared-with-image-class"><span class="header-section-number">20.5.2</span> Methods shared with <code>Image</code> class</a></h3>
 <p>The following methods are shared between both classes, and their has the same interface:</p>
 <ul>
 <li><p><code>ImageRGB = img_rgb:crop(string)</code></p></li>
@@ -4300,11 +4313,11 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><p><code>ImageRGB = img_rgb:resize(x,y)</code></p></li>
 <li><p><code>ImageRGB,x,y = img_rgb:affine_transform(AffineTransform2D, r,g,b)</code></p></li>
 </ul>
-<h3 id="matrix-img_rgbmatrix"><a href="#matrix-img_rgbmatrix"><span class="header-section-number">20.4.3</span> <code>matrix = img_rgb:matrix()</code></a></h3>
+<h3 id="matrix-img_rgbmatrix"><a href="#matrix-img_rgbmatrix"><span class="header-section-number">20.5.3</span> <code>matrix = img_rgb:matrix()</code></a></h3>
 <p><strong>Be careful</strong> with this constructor, because it duplicates the memory need. Internally, <code>ImageRGB</code> work with a data structure different of <code>matrix</code>, and the returned <code>matrix</code> is not shared between Lua and <code>ImageRGB</code>.</p>
-<h3 id="image-img_rgbto_grayscale"><a href="#image-img_rgbto_grayscale"><span class="header-section-number">20.4.4</span> <code>Image = img_rgb:to_grayscale()</code></a></h3>
+<h3 id="image-img_rgbto_grayscale"><a href="#image-img_rgbto_grayscale"><span class="header-section-number">20.5.4</span> <code>Image = img_rgb:to_grayscale()</code></a></h3>
 <p>This method returns an instance of <code>Image</code>, transforming the 3 color components into a gray component.</p>
-<h2 id="useful-examples"><a href="#useful-examples"><span class="header-section-number">20.5</span> Useful examples</a></h2>
+<h2 id="useful-examples"><a href="#useful-examples"><span class="header-section-number">20.6</span> Useful examples</a></h2>
 <p>A usual situation is to load a <code>matrix</code> from a PNG image (in RGB color, with 0=BLACK, and 1=WHITE), but transform it to train ANNs in gray-scale with 1=BLACK and 0=WHITE. This could be done by the following code:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">img_matrix</span> <span class="ot">=</span> <span class="kw">ImageIO</span><span class="ot">.</span>read<span class="ot">(</span><span class="kw">filename</span><span class="ot">)</span>:to_grayscale<span class="ot">()</span>:invert_colors<span class="ot">()</span>:matrix<span class="ot">()</span></code></pre>
 <h1 id="imageio-package"><a href="#imageio-package"><span class="header-section-number">21</span> <code>ImageIO</code> package</a></h1>

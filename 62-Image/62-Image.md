@@ -14,6 +14,34 @@ It is possible to load an `ImageRGB` by using the package `ImageIO`. In the
 same way, it is possible to store an `Image` or `ImageRGB` using the package
 `ImageIO`.
 
+## Visualization
+
+A tool module has been deployed to facilitate visualization of images and
+matrices. It depends on **lgi** binding library for Lua 5.2, and uses
+the GTK binding.
+
+```
+> gtk = require "tools.lgi.gtk"
+> gtk.show("sheared.png")
+```
+
+### `gtk.show(img1, img2, ...)`
+
+This function allows to visualize images using GTK library. It receives a
+variable number of arguments, and every argument will be displayed in a
+different window. Every argument could be:
+
+- A filename, opening the contained image.
+
+- A `matrix`, which needs to be bi-dimensional. It will be converted to an
+  `Image` and then showed.
+  
+- An `Image` or `ImageRGB`.
+
+**Note** that the Lua command shell will be blocked after executing GTK main
+loop. Any of the created windows has an exit button to allow closing the GTK
+main loop.
+
 ## `Image` class
 
 The `Image` class allows to work with gray-scale images. Every image contains
@@ -33,7 +61,7 @@ matrix with data, it is possible to load an `Image` with:
 > img = Image(m)
 > = img
 # Image 100x100+0+0 [0x2490810 data= 0x25843e0]
-> -- you can see the image writing it with ImageIO
+> -- you can see the image writing it with ImageIO or using the gtk module
 > ImageIO.write(img, "gradient.png")
 ```
 
