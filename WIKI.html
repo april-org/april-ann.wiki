@@ -167,20 +167,24 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#image-package"><span class="toc-section-number">20</span> <code>Image</code> package</a><ul>
 <li><a href="#introduction-17"><span class="toc-section-number">20.1</span> Introduction</a></li>
 <li><a href="#image-class"><span class="toc-section-number">20.2</span> <code>Image</code> class</a></li>
-<li><a href="#introduction-18"><span class="toc-section-number">20.3</span> Introduction</a></li>
-<li><a href="#image-imageio.read-filename-img_format"><span class="toc-section-number">20.4</span> <code>Image = ImageIO.read( filename [, img_format] )</code></a></li>
-<li><a href="#imageio.write-image-filename-img_format"><span class="toc-section-number">20.5</span> <code>ImageIO.write( Image, filename [, img_format] )</code></a></li>
-<li><a href="#introduction-19"><span class="toc-section-number">20.6</span> Introduction</a></li>
-<li><a href="#affinetransform2d-class"><span class="toc-section-number">20.7</span> <code>AffineTransform2D</code> class</a></li>
 </ul></li>
-<li><a href="#hyperparameter-optimization-tool"><span class="toc-section-number">21</span> Hyperparameter Optimization tool</a><ul>
-<li><a href="#introduction-20"><span class="toc-section-number">21.1</span> Introduction</a></li>
-<li><a href="#random-search-hyperparameter-optimization"><span class="toc-section-number">21.2</span> Random search hyperparameter optimization</a></li>
+<li><a href="#imageio-package"><span class="toc-section-number">21</span> <code>ImageIO</code> package</a><ul>
+<li><a href="#introduction-18"><span class="toc-section-number">21.1</span> Introduction</a></li>
+<li><a href="#image-imageio.read-filename-img_format"><span class="toc-section-number">21.2</span> <code>Image = ImageIO.read( filename [, img_format] )</code></a></li>
+<li><a href="#imageio.write-image-filename-img_format"><span class="toc-section-number">21.3</span> <code>ImageIO.write( Image, filename [, img_format] )</code></a></li>
 </ul></li>
-<li><a href="#faq"><span class="toc-section-number">22</span> FAQ</a></li>
-<li><a href="#license"><span class="toc-section-number">23</span> LICENSE</a><ul>
-<li><a href="#gnu-general-public-license"><span class="toc-section-number">23.1</span> GNU GENERAL PUBLIC LICENSE</a></li>
-<li><a href="#lua-license"><span class="toc-section-number">23.2</span> Lua license</a></li>
+<li><a href="#affinetransform2d-package"><span class="toc-section-number">22</span> <code>AffineTransform2D</code> package</a><ul>
+<li><a href="#introduction-19"><span class="toc-section-number">22.1</span> Introduction</a></li>
+<li><a href="#affinetransform2d-class"><span class="toc-section-number">22.2</span> <code>AffineTransform2D</code> class</a></li>
+</ul></li>
+<li><a href="#hyperparameter-optimization-tool"><span class="toc-section-number">23</span> Hyperparameter Optimization tool</a><ul>
+<li><a href="#introduction-20"><span class="toc-section-number">23.1</span> Introduction</a></li>
+<li><a href="#random-search-hyperparameter-optimization"><span class="toc-section-number">23.2</span> Random search hyperparameter optimization</a></li>
+</ul></li>
+<li><a href="#faq"><span class="toc-section-number">24</span> FAQ</a></li>
+<li><a href="#license"><span class="toc-section-number">25</span> LICENSE</a><ul>
+<li><a href="#gnu-general-public-license"><span class="toc-section-number">25.1</span> GNU GENERAL PUBLIC LICENSE</a></li>
+<li><a href="#lua-license"><span class="toc-section-number">25.2</span> Lua license</a></li>
 </ul></li>
 </ul>
 </div>
@@ -4218,31 +4222,31 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h3 id="imagexy-imgaffine_transformaffinetransform2d-default_value"><a href="#imagexy-imgaffine_transformaffinetransform2d-default_value"><span class="header-section-number">20.2.23</span> <code>Image,x,y = img:affine_transform(AffineTransform2D, default_value)</code></a></h3>
 <h3 id="imagergb-imgto_rgb"><a href="#imagergb-imgto_rgb"><span class="header-section-number">20.2.24</span> <code>ImageRGB = img:to_RGB()</code></a></h3>
 <h3 id="matrix-imgcomb_lineal_forwardx-y-w-h-w2-h2-linearcombconfloat"><a href="#matrix-imgcomb_lineal_forwardx-y-w-h-w2-h2-linearcombconfloat"><span class="header-section-number">20.2.25</span> <code>matrix = img:comb_lineal_forward(x, y, w, h, w2, h2, LinearCombConFloat)</code></a></h3>
-<p><code>ImageIO</code> package</p>
-<h2 id="introduction-18"><a href="#introduction-18"><span class="header-section-number">20.3</span> Introduction</a></h2>
+<h1 id="imageio-package"><a href="#imageio-package"><span class="header-section-number">21</span> <code>ImageIO</code> package</a></h1>
+<h2 id="introduction-18"><a href="#introduction-18"><span class="header-section-number">21.1</span> Introduction</a></h2>
 <p>This package is avaialable as <code>require(&quot;aprilann.ImageIO&quot;)</code>.</p>
 <p>ImageIO package implement functions for read/write of images in any supported format. Currently PNG and TIFF formats are supported.</p>
-<h2 id="image-imageio.read-filename-img_format"><a href="#image-imageio.read-filename-img_format"><span class="header-section-number">20.4</span> <code>Image = ImageIO.read( filename [, img_format] )</code></a></h2>
+<h2 id="image-imageio.read-filename-img_format"><a href="#image-imageio.read-filename-img_format"><span class="header-section-number">21.2</span> <code>Image = ImageIO.read( filename [, img_format] )</code></a></h2>
 <p>This function allows to read an image from a given <code>filename</code>. It returns an instance of <code>Image</code> class. The <code>img_format</code> is <strong>optional</strong>, if not given, it will be extracted from the extension of the given <code>filename</code>. If given, it must be a string like <code>png</code>, <code>tiff</code> or <code>tif</code>. More formats will be supported in the future.</p>
-<h2 id="imageio.write-image-filename-img_format"><a href="#imageio.write-image-filename-img_format"><span class="header-section-number">20.5</span> <code>ImageIO.write( Image, filename [, img_format] )</code></a></h2>
+<h2 id="imageio.write-image-filename-img_format"><a href="#imageio.write-image-filename-img_format"><span class="header-section-number">21.3</span> <code>ImageIO.write( Image, filename [, img_format] )</code></a></h2>
 <p>This function allows to write an image into a given <code>filename</code>. The <code>img_format</code> is <strong>optional</strong>, if not given, it will be extracted from the extension of the given <code>filename</code>. If given, it must be a string like <code>png</code>, <code>tiff</code> or <code>tif</code>. More formats will be supported in the future.</p>
-<p><code>AffineTransform2D</code> package</p>
-<h2 id="introduction-19"><a href="#introduction-19"><span class="header-section-number">20.6</span> Introduction</a></h2>
+<h1 id="affinetransform2d-package"><a href="#affinetransform2d-package"><span class="header-section-number">22</span> <code>AffineTransform2D</code> package</a></h1>
+<h2 id="introduction-19"><a href="#introduction-19"><span class="header-section-number">22.1</span> Introduction</a></h2>
 <p>This package is avaialable as <code>require(&quot;aprilann.AffineTransform2D&quot;)</code>.</p>
-<h2 id="affinetransform2d-class"><a href="#affinetransform2d-class"><span class="header-section-number">20.7</span> <code>AffineTransform2D</code> class</a></h2>
-<h3 id="constructor-1"><a href="#constructor-1"><span class="header-section-number">20.7.1</span> Constructor</a></h3>
+<h2 id="affinetransform2d-class"><a href="#affinetransform2d-class"><span class="header-section-number">22.2</span> <code>AffineTransform2D</code> class</a></h2>
+<h3 id="constructor-1"><a href="#constructor-1"><span class="header-section-number">22.2.1</span> Constructor</a></h3>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> AffineTransform2D<span class="ot">()</span>
 <span class="ot">&gt;</span> AffineTransform2D<span class="ot">(</span><span class="kw">matrix</span><span class="ot">)</span></code></pre>
-<h3 id="obj-objaccumulateother"><a href="#obj-objaccumulateother"><span class="header-section-number">20.7.2</span> <code>obj = obj:accumulate(other)</code></a></h3>
-<h3 id="obj-objrotateangle-center_x-center_y"><a href="#obj-objrotateangle-center_x-center_y"><span class="header-section-number">20.7.3</span> <code>obj = obj:rotate(angle [, center_x, center_y ])</code></a></h3>
-<h3 id="obj-objscalesx-sy"><a href="#obj-objscalesx-sy"><span class="header-section-number">20.7.4</span> <code>obj = obj:scale(sx, sy)</code></a></h3>
-<h3 id="obj-objtranslatex-y"><a href="#obj-objtranslatex-y"><span class="header-section-number">20.7.5</span> <code>obj = obj:translate(x, y)</code></a></h3>
-<h3 id="obj-objshearangle_x-angle_y"><a href="#obj-objshearangle_x-angle_y"><span class="header-section-number">20.7.6</span> <code>obj = obj:shear(angle_x, angle_y)</code></a></h3>
-<h3 id="dstxdsty-objtransformx-y"><a href="#dstxdsty-objtransformx-y"><span class="header-section-number">20.7.7</span> <code>dstx,dsty = obj:transform(x, y)</code></a></h3>
-<h1 id="hyperparameter-optimization-tool"><a href="#hyperparameter-optimization-tool"><span class="header-section-number">21</span> Hyperparameter Optimization tool</a></h1>
-<h2 id="introduction-20"><a href="#introduction-20"><span class="header-section-number">21.1</span> Introduction</a></h2>
+<h3 id="obj-objaccumulateother"><a href="#obj-objaccumulateother"><span class="header-section-number">22.2.2</span> <code>obj = obj:accumulate(other)</code></a></h3>
+<h3 id="obj-objrotateangle-center_x-center_y"><a href="#obj-objrotateangle-center_x-center_y"><span class="header-section-number">22.2.3</span> <code>obj = obj:rotate(angle [, center_x, center_y ])</code></a></h3>
+<h3 id="obj-objscalesx-sy"><a href="#obj-objscalesx-sy"><span class="header-section-number">22.2.4</span> <code>obj = obj:scale(sx, sy)</code></a></h3>
+<h3 id="obj-objtranslatex-y"><a href="#obj-objtranslatex-y"><span class="header-section-number">22.2.5</span> <code>obj = obj:translate(x, y)</code></a></h3>
+<h3 id="obj-objshearangle_x-angle_y"><a href="#obj-objshearangle_x-angle_y"><span class="header-section-number">22.2.6</span> <code>obj = obj:shear(angle_x, angle_y)</code></a></h3>
+<h3 id="dstxdsty-objtransformx-y"><a href="#dstxdsty-objtransformx-y"><span class="header-section-number">22.2.7</span> <code>dstx,dsty = obj:transform(x, y)</code></a></h3>
+<h1 id="hyperparameter-optimization-tool"><a href="#hyperparameter-optimization-tool"><span class="header-section-number">23</span> Hyperparameter Optimization tool</a></h1>
+<h2 id="introduction-20"><a href="#introduction-20"><span class="header-section-number">23.1</span> Introduction</a></h2>
 <p>Currently, the most widely used hyperparameter optimization technique is grid search. Recently, random search is proposed as an easy method which could obtain interesting good results (competitive with grid search, even better in some tasks) <a href="http://jmlr.csail.mit.edu/papers/volume13/bergstra12a/bergstra12a.pdf">2012 Bergstra and Bengio</a>.</p>
-<h2 id="random-search-hyperparameter-optimization"><a href="#random-search-hyperparameter-optimization"><span class="header-section-number">21.2</span> Random search hyperparameter optimization</a></h2>
+<h2 id="random-search-hyperparameter-optimization"><a href="#random-search-hyperparameter-optimization"><span class="header-section-number">23.2</span> Random search hyperparameter optimization</a></h2>
 <p>In April-ANN it is possible to do random search hyperparameter optimization using the script located at:</p>
 <p><code>tools/trainable/random-search-hyperparemeter-optimization.lua</code></p>
 <p>This scripts receives a configuration Lua file like this:</p>
@@ -4282,18 +4286,18 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>The random search executes a script which receives non positional command line options. The <code>option</code> field indicates the string which will be concatenated as prefix of the value. So, if the script needs an option like this: <code>--blah=NUMBER</code>, the field may be: <code>option=&quot;--blah=&quot;</code>.</p>
 <p>An <code>option</code> field could be <code>nil</code>, indicating that this hyperparameter is not used at the script, but it is needed in <code>filter</code> functions.</p>
 <p><strong>WARNING!!!</strong> variable params of each filter funtion always has string type, in order to ensure that the required number of precission digits is correct. So, you need to use <code>tonumber(hyperparam[TAG])</code> in order to compare two numbers, and also is recommended to modify hyperaparams using string type values.</p>
-<h3 id="command-line-execution"><a href="#command-line-execution"><span class="header-section-number">21.2.1</span> Command line execution</a></h3>
+<h3 id="command-line-execution"><a href="#command-line-execution"><span class="header-section-number">23.2.1</span> Command line execution</a></h3>
 <p>The execution of the procedure follows this syntax:</p>
 <p><code>april-ann tools/trainable/random-search-hyperparemeter-optimization.lua configuration-script.lua [ARGS]</code></p>
 <p>where <code>ARGS</code> follows this syntax:</p>
 <p><code>ARGS : ARGS [ &quot;all_hyperparams.TAG.value='blah'&quot; | &quot;global_vars.working_dir='blah'&quot; | &quot;global_vars.n=blah&quot; ... ]</code></p>
 <p>where <code>all_hyperparams</code> is a Lua table (associates tag names with hyperparmeter fields) which contains the fixed and randomized parameters of <code>configuration-script.lua</code>, so it is possible to modify any parameter field (option, value/s, sampling, prec, tag, values.min, values.max, ...) from the command line, and <code>global_vars</code> is a Lua table which contains the rest parameters of <code>configuration-script.lua</code> (seed, n, exec, script, working_dir, filter). All this command line arguments must be valid Lua code.</p>
-<h1 id="faq"><a href="#faq"><span class="header-section-number">22</span> FAQ</a></h1>
+<h1 id="faq"><a href="#faq"><span class="header-section-number">24</span> FAQ</a></h1>
 <ol style="list-style-type: decimal">
 <li><p><a href="99-FAQ#is-it-possible-to-use-a-larger-bunch_size-at-validation-step">Is it possible to use a larger bunch_size at validation step?</a></p></li>
 <li><p><a href="99-FAQ#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions">Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></p></li>
 </ol>
-<h5 id="is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><a href="#is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><span class="header-section-number">22.0.0.0.1</span> Is it possible to use a larger <code>bunch_size</code> at validation step?</a></h5>
+<h5 id="is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><a href="#is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><span class="header-section-number">24.0.0.0.1</span> Is it possible to use a larger <code>bunch_size</code> at validation step?</a></h5>
 <p>Yes, it is. A field <code>bunch_size</code> could be defined at the table received by <code>train_dataset</code> and <code>validate_dataset</code> methods of <code>trainable.supervised_trainer</code> objects:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">trainer</span>:train_dataset<span class="ot">{</span>
   <span class="kw">input_dataset</span>  <span class="ot">=</span> <span class="kw">in_ds</span><span class="ot">,</span>
@@ -4306,7 +4310,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
   <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">out_ds</span><span class="ot">,</span>
   <span class="kw">bunch_size</span>     <span class="ot">=</span> <span class="dv">1024</span><span class="ot">,</span> <span class="co">-- VALIDATION BUNCH SIZE</span>
 <span class="ot">}</span></code></pre>
-<h5 id="why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><a href="#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><span class="header-section-number">22.0.0.0.2</span> Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></h5>
+<h5 id="why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><a href="#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><span class="header-section-number">24.0.0.0.2</span> Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></h5>
 <p>It is a common mistake, probably you forget to use the parameter which is received by <code>noise_pipeline</code> functions. See this example:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">INPUT_DATASET</span> <span class="ot">=</span> <span class="kw">whatever</span><span class="ot">...</span>
  <span class="ot">...</span>
@@ -4324,13 +4328,13 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
                                 <span class="ot">}</span>
                        <span class="kw">end</span> <span class="ot">}</span>
  <span class="ot">...</span></code></pre>
-<h1 id="license"><a href="#license"><span class="header-section-number">23</span> LICENSE</a></h1>
+<h1 id="license"><a href="#license"><span class="header-section-number">25</span> LICENSE</a></h1>
 <ul>
 <li><p>April-ANN, Copyright (c) 2012-2014, ESET, Universidad CEU-Cardenal Herrera, (F. Zamora)</p></li>
 <li><p>April-ANN, Copyright (c) 2012-2014, DSIC, Universitat Politècncia de València (S. España, J. Pastor, A. Palacios)</p></li>
 <li><p>April, Copyright (c) 2006-2012, DSIC, Universitat Politècnica de València (S. España, J. Gorbe, F. Zamora)</p></li>
 </ul>
-<h2 id="gnu-general-public-license"><a href="#gnu-general-public-license"><span class="header-section-number">23.1</span> GNU GENERAL PUBLIC LICENSE</a></h2>
+<h2 id="gnu-general-public-license"><a href="#gnu-general-public-license"><span class="header-section-number">25.1</span> GNU GENERAL PUBLIC LICENSE</a></h2>
 <pre><code>                GNU GENERAL PUBLIC LICENSE
                    Version 3, 29 June 2007</code></pre>
 <p>Copyright (C) 2007 Free Software Foundation, Inc. <a href="http://fsf.org/">http://fsf.org/</a> Everyone is permitted to copy and distribute verbatim copies of this license document, but changing it is not allowed.</p>
@@ -4572,9 +4576,9 @@ under certain conditions; type `show c' for details.</code></pre>
 <p>The hypothetical commands <code>show w' and</code>show c' should show the appropriate parts of the General Public License. Of course, your program's commands might be different; for a GUI interface, you would use an &quot;about box&quot;.</p>
 <p>You should also get your employer (if you work as a programmer) or school, if any, to sign a &quot;copyright disclaimer&quot; for the program, if necessary. For more information on this, and how to apply and follow the GNU GPL, see <a href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>.</p>
 <p>The GNU General Public License does not permit incorporating your program into proprietary programs. If your program is a subroutine library, you may consider it more useful to permit linking proprietary applications with the library. If this is what you want to do, use the GNU Lesser General Public License instead of this License. But first, please read <a href="http://www.gnu.org/philosophy/why-not-lgpl.html">http://www.gnu.org/philosophy/why-not-lgpl.html</a>.</p>
-<h2 id="lua-license"><a href="#lua-license"><span class="header-section-number">23.2</span> Lua license</a></h2>
+<h2 id="lua-license"><a href="#lua-license"><span class="header-section-number">25.2</span> Lua license</a></h2>
 <p>Lua originaly is under the terms of MIT license. However the version used here has minimal modifications and is sublicensed as GPL v3.</p>
-<h3 id="lua-original-license"><a href="#lua-original-license"><span class="header-section-number">23.2.1</span> Lua original License</a></h3>
+<h3 id="lua-original-license"><a href="#lua-original-license"><span class="header-section-number">25.2.1</span> Lua original License</a></h3>
 <p>Lua is licensed under the terms of the MIT license reproduced below. This means that Lua is free software and can be used for both academic and commercial purposes at absolutely no cost.</p>
 <p>For details and rationale, see http://www.lua.org/license.html .</p>
 <p>Copyright © 1994–2013 Lua.org, PUC-Rio.</p>
