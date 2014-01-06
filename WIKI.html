@@ -37,9 +37,10 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <ul>
 <li><a href="#introduction"><span class="toc-section-number">1</span> Introduction</a><ul>
 <li><a href="#inline-help"><span class="toc-section-number">1.1</span> Inline help</a></li>
-<li><a href="#xor-problem"><span class="toc-section-number">1.2</span> XOR problem</a></li>
-<li><a href="#digits-task"><span class="toc-section-number">1.3</span> DIGITS task</a></li>
-<li><a href="#final-remarks"><span class="toc-section-number">1.4</span> Final remarks</a></li>
+<li><a href="#auto-completion"><span class="toc-section-number">1.2</span> Auto-completion</a></li>
+<li><a href="#xor-problem"><span class="toc-section-number">1.3</span> XOR problem</a></li>
+<li><a href="#digits-task"><span class="toc-section-number">1.4</span> DIGITS task</a></li>
+<li><a href="#final-remarks"><span class="toc-section-number">1.5</span> Final remarks</a></li>
 </ul></li>
 <li><a href="#matrix-package"><span class="toc-section-number">2</span> <code>matrix</code> package</a><ul>
 <li><a href="#introduction-1"><span class="toc-section-number">2.1</span> Introduction</a></li>
@@ -204,7 +205,24 @@ april_list<span class="ot">()</span></code></pre>
 <p>The <code>april_dir(string)</code> function takes a string as a parameter and shows the corresponding help via standard output. It is the same as <code>april_help</code> but a lot less verbose.</p>
 <p>The <code>april_list(table)</code> function takes a table and shows its content using <code>pairs</code> function. It has nothing to do with inline help, but is useful in a lot of circumstances when developing scripts.</p>
 <p>Play a little with it, so execute <code>april_help(&quot;ann.components&quot;)</code> and after <code>april_help(&quot;ann.components.base&quot;)</code> and see what happens ;)</p>
-<h2 id="xor-problem"><a href="#xor-problem"><span class="header-section-number">1.2</span> XOR problem</a></h2>
+<h2 id="auto-completion"><a href="#auto-completion"><span class="header-section-number">1.2</span> Auto-completion</a></h2>
+<p>April-ANN incorporates an adaptation of <a href="Lua%20rlcompleter%20module">https://github.com/rrthomas/lua-rlcompleter</a> for Lua 5.2, and for the April-ANN object oriented implementation. It allows to auto-complete pathnames, global names, table fields, and object methods, by using the <code>&lt;tab&gt;</code> key.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">April</span><span class="ot">-</span><span class="kw">ANN</span> <span class="kw">v0</span><span class="dv">.3.1</span><span class="ot">-</span><span class="kw">beta</span> <span class="kw">COMMIT</span> <span class="dv">1278</span>  Copyright <span class="ot">(</span><span class="kw">C</span><span class="ot">)</span> <span class="dv">2012</span><span class="ot">-</span><span class="dv">2014</span> <span class="kw">DSIC</span><span class="ot">-</span><span class="kw">UPV</span><span class="ot">,</span> <span class="kw">CEU</span><span class="ot">-</span><span class="kw">UCH</span>
+<span class="kw">This</span> <span class="kw">program</span> <span class="kw">comes</span> <span class="kw">with</span> <span class="kw">ABSOLUTELY</span> <span class="kw">NO</span> <span class="kw">WARRANTY</span><span class="ot">;</span> <span class="kw">for</span> <span class="kw">details</span> <span class="kw">see</span> <span class="kw">LICENSE</span><span class="ot">.</span><span class="kw">txt</span><span class="ot">.</span>
+<span class="kw">This</span> <span class="kw">is</span> <span class="kw">free</span> <span class="kw">software</span><span class="ot">,</span> <span class="kw">and</span> <span class="kw">you</span> <span class="kw">are</span> <span class="kw">welcome</span> <span class="kw">to</span> <span class="kw">redistribute</span> <span class="kw">it</span>
+<span class="kw">under</span> <span class="kw">certain</span> <span class="kw">conditions</span><span class="ot">;</span> <span class="kw">see</span> <span class="kw">LICENSE</span><span class="ot">.</span><span class="kw">txt</span> <span class="kw">for</span> <span class="kw">details</span><span class="ot">.</span>
+<span class="kw">Lua</span> <span class="dv">5.2.2</span>  Copyright <span class="ot">(</span><span class="kw">C</span><span class="ot">)</span> <span class="dv">1994</span><span class="ot">-</span><span class="dv">2013</span> <span class="kw">Lua</span><span class="ot">.</span><span class="kw">org</span><span class="ot">,</span> <span class="kw">PUC</span><span class="ot">-</span><span class="kw">Rio</span>
+<span class="ot">&gt;</span> <span class="kw">matrix</span><span class="ot">.&lt;</span><span class="kw">tab</span><span class="ot">&gt;&lt;</span><span class="kw">tab</span><span class="ot">&gt;</span>
+<span class="kw">_NAME</span>               <span class="kw">dict</span>                <span class="kw">fromString</span>          <span class="kw">meta_instance</span>
+<span class="fu">_VERSION</span>            <span class="kw">fromFilename</span>        <span class="kw">fromTabFilename</span>     <span class="kw">row_major</span>
+<span class="kw">__sliding_window__</span>  <span class="kw">fromHEX</span>             <span class="kw">join</span>                <span class="kw">saveImage</span>
+<span class="kw">as</span>                  <span class="kw">fromMMap</span>            <span class="kw">loadImage</span>           <span class="kw">saveRAW</span>
+<span class="kw">col_major</span>           <span class="kw">fromPNM</span>             <span class="fu">loadfile</span>            <span class="kw">savefile</span>
+<span class="ot">&gt;</span> <span class="kw">matrix</span><span class="ot">.</span><span class="kw">col</span><span class="ot">&lt;</span><span class="kw">tab</span><span class="ot">&gt;</span>
+<span class="ot">&gt;</span> <span class="kw">matrix</span><span class="ot">.</span><span class="kw">col_major</span><span class="ot">&lt;</span><span class="kw">tab</span><span class="ot">&gt;&lt;</span><span class="kw">tab</span><span class="ot">&gt;</span>
+<span class="kw">col_major</span>
+<span class="ot">&gt;</span> <span class="kw">matrix</span><span class="ot">.</span><span class="kw">col_major</span></code></pre>
+<h2 id="xor-problem"><a href="#xor-problem"><span class="header-section-number">1.3</span> XOR problem</a></h2>
 <p>The code described here is at the repo path <code>EXAMPLES/xor.lua</code>. First, we need to create an ANN component object which will be trained:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">thenet</span>  <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">mlp</span><span class="ot">.</span><span class="kw">all_all</span><span class="ot">.</span>generate<span class="ot">(</span><span class="st">&quot;2 inputs 2 logistic 1 logistic&quot;</span><span class="ot">)</span></code></pre>
 <p>The object <code>thenet</code> is a Multilayer Perceptron (MLP) with 2 inputs, a hidden layer with 2 neurons with logistic activation function, and 1 output neuron with logistic activation function. Some activation functions are available: logistic, tanh, linear, softmax, log_logistic, sin, softsign, softplus, .... (see <code>april_help(&quot;ann.components.actf&quot;)</code>).</p>
@@ -244,7 +262,7 @@ april_list<span class="ot">()</span></code></pre>
 <span class="kw">end</span></code></pre>
 <p>This code trains the ANN for 10,000 epochs, feeding the ANN with <code>input_dataset</code> and using as desired output the given <code>output_dataset</code>. Patterns are grouped at mini-batches of size 4 (bunch_size), and each training epoch is the training with the full dataset.</p>
 <p>This simple example gives you some insight about how to use April-ANN toolkit, but it is not useful in a bit more complicated problems. Next section will explain DIGITS problem, which trains an ANN to classify handwritten digits.</p>
-<h2 id="digits-task"><a href="#digits-task"><span class="header-section-number">1.3</span> DIGITS task</a></h2>
+<h2 id="digits-task"><a href="#digits-task"><span class="header-section-number">1.4</span> DIGITS task</a></h2>
 <p>The task aborded at this section is classification of handwritten digits. The code is at <code>EXAMPLES/digits.lua</code> , and could be executed following this command: <code>april-ann digits.lua</code>. This task uses as data a large PNG image with handwritten digits ordered by columns and rows. Each columns corresponds to each digit class (from 0 to 9), and each row contains 10 examples (one for each class). There are 1000 patterns (100 for each clasS). So, first the image is loaded using this code, and converted to a matrix where 0 represents white color and 1 represents black color:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">digits_image</span> <span class="ot">=</span> <span class="kw">ImageIO</span><span class="ot">.</span>read<span class="ot">(</span><span class="kw">string</span><span class="ot">.</span>get_path<span class="ot">(</span><span class="kw">arg</span><span class="ot">[</span><span class="dv">0</span><span class="ot">])..</span><span class="st">&quot;digits.png&quot;</span><span class="ot">)</span>
 <span class="kw">m1</span>           <span class="ot">=</span> <span class="kw">digits_image</span>:to_grayscale<span class="ot">()</span>:invert_colors<span class="ot">()</span>:matrix<span class="ot">()</span></code></pre>
@@ -344,7 +362,7 @@ april_list<span class="ot">()</span></code></pre>
 printf<span class="ot">(</span><span class="st">&quot;# Wall total time: %.3f    per epoch: %.3f</span><span class="ot">\n</span><span class="st">&quot;</span><span class="ot">,</span> <span class="kw">wall</span><span class="ot">,</span> <span class="kw">wall</span><span class="ot">/</span><span class="kw">num_epochs</span><span class="ot">)</span>
 printf<span class="ot">(</span><span class="st">&quot;# CPU  total time: %.3f    per epoch: %.3f</span><span class="ot">\n</span><span class="st">&quot;</span><span class="ot">,</span> <span class="kw">cpu</span><span class="ot">,</span> <span class="kw">cpu</span><span class="ot">/</span><span class="kw">num_epochs</span><span class="ot">)</span>
 printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quot;</span><span class="ot">,</span> <span class="kw">result</span><span class="ot">.</span><span class="kw">best_val_error</span><span class="ot">)</span></code></pre>
-<h2 id="final-remarks"><a href="#final-remarks"><span class="header-section-number">1.4</span> Final remarks</a></h2>
+<h2 id="final-remarks"><a href="#final-remarks"><span class="header-section-number">1.5</span> Final remarks</a></h2>
 <p>This introduction explains you the basic steps to write and execute scripts for pattern recognition using ANNs and the toolkit April-ANN. Please, feel free to use this scripts as initial template for yours ;)</p>
 <p>April-ANN has a lot of interesting features. The following list show the most important features, which are detailed in the following sections of this documentation:</p>
 <ul>

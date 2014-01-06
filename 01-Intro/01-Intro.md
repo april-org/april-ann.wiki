@@ -24,6 +24,32 @@ The `april_list(table)` function takes a table and shows its content using `pair
 Play a little with it, so execute `april_help("ann.components")` and after
 `april_help("ann.components.base")` and see what happens ;)
 
+## Auto-completion
+
+April-ANN incorporates an adaptation of
+[https://github.com/rrthomas/lua-rlcompleter](Lua rlcompleter module) for Lua
+5.2, and for the April-ANN object oriented implementation. It allows to
+auto-complete pathnames, global names, table fields, and object methods, by using
+the `<tab>` key.
+
+```Lua
+April-ANN v0.3.1-beta COMMIT 1278  Copyright (C) 2012-2014 DSIC-UPV, CEU-UCH
+This program comes with ABSOLUTELY NO WARRANTY; for details see LICENSE.txt.
+This is free software, and you are welcome to redistribute it
+under certain conditions; see LICENSE.txt for details.
+Lua 5.2.2  Copyright (C) 1994-2013 Lua.org, PUC-Rio
+> matrix.<tab><tab>
+_NAME               dict                fromString          meta_instance
+_VERSION            fromFilename        fromTabFilename     row_major
+__sliding_window__  fromHEX             join                saveImage
+as                  fromMMap            loadImage           saveRAW
+col_major           fromPNM             loadfile            savefile
+> matrix.col<tab>
+> matrix.col_major<tab><tab>
+col_major
+> matrix.col_major
+```
+
 ## XOR problem
 
 
