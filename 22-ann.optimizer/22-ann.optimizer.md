@@ -7,7 +7,7 @@ in `ann.optimizer` is an optimizer. Several learning hyperparameters are availab
 depending in the selected optimizer. This learning hyperparameters are known as
 *options*, and could be set **globally** (to all the connection weight layers of
 the ANN), or **layerwise** (to a concrete connection weights object, identified
-by its name). Optimizers implement the following API:
+by its name). Optimizers implement the following API.
 
 ### Interface of `ann.optimizer` classes
 
@@ -56,7 +56,15 @@ return the same values as returned by `eval` function. The parameters are:
   dictionary returned by ANN components method `copy_weights()`. It could be a
   `matrix`, a table of names=>`matrix`, or a `matrix.dict` instance.
   
-## Trainer set and get of hyperparameters###
+## Coupling ANNs with optimizer using `trainable.supervised_trainer` class
+
+The selection of the optimizer could be done during the construction
+of `trainable.supervised_trainer` objects.
+
+```Lua
+> trainer = trainable.supervised_trainer(ann_component, ann.loss.mse(),
+                                       bunch_size, ann.optimizer.sgd())
+```
 
 The hyperparemters of `optimizer` objects can be modified by the `trainer`
 object:
@@ -95,12 +103,12 @@ momentum hyperparameters.
 
 ```Lua
 > opt = ann.optimizer.sgd()
-> loss,gradients,bunch_size = opt:execute(function()
-                                            -- HERE YOUR CODE
-                                            return loss,gradients,bunch_size
-                                          end,
-                                          -- The table with connections
-                                          cnn_table)
+> loss,gradients = opt:execute(function()
+                                 -- HERE YOUR CODE
+                                 return loss,gradients
+                               end,
+                               -- The connections
+                               cnns)
 ```
 
 Its options are (default values are indicated with `=` symbol):
@@ -135,16 +143,11 @@ weights of every neuron to be less than the given parameter.
 
 ## Resilient backpropagation (RProp)
 
-The `ann.optimizer.rprop` class trains the neural network following the *RProp*
+The `ann.optimizer.rprop` class trains the neural network following the [*RProp*](https://en.wikipedia.org/wiki/Rprop)
 algorithm. It incorporates an option to set the number of iterations done with
 every mini-batch of patterns. This optimizer has a step size hyperparameter for
 each weight parameter in the model. All options are global, layer-wise options
-doesn't make sense here. This optimizer needs that `eval_function` returns
-the following values:
-
-1. The loss of a bunch of data.
-
-2. A gradients table.
+doesn't make sense here.
 
 ```Lua
 > opt = ann.optimizer.rprop()
@@ -152,8 +155,8 @@ the following values:
                                  -- HERE YOUR CODE
                                  return loss,gradients
                                end,
-                               -- The table with connections
-                               cnn_table)
+                               -- The connections
+                               cnns)
 ```
 
 Its options are (default values are indicated with `=` symbol):
@@ -196,28 +199,18 @@ saturated with the values `max_step` and `min_step`.
 
 ## Conjugate Gradient (CG)
 
-The `ann.optimizer.cg` class trains the neural network following the *CG*
+The `ann.optimizer.cg` class trains the neural network following the [*CG*](https://en.wikipedia.org/wiki/Conjugate_gradient)
 algorithm. It is a second order Hessian Free optimizer. Its convergence is
-usually faster than SGD algorithm. This optimizer needs that `eval_function`
-returns the following values:
-
-1. The loss of a bunch of data.
-
-2. A gradients table.
-
-3. This third argument will be ignored (bunch-size).
-
-4. The loss matrix of the best CG iteration will be returned as fourth argument
-of `execute` method. However, the argument is not used by the optimizer.
+usually faster than SGD algorithm.
 
 ```Lua
 > opt = ann.optimizer.cg()
-> loss,gradients,_,loss_mat = opt:execute(function()
-                                            -- HERE YOUR CODE
-                                            return loss,gradients,nil,loss_mat
-                                          end,
-                                          -- The table with connections
-                                          cnn_table)
+> loss,gradients = opt:execute(function()
+                                 -- HERE YOUR CODE
+                                 return loss,gradients
+                               end,
+                               -- The connections
+                               cnns)
 ```
 
 Its options are (default values are indicated with `=` symbol):
@@ -240,4 +233,36 @@ rewrite of `minimize.m` written by Carl E. Rasmussen.
 
 ```Lua
 > opt = ann.optimizer.cg() -- an instance
+```
+
+## Quickprop
+
+The `ann.optimizer.quickprop` class trains the neural network following the
+[*Quickprop*](https://en.wikipedia.org/wiki/Quickprop) algorithm.
+It is a second order optimizer which uses
+a quadratic approximation to speed-up the learning convergence. It is usually faster than
+SGD, but can suffer of chaotic oscillations.
+
+```Lua
+> opt = ann.optimizer.quickprop()
+> loss,gradients = opt:execute(function()
+                                 -- HERE YOUR CODE
+                                 return loss,gradients
+                               end,
+                               -- The connections
+                               cnns)
+```
+
+Its options are (default values are indicated with `=` symbol):
+
+- `learning_rate`: It is mandatory to be given.
+- `mu=1.75`: Maximum growth factor.
+- `epsilon=1e-04`: Bootstrap factor.
+- `max_step=1000`: Maximum step value.
+- `weight_decay`: Weights L2 regularization.
+- `L1_norm`: Weight L1 regularization.
+- `max_norm_penalty`: Weight max norm upper bound.
+
+```Lua
+> opt = ann.optimizer.quickprop() -- an instance
 ```
