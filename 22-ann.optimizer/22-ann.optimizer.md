@@ -127,7 +127,7 @@ The training is performed over random data, generated
 on-the-fly:
 
 ```Lua
-weight_grads = matrix.dict() -- upvalue for eval function
+local weight_grads = matrix.dict() -- upvalue for eval function
 for i=1,1000 do
   local input  = matrix(1,256):uniformf(0,1,rnd)
   local output = matrix(1,10):zeros():set(1, rnd:randInt(1,10), 1.0)
