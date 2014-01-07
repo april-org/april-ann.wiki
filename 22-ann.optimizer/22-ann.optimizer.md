@@ -37,7 +37,7 @@ Returns the option which is applicable to the given `layer` name. If a
 *layerwise* option was previously defined, the method returns its
 value. Otherwise, the value of the *global* option will be returned.
 
-#### `loss,gradients = opt:execute(eval,cnn)`
+#### `loss,gradients,... = opt:execute(eval,cnn)`
 
 This is the core function of optimizer objects. It receives two parameters, and
 return the same values as returned by `eval` function. The parameters are:
@@ -54,7 +54,8 @@ return the same values as returned by `eval` function. The parameters are:
 
 - `cnn` a dictionary of matrices with the connection weight objects, as the
   dictionary returned by ANN components method `copy_weights()`. It could be a
-  `matrix`, a table of names=>`matrix`, or a `matrix.dict` instance.
+  `matrix`, a table of names=>`matrix`, or a `matrix.dict` instance. The `execute`
+  method modifies the matrices contained at `cnn`, by following the given gradients.
   
 ## Coupling ANNs with optimizer
 
@@ -98,27 +99,21 @@ trainer:set_layerwise_option("b.*", "L1_norm", 0.0)
 trainer:set_layerwise_option("b.*", "max_norm_penalty", 0.0)
 ```
 
+Doing this, when you call `trainer:train_dataset(...)` or
+trainer:validate_dataset(...)`, the object implements a default
+`eval` function for the optimizer.
+
 ### From the *scratch*
 
 First, you need to construct the ANN component, the loss function and
-the optimizer instance:
+the optimizer instance, and the configuration of the optimizer.
 
 ```Lua
 local thenet = ann.mlp.all_all.generate("256 inputs 128 tanh 10 log_softmax")
 local thenet,cnns = thenet:build()
 local loss = ann.loss.multi_class_cross_entropy()
 local opt  = ann.optimizer.sgd()
-```
-
-The `opt` object requires configuration of its hyper-parameters:
-
-```Lua
 opt:set_option("learning_rate", 0.01)
-opt:set_option("momentum",      0.01)
-opt:set_option("weight_decay",  1e-04)
-for _,b in ipairs{ "b1", "b2" } do
-  opt:set_layerwise_option(b, "weight_decay", 0)
-end
 ```
 
 The initialization of the weights is required:
@@ -128,87 +123,29 @@ local rnd = random(1234)
 for _,w in pairs(cnns) do w:uniformf(-0.1,0.1,rnd) end
 ```
 
-The data loading procedure, which could be implemented using `dataset`,
-will decalare four basic datasets, the input/output for training and
-validation. The function `load_input_output(...)` is an abstraction
-here, you will need to implement the procedure of loading your required
-datasets:
+The training is performed over random data, generated
+on-the-fly:
 
 ```Lua
-local train_input_ds,train_output_ds = load_input_output(training)
-local val_input_ds,val_output_ds     = load_input_output(validation)
-```
-
-The training and validation functions are needed. This two functions can
-use the helper `trainable.dataset_pair_iterator(...)`, which traverses
-a pair of `dataset` instances, and returns an iterator which produces
-input/output `tokens`.
-
-```Lua
-local weight_grads = matrix.dict() -- upvalue of train function
-local train = function(thenet,data,loss,opt)
-  loss:reset()
-  for input,target in trainable.dataset_pair_iterator(data) do
-    local tr_loss,_,tr_matrix =
-      opt:execute(function(it)
+weight_grads = matrix.dict() -- upvalue for eval function
+for i=1,1000 do
+  local input  = matrix(1,256):uniformf(0,1,rnd)
+  local output = matrix(1,10):zeros():set(1, rnd:randInt(1,10), 1.0)
+  opt:execute(function(it)
                     thenet:reset(it)
                     local out = thenet:forward(input)
                     local tr_loss,tr_matrix = loss:compute_loss(out,target)
-                    if not tr_loss then return nil end -- sanity check
                     thenet:backprop(loss:gradient(out,target))
-                    for _,w in pairs(weight_grads) do w:zeros() end
+                    weight_grads:zeros()
                     weight_grads = thenet:compute_gradients(weight_grads)
-                    return tr_loss,weight_grads,tr_matrix
-                  end,
-                  cnns)
-    loss:accum_loss(tr_loss,tr_matrix)
-  end
-  local tr,_=loss:get_accum_loss()
-  return tr
-end
---
-local validate = function(thenet,data,loss)
-  loss:reset()
-  for input,target in trainable.dataset_pair_iterator(data) do
-    thenet:reset()
-    local out = thenet:forward(input)
-    loss:accum_loss(loss:compute_loss(out,target))
-  end
-  local va,_=loss:get_accum_loss()
-  return va
+                    return tr_loss,weight_grads
+               end,
+               cnns)
 end
 ```
 
-Finally, the main training loop, could be implemented using the
-`trainable.train_holdout_validation` class:
-
-```Lua
-local stopping_criterion =
-    trainable.stopping_criteria.make_max_epochs_wo_imp_relative(2)
-train_func = trainable.train_holdout_validation{
-  min_epochs = 100,
-  max_epochs = 1000,
-  stopping_criterion = stopping_criterion
-}
-while train_func:execute(function()
-                           local tr_loss = train(thenet,training_data,loss,opt)
-                           local va_loss = validate(thenet,validation_data,loss)
-                           return thenet,tr_loss,va_loss
-                         end) do
-  print(train_func:get_state_string())
-end
-```
-
-The best ANN can be retrieved from `train_func` by doing:
-
-```Lua
-local best_net = train_func:get_state_table().best
-```
-
-All this code could be modified in order to research new machine
-learning methods. For example, a new regularization technique could
-be implemented inside the `opt:execute` call, modifying the weight
-gradients before given it to the optimizer.
+All this code could be modified in many ways, to customize or implement
+your own methods.
 
 ## Stochastic Gradient Descent
 
