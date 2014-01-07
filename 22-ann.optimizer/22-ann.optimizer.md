@@ -56,10 +56,11 @@ return the same values as returned by `eval` function. The parameters are:
   dictionary returned by ANN components method `copy_weights()`. It could be a
   `matrix`, a table of names=>`matrix`, or a `matrix.dict` instance.
   
-## Coupling ANNs with optimizer using `trainable.supervised_trainer` class
+## Coupling ANNs with optimizer using
 
-The selection of the optimizer could be done during the construction
-of `trainable.supervised_trainer` objects.
+The `trainable.supervised_trainer` class is the default coupling
+between the optimizer, the ANN component and the loss function. The optimizer
+could be set at the constructor:
 
 ```Lua
 > trainer = trainable.supervised_trainer(ann_component, ann.loss.mse(),
