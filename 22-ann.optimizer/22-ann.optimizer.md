@@ -127,10 +127,11 @@ The training is performed over random data, generated
 on-the-fly:
 
 ```Lua
+local M = matrix.col_major -- ANNs need col_major matrices
 local weight_grads = matrix.dict() -- upvalue for eval function
 for i=1,1000 do
-  local input  = matrix(1,256):uniformf(0,1,rnd)
-  local output = matrix(1,10):zeros():set(1, rnd:randInt(1,10), 1.0)
+  local input  = M(1,256):uniformf(0,1,rnd)
+  local target = M(1,10):zeros():set(1, rnd:randInt(1,10), 1.0)
   opt:execute(function(it)
                     thenet:reset(it)
                     local out = thenet:forward(input)
