@@ -148,6 +148,8 @@ end
 All this code could be modified in many ways, to customize or implement
 your own methods.
 
+**NOTE** the full code of this example is available at: EXAMPLES/optimizer-from-scratch.lua
+
 ## Stochastic Gradient Descent
 
 The `ann.optimizer.sgd` class trains the neural network following the
