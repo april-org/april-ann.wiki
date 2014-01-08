@@ -928,7 +928,8 @@ the given table `t` (an array).
 
 #### `median = math.median(t, ini=1, fin=#t)`
 
-Computes and returns the median of the given table `t` (an array).
+Computes and returns the median of the given table `t` (an array). The table
+needs to be sorted.
 
 ### String table extensions
 
