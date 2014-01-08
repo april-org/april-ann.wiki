@@ -18,9 +18,22 @@ same way, it is possible to store an `Image` or `ImageRGB` using the package
 
 A tool module has been deployed to facilitate visualization of images and
 matrices. It depends on **lgi** binding library for Lua 5.2, and uses
-the GTK binding.
+the GTK binding. In order to do the `require "tools.lgi.gtk"` you need
+to have the April-ANN `tools` directory in your `package.path` Lua variable,
+or in your `LUA_PATH` environment variable. By default, the current directory
+is included, so if you execute the `require` being your working directory
+the April-ANN GIT root directory, it will work.
 
 ```
+> gtk = require "tools.lgi.gtk"
+> gtk.show("sheared.png")
+```
+
+If it doesn't work, try add the April-ANN root directory to the
+`package.path` variable.
+
+```
+> package.path = "YOUR_APRIL_ANN_PATH/?.lua;" .. package.path
 > gtk = require "tools.lgi.gtk"
 > gtk.show("sheared.png")
 ```
