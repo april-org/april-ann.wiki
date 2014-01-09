@@ -2,8 +2,12 @@
 
 Related with the module `require("aprilann.trainable")`
 
-This package is a powerful tool when you want to train ANNs following standard
-algorithms. If you want to do some specific tricks, it is possible to modify in
+This package implements the class `trainable.supervised_trainer`,
+which is a powerful tool when you want to train ANNs following standard
+algorithms. Additionally it implements generic functions and iterators
+to implement training loops (dataset iterator, and training function).
+
+If you want to do some specific tricks, it is possible to modify in
 your script the methods described here, or to re-implement the functionality that
 you need.
 
