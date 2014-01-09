@@ -28,7 +28,7 @@ variance from all the calls to `add` method.
 
 - `number = obj:size()` returns the number of elements added.
 
-- `obj:clear()` re-initializes the object.
+- `obj = obj:clear()` re-initializes the object.
 
 ```Lua
 > obj = stats.mean_var()
@@ -44,6 +44,67 @@ variance from all the calls to `add` method.
 8.25	50.785714285714
 > print(obj:size())
 8
+```
+
+## `a,b = stats.confidence_interval(data [, confidence=0.95 ])`
+
+This function receives a table with data (**the data must be sorted before**)
+and returns the confidence interval for the given `confidence` value.
+It returns two numbers, the left limit, and the right limit, being the
+interval `[a,b]`. An example is shown at the next function documentation.
+
+## `table = stats.bootstrap_resampling{ ... }`
+
+This function receives a population of data, performs a random resampling of
+the data and computes a given aggregation function. The procedure is repeated
+several times (bootstrapping technique), and the function returns a table with
+the aggregation computed for all the repetitions.
+
+The function receives a table with this fields:
+
+- `population_size=number` the size of the population.
+
+- `repetitions=number` the number of repetitions of the procedure.
+
+- `sampling=function` a function which returns a random sample from the
+  population.
+
+- `initial=function` a function which returns the initial value of the
+  aggregated.
+  
+- `reducer=function` a function which receives (at least) two values, the
+  aggregated and the value returned by the `sampling` function, and returns
+  a new aggregated value.
+  
+- `postprocess=function` an **optional** field with a function which takes
+  the aggregated computed at the end of a repetition, and post-process in the
+  desired way to return the value. By default it is the identity function.
+
+- `verbose=false` an **optional** boolean indicating if you want or not a
+  verbose output. By default it is `false`.
+  
+The following example takes `1000` random values and performs bootstrap
+resampling over them, computing the mean of the resampled population:
+
+```Lua
+local rnd = random(567)
+-- the random population
+local errors = iterator(range(1,1000)):
+map(function()return rnd:randNorm(0.0,1.0)end):table()
+
+-- executes the bootstrap resampling function
+local resampled_data = stats.bootstrap_resampling{
+  population_size = #errors,
+  repetitions     = 1000,
+  sampling        = function() return rnd:choose(errors) end,
+  initial         = function() return stats.mean_var() end,
+  reducer         = function(acc,v) return acc:add(v) end,
+  postprocess     = function(acc) return acc:compute() end,
+}
+-- the data needs to be sorted
+table.sort(resampled_data, function(a,b) return a[1] < b[1] end)
+-- the 95% confidence interval is computed, being the range [a,b]
+local a,b = stats.confidence_interval(resampled_data, 0.95)
 ```
 
 ## `stats.confusion_matrix`
