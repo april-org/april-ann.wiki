@@ -728,6 +728,9 @@ This method returns the `output_dataset` with the produced data.
 
 ## Training function loop classes
 
+This two classes are useful to build a training loop with a default stopping
+criterion.
+
 ### `trainable.train_wo_validation` class
 
 This class implements the training function without validation, using a stopping
@@ -1016,48 +1019,114 @@ train_func = trainable.train_holdout_validation{
 }
 ```
 
-## Code snippets for hand manipulation of ANN components
+## Dataset iterator functions
+
+The class `trainable.supervised_trainer` uses some generic dataset iterator
+functions, available for the user if needed. Two functions are available:
+`trainable.dataset_pair_iterator` and `trainable.dataset_multiple_iterator`. The
+first is a wrapper around the second one. This iterators could perform
+different traverse methods, depending in the given parameters.
+
+### Lua iterator = `trainable.dataset_pair_iterator{ ... }`
+
+This iterator performs a synchronized traversal of two given datasets
+(normally it is a pair input/output). The function returns a Lua iterator
+which returns three values every time it is called: `input` pattern (a `token`),
+`output` pattern (a `token`), and a Lua table with the indexes of the patterns
+taken in the bunch.
+
+The available traversal modes are:
+
+- **Traverse all the patterns, in sequential way**: the fields of the given
+    table are:
+    - `input_dataset` a `dataset` with the data for input of ANN components.
+    - `output_dataset` a `dataset` with the data for target outputs of ANN
+      components (supervision).
+    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
+      the bunch size instantiated at the `trainer` will be used.
+
+- **Traverse all the patterns in shuffled way**: the fields of the given
+    table are:
+    - `input_dataset` a `dataset` with the data for input of ANN components.
+    - `output_dataset` a `dataset` with the data for target outputs of ANN
+      components (supervision).
+    - `random` a `random` object instance, used to shuffle the patterns.
+    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
+      the bunch size instantiated at the `trainer` will be used.
+
+- **Traverse with replacement**: the fields of the given table are:
+    - `input_dataset` a `dataset` with the data for input of ANN components.
+    - `output_dataset` a `dataset` with the data for target outputs of ANN
+      components (supervision).
+    - `random` a `random` object instance, used to shuffle the patterns.
+    - `replacement` a given number with the size of the replacement.
+    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
+      the bunch size instantiated at the `trainer` will be used.
+
+- **Traverse with distribution**: the fields of the given table are:
+    - `distribution` is an array of tables, where each table contains:
+          - `input_dataset` a `dataset` with the data for input of ANN components.
+          - `output_dataset` a `dataset` with the data for target outputs of ANN
+            components (supervision).
+          - `prob` a number with the probability of taken a pattern from this
+            data source.
+    - `random` a `random` object instance, used to shuffle the patterns.
+    - `replacement` a given number with the size of the replacement.
+    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
+      the bunch size instantiated at the `trainer` will be used.
 
 ```Lua
-function my_train_function(ann_component,
-                           input_dataset_matrix, output_dataset_matrix,
-                           rnd, bunch_size,
-                           loss,
-                           optimizer)
-  local input_dataset_token  = dataset.token.wrapper(input_dataset_matrix)
-  local output_dataset_token = dataset.token.wrapper(output_dataset_matrix)
-  -- generates a shuffled array of pattern indexes
-  local indexes   = rnd:shuffle(input_dataset_token:numPatterns())
-  local gradients = {}
-  -- set loss to zero
-  loss:reset()
-  for i=1,#indexes,bunch_size do
-    -- the current bunch slice
-    local bunch = table.slice(indexes,
-                              i, math.min(i+bunch_size-1,
-                                          input_dataset_token:numPatterns())
-    -- get pattern bunch from input and output datasets
-    local input_bunch   = input_dataset_token:getPatternBunch(bunch)
-    local target_bunch  = output_dataset_token:getPatternBunch(bunch)
-    local _,_,loss_matrix = optimizer:execute(function()
-        -- release component tokens
-        ann_component:reset()
-        -- zeroed gradients
-        for name,mat in pairs(gradients) do mat:zeros() end
-        -- forward and backprop
-        local output = ann_component:forward(input_bunch)
-        ann_component:backprop( loss:gradient( output,
-                                               target_bunch ) )
-        -- gradients and loss
-        gradients = ann_component:compute_gradients(gradients)
-        local tr_loss,tr_loss_matrix = loss:compute_loss(output, target)
-        assert(tr_loss_matrix)
-        return tr_loss,gradients,#bunch,tr_loss_matrix,ann_component
-     end, ann_component:copy_weights())
-    -- add loss to the loss function accumulator
-    loss:accum_loss(loss_matrix)
+> ds_params = { input_dataset = my_input_ds, output_dataset = my_output_ds }
+> for input,output,idxs in trainable.dataset_pair_iterator(ds_params) do
+    -- you can give the input/output to an ANN and loss function
+    print(input,output,idxs)
   end
-  -- the function returns the accumulated loss of all trained patterns
-  return loss:get_accum_loss()
-end
+```
+
+### Lua iterator = `trainable.dataset_multiple_iterator{ ... }`
+
+This iterator performs a synchronized traversal of any number given datasets
+(normally it is a pair input/output). The function returns a Lua iterator
+which returns as many values as the number of given datasets plus one:
+one pattern (a `token`) for each dataset, plus a Lua table with the indexes of the patterns
+taken in the bunch.
+
+The available traversal modes are:
+
+- **Traverse all the patterns, in sequential way**: the fields of the given
+    table are:
+    - `datasets`: a Lua table with the list of dataset for traversal.
+    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
+      the bunch size instantiated at the `trainer` will be used.
+
+- **Traverse all the patterns in shuffled way**: the fields of the given
+    table are:
+    - `datasets`: a Lua table with the list of dataset for traversal.
+    - `random` a `random` object instance, used to shuffle the patterns.
+    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
+      the bunch size instantiated at the `trainer` will be used.
+
+- **Traverse with replacement**: the fields of the given table are:
+    - `datasets`: a Lua table with the list of dataset for traversal.
+    - `random` a `random` object instance, used to shuffle the patterns.
+    - `replacement` a given number with the size of the replacement.
+    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
+      the bunch size instantiated at the `trainer` will be used.
+
+- **Traverse with distribution**: the fields of the given table are:
+    - `distribution` is an array of tables, where each table contains:
+          - `datasets`: a Lua table with the list of dataset for traversal.
+          - `prob` a number with the probability of taken a pattern from this
+            data source.
+    - `random` a `random` object instance, used to shuffle the patterns.
+    - `replacement` a given number with the size of the replacement.
+    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
+      the bunch size instantiated at the `trainer` will be used.
+
+```Lua
+> ds_params = { datasets = { my_ds1, my_ds2, my_ds3 } }
+> for token1,token2,token3,idxs in trainable.dataset_multiple_iterator(ds_params) do
+    -- you can give the token1,token2,token3 to an ANN or a loss function
+    print(token1,token2,token3,idxs)
+  end
 ```
