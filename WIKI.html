@@ -102,10 +102,11 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#ann.optimizer-package"><span class="toc-section-number">8</span> <code>ann.optimizer</code> package</a><ul>
 <li><a href="#introduction-5"><span class="toc-section-number">8.1</span> Introduction</a></li>
-<li><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="toc-section-number">8.2</span> Trainer set and get of hyperparameters</a></li>
+<li><a href="#coupling-anns-with-optimizer"><span class="toc-section-number">8.2</span> Coupling ANNs with optimizer</a></li>
 <li><a href="#stochastic-gradient-descent"><span class="toc-section-number">8.3</span> Stochastic Gradient Descent</a></li>
 <li><a href="#resilient-backpropagation-rprop"><span class="toc-section-number">8.4</span> Resilient backpropagation (RProp)</a></li>
 <li><a href="#conjugate-gradient-cg"><span class="toc-section-number">8.5</span> Conjugate Gradient (CG)</a></li>
+<li><a href="#quickprop"><span class="toc-section-number">8.6</span> Quickprop</a></li>
 </ul></li>
 <li><a href="#ann.autoencoders-package"><span class="toc-section-number">9</span> <code>ann.autoencoders</code> package</a><ul>
 <li><a href="#introduction-6"><span class="toc-section-number">9.1</span> Introduction</a></li>
@@ -116,7 +117,7 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#the-supervised-trainer-class"><span class="toc-section-number">10.2</span> The supervised trainer class</a></li>
 <li><a href="#training-function-loop-classes"><span class="toc-section-number">10.3</span> Training function loop classes</a></li>
 <li><a href="#stopping-criteria-1"><span class="toc-section-number">10.4</span> Stopping criteria</a></li>
-<li><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="toc-section-number">10.5</span> Code snippets for hand manipulation of ANN components</a></li>
+<li><a href="#dataset-iterator-functions"><span class="toc-section-number">10.5</span> Dataset iterator functions</a></li>
 </ul></li>
 <li><a href="#random-package"><span class="toc-section-number">11</span> <code>random</code> package</a><ul>
 <li><a href="#introduction-8"><span class="toc-section-number">11.1</span> Introduction</a></li>
@@ -2218,7 +2219,7 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <h1 id="ann.optimizer-package"><a href="#ann.optimizer-package"><span class="header-section-number">8</span> <code>ann.optimizer</code> package</a></h1>
 <h2 id="introduction-5"><a href="#introduction-5"><span class="header-section-number">8.1</span> Introduction</a></h2>
 <p>Related with the module <code>require(&quot;aprilann.ann.optimizer&quot;)</code>.</p>
-<p>The optimizer is an object which implements the learning algorithm. Every class in <code>ann.optimizer</code> is an optimizer. Several learning hyperparameters are available, depending in the selected optimizer. This learning hyperparameters are known as <em>options</em>, and could be set <strong>globally</strong> (to all the connection weight layers of the ANN), or <strong>layerwise</strong> (to a concrete connection weights object, identified by its name). Optimizers implement the following API:</p>
+<p>The optimizer is an object which implements the learning algorithm. Every class in <code>ann.optimizer</code> is an optimizer. Several learning hyperparameters are available, depending in the selected optimizer. This learning hyperparameters are known as <em>options</em>, and could be set <strong>globally</strong> (to all the connection weight layers of the ANN), or <strong>layerwise</strong> (to a concrete connection weights object, identified by its name). Optimizers implement the following API.</p>
 <h3 id="interface-of-ann.optimizer-classes"><a href="#interface-of-ann.optimizer-classes"><span class="header-section-number">8.1.1</span> Interface of <code>ann.optimizer</code> classes</a></h3>
 <h4 id="other-optclone"><a href="#other-optclone"><span class="header-section-number">8.1.1.1</span> <code>other = opt:clone()</code></a></h4>
 <p>Returns a deep copy of the caller object.</p>
@@ -2232,7 +2233,7 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <p>Returns the <em>layerwise</em> <code>option</code> of the given <code>layer</code> name.</p>
 <h4 id="value-optget_option_oflayer-option"><a href="#value-optget_option_oflayer-option"><span class="header-section-number">8.1.1.6</span> <code>value = opt:get_option_of(layer, option)</code></a></h4>
 <p>Returns the option which is applicable to the given <code>layer</code> name. If a <em>layerwise</em> option was previously defined, the method returns its value. Otherwise, the value of the <em>global</em> option will be returned.</p>
-<h4 id="lossgradients-optexecuteevalcnn"><a href="#lossgradients-optexecuteevalcnn"><span class="header-section-number">8.1.1.7</span> <code>loss,gradients = opt:execute(eval,cnn)</code></a></h4>
+<h4 id="lossgradients...-optexecuteevalcnn"><a href="#lossgradients...-optexecuteevalcnn"><span class="header-section-number">8.1.1.7</span> <code>loss,gradients,... = opt:execute(eval,cnn)</code></a></h4>
 <p>This is the core function of optimizer objects. It receives two parameters, and return the same values as returned by <code>eval</code> function. The parameters are:</p>
 <ul>
 <li><p><code>eval</code> is a Lua function which returns at least the first two parameters of the list below. This function could return more values, all of them will be returned by the call to execute:</p>
@@ -2240,9 +2241,13 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <li><p>The loss of a bunch of data (a mini-batch).</p></li>
 <li><p>A gradients matrix dictionary (as returned by ANN components method <code>compute_gradients()</code>). It could be a <code>matrix</code>, a table of names=&gt;<code>matrix</code>, or a <code>matrix.dict</code> instance.</p></li>
 </ol></li>
-<li><p><code>cnn</code> a dictionary of matrices with the connection weight objects, as the dictionary returned by ANN components method <code>copy_weights()</code>. It could be a <code>matrix</code>, a table of names=&gt;<code>matrix</code>, or a <code>matrix.dict</code> instance.</p></li>
+<li><p><code>cnn</code> a dictionary of matrices with the connection weight objects, as the dictionary returned by ANN components method <code>copy_weights()</code>. It could be a <code>matrix</code>, a table of names=&gt;<code>matrix</code>, or a <code>matrix.dict</code> instance. The <code>execute</code> method modifies the matrices contained at <code>cnn</code>, by following the given gradients.</p></li>
 </ul>
-<h2 id="trainer-set-and-get-of-hyperparameters-1"><a href="#trainer-set-and-get-of-hyperparameters-1"><span class="header-section-number">8.2</span> Trainer set and get of hyperparameters</a></h2>
+<h2 id="coupling-anns-with-optimizer"><a href="#coupling-anns-with-optimizer"><span class="header-section-number">8.2</span> Coupling ANNs with optimizer</a></h2>
+<h3 id="using-a-trainer-object"><a href="#using-a-trainer-object"><span class="header-section-number">8.2.1</span> Using a <code>trainer</code> object</a></h3>
+<p>The <code>trainable.supervised_trainer</code> class is the default coupling between the optimizer, the ANN component and the loss function. The optimizer could be set at the constructor:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">ann_component</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">(),</span>
+                                       <span class="kw">bunch_size</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">())</span></code></pre>
 <p>The hyperparemters of <code>optimizer</code> objects can be modified by the <code>trainer</code> object:</p>
 <ul>
 <li><p><code>trainer:set_option(option,value)</code>: sets a global learning option value.</p></li>
@@ -2262,15 +2267,45 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;L1_norm&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;max_norm_penalty&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span></code></pre>
+<p>Doing this, when you call <code>trainer:train_dataset(...)</code> or trainer:validate_dataset(...)<code>, the object implements a default</code>eval` function for the optimizer.</p>
+<h3 id="from-the-scratch"><a href="#from-the-scratch"><span class="header-section-number">8.2.2</span> From the <em>scratch</em></a></h3>
+<p>First, you need to construct the ANN component, the loss function and the optimizer instance, and the configuration of the optimizer.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">local</span> <span class="kw">thenet</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">mlp</span><span class="ot">.</span><span class="kw">all_all</span><span class="ot">.</span>generate<span class="ot">(</span><span class="st">&quot;256 inputs 128 tanh 10 log_softmax&quot;</span><span class="ot">)</span>
+<span class="kw">local</span> <span class="kw">thenet</span><span class="ot">,</span><span class="kw">cnns</span> <span class="ot">=</span> <span class="kw">thenet</span>:build<span class="ot">()</span>
+<span class="kw">local</span> <span class="kw">loss</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>multi_class_cross_entropy<span class="ot">()</span>
+<span class="kw">local</span> <span class="kw">opt</span>  <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span>
+<span class="kw">opt</span>:set_option<span class="ot">(</span><span class="st">&quot;learning_rate&quot;</span><span class="ot">,</span> <span class="dv">0.01</span><span class="ot">)</span></code></pre>
+<p>The initialization of the weights is required:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">local</span> <span class="kw">rnd</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">)</span>
+<span class="kw">for</span> <span class="kw">_</span><span class="ot">,</span><span class="kw">w</span> <span class="kw">in</span> <span class="fu">pairs</span><span class="ot">(</span><span class="kw">cnns</span><span class="ot">)</span> <span class="kw">do</span> <span class="kw">w</span>:uniformf<span class="ot">(-</span><span class="dv">0.1</span><span class="ot">,</span><span class="dv">0.1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">)</span> <span class="kw">end</span></code></pre>
+<p>The training is performed over random data, generated on-the-fly:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">local</span> <span class="kw">M</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span><span class="kw">col_major</span> <span class="co">-- ANNs need col_major matrices</span>
+<span class="kw">local</span> <span class="kw">weight_grads</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>dict<span class="ot">()</span> <span class="co">-- upvalue for eval function</span>
+<span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1000</span> <span class="kw">do</span>
+  <span class="kw">local</span> <span class="kw">input</span>  <span class="ot">=</span> M<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">256</span><span class="ot">)</span>:uniformf<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">)</span>
+  <span class="kw">local</span> <span class="kw">target</span> <span class="ot">=</span> M<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">10</span><span class="ot">)</span>:zeros<span class="ot">()</span>:set<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span> <span class="kw">rnd</span>:randInt<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">10</span><span class="ot">),</span> <span class="dv">1.0</span><span class="ot">)</span>
+  <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">it</span><span class="ot">)</span>
+                    <span class="kw">thenet</span>:reset<span class="ot">(</span><span class="kw">it</span><span class="ot">)</span>
+                    <span class="kw">local</span> <span class="kw">out</span> <span class="ot">=</span> <span class="kw">thenet</span>:forward<span class="ot">(</span><span class="kw">input</span><span class="ot">)</span>
+                    <span class="kw">local</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">tr_matrix</span> <span class="ot">=</span> <span class="kw">loss</span>:compute_loss<span class="ot">(</span><span class="kw">out</span><span class="ot">,</span><span class="kw">target</span><span class="ot">)</span>
+                    <span class="kw">thenet</span>:backprop<span class="ot">(</span><span class="kw">loss</span>:gradient<span class="ot">(</span><span class="kw">out</span><span class="ot">,</span><span class="kw">target</span><span class="ot">))</span>
+                    <span class="kw">weight_grads</span>:zeros<span class="ot">()</span>
+                    <span class="kw">weight_grads</span> <span class="ot">=</span> <span class="kw">thenet</span>:compute_gradients<span class="ot">(</span><span class="kw">weight_grads</span><span class="ot">)</span>
+                    <span class="kw">return</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">weight_grads</span>
+               <span class="kw">end</span><span class="ot">,</span>
+               <span class="kw">cnns</span><span class="ot">)</span>
+<span class="kw">end</span></code></pre>
+<p>All this code could be modified in many ways, to customize or implement your own methods.</p>
+<p><strong>NOTE</strong> the full code of this example is available at: EXAMPLES/optimizer-from-scratch.lua</p>
 <h2 id="stochastic-gradient-descent"><a href="#stochastic-gradient-descent"><span class="header-section-number">8.3</span> Stochastic Gradient Descent</a></h2>
 <p>The <code>ann.optimizer.sgd</code> class trains the neural network following the <em>Stochastic Grandient Descent</em> algorithm. It incorporates regularization and momentum hyperparameters.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,</span><span class="kw">bunch_size</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
-                                            <span class="co">-- HERE YOUR CODE</span>
-                                            <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,</span><span class="kw">bunch_size</span>
-                                          <span class="kw">end</span><span class="ot">,</span>
-                                          <span class="co">-- The table with connections</span>
-                                          <span class="kw">cnn_table</span><span class="ot">)</span></code></pre>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+                                 <span class="co">-- HERE YOUR CODE</span>
+                                 <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
+                               <span class="kw">end</span><span class="ot">,</span>
+                               <span class="co">-- The connections</span>
+                               <span class="kw">cnns</span><span class="ot">)</span></code></pre>
 <p>Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights.</p></li>
@@ -2284,18 +2319,14 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code>, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h2 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">8.4</span> Resilient backpropagation (RProp)</a></h2>
-<p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <em>RProp</em> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyperparameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here. This optimizer needs that <code>eval_function</code> returns the following values:</p>
-<ol style="list-style-type: decimal">
-<li><p>The loss of a bunch of data.</p></li>
-<li><p>A gradients table.</p></li>
-</ol>
+<p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <a href="https://en.wikipedia.org/wiki/Rprop"><em>RProp</em></a> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyperparameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
                                  <span class="co">-- HERE YOUR CODE</span>
                                  <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
                                <span class="kw">end</span><span class="ot">,</span>
-                               <span class="co">-- The table with connections</span>
-                               <span class="kw">cnn_table</span><span class="ot">)</span></code></pre>
+                               <span class="co">-- The connections</span>
+                               <span class="kw">cnns</span><span class="ot">)</span></code></pre>
 <p>Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><p><code>initial_step=0.1</code>: the initial step size of every weight.</p></li>
@@ -2313,20 +2344,14 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>In the above equations, <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations and <code>sign(grad(.)/grad(L))</code> is the sign of the gradient of the loss function at the given weight. Note that the <code>step</code> is saturated with the values <code>max_step</code> and <code>min_step</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h2 id="conjugate-gradient-cg"><a href="#conjugate-gradient-cg"><span class="header-section-number">8.5</span> Conjugate Gradient (CG)</a></h2>
-<p>The <code>ann.optimizer.cg</code> class trains the neural network following the <em>CG</em> algorithm. It is a second order Hessian Free optimizer. Its convergence is usually faster than SGD algorithm. This optimizer needs that <code>eval_function</code> returns the following values:</p>
-<ol style="list-style-type: decimal">
-<li><p>The loss of a bunch of data.</p></li>
-<li><p>A gradients table.</p></li>
-<li><p>This third argument will be ignored (bunch-size).</p></li>
-<li><p>The loss matrix of the best CG iteration will be returned as fourth argument of <code>execute</code> method. However, the argument is not used by the optimizer.</p></li>
-</ol>
+<p>The <code>ann.optimizer.cg</code> class trains the neural network following the <a href="https://en.wikipedia.org/wiki/Conjugate_gradient"><em>CG</em></a> algorithm. It is a second order Hessian Free optimizer. Its convergence is usually faster than SGD algorithm.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>cg<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,</span><span class="kw">_</span><span class="ot">,</span><span class="kw">loss_mat</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
-                                            <span class="co">-- HERE YOUR CODE</span>
-                                            <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,</span><span class="kw">nil</span><span class="ot">,</span><span class="kw">loss_mat</span>
-                                          <span class="kw">end</span><span class="ot">,</span>
-                                          <span class="co">-- The table with connections</span>
-                                          <span class="kw">cnn_table</span><span class="ot">)</span></code></pre>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+                                 <span class="co">-- HERE YOUR CODE</span>
+                                 <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
+                               <span class="kw">end</span><span class="ot">,</span>
+                               <span class="co">-- The connections</span>
+                               <span class="kw">cnns</span><span class="ot">)</span></code></pre>
 <p>Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><code>rho=0.01</code>: Constant for Wolf-Powell conditions (<em>global option</em>).</li>
@@ -2342,6 +2367,26 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 </ul>
 <p>This implementation is rewrite of Torch 7 <a href="https://github.com/torch/optim/blob/master/cg.lua">optim package</a>, which is a rewrite of <code>minimize.m</code> written by Carl E. Rasmussen.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>cg<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
+<h2 id="quickprop"><a href="#quickprop"><span class="header-section-number">8.6</span> Quickprop</a></h2>
+<p>The <code>ann.optimizer.quickprop</code> class trains the neural network following the <a href="https://en.wikipedia.org/wiki/Quickprop"><em>Quickprop</em></a> algorithm. It is a second order optimizer which uses a quadratic approximation to speed-up the learning convergence. It is usually faster than SGD, but can suffer of chaotic oscillations.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>quickprop<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+                                 <span class="co">-- HERE YOUR CODE</span>
+                                 <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
+                               <span class="kw">end</span><span class="ot">,</span>
+                               <span class="co">-- The connections</span>
+                               <span class="kw">cnns</span><span class="ot">)</span></code></pre>
+<p>Its options are (default values are indicated with <code>=</code> symbol):</p>
+<ul>
+<li><code>learning_rate</code>: It is mandatory to be given.</li>
+<li><code>mu=1.75</code>: Maximum growth factor.</li>
+<li><code>epsilon=1e-04</code>: Bootstrap factor.</li>
+<li><code>max_step=1000</code>: Maximum step value.</li>
+<li><code>weight_decay</code>: Weights L2 regularization.</li>
+<li><code>L1_norm</code>: Weight L1 regularization.</li>
+<li><code>max_norm_penalty</code>: Weight max norm upper bound.</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>quickprop<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h1 id="ann.autoencoders-package"><a href="#ann.autoencoders-package"><span class="header-section-number">9</span> <code>ann.autoencoders</code> package</a></h1>
 <h2 id="introduction-6"><a href="#introduction-6"><span class="header-section-number">9.1</span> Introduction</a></h2>
 <p>Package <code>autoencoders</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.autoencoders)</code>.</p>
@@ -2454,7 +2499,8 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h1 id="trainable-package"><a href="#trainable-package"><span class="header-section-number">10</span> <code>trainable</code> package</a></h1>
 <h2 id="introduction-7"><a href="#introduction-7"><span class="header-section-number">10.1</span> Introduction</a></h2>
 <p>Related with the module <code>require(&quot;aprilann.trainable&quot;)</code></p>
-<p>This package is a powerful tool when you want to train ANNs following standard algorithms. If you want to do some specific tricks, it is possible to modify in your script the methods described here, or to re-implement the functionality that you need.</p>
+<p>This package implements the class <code>trainable.supervised_trainer</code>, which is a powerful tool when you want to train ANNs following standard algorithms. Additionally it implements generic functions and iterators to implement training loops (dataset iterator, and training function).</p>
+<p>If you want to do some specific tricks, it is possible to modify in your script the methods described here, or to re-implement the functionality that you need.</p>
 <h2 id="the-supervised-trainer-class"><a href="#the-supervised-trainer-class"><span class="header-section-number">10.2</span> The supervised trainer class</a></h2>
 <p>The class <code>trainable.supervised_trainer</code> is the most important piece in this package. This class knows the standard API of ANN components, loss functions, optimizers, datasets, and matrix objects, so, this class use them in the correct way to train ANNs following standard algorithms.</p>
 <h3 id="constructor"><a href="#constructor"><span class="header-section-number">10.2.1</span> Constructor</a></h3>
@@ -2846,6 +2892,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h4 id="deprecated-result-trainertrain_wo_validation-..."><a href="#deprecated-result-trainertrain_wo_validation-..."><span class="header-section-number">10.2.10.1</span> DEPRECATED <code>result = trainer:train_wo_validation{ ... }</code></a></h4>
 <h4 id="deprecated-result-trainertrain_holdout_validation-..."><a href="#deprecated-result-trainertrain_holdout_validation-..."><span class="header-section-number">10.2.10.2</span> DEPRECATED <code>result = trainer:train_holdout_validation{ ... }</code></a></h4>
 <h2 id="training-function-loop-classes"><a href="#training-function-loop-classes"><span class="header-section-number">10.3</span> Training function loop classes</a></h2>
+<p>This two classes are useful to build a training loop with a default stopping criterion.</p>
 <h3 id="trainable.train_wo_validation-class"><a href="#trainable.train_wo_validation-class"><span class="header-section-number">10.3.1</span> <code>trainable.train_wo_validation</code> class</a></h3>
 <p>This class implements the training function without validation, using a stopping criterion based on percentage of improvement in training or in number of epochs. The following <strong>methods</strong> are defined:</p>
 <ul>
@@ -3015,48 +3062,90 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
   <span class="kw">end</span><span class="ot">,</span>
   <span class="ot">...</span>
 <span class="ot">}</span></code></pre>
-<h2 id="code-snippets-for-hand-manipulation-of-ann-components"><a href="#code-snippets-for-hand-manipulation-of-ann-components"><span class="header-section-number">10.5</span> Code snippets for hand manipulation of ANN components</a></h2>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">function</span> my_train_function<span class="ot">(</span><span class="kw">ann_component</span><span class="ot">,</span>
-                           <span class="kw">input_dataset_matrix</span><span class="ot">,</span> <span class="kw">output_dataset_matrix</span><span class="ot">,</span>
-                           <span class="kw">rnd</span><span class="ot">,</span> <span class="kw">bunch_size</span><span class="ot">,</span>
-                           <span class="kw">loss</span><span class="ot">,</span>
-                           <span class="kw">optimizer</span><span class="ot">)</span>
-  <span class="kw">local</span> <span class="kw">input_dataset_token</span>  <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span><span class="kw">token</span><span class="ot">.</span>wrapper<span class="ot">(</span><span class="kw">input_dataset_matrix</span><span class="ot">)</span>
-  <span class="kw">local</span> <span class="kw">output_dataset_token</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span><span class="kw">token</span><span class="ot">.</span>wrapper<span class="ot">(</span><span class="kw">output_dataset_matrix</span><span class="ot">)</span>
-  <span class="co">-- generates a shuffled array of pattern indexes</span>
-  <span class="kw">local</span> <span class="kw">indexes</span>   <span class="ot">=</span> <span class="kw">rnd</span>:shuffle<span class="ot">(</span><span class="kw">input_dataset_token</span>:numPatterns<span class="ot">())</span>
-  <span class="kw">local</span> <span class="kw">gradients</span> <span class="ot">=</span> <span class="ot">{}</span>
-  <span class="co">-- set loss to zero</span>
-  <span class="kw">loss</span>:reset<span class="ot">()</span>
-  <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,#</span><span class="kw">indexes</span><span class="ot">,</span><span class="kw">bunch_size</span> <span class="kw">do</span>
-    <span class="co">-- the current bunch slice</span>
-    <span class="kw">local</span> <span class="kw">bunch</span> <span class="ot">=</span> <span class="kw">table</span><span class="ot">.</span>slice<span class="ot">(</span><span class="kw">indexes</span><span class="ot">,</span>
-                              <span class="kw">i</span><span class="ot">,</span> <span class="fu">math.min</span><span class="ot">(</span><span class="kw">i</span><span class="ot">+</span><span class="kw">bunch_size</span><span class="ot">-</span><span class="dv">1</span><span class="ot">,</span>
-                                          <span class="kw">input_dataset_token</span>:numPatterns<span class="ot">())</span>
-    <span class="co">-- get pattern bunch from input and output datasets</span>
-    <span class="kw">local</span> <span class="kw">input_bunch</span>   <span class="ot">=</span> <span class="kw">input_dataset_token</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch</span><span class="ot">)</span>
-    <span class="kw">local</span> <span class="kw">target_bunch</span>  <span class="ot">=</span> <span class="kw">output_dataset_token</span>:getPatternBunch<span class="ot">(</span><span class="kw">bunch</span><span class="ot">)</span>
-    <span class="kw">local</span> <span class="kw">_</span><span class="ot">,</span><span class="kw">_</span><span class="ot">,</span><span class="kw">loss_matrix</span> <span class="ot">=</span> <span class="kw">optimizer</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
-        <span class="co">-- release component tokens</span>
-        <span class="kw">ann_component</span>:reset<span class="ot">()</span>
-        <span class="co">-- zeroed gradients</span>
-        <span class="kw">for</span> <span class="kw">name</span><span class="ot">,</span><span class="kw">mat</span> <span class="kw">in</span> <span class="fu">pairs</span><span class="ot">(</span><span class="kw">gradients</span><span class="ot">)</span> <span class="kw">do</span> <span class="kw">mat</span>:zeros<span class="ot">()</span> <span class="kw">end</span>
-        <span class="co">-- forward and backprop</span>
-        <span class="kw">local</span> <span class="kw">output</span> <span class="ot">=</span> <span class="kw">ann_component</span>:forward<span class="ot">(</span><span class="kw">input_bunch</span><span class="ot">)</span>
-        <span class="kw">ann_component</span>:backprop<span class="ot">(</span> <span class="kw">loss</span>:gradient<span class="ot">(</span> <span class="kw">output</span><span class="ot">,</span>
-                                               <span class="kw">target_bunch</span> <span class="ot">)</span> <span class="ot">)</span>
-        <span class="co">-- gradients and loss</span>
-        <span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">ann_component</span>:compute_gradients<span class="ot">(</span><span class="kw">gradients</span><span class="ot">)</span>
-        <span class="kw">local</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">tr_loss_matrix</span> <span class="ot">=</span> <span class="kw">loss</span>:compute_loss<span class="ot">(</span><span class="kw">output</span><span class="ot">,</span> <span class="kw">target</span><span class="ot">)</span>
-        <span class="fu">assert</span><span class="ot">(</span><span class="kw">tr_loss_matrix</span><span class="ot">)</span>
-        <span class="kw">return</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">gradients</span><span class="ot">,#</span><span class="kw">bunch</span><span class="ot">,</span><span class="kw">tr_loss_matrix</span><span class="ot">,</span><span class="kw">ann_component</span>
-     <span class="kw">end</span><span class="ot">,</span> <span class="kw">ann_component</span>:copy_weights<span class="ot">())</span>
-    <span class="co">-- add loss to the loss function accumulator</span>
-    <span class="kw">loss</span>:accum_loss<span class="ot">(</span><span class="kw">loss_matrix</span><span class="ot">)</span>
-  <span class="kw">end</span>
-  <span class="co">-- the function returns the accumulated loss of all trained patterns</span>
-  <span class="kw">return</span> <span class="kw">loss</span>:get_accum_loss<span class="ot">()</span>
-<span class="kw">end</span></code></pre>
+<h2 id="dataset-iterator-functions"><a href="#dataset-iterator-functions"><span class="header-section-number">10.5</span> Dataset iterator functions</a></h2>
+<p>The class <code>trainable.supervised_trainer</code> uses some generic dataset iterator functions, available for the user if needed. Two functions are available: <code>trainable.dataset_pair_iterator</code> and <code>trainable.dataset_multiple_iterator</code>. The first is a wrapper around the second one. This iterators could perform different traverse methods, depending in the given parameters.</p>
+<h3 id="lua-iterator-trainable.dataset_pair_iterator-..."><a href="#lua-iterator-trainable.dataset_pair_iterator-..."><span class="header-section-number">10.5.1</span> Lua iterator = <code>trainable.dataset_pair_iterator{ ... }</code></a></h3>
+<p>This iterator performs a synchronized traversal of two given datasets (normally it is a pair input/output). The function returns a Lua iterator which returns three values every time it is called: <code>input</code> pattern (a <code>token</code>), <code>output</code> pattern (a <code>token</code>), and a Lua table with the indexes of the patterns taken in the bunch.</p>
+<p>The available traversal modes are:</p>
+<ul>
+<li><strong>Traverse all the patterns, in sequential way</strong>: the fields of the given table are:
+<ul>
+<li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
+<li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+</ul></li>
+<li><strong>Traverse all the patterns in shuffled way</strong>: the fields of the given table are:
+<ul>
+<li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
+<li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
+<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+</ul></li>
+<li><strong>Traverse with replacement</strong>: the fields of the given table are:
+<ul>
+<li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
+<li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
+<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>replacement</code> a given number with the size of the replacement.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+</ul></li>
+<li><strong>Traverse with distribution</strong>: the fields of the given table are:
+<ul>
+<li><code>distribution</code> is an array of tables, where each table contains:
+<ul>
+<li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
+<li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
+<li><code>prob</code> a number with the probability of taken a pattern from this data source.</li>
+</ul></li>
+<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>replacement</code> a given number with the size of the replacement.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+</ul></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">ds_params</span> <span class="ot">=</span> <span class="ot">{</span> <span class="kw">input_dataset</span> <span class="ot">=</span> <span class="kw">my_input_ds</span><span class="ot">,</span> <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">my_output_ds</span> <span class="ot">}</span>
+<span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">input</span><span class="ot">,</span><span class="kw">output</span><span class="ot">,</span><span class="kw">idxs</span> <span class="kw">in</span> <span class="kw">trainable</span><span class="ot">.</span>dataset_pair_iterator<span class="ot">(</span><span class="kw">ds_params</span><span class="ot">)</span> <span class="kw">do</span>
+    <span class="co">-- you can give the input/output to an ANN and loss function</span>
+    <span class="fu">print</span><span class="ot">(</span><span class="kw">input</span><span class="ot">,</span><span class="kw">output</span><span class="ot">,</span><span class="kw">idxs</span><span class="ot">)</span>
+  <span class="kw">end</span></code></pre>
+<h3 id="lua-iterator-trainable.dataset_multiple_iterator-..."><a href="#lua-iterator-trainable.dataset_multiple_iterator-..."><span class="header-section-number">10.5.2</span> Lua iterator = <code>trainable.dataset_multiple_iterator{ ... }</code></a></h3>
+<p>This iterator performs a synchronized traversal of any number given datasets (normally it is a pair input/output). The function returns a Lua iterator which returns as many values as the number of given datasets plus one: one pattern (a <code>token</code>) for each dataset, plus a Lua table with the indexes of the patterns taken in the bunch.</p>
+<p>The available traversal modes are:</p>
+<ul>
+<li><strong>Traverse all the patterns, in sequential way</strong>: the fields of the given table are:
+<ul>
+<li><code>datasets</code>: a Lua table with the list of dataset for traversal.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+</ul></li>
+<li><strong>Traverse all the patterns in shuffled way</strong>: the fields of the given table are:
+<ul>
+<li><code>datasets</code>: a Lua table with the list of dataset for traversal.</li>
+<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+</ul></li>
+<li><strong>Traverse with replacement</strong>: the fields of the given table are:
+<ul>
+<li><code>datasets</code>: a Lua table with the list of dataset for traversal.</li>
+<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>replacement</code> a given number with the size of the replacement.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+</ul></li>
+<li><strong>Traverse with distribution</strong>: the fields of the given table are:
+<ul>
+<li><code>distribution</code> is an array of tables, where each table contains:
+<ul>
+<li><code>datasets</code>: a Lua table with the list of dataset for traversal.</li>
+<li><code>prob</code> a number with the probability of taken a pattern from this data source.</li>
+</ul></li>
+<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>replacement</code> a given number with the size of the replacement.</li>
+<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+</ul></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">ds_params</span> <span class="ot">=</span> <span class="ot">{</span> <span class="kw">datasets</span> <span class="ot">=</span> <span class="ot">{</span> <span class="kw">my_ds1</span><span class="ot">,</span> <span class="kw">my_ds2</span><span class="ot">,</span> <span class="kw">my_ds3</span> <span class="ot">}</span> <span class="ot">}</span>
+<span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">token1</span><span class="ot">,</span><span class="kw">token2</span><span class="ot">,</span><span class="kw">token3</span><span class="ot">,</span><span class="kw">idxs</span> <span class="kw">in</span> <span class="kw">trainable</span><span class="ot">.</span>dataset_multiple_iterator<span class="ot">(</span><span class="kw">ds_params</span><span class="ot">)</span> <span class="kw">do</span>
+    <span class="co">-- you can give the token1,token2,token3 to an ANN or a loss function</span>
+    <span class="fu">print</span><span class="ot">(</span><span class="kw">token1</span><span class="ot">,</span><span class="kw">token2</span><span class="ot">,</span><span class="kw">token3</span><span class="ot">,</span><span class="kw">idxs</span><span class="ot">)</span>
+  <span class="kw">end</span></code></pre>
 <h1 id="random-package"><a href="#random-package"><span class="header-section-number">11</span> <code>random</code> package</a></h1>
 <h2 id="introduction-8"><a href="#introduction-8"><span class="header-section-number">11.1</span> Introduction</a></h2>
 <p>Package <code>random</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.random)</code>.</p>
@@ -4062,7 +4151,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h4 id="stddevtotal-math.stdt-ini1-fint"><a href="#stddevtotal-math.stdt-ini1-fint"><span class="header-section-number">18.3.3.16</span> <code>stddev,total = math.std(t, ini=1, fin=#t)</code></a></h4>
 <p>Computes the stddev, and returns the stddev and the sum of all the elements of the given table <code>t</code> (an array).</p>
 <h4 id="median-math.mediant-ini1-fint"><a href="#median-math.mediant-ini1-fint"><span class="header-section-number">18.3.3.17</span> <code>median = math.median(t, ini=1, fin=#t)</code></a></h4>
-<p>Computes and returns the median of the given table <code>t</code> (an array).</p>
+<p>Computes and returns the median of the given table <code>t</code> (an array). The table needs to be sorted.</p>
 <h3 id="string-table-extensions"><a href="#string-table-extensions"><span class="header-section-number">18.3.4</span> String table extensions</a></h3>
 <h4 id="string-string.truncatestr-columns-prefix"><a href="#string-string.truncatestr-columns-prefix"><span class="header-section-number">18.3.4.1</span> <code>string = string.truncate(str, columns, prefix)</code></a></h4>
 <h4 id="string-string.basenamepath"><a href="#string-string.basenamepath"><span class="header-section-number">18.3.4.2</span> <code>string = string.basename(path)</code></a></h4>
@@ -4224,8 +4313,12 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h2 id="serialization-and-deserialization"><a href="#serialization-and-deserialization"><span class="header-section-number">20.2</span> Serialization and deserialization</a></h2>
 <p>It is possible to load an <code>ImageRGB</code> by using the package <code>ImageIO</code>. In the same way, it is possible to store an <code>Image</code> or <code>ImageRGB</code> using the package <code>ImageIO</code>.</p>
 <h2 id="visualization"><a href="#visualization"><span class="header-section-number">20.3</span> Visualization</a></h2>
-<p>A tool module has been deployed to facilitate visualization of images and matrices. It depends on <strong>lgi</strong> binding library for Lua 5.2, and uses the GTK binding.</p>
+<p>A tool module has been deployed to facilitate visualization of images and matrices. It depends on <a href="https://github.com/pavouk/lgi"><strong>lgi</strong></a> binding library for Lua 5.2, and uses the GTK binding. In order to do the <code>require &quot;tools.lgi.gtk&quot;</code> you need to have the April-ANN <em>ROOT</em> directory in your <code>package.path</code> Lua variable, or in your <code>LUA_PATH</code> environment variable. By default, the current directory is included, so if you execute the <code>require</code> being your working directory the April-ANN GIT root directory, it will work. In any case, <strong>NEVER</strong> add the april_tools directory to the LUA_PATH, because the <em>lgi</em> module will collide with the <em>tools.lgi</em> module.</p>
 <pre><code>&gt; gtk = require &quot;tools.lgi.gtk&quot;
+&gt; gtk.show(&quot;sheared.png&quot;)</code></pre>
+<p>If it doesn't work, try add the April-ANN ROOT directory to the <code>package.path</code> variable.</p>
+<pre><code>&gt; package.path = &quot;YOUR_APRIL_ANN_PATH/?.lua;&quot; .. package.path
+&gt; gtk = require &quot;tools.lgi.gtk&quot;
 &gt; gtk.show(&quot;sheared.png&quot;)</code></pre>
 <h3 id="gtk.showimg1-img2-..."><a href="#gtk.showimg1-img2-..."><span class="header-section-number">20.3.1</span> <code>gtk.show(img1, img2, ...)</code></a></h3>
 <p>This function allows to visualize images using GTK library. It receives a variable number of arguments, and every argument will be displayed in a different window. Every argument could be:</p>

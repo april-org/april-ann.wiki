@@ -39,6 +39,11 @@ This documentation is also available in the following formats:
 
 ## Previous releases documentation
 
+- v0.3.1-alpha WIKI
+  [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.3.1-alpha.pdf),
+  and in
+  [HTML one-page](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.3.1-alpha.html).
+
 - v0.3.0-beta WIKI
   [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.3.0-beta.pdf),
   and in
