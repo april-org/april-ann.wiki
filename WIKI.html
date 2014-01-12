@@ -144,8 +144,9 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#stats-package"><span class="toc-section-number">15</span> <code>stats</code> package</a><ul>
 <li><a href="#introduction-12"><span class="toc-section-number">15.1</span> Introduction</a></li>
 <li><a href="#mean-and-variance-class-stats.mean_var"><span class="toc-section-number">15.2</span> Mean and variance class: <code>stats.mean_var</code></a></li>
-<li><a href="#stats.confusion_matrix"><span class="toc-section-number">15.3</span> <code>stats.confusion_matrix</code></a></li>
-<li><a href="#tpr-stats.iterative_pca-xmatrix-knumber-..."><span class="toc-section-number">15.4</span> <code>T,P,R = stats.iterative_pca{ X=matrix, K=number, ... }</code></a></li>
+<li><a href="#bootstrapping-and-confidence-intervals"><span class="toc-section-number">15.3</span> Bootstrapping and confidence intervals</a></li>
+<li><a href="#principal-components-analysis"><span class="toc-section-number">15.4</span> Principal Components Analysis</a></li>
+<li><a href="#stats.confusion_matrix"><span class="toc-section-number">15.5</span> <code>stats.confusion_matrix</code></a></li>
 </ul></li>
 <li><a href="#stats.mi-package"><span class="toc-section-number">16</span> <code>stats.MI</code> package</a><ul>
 <li><a href="#introduction-13"><span class="toc-section-number">16.1</span> Introduction</a></li>
@@ -2894,49 +2895,52 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h2 id="training-function-loop-classes"><a href="#training-function-loop-classes"><span class="header-section-number">10.3</span> Training function loop classes</a></h2>
 <p>This two classes are useful to build a training loop with a default stopping criterion.</p>
 <h3 id="trainable.train_wo_validation-class"><a href="#trainable.train_wo_validation-class"><span class="header-section-number">10.3.1</span> <code>trainable.train_wo_validation</code> class</a></h3>
-<p>This class implements the training function without validation, using a stopping criterion based on percentage of improvement in training or in number of epochs. The following <strong>methods</strong> are defined:</p>
+<p>This class implements the training function without validation, using a stopping criterion based on percentage of improvement in training or in number of epochs. The following <strong>methods</strong> are defined.</p>
+<h4 id="train_func-trainable.train_wo_validation-..."><a href="#train_func-trainable.train_wo_validation-..."><span class="header-section-number">10.3.1.1</span> <code>train_func = trainable.train_wo_validation{ ... }</code></a></h4>
+<p>The constructor, which receives a table with the following fields:</p>
 <ul>
-<li><code>train_func = trainable.train_wo_validation{ ... }</code>: the constructor, which receives a table with the following fields:
-<ul>
-<li><code>min_epochs=1</code>: the minimum number of epochs of the training. It is <strong>optional</strong>.</li>
-<li><code>max_epochs</code>: the maximum number of epochs of the training, if <code>min_epochs==max_epochs</code> then stopping criteria will be number of epochs.</li>
-<li><code>percentage_stopping_criterion=0.01</code>: a number in range <code>[0,1]</code> indicating the threshold for the percentage of improvement in training loss between two consecutive epochs. If the train loss improvement is less than this number, the training will stops. It is an <strong>optional</strong> field.<br /></li>
-<li><code>first_epoch=1</code>: indicates the number of the first epoch. It is <strong>optional</strong>.</li>
-</ul></li>
+<li><p><code>min_epochs=1</code>: the minimum number of epochs of the training. It is <strong>optional</strong>.</p></li>
+<li><p><code>max_epochs</code>: the maximum number of epochs of the training, if <code>min_epochs==max_epochs</code> then stopping criteria will be number of epochs.</p></li>
+<li><p><code>percentage_stopping_criterion=0.01</code>: a number in range <code>[0,1]</code> indicating the threshold for the percentage of improvement in training loss between two consecutive epochs. If the train loss improvement is less than this number, the training will stops. It is an <strong>optional</strong> field.</p></li>
+<li><p><code>first_epoch=1</code>: indicates the number of the first epoch. It is <strong>optional</strong>.</p></li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- instance using percentage_stopping_criterion=0.01 (default value)</span>
 <span class="ot">&gt;</span> <span class="kw">train_func</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>train_wo_validation<span class="ot">{</span> <span class="kw">max_epochs</span> <span class="ot">=</span> <span class="dv">100</span> <span class="ot">}</span></code></pre>
-<ul>
-<li><code>boolean = train_func:execute(epoch_function)</code>: executes one epoch step. It is the most important method. It receives an <em>epoch function</em>, which is a closure with the responsibility of perform training with one epoch, and it must returns two values: the trained <em>model</em> and the <em>training</em> loss. The method returns <code>true</code> or <code>false</code> depending in if the stopping criterion is satisfied or not.</li>
-</ul>
+<h4 id="boolean-train_funcexecuteepoch_function"><a href="#boolean-train_funcexecuteepoch_function"><span class="header-section-number">10.3.1.2</span> <code>boolean = train_func:execute(epoch_function)</code></a></h4>
+<p>This method executes one epoch step. It is the most important method. It receives an <em>epoch function</em>, which is a closure with the responsibility of perform training with one epoch, and it must returns two values: the trained <em>model</em> and the <em>training</em> loss. The method returns <code>true</code> or <code>false</code> depending in if the stopping criterion is satisfied or not.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">while</span> <span class="kw">train_func</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
                <span class="kw">local</span> <span class="kw">tr</span> <span class="ot">=</span> <span class="kw">trainer</span>:train_dataset<span class="ot">(</span><span class="kw">datosentrenar</span><span class="ot">)</span>
                <span class="kw">return</span> <span class="kw">trainer</span><span class="ot">,</span><span class="kw">tr</span>
              <span class="kw">end</span><span class="ot">)</span> <span class="kw">do</span>
   <span class="fu">print</span><span class="ot">(</span><span class="kw">train_func</span>:get_state_string<span class="ot">())</span>
 <span class="kw">end</span></code></pre>
+<h4 id="train_funcset_paramnamevalue"><a href="#train_funcset_paramnamevalue"><span class="header-section-number">10.3.1.3</span> <code>train_func:set_param(name,value)</code></a></h4>
+<p>This method modifies the value of a parameter previously given at the constructor (or used with its default value).</p>
+<h4 id="value-train_funcget_paramname"><a href="#value-train_funcget_paramname"><span class="header-section-number">10.3.1.4</span> <code>value = train_func:get_param(name)</code></a></h4>
+<p>This method returns the value of a parameter previously given at the constructor (or used with its default value).</p>
+<h4 id="epochtr_losstr_improvementlasttrain_funcget_state"><a href="#epochtr_losstr_improvementlasttrain_funcget_state"><span class="header-section-number">10.3.1.5</span> <code>epoch,tr_loss,tr_improvement,last=train_func:get_state()</code></a></h4>
+<p>This method returns the internal state of the object. <code>last</code> is the trained model returned by the last call to <em>epoch function</em>.</p>
+<h4 id="state-train_funcget_state_table"><a href="#state-train_funcget_state_table"><span class="header-section-number">10.3.1.6</span> <code>state = train_func:get_state_table()</code></a></h4>
+<p>This method returns a table with the following fields:</p>
 <ul>
-<li><p><code>train_func:set_param(name,value)</code>: modifies the value of a parameter previously given at the constructor (or used with its default value).</p></li>
-<li><p><code>value = train_func:get_param(name)</code>: returns the value of a parameter previously given at the constructor (or used with its default value).</p></li>
-<li><p><code>epoch,tr_loss,tr_improvement,last=train_func:get_state()</code>: this method returns the internal state of the object. <code>last</code> is the trained model returned by the last call to <em>epoch function</em>.</p></li>
-<li><code>state = train_func:get_state_table()</code>: returns a table with the following fields:
-<ul>
-<li><code>state.current_epoch</code>: the current epoch.</li>
-<li><code>state.train_error</code>: the train loss at last epoch.</li>
-<li><code>state.train_improvement</code>: the train loss relative improvement.</li>
-<li><code>state.last</code>: the trained model returned by the last call to <em>epoch function</em>.</li>
-</ul></li>
-<li><p><code>string = train_func:get_state_string()</code>: returns a string for printing purposes, with the following format:</p></li>
+<li><p><code>state.current_epoch</code>: the current epoch.</p></li>
+<li><p><code>state.train_error</code>: the train loss at last epoch.</p></li>
+<li><p><code>state.train_improvement</code>: the train loss relative improvement.</p></li>
+<li><p><code>state.last</code>: the trained model returned by the last call to <em>epoch function</em>.</p></li>
 </ul>
+<h4 id="string-train_funcget_state_string"><a href="#string-train_funcget_state_string"><span class="header-section-number">10.3.1.7</span> <code>string = train_func:get_state_string()</code></a></h4>
+<p>This method returns a string for printing purposes, with the following format:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua">  <span class="fu">string.format</span><span class="ot">(</span><span class="st">&quot;%5d %.6f    %.6f&quot;</span><span class="ot">,</span>
                 <span class="kw">state</span><span class="ot">.</span><span class="kw">current_epoch</span><span class="ot">,</span>
                 <span class="kw">state</span><span class="ot">.</span><span class="kw">train_error</span><span class="ot">,</span>
                 <span class="kw">state</span><span class="ot">.</span><span class="kw">train_improvement</span><span class="ot">)</span></code></pre>
-<ul>
-<li><p><code>string = train_func:to_lua_string( [format='binary'] )</code>: returns a string with a serialization of the object.</p></li>
-<li><p><code>train_func:save(filename [, format='binary' [, extra=nil ] ])</code>: saves the state of the object in the given filename, using the given format. Additionally, a table with extra data could be received, and it will be serialized together with the object. The <code>extra</code> table could contain any standard Lua data type, or objects which has implemented the <code>to_lua_string(format)</code> method. <strong>Note</strong> that this method saves the full state, including the last trained model returned in <em>epoch function</em>.</p></li>
-<li><p><code>train_func,extra = trainable.train_wo_validation.load(filename)</code>: loads a previously saved object at the given filename. Additionally, a table with extra data will be returned if it was saved previously. <strong>Note</strong> that this method loads the full state, including the last trained model returned in <em>epoch function</em>.</p></li>
-</ul>
+<h4 id="string-train_functo_lua_string-formatbinary"><a href="#string-train_functo_lua_string-formatbinary"><span class="header-section-number">10.3.1.8</span> <code>string = train_func:to_lua_string( [format='binary'] )</code></a></h4>
+<p>This method returns a string with a serialization of the object.</p>
+<h4 id="train_funcsavefilename-formatbinary-extranil"><a href="#train_funcsavefilename-formatbinary-extranil"><span class="header-section-number">10.3.1.9</span> <code>train_func:save(filename [, format='binary' [, extra=nil ] ])</code></a></h4>
+<p>This method saves the state of the object in the given filename, using the given format. Additionally, a table with extra data could be received, and it will be serialized together with the object. The <code>extra</code> table could contain any standard Lua data type, or objects which has implemented the <code>to_lua_string(format)</code> method. <strong>Note</strong> that this method saves the full state, including the last trained model returned in <em>epoch function</em>.</p>
+<h4 id="train_funcextra-trainable.train_wo_validation.loadfilename"><a href="#train_funcextra-trainable.train_wo_validation.loadfilename"><span class="header-section-number">10.3.1.10</span> <code>train_func,extra = trainable.train_wo_validation.load(filename)</code></a></h4>
+<p>This function loads a previously saved object at the given filename. Additionally, a table with extra data will be returned if it was saved previously. <strong>Note</strong> that this method loads the full state, including the last trained model returned in <em>epoch function</em>.</p>
+<h4 id="code-example"><a href="#code-example"><span class="header-section-number">10.3.1.11</span> Code example</a></h4>
 <p>Finally, here is a code example showing how to use this class:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">trainer</span>    <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">thenet</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">(),</span> <span class="dv">64</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">train_func</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>train_wo_validation<span class="ot">{</span> <span class="kw">max_epochs</span> <span class="ot">=</span> <span class="dv">100</span> <span class="ot">}</span>
@@ -2960,26 +2964,24 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
   <span class="kw">train_func</span>:save<span class="ot">(</span><span class="st">&quot;training.lua&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">,</span> <span class="ot">{</span> <span class="kw">shuffle</span><span class="ot">=</span><span class="kw">training_data</span><span class="ot">.</span><span class="kw">shuffle</span> <span class="ot">})</span>
 <span class="kw">end</span></code></pre>
 <h3 id="trainable.train_holdout_validation-class"><a href="#trainable.train_holdout_validation-class"><span class="header-section-number">10.3.2</span> <code>trainable.train_holdout_validation</code> class</a></h3>
-<p>This class implements the training function with a holdout validation set, using a stopping criterion based on validation or error in number of epochs. This object follows the <a href="http://en.wikipedia.org/wiki/Perceptron">Pocket Algorithm</a>, so, it keeps the model which has the best validation loss during the training. A tolerance in the relative error could be used to decided a minimum improvement to take the model as the best. The following <strong>methods</strong> are defined:</p>
+<p>This class implements the training function with a holdout validation set, using a stopping criterion based on validation or error in number of epochs. This object follows the <a href="http://en.wikipedia.org/wiki/Perceptron">Pocket Algorithm</a>, so, it keeps the model which has the best validation loss during the training. A tolerance in the relative error could be used to decided a minimum improvement to take the model as the best. The following <strong>methods</strong> are defined.</p>
+<h4 id="train_func-trainable.train_wo_validation-...-1"><a href="#train_func-trainable.train_wo_validation-...-1"><span class="header-section-number">10.3.2.1</span> <code>train_func = trainable.train_wo_validation{ ... }</code></a></h4>
+<p>The constructor, which receives a table with the following fields:</p>
 <ul>
-<li><code>train_func = trainable.train_wo_validation{ ... }</code>: the constructor, which receives a table with the following fields:
-<ul>
-<li><code>min_epochs=1</code>: the minimum number of epochs of the training. It is <strong>optional</strong>.</li>
-<li><code>max_epochs</code>: the maximum number of epochs of the training, if <code>min_epochs==max_epochs</code> then stopping criteria will be number of epochs.</li>
-<li><code>epochs_wo_validation=0</code>: the number of epochs where validation loss is ignored, so the best model is the last given. It is <strong>optional</strong>.</li>
-<li><code>stopping_criterion=function() return false end</code>: a stopping criterion function. It will be used to determine when the training must be stopped. The given function is called given it a table with the output of <code>get_state_table()</code> method. It is <strong>optional</strong>. Basic criterion functions are defined in <code>trainable</code> table, and described below this section.</li>
-<li><code>first_epoch=1</code>: indicates the number of the first epoch. It is <strong>optional</strong>.</li>
-<li><code>tolerance=0</code>: the <code>tolerance&gt;=0</code> is the minimum relative difference to take the current validation loss as the best. It is <strong>optional</strong>.</li>
-</ul></li>
+<li><p><code>min_epochs=1</code>: the minimum number of epochs of the training. It is <strong>optional</strong>.</p></li>
+<li><p><code>max_epochs</code>: the maximum number of epochs of the training, if <code>min_epochs==max_epochs</code> then stopping criteria will be number of epochs.</p></li>
+<li><p><code>epochs_wo_validation=0</code>: the number of epochs where validation loss is ignored, so the best model is the last given. It is <strong>optional</strong>.</p></li>
+<li><p><code>stopping_criterion=function() return false end</code>: a stopping criterion function. It will be used to determine when the training must be stopped. The given function is called given it a table with the output of <code>get_state_table()</code> method. It is <strong>optional</strong>. Basic criterion functions are defined in <code>trainable</code> table, and described below this section.</p></li>
+<li><p><code>first_epoch=1</code>: indicates the number of the first epoch. It is <strong>optional</strong>.</p></li>
+<li><p><code>tolerance=0</code>: the <code>tolerance&gt;=0</code> is the minimum relative difference to take the current validation loss as the best. It is <strong>optional</strong>.</p></li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">criterion</span>  <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span><span class="kw">stopping_criteria</span><span class="ot">.</span>make_max_epochs_wo_imp_relative<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">train_func</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>train_holdout_validation<span class="ot">{</span>
                  <span class="kw">stopping_criterion</span> <span class="ot">=</span> <span class="kw">criterion</span><span class="ot">,</span>
                  <span class="kw">max_epochs</span>         <span class="ot">=</span> <span class="kw">max_epochs</span>
                <span class="ot">}</span></code></pre>
-<ul>
-<li><code>boolean = train_func:execute(epoch_function)</code>: executes one epoch step. It is the most important method. It receives an <em>epoch function</em>, which is a closure with the responsibility of perform training with one epoch, and it must returns three values: the trained <em>model</em>, the <em>training</em> loss and the <em>validation</em> loss. The method returns <code>true</code> or <code>false</code> depending in if the stopping criterion is satisfied or not.</li>
-</ul>
+<h4 id="boolean-train_funcexecuteepoch_function-1"><a href="#boolean-train_funcexecuteepoch_function-1"><span class="header-section-number">10.3.2.2</span> <code>boolean = train_func:execute(epoch_function)</code></a></h4>
+<p>This method executes one epoch step. It is the most important method. It receives an <em>epoch function</em>, which is a closure with the responsibility of perform training with one epoch, and it must returns three values: the trained <em>model</em>, the <em>training</em> loss and the <em>validation</em> loss. The method returns <code>true</code> or <code>false</code> depending in if the stopping criterion is satisfied or not.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">while</span> <span class="kw">train_func</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
                <span class="kw">local</span> <span class="kw">tr</span> <span class="ot">=</span> <span class="kw">trainer</span>:train_dataset<span class="ot">(</span><span class="kw">training_data</span><span class="ot">)</span>
                <span class="kw">local</span> <span class="kw">va</span> <span class="ot">=</span> <span class="kw">trainer</span>:validate_dataset<span class="ot">(</span><span class="kw">validation_data</span><span class="ot">)</span>
@@ -2991,33 +2993,38 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
     <span class="kw">train_func</span>:save<span class="ot">(</span><span class="st">&quot;training.lua&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">,</span> <span class="ot">{</span><span class="kw">shuffle</span><span class="ot">=</span><span class="kw">training_data</span><span class="ot">.</span><span class="kw">shuffle</span><span class="ot">})</span>
   <span class="kw">end</span>
 <span class="kw">end</span></code></pre>
+<h4 id="train_funcset_paramnamevalue-1"><a href="#train_funcset_paramnamevalue-1"><span class="header-section-number">10.3.2.3</span> <code>train_func:set_param(name,value)</code></a></h4>
+<p>This method modifies the value of a parameter previously given at the constructor (or used with its default value).</p>
+<h4 id="value-train_funcget_paramname-1"><a href="#value-train_funcget_paramname-1"><span class="header-section-number">10.3.2.4</span> <code>value = train_func:get_param(name)</code></a></h4>
+<p>This method returns the value of a parameter previously given at the constructor (or used with its default value).</p>
+<h4 id="epochtr_lossva_loss...train_funcget_state"><a href="#epochtr_lossva_loss...train_funcget_state"><span class="header-section-number">10.3.2.5</span> <code>epoch,tr_loss,va_loss,...=train_func:get_state()</code></a></h4>
+<p>This method returns the internal state of the object: epoch, training loss, validation loss, best epoch, best validation loss, best model clone, last given model.</p>
+<h4 id="state-train_funcget_state_table-1"><a href="#state-train_funcget_state_table-1"><span class="header-section-number">10.3.2.6</span> <code>state = train_func:get_state_table()</code></a></h4>
+<p>This method returns a table with the following fields:</p>
 <ul>
-<li><p><code>train_func:set_param(name,value)</code>: modifies the value of a parameter previously given at the constructor (or used with its default value).</p></li>
-<li><p><code>value = train_func:get_param(name)</code>: returns the value of a parameter previously given at the constructor (or used with its default value).</p></li>
-<li><p><code>epoch,tr_loss,va_loss,best_epoch,best_va_loss,best,last=train_func:get_state()</code>: this method returns the internal state of the object, where <code>best</code> is the model at the best validation loss epoch and <code>last</code> is the trained model returned by the last call to <em>epoch function</em>.</p></li>
-<li><code>state = train_func:get_state_table()</code>: returns a table with the following fields:
-<ul>
-<li><code>state.current_epoch</code>: the current epoch.</li>
-<li><code>state.train_error</code>: the train loss at last epoch.</li>
-<li><code>state.validation_error</code>: the validation loss at last epoch.</li>
-<li><code>state.best_epoch</code>: the epoch where the best validation loss where found.</li>
-<li><code>state.best_val_error</code>: the validation loss at the best epoch.</li>
-<li><code>state.best</code>: the trained model which achieves the best validation error.</li>
-<li><code>state.last</code>: the trained model returned by the last call to <em>epoch function</em>.</li>
-</ul></li>
-<li><p><code>string = train_func:get_state_string()</code>: returns a string for printing purposes, with the following format:</p></li>
+<li><p><code>state.current_epoch</code>: the current epoch.</p></li>
+<li><p><code>state.train_error</code>: the train loss at last epoch.</p></li>
+<li><p><code>state.validation_error</code>: the validation loss at last epoch.</p></li>
+<li><p><code>state.best_epoch</code>: the epoch where the best validation loss where found.</p></li>
+<li><p><code>state.best_val_error</code>: the validation loss at the best epoch.</p></li>
+<li><p><code>state.best</code>: the trained model which achieves the best validation error.</p></li>
+<li><p><code>state.last</code>: the trained model returned by the last call to <em>epoch function</em>.</p></li>
 </ul>
+<h4 id="string-train_funcget_state_string-1"><a href="#string-train_funcget_state_string-1"><span class="header-section-number">10.3.2.7</span> <code>string = train_func:get_state_string()</code></a></h4>
+<p>This method returns a string for printing purposes, with the following format:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua">  <span class="fu">string.format</span><span class="ot">(</span><span class="st">&quot;%5d %.6f %.6f    %5d %.6f&quot;</span><span class="ot">,</span>
                 <span class="kw">state</span><span class="ot">.</span><span class="kw">current_epoch</span><span class="ot">,</span>
                 <span class="kw">state</span><span class="ot">.</span><span class="kw">train_error</span><span class="ot">,</span>
                 <span class="kw">state</span><span class="ot">.</span><span class="kw">validation_error</span><span class="ot">,</span>
                 <span class="kw">state</span><span class="ot">.</span><span class="kw">best_epoch</span><span class="ot">,</span>
                 <span class="kw">state</span><span class="ot">.</span><span class="kw">best_val_error</span><span class="ot">)</span></code></pre>
-<ul>
-<li><p><code>string = train_func:to_lua_string( [format='binary'] )</code>: returns a string with a serialization of the object.</p></li>
-<li><p><code>train_func:save(filename [, format='binary' [, extra=nil ] ])</code>: saves the state of the object in the given filename, using the given format. Additionally, a table with extra data could be received, and it will be serialized together with the object. The <code>extra</code> table could contain any standard Lua data type, or objects which has implemented the <code>to_lua_string(format)</code> method. <strong>Note</strong> that this method saves the full state, including the last trained model returned in <em>epoch function</em>, and the best trained model. <strong>Note</strong> that the <code>stopping_criterion</code> field is serialized by <code>save</code> method storing the function bytecode plus its upvalues, in order to <code>load</code> it in the same state.</p></li>
-<li><p><code>train_func,extra = trainable.train_holdout_validation.load(filename)</code>: loads a previously saved object at the given filename. Additionally, a table with extra data will be returned if it was saved previously. <strong>Note</strong> that this method loads the full state, including the last trained model returned in <em>epoch function</em>, the best trained model, and the <code>stopping_criterion</code> function with its upvalues.</p></li>
-</ul>
+<h4 id="string-train_functo_lua_string-formatbinary-1"><a href="#string-train_functo_lua_string-formatbinary-1"><span class="header-section-number">10.3.2.8</span> <code>string = train_func:to_lua_string( [format='binary'] )</code></a></h4>
+<p>This method returns a string with a serialization of the object.</p>
+<h4 id="train_funcsavefilename-formatbinary-extranil-1"><a href="#train_funcsavefilename-formatbinary-extranil-1"><span class="header-section-number">10.3.2.9</span> <code>train_func:save(filename [, format='binary' [, extra=nil ] ])</code></a></h4>
+<p>This method saves the state of the object in the given filename, using the given format. Additionally, a table with extra data could be received, and it will be serialized together with the object. The <code>extra</code> table could contain any standard Lua data type, or objects which has implemented the <code>to_lua_string(format)</code> method. <strong>Note</strong> that this method saves the full state, including the last trained model returned in <em>epoch function</em>, and the best trained model. <strong>Note</strong> that the <code>stopping_criterion</code> field is serialized by <code>save</code> method storing the function bytecode plus its upvalues, in order to <code>load</code> it in the same state.</p>
+<h4 id="train_funcextra-trainable.train_holdout_validation.loadfilename"><a href="#train_funcextra-trainable.train_holdout_validation.loadfilename"><span class="header-section-number">10.3.2.10</span> <code>train_func,extra = trainable.train_holdout_validation.load(filename)</code></a></h4>
+<p>This function loads a previously saved object at the given filename. Additionally, a table with extra data will be returned if it was saved previously. <strong>Note</strong> that this method loads the full state, including the last trained model returned in <em>epoch function</em>, the best trained model, and the <code>stopping_criterion</code> function with its upvalues.</p>
+<h4 id="code-example-1"><a href="#code-example-1"><span class="header-section-number">10.3.2.11</span> Code example</a></h4>
 <p>Finally, here is a code example showing how to use this class:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">trainer</span>    <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">thenet</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">(),</span> <span class="dv">64</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">criterion</span>  <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span><span class="kw">stopping_criteria</span><span class="ot">.</span>make_max_epochs_wo_imp_relative<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
@@ -3493,7 +3500,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><p><code>obj = obj:add(table)</code> a method which adds all the elements of the given table (as array) to the set. The elements could be numbers or functions. It returns the caller object.</p></li>
 <li><p><code>mean,variance = obj:compute()</code> computes and returns the accumulated mean and variance from all the calls to <code>add</code> method.</p></li>
 <li><p><code>number = obj:size()</code> returns the number of elements added.</p></li>
-<li><p><code>obj:clear()</code> re-initializes the object.</p></li>
+<li><p><code>obj = obj:clear()</code> re-initializes the object.</p></li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">obj</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>mean_var<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">obj</span>:add<span class="ot">(</span><span class="dv">4</span><span class="ot">)</span>
@@ -3508,8 +3515,122 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="dv">8.25</span>    <span class="dv">50.785714285714</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:size<span class="ot">())</span>
 <span class="dv">8</span></code></pre>
-<h2 id="stats.confusion_matrix"><a href="#stats.confusion_matrix"><span class="header-section-number">15.3</span> <code>stats.confusion_matrix</code></a></h2>
-<h2 id="tpr-stats.iterative_pca-xmatrix-knumber-..."><a href="#tpr-stats.iterative_pca-xmatrix-knumber-..."><span class="header-section-number">15.4</span> <code>T,P,R = stats.iterative_pca{ X=matrix, K=number, ... }</code></a></h2>
+<h2 id="bootstrapping-and-confidence-intervals"><a href="#bootstrapping-and-confidence-intervals"><span class="header-section-number">15.3</span> Bootstrapping and confidence intervals</a></h2>
+<h3 id="ab-stats.confidence_intervaldata-confidence0.95"><a href="#ab-stats.confidence_intervaldata-confidence0.95"><span class="header-section-number">15.3.1</span> <code>a,b = stats.confidence_interval(data [, confidence=0.95 ])</code></a></h3>
+<p>This function receives a table with data (<strong>the data must be sorted before</strong>) and returns the confidence interval for the given <code>confidence</code> value. It returns two numbers, the left limit, and the right limit, being the interval <code>[a,b]</code>. An example is shown at the next function documentation.</p>
+<h3 id="table-stats.bootstrap_resampling-..."><a href="#table-stats.bootstrap_resampling-..."><span class="header-section-number">15.3.2</span> <code>table = stats.bootstrap_resampling{ ... }</code></a></h3>
+<p>This function receives a population of data, performs a random resampling of the data and computes a given aggregation function. The procedure is repeated several times (bootstrapping technique), and the function returns a table with the aggregation computed for all the repetitions.</p>
+<p>The function receives a table with this fields:</p>
+<ul>
+<li><p><code>population_size=number</code> the size of the population.</p></li>
+<li><p><code>repetitions=number</code> the number of repetitions of the procedure.</p></li>
+<li><p><code>sampling=function</code> a function which returns a random sample from the population.</p></li>
+<li><p><code>initial=function</code> a function which returns the initial value of the aggregated.</p></li>
+<li><p><code>reducer=function</code> a function which receives (at least) two values, the aggregated and the value returned by the <code>sampling</code> function, and returns a new aggregated value.</p></li>
+<li><p><code>postprocess=function</code> an <strong>optional</strong> field with a function which takes the aggregated computed at the end of a repetition, and post-process in the desired way to return the value. By default it is the identity function.</p></li>
+<li><p><code>verbose=false</code> an <strong>optional</strong> boolean indicating if you want or not a verbose output. By default it is <code>false</code>.</p></li>
+</ul>
+<p>The following example takes <code>1000</code> random values and performs bootstrap resampling over them, computing the mean of the resampled population:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">local</span> <span class="kw">rnd</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">567</span><span class="ot">)</span>
+<span class="co">-- the random population</span>
+<span class="kw">local</span> <span class="kw">errors</span> <span class="ot">=</span> iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1000</span><span class="ot">))</span>:
+map<span class="ot">(</span><span class="kw">function</span><span class="ot">()</span><span class="kw">return</span> <span class="kw">rnd</span>:randNorm<span class="ot">(</span><span class="dv">0.0</span><span class="ot">,</span><span class="dv">1.0</span><span class="ot">)</span><span class="kw">end</span><span class="ot">)</span>:table<span class="ot">()</span>
+
+<span class="co">-- executes the bootstrap resampling function</span>
+<span class="kw">local</span> <span class="kw">resampled_data</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>bootstrap_resampling<span class="ot">{</span>
+  <span class="kw">population_size</span> <span class="ot">=</span> <span class="ot">#</span><span class="kw">errors</span><span class="ot">,</span>
+  <span class="kw">repetitions</span>     <span class="ot">=</span> <span class="dv">1000</span><span class="ot">,</span>
+  <span class="kw">sampling</span>        <span class="ot">=</span> <span class="kw">function</span><span class="ot">()</span> <span class="kw">return</span> <span class="kw">rnd</span>:choose<span class="ot">(</span><span class="kw">errors</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">,</span>
+  <span class="kw">initial</span>         <span class="ot">=</span> <span class="kw">function</span><span class="ot">()</span> <span class="kw">return</span> <span class="kw">stats</span><span class="ot">.</span>mean_var<span class="ot">()</span> <span class="kw">end</span><span class="ot">,</span>
+  <span class="kw">reducer</span>         <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">acc</span><span class="ot">,</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">acc</span>:add<span class="ot">(</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">,</span>
+  <span class="kw">postprocess</span>     <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">acc</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">acc</span>:compute<span class="ot">()</span> <span class="kw">end</span><span class="ot">,</span>
+<span class="ot">}</span>
+<span class="co">-- the data needs to be sorted</span>
+<span class="fu">table.sort</span><span class="ot">(</span><span class="kw">resampled_data</span><span class="ot">,</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">a</span><span class="ot">,</span><span class="kw">b</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">a</span><span class="ot">[</span><span class="dv">1</span><span class="ot">]</span> <span class="ot">&lt;</span> <span class="kw">b</span><span class="ot">[</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">end</span><span class="ot">)</span>
+<span class="co">-- the 95% confidence interval is computed, being the range [a,b]</span>
+<span class="kw">local</span> <span class="kw">a</span><span class="ot">,</span><span class="kw">b</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>confidence_interval<span class="ot">(</span><span class="kw">resampled_data</span><span class="ot">,</span> <span class="dv">0.95</span><span class="ot">)</span></code></pre>
+<h2 id="principal-components-analysis"><a href="#principal-components-analysis"><span class="header-section-number">15.4</span> Principal Components Analysis</a></h2>
+<h3 id="matrix-stats.mean_centered_by_patternmatrix"><a href="#matrix-stats.mean_centered_by_patternmatrix"><span class="header-section-number">15.4.1</span> <code>matrix = stats.mean_centered_by_pattern(matrix)</code></a></h3>
+<p>This function modifies <strong>in-place</strong> the given <code>matrix</code>, centering all the patterns to have zero-mean. The patterns must be ordered by rows, and the features by columns. The function returns the same <code>matrix</code> as given.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- four patterns, 6 features</span>
+<span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">6</span><span class="ot">)</span>:uniformf<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m</span>
+ <span class="dv">1.10795</span>     <span class="dv">1.55917</span>     <span class="dv">1.35379</span>     <span class="dv">1.22971</span>     <span class="dv">1.38055</span>     <span class="dv">1.81201</span>   
+ <span class="dv">1.1907</span>      <span class="dv">1.58711</span>     <span class="dv">1.38786</span>     <span class="dv">1.55067</span>     <span class="dv">1.01365</span>     <span class="dv">1.6242</span>    
+ <span class="dv">1.94076</span>     <span class="dv">1.33665</span>     <span class="dv">1.28377</span>     <span class="dv">1.72529</span>     <span class="dv">1.26619</span>     <span class="dv">1.60847</span>   
+ <span class="dv">1.64965</span>     <span class="dv">1.65704</span>     <span class="dv">1.55421</span>     <span class="dv">1.80517</span>     <span class="dv">1.68546</span>     <span class="dv">1.92166</span>   
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">4</span><span class="ot">,</span><span class="dv">6</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2575340</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x249c490</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="kw">stats</span><span class="ot">.</span>mean_centered_by_pattern<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m</span>
+<span class="ot">-</span><span class="dv">0.299245</span>    <span class="dv">0.151974</span>   <span class="ot">-</span><span class="dv">0.0534089</span>  <span class="ot">-</span><span class="dv">0.177485</span>   <span class="ot">-</span><span class="dv">0.0266466</span>   <span class="dv">0.404811</span>  
+<span class="ot">-</span><span class="dv">0.201669</span>    <span class="dv">0.194743</span>   <span class="ot">-</span><span class="dv">0.00450444</span>  <span class="dv">0.15831</span>    <span class="ot">-</span><span class="dv">0.378713</span>    <span class="dv">0.231833</span>  
+ <span class="dv">0.413907</span>   <span class="ot">-</span><span class="dv">0.190203</span>   <span class="ot">-</span><span class="dv">0.243086</span>    <span class="dv">0.198439</span>   <span class="ot">-</span><span class="dv">0.260668</span>    <span class="dv">0.081612</span>  
+<span class="ot">-</span><span class="dv">0.0625433</span>  <span class="ot">-</span><span class="dv">0.0551615</span>  <span class="ot">-</span><span class="dv">0.15799</span>     <span class="dv">0.0929705</span>  <span class="ot">-</span><span class="dv">0.0267389</span>   <span class="dv">0.209462</span>  
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">4</span><span class="ot">,</span><span class="dv">6</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2575340</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x249c490</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m</span>:sum<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>:scal<span class="ot">(</span><span class="dv">1</span><span class="ot">/</span><span class="kw">m</span>:dim<span class="ot">(</span><span class="dv">2</span><span class="ot">))</span> <span class="co">-- each pattern is centered</span>
+<span class="ot">-</span><span class="dv">3.97364e-08</span>
+<span class="ot">-</span><span class="dv">1.58946e-07</span>
+<span class="ot">-</span><span class="dv">1.19209e-07</span>
+<span class="ot">-</span><span class="dv">1.39078e-07</span>
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">4</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2519460</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x2491bd0</span><span class="ot">]</span></code></pre>
+<h3 id="usvt-stats.pcamatrix"><a href="#usvt-stats.pcamatrix"><span class="header-section-number">15.4.2</span> <code>U,S,VT = stats.pca(matrix)</code></a></h3>
+<p>This function implements standard PCA algorithm, based on covariance matrix computation, and Singular Values Decomposition (SVD). It is available only for <strong>MKL</strong> build and <strong>MacOS X</strong> build, it doesn't work with standard release build because <strong>Atlas</strong> library doesn't implements SVD. The function receives a <code>matrix</code> (recommended in <code>col_major</code>), where features are columns, and data samples are by rows, that is, for <code>M</code> patterns and <code>N</code> features, the <code>matrix</code> will be of <code>MxN</code> size. The function needs that input <code>matrix</code> was normalized, normally by centering the mean of each pattern (for example, using <code>stats.mean_centered_by_pattern(...)</code> function, or other normalization depending in the task, see <a href="http://ufldl.stanford.edu/wiki/index.php/Data_Preprocessing">UFLDL Tutorial</a> for more information about data normalization).</p>
+<p>The function return three <code>matrix</code> objects, where:</p>
+<ul>
+<li><p><code>U</code> is an orthogonal matrix which contains the eigen-vectors of the covariance matrix, with one eigen-vector per column, sorted in decreasing order.</p></li>
+<li><p><code>S</code> is a vector (diagonal matrix) which corresponds with the singular values of the covariance matrix, sorted in decreasing order.</p></li>
+<li><p><code>VT</code> is equivalent to <code>U</code>, and can be ignored.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- 10000 patterns, 100 features</span>
+<span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>col_major<span class="ot">(</span><span class="dv">10000</span><span class="ot">,</span><span class="dv">100</span><span class="ot">)</span>:uniformf<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>mean_centered_by_pattern<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">U</span><span class="ot">,</span><span class="kw">S</span><span class="ot">,</span><span class="kw">VT</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>pca<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span></code></pre>
+<h3 id="is_is_mass-stats.pca_thresholds-mass0.99"><a href="#is_is_mass-stats.pca_thresholds-mass0.99"><span class="header-section-number">15.4.3</span> <code>i,s_i,s_mass = stats.pca_threshold(S [,mass=0.99] )</code></a></h3>
+<p>This function computes the cutting threshold for a given <code>S</code> vector with the singular values sorted in decreasing order. It receives the matrix, and an <strong>optional</strong> number with the probability mass which you want to retain, by default it is <code>mass=0.99</code>. The function computes three values:</p>
+<ul>
+<li><p><code>i</code> is the index where you need to cut.</p></li>
+<li><p><code>s_i</code> is the singular value at the index <code>i</code>, that is <code>S:get(i)</code>.</p></li>
+<li><p><code>s_mass</code> is the mass accumulated until this index.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>pca_threshold<span class="ot">(</span><span class="kw">S</span><span class="ot">,</span> <span class="dv">0.5</span><span class="ot">)</span>
+<span class="dv">45</span>  <span class="dv">0.084392011165619</span>   <span class="dv">0.49575713463855</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>pca_threshold<span class="ot">(</span><span class="kw">S</span><span class="ot">,</span> <span class="dv">0.7</span><span class="ot">)</span>
+<span class="dv">65</span>  <span class="dv">0.079482264816761</span>   <span class="dv">0.69391569135546</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>pca_threshold<span class="ot">(</span><span class="kw">S</span><span class="ot">)</span>
+<span class="dv">97</span>  <span class="dv">0.06935129314661</span>    <span class="dv">0.98337004707581</span></code></pre>
+<h3 id="matrix-stats.pca_whiteningx-u-s-epsilon0.0"><a href="#matrix-stats.pca_whiteningx-u-s-epsilon0.0"><span class="header-section-number">15.4.4</span> <code>matrix = stats.pca_whitening(X, U, S [, epsilon=0.0] )</code></a></h3>
+<p>This function implments <a href="http://ufldl.stanford.edu/wiki/index.php/Implementing_PCA/Whitening">PCA whitening</a>, given a data <code>matrix</code> <code>X</code> (patterns by rows, features by columns), the <code>U</code> and <code>S</code> <code>matrix</code> objects returned by <code>stats.pca(X)</code>, and an <strong>optional</strong> regularization value <code>epsilon</code> which by default is <code>epsilon=0.0</code>. The function returns a <strong>new allocated</strong> <code>matrix</code>, result of applying the whitening process.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- loading digits from TEST/digitos/digits.png</span>
+<span class="ot">&gt;</span> <span class="kw">img</span> <span class="ot">=</span> <span class="kw">ImageIO</span><span class="ot">.</span>read<span class="ot">(</span><span class="st">&quot;TEST/digitos/digits.png&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> <span class="kw">img</span>:to_grayscale<span class="ot">()</span>:matrix<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">ds</span> <span class="ot">=</span> <span class="kw">dataset</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m</span><span class="ot">,</span> <span class="ot">{</span> <span class="kw">patternSize</span><span class="ot">={</span><span class="dv">16</span><span class="ot">,</span><span class="dv">16</span><span class="ot">},</span> <span class="kw">stepSize</span><span class="ot">={</span><span class="dv">16</span><span class="ot">,</span><span class="dv">16</span><span class="ot">},</span>
+                           <span class="kw">numSteps</span><span class="ot">={</span><span class="dv">100</span><span class="ot">,</span><span class="dv">10</span><span class="ot">}</span> <span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="kw">data_matrix</span> <span class="ot">=</span> <span class="kw">ds</span>:toMatrix<span class="ot">()</span>:clone<span class="ot">(</span><span class="st">&quot;col_major&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">data_matrix</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>mean_centered_by_pattern<span class="ot">(</span><span class="kw">data_matrix</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- PCA computation</span>
+<span class="ot">&gt;</span> <span class="kw">U</span><span class="ot">,</span><span class="kw">S</span><span class="ot">,</span><span class="kw">VT</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>pca<span class="ot">(</span><span class="kw">data_matrix</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- PCA whitening</span>
+<span class="ot">&gt;</span> <span class="kw">data_whitened</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>pca_whitening<span class="ot">(</span><span class="kw">data_matrix</span><span class="ot">,</span> <span class="kw">U</span><span class="ot">,</span> <span class="kw">S</span><span class="ot">,</span> <span class="dv">0.02</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">data_whitened</span>
+<span class="kw">Large</span> <span class="kw">matrix</span><span class="ot">,</span> <span class="kw">not</span> <span class="kw">printed</span> <span class="kw">to</span> <span class="kw">display</span>
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1000</span><span class="ot">,</span><span class="dv">256</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x1be71b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1b23540</span><span class="ot">]</span></code></pre>
+<p>If you want, it is possible to do dimension reduction by given <code>U</code> and <code>S</code> matrix slices, instead of the whole matrices.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- PCA whitening and dimensionality reduction (256 =&gt; 100)</span>
+<span class="ot">&gt;</span> <span class="kw">out</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>pca_whitening<span class="ot">(</span><span class="kw">data_matrix</span><span class="ot">,</span> U<span class="ot">(</span><span class="st">':'</span><span class="ot">,</span><span class="st">'1:100'</span><span class="ot">),</span> S<span class="ot">(</span><span class="st">'1:100'</span><span class="ot">),</span> <span class="dv">0.02</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">out</span>
+<span class="kw">Large</span> <span class="kw">matrix</span><span class="ot">,</span> <span class="kw">not</span> <span class="kw">printed</span> <span class="kw">to</span> <span class="kw">display</span>
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1000</span><span class="ot">,</span><span class="dv">100</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0xe5c070</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xe5c140</span><span class="ot">]</span></code></pre>
+<p>See also documentation of <code>ann.components.pca_whitening</code> (when available).</p>
+<h3 id="x-stats.zca_whiteningxusepsilon"><a href="#x-stats.zca_whiteningxusepsilon"><span class="header-section-number">15.4.5</span> <code>X = stats.zca_whitening(X,U,S,epsilon)</code></a></h3>
+<p>This function receives the same arguments as <code>stats.pca_whitening</code>, but instead of do a PCA whitening, it computes a ZCA whitening. In this case, the output is the given <code>matrix</code> <code>X</code>, so, the computation is done <strong>in-place</strong>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- ZCA whitening</span>
+<span class="ot">&gt;</span> <span class="kw">data_whitened</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>zca_whitening<span class="ot">(</span><span class="kw">data_matrix</span>:clone<span class="ot">(),</span> <span class="kw">U</span><span class="ot">,</span> <span class="kw">S</span><span class="ot">,</span> <span class="dv">0.02</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- write to disk</span>
+<span class="ot">&gt;</span> <span class="kw">aux</span> <span class="ot">=</span> <span class="kw">data_whitened</span>:clone<span class="ot">(</span><span class="st">&quot;row_major&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">sw</span> <span class="kw">in</span> <span class="kw">aux</span>:sliding_window<span class="ot">()</span>:iterate<span class="ot">()</span> <span class="kw">do</span> <span class="kw">sw</span>:adjust_range<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">1</span><span class="ot">)</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">ImageIO</span><span class="ot">.</span>write<span class="ot">(</span>Image<span class="ot">(</span><span class="kw">aux</span><span class="ot">),</span> <span class="st">&quot;digits-whitened.png&quot;</span><span class="ot">)</span></code></pre>
+<h3 id="tpr-stats.iterative_pca-..."><a href="#tpr-stats.iterative_pca-..."><span class="header-section-number">15.4.6</span> <code>T,P,R = stats.iterative_pca{ ... }</code></a></h3>
+<p><strong>WARNING</strong> this implementation is in experimental stage.</p>
 <p>Implementation of PCA-GS algorithm, an iterative efficient algorithm for PCA computation. This code is translated from GSL CBLAS implementation of the paper <em><a href="http://arxiv.org/pdf/0811.1081.pdf">Parallel GPU Implementation of Iterative PCA Algorithms, M. Andrecut</a></em>. The function receives a table with the following fields:</p>
 <ul>
 <li><p><code>X=matrix</code>: a MxN <code>matrix</code>, M number of patterns, N pattern size.</p></li>
@@ -3523,6 +3644,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><p>The <code>P</code> loads matrix, with size NxK.</p></li>
 <li><p>The <code>R</code> residuals matrix, with size MxN.</p></li>
 </ul>
+<h2 id="stats.confusion_matrix"><a href="#stats.confusion_matrix"><span class="header-section-number">15.5</span> <code>stats.confusion_matrix</code></a></h2>
 <h1 id="stats.mi-package"><a href="#stats.mi-package"><span class="header-section-number">16</span> <code>stats.MI</code> package</a></h1>
 <h2 id="introduction-13"><a href="#introduction-13"><span class="header-section-number">16.1</span> Introduction</a></h2>
 <p>Package <code>stats.MI</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.stats.MI)</code>.</p>
