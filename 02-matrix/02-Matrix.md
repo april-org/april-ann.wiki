@@ -1298,6 +1298,10 @@ the returned matrix won't be correct. It can work with `row_major` matrices, but
 internally they are transformed to `col_major`, so it is **more efficient** to compute the inverse over
 `col_major` matrices.
 
+### `U,S,V = m:svd()`
+
+This method computes the Singular Values Decomposition of the caller `matrix`.
+
 ## Component-wise operations
 
 This operations are applied **in-place** and over all the components of

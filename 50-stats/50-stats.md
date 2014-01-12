@@ -144,9 +144,7 @@ features by columns. The function returns the same `matrix` as given.
 ### `U,S,VT = stats.pca(matrix)`
 
 This function implements standard PCA algorithm, based on covariance matrix
-computation, and Singular Values Decomposition (SVD). It is available only for
-**MKL** build and **MacOS X** build, it doesn't work with standard release build
-because **Atlas** library doesn't implements SVD.  The function receives a
+computation, and Singular Values Decomposition (SVD). The function receives a
 `matrix` (recommended in `col_major`), where features are columns, and data
 samples are by rows, that is, for `M` patterns and `N` features, the `matrix`
 will be of `MxN` size. The function needs that input `matrix` was normalized,
