@@ -1291,16 +1291,26 @@ object.
 
 ## LAPACK interface
 
-### `matrix = m:inv()`
-
-Computes the inverse of the caller matrix. Check that your matrix is not singular, otherwise
-the returned matrix won't be correct. It can work with `row_major` matrices, but
-internally they are transformed to `col_major`, so it is **more efficient** to compute the inverse over
-`col_major` matrices.
-
 ### `U,S,V = m:svd()`
 
 This method computes the Singular Values Decomposition of the caller `matrix`.
+The decomposition is computed in `col_major` order, so the returned matrices
+will be in `col_major`.
+
+### `matrix = m:inv()`
+
+Computes the inverse of the caller matrix. Check that your matrix is not
+singular, otherwise the returned matrix won't be correct. It can work with
+`row_major` matrices, but internally they are transformed to `col_major`.
+The returned `matrix` will be in `col_major`.
+
+### `matrix = m:pinv()`
+
+Computes the pseudo-inverse of the caller matrix, using the
+[SVD method](https://en.wikipedia.org/wiki/Moore%E2%80%93Penrose_pseudoinverse#Singular_value_decomposition_.28SVD.29).
+Internally it uses `col_major` order, so the returned `matrix` will be in
+`col_major`.
+
 
 ## Component-wise operations
 
