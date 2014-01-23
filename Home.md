@@ -34,6 +34,8 @@ This documentation is also available in the following formats:
 62. Package [Image](wiki/62-Image) description and reference
 63. Package [ImageIO](wiki/63-ImageIO) description and reference
 64. Package [AffineTransform2D](wiki/64-AffineTransform2D) description and reference
+70. Package [clustering](wiki/70-clustering) description and reference
+71. Package [knn](wiki/71-knn) description and reference
 80. Tool [random search hyperparameter optimization](wiki/80-hyperparameter) description and reference
 99. [FAQ](wiki/99-FAQ)
 
