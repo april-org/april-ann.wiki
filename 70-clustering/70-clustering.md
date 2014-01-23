@@ -20,7 +20,7 @@ different input arguments, and depending on them, the algorithm could be
 specialized. The function returns a number with the distortion of the clustering
 result, and a `matrix` with the centroids (ordered by rows).
 
-### Starting from a set of known centroids
+#### Starting from a set of known centroids
 
 In this case, the function receives a `matrix` with the initial set of
 centroids. The given table argument must contain the following fields:

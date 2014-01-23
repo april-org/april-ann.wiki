@@ -4595,7 +4595,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <p>This package contains an implementation of <a href="https://en.wikipedia.org/wiki/K-means_clustering">k-means clustering</a> designed to be very efficient with large databases (as large as it could be contained in your main memory), but with a small number of clusters.</p>
 <h3 id="distortioncentroids-clustering.kmeans.matrix-..."><a href="#distortioncentroids-clustering.kmeans.matrix-..."><span class="header-section-number">23.2.1</span> <code>distortion,centroids = clustering.kmeans.matrix{ ... }</code></a></h3>
 <p>This is the main function of the clustering algorithm. It receives a table with different input arguments, and depending on them, the algorithm could be specialized. The function returns a number with the distortion of the clustering result, and a <code>matrix</code> with the centroids (ordered by rows).</p>
-<h3 id="starting-from-a-set-of-known-centroids"><a href="#starting-from-a-set-of-known-centroids"><span class="header-section-number">23.2.2</span> Starting from a set of known centroids</a></h3>
+<h4 id="starting-from-a-set-of-known-centroids"><a href="#starting-from-a-set-of-known-centroids"><span class="header-section-number">23.2.1.1</span> Starting from a set of known centroids</a></h4>
 <p>In this case, the function receives a <code>matrix</code> with the initial set of centroids. The given table argument must contain the following fields:</p>
 <ul>
 <li><p><code>data</code>: it is a <code>matrix</code> where the data points are ordered by rows.</p></li>
@@ -4621,7 +4621,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
  <span class="dv">1</span>           <span class="dv">2</span>         
  <span class="dv">6</span>           <span class="dv">7</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1131c30</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1131d00</span><span class="ot">]</span></code></pre>
-<h4 id="starting-from-scratch"><a href="#starting-from-scratch"><span class="header-section-number">23.2.2.1</span> Starting from <strong>scratch</strong></a></h4>
+<h4 id="starting-from-scratch"><a href="#starting-from-scratch"><span class="header-section-number">23.2.1.2</span> Starting from <strong>scratch</strong></a></h4>
 <p>In this case, the algorithm is implemented in two parts, first the <strong>refine</strong> algorithm published by <a href="http://research.microsoft.com/apps/pubs/default.aspx?id=68490">P.S. Bradley and U.M. Fayyad</a> is used to initialize the centroids <code>matrix</code>. After that, the standard clustering algorithm will be used. The given table argument must contain the following fields:</p>
 <ul>
 <li><p><code>data</code>: it is a <code>matrix</code> where the data points are ordered by rows.</p></li>
@@ -4646,7 +4646,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
  <span class="dv">2</span>           <span class="dv">3</span>         
  <span class="dv">7</span>           <span class="dv">8</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x25d1180</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x25d1250</span><span class="ot">]</span></code></pre>
-<h3 id="scoretclustering.kmeans.matrix.find_clustersxc-t-verbose"><a href="#scoretclustering.kmeans.matrix.find_clustersxc-t-verbose"><span class="header-section-number">23.2.3</span> <code>score,T=clustering.kmeans.matrix.find_clusters(X,C [,T [,verbose]])</code></a></h3>
+<h3 id="scoretclustering.kmeans.matrix.find_clustersxc-t-verbose"><a href="#scoretclustering.kmeans.matrix.find_clustersxc-t-verbose"><span class="header-section-number">23.2.2</span> <code>score,T=clustering.kmeans.matrix.find_clusters(X,C [,T [,verbose]])</code></a></h3>
 <p>This function classifies <code>X</code> (a <code>matrix</code> with data) in the closest centroid <code>C</code> (a <code>matrix</code> with the centroids), and returns the <code>score</code> of the classification and the tags <code>T</code> (a <code>matrixInt32</code>). The function receives positional arguments:</p>
 <ol style="list-style-type: decimal">
 <li><p><code>X</code>: a <code>matrix</code> with the data ordered by rows (N rows, D columns).</p></li>
