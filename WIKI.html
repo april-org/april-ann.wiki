@@ -184,14 +184,22 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#introduction-19"><span class="toc-section-number">22.1</span> Introduction</a></li>
 <li><a href="#affinetransform2d-class"><span class="toc-section-number">22.2</span> <code>AffineTransform2D</code> class</a></li>
 </ul></li>
-<li><a href="#hyperparameter-optimization-tool"><span class="toc-section-number">23</span> Hyperparameter Optimization tool</a><ul>
+<li><a href="#clustering-package"><span class="toc-section-number">23</span> <code>clustering</code> package</a><ul>
 <li><a href="#introduction-20"><span class="toc-section-number">23.1</span> Introduction</a></li>
-<li><a href="#random-search-hyperparameter-optimization"><span class="toc-section-number">23.2</span> Random search hyperparameter optimization</a></li>
+<li><a href="#package-clustering.kmeans.matrix"><span class="toc-section-number">23.2</span> Package <code>clustering.kmeans.matrix</code></a></li>
 </ul></li>
-<li><a href="#faq"><span class="toc-section-number">24</span> FAQ</a></li>
-<li><a href="#license"><span class="toc-section-number">25</span> LICENSE</a><ul>
-<li><a href="#gnu-general-public-license"><span class="toc-section-number">25.1</span> GNU GENERAL PUBLIC LICENSE</a></li>
-<li><a href="#lua-license"><span class="toc-section-number">25.2</span> Lua license</a></li>
+<li><a href="#knn-package"><span class="toc-section-number">24</span> <code>knn</code> package</a><ul>
+<li><a href="#introduction-21"><span class="toc-section-number">24.1</span> Introduction</a></li>
+<li><a href="#class-knn.kdtree"><span class="toc-section-number">24.2</span> Class <code>knn.kdtree</code></a></li>
+</ul></li>
+<li><a href="#hyperparameter-optimization-tool"><span class="toc-section-number">25</span> Hyperparameter Optimization tool</a><ul>
+<li><a href="#introduction-22"><span class="toc-section-number">25.1</span> Introduction</a></li>
+<li><a href="#random-search-hyperparameter-optimization"><span class="toc-section-number">25.2</span> Random search hyperparameter optimization</a></li>
+</ul></li>
+<li><a href="#faq"><span class="toc-section-number">26</span> FAQ</a></li>
+<li><a href="#license"><span class="toc-section-number">27</span> LICENSE</a><ul>
+<li><a href="#gnu-general-public-license"><span class="toc-section-number">27.1</span> GNU GENERAL PUBLIC LICENSE</a></li>
+<li><a href="#lua-license"><span class="toc-section-number">27.2</span> Lua license</a></li>
 </ul></li>
 </ul>
 </div>
@@ -1159,10 +1167,12 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">3</span> <span class="dv">4</span> <span class="dv">9</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1fb64e0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1fbd600</span><span class="ot">]</span></code></pre>
 <h2 id="lapack-interface"><a href="#lapack-interface"><span class="header-section-number">2.11</span> LAPACK interface</a></h2>
-<h3 id="matrix-minv"><a href="#matrix-minv"><span class="header-section-number">2.11.1</span> <code>matrix = m:inv()</code></a></h3>
-<p>Computes the inverse of the caller matrix. Check that your matrix is not singular, otherwise the returned matrix won't be correct. It can work with <code>row_major</code> matrices, but internally they are transformed to <code>col_major</code>, so it is <strong>more efficient</strong> to compute the inverse over <code>col_major</code> matrices.</p>
-<h3 id="usv-msvd"><a href="#usv-msvd"><span class="header-section-number">2.11.2</span> <code>U,S,V = m:svd()</code></a></h3>
-<p>This method computes the Singular Values Decomposition of the caller <code>matrix</code>.</p>
+<h3 id="usv-msvd"><a href="#usv-msvd"><span class="header-section-number">2.11.1</span> <code>U,S,V = m:svd()</code></a></h3>
+<p>This method computes the Singular Values Decomposition of the caller <code>matrix</code>. The decomposition is computed in <code>col_major</code> order, so the returned matrices will be in <code>col_major</code>.</p>
+<h3 id="matrix-minv"><a href="#matrix-minv"><span class="header-section-number">2.11.2</span> <code>matrix = m:inv()</code></a></h3>
+<p>Computes the inverse of the caller matrix. Check that your matrix is not singular, otherwise the returned matrix won't be correct. It can work with <code>row_major</code> matrices, but internally they are transformed to <code>col_major</code>. The returned <code>matrix</code> will be in <code>col_major</code>.</p>
+<h3 id="matrix-mpinv"><a href="#matrix-mpinv"><span class="header-section-number">2.11.3</span> <code>matrix = m:pinv()</code></a></h3>
+<p>Computes the pseudo-inverse of the caller matrix, using the <a href="https://en.wikipedia.org/wiki/Moore%E2%80%93Penrose_pseudoinverse#Singular_value_decomposition_.28SVD.29">SVD method</a>. Internally it uses <code>col_major</code> order, so the returned <code>matrix</code> will be in <code>col_major</code>.</p>
 <h2 id="component-wise-operations"><a href="#component-wise-operations"><span class="header-section-number">2.12</span> Component-wise operations</a></h2>
 <p>This operations are applied <strong>in-place</strong> and over all the components of the caller matrix. If it is possible, the caller matrix is returned.</p>
 <h3 id="matrix-mtan"><a href="#matrix-mtan"><span class="header-section-number">2.12.1</span> <code>matrix = m:tan()</code></a></h3>
@@ -4577,10 +4587,158 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <h3 id="obj-objtranslatex-y"><a href="#obj-objtranslatex-y"><span class="header-section-number">22.2.5</span> <code>obj = obj:translate(x, y)</code></a></h3>
 <h3 id="obj-objshearangle_x-angle_y"><a href="#obj-objshearangle_x-angle_y"><span class="header-section-number">22.2.6</span> <code>obj = obj:shear(angle_x, angle_y)</code></a></h3>
 <h3 id="dstxdsty-objtransformx-y"><a href="#dstxdsty-objtransformx-y"><span class="header-section-number">22.2.7</span> <code>dstx,dsty = obj:transform(x, y)</code></a></h3>
-<h1 id="hyperparameter-optimization-tool"><a href="#hyperparameter-optimization-tool"><span class="header-section-number">23</span> Hyperparameter Optimization tool</a></h1>
+<h1 id="clustering-package"><a href="#clustering-package"><span class="header-section-number">23</span> <code>clustering</code> package</a></h1>
 <h2 id="introduction-20"><a href="#introduction-20"><span class="header-section-number">23.1</span> Introduction</a></h2>
+<p>Package <code>clustering.kmeans.matrix</code>, available in Lua with <code>require(&quot;aprilann.clustering.kmeans.matrix&quot;)</code>.</p>
+<p>The package <code>clustering</code> is developed to contain different clustering implementations. Currently, only one is available.</p>
+<h2 id="package-clustering.kmeans.matrix"><a href="#package-clustering.kmeans.matrix"><span class="header-section-number">23.2</span> Package <code>clustering.kmeans.matrix</code></a></h2>
+<p>This package contains an implementation of <a href="https://en.wikipedia.org/wiki/K-means_clustering">k-means clustering</a> designed to be very efficient with large databases (as large as it could be contained in your main memory), but with a small number of clusters.</p>
+<h3 id="distortioncentroids-clustering.kmeans.matrix-..."><a href="#distortioncentroids-clustering.kmeans.matrix-..."><span class="header-section-number">23.2.1</span> <code>distortion,centroids = clustering.kmeans.matrix{ ... }</code></a></h3>
+<p>This is the main function of the clustering algorithm. It receives a table with different input arguments, and depending on them, the algorithm could be specialized. The function returns a number with the distortion of the clustering result, and a <code>matrix</code> with the centroids (ordered by rows).</p>
+<h3 id="starting-from-a-set-of-known-centroids"><a href="#starting-from-a-set-of-known-centroids"><span class="header-section-number">23.2.2</span> Starting from a set of known centroids</a></h3>
+<p>In this case, the function receives a <code>matrix</code> with the initial set of centroids. The given table argument must contain the following fields:</p>
+<ul>
+<li><p><code>data</code>: it is a <code>matrix</code> where the data points are ordered by rows.</p></li>
+<li><p><code>centroids</code>: it is a <code>matrix</code> with the initial value of the centroids, oredered by rows.</p></li>
+<li><p><code>max_iter=100</code>: the maximum number of clustering iterations, by default it is <code>max_iter=100</code>.</p></li>
+<li><p><code>threshold=1e-05</code>: the threshold for stopping clustering algorithm, by default it is <code>threshold=1e-05</code>.</p></li>
+<li><p><code>verbose=false</code>: a boolean indicating verbosity.</p></li>
+</ul>
+<p>The algorithm is executed and the given centroids <code>matrix</code> will be updated with the newer centroids, resulting from the clustering algorithm.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">data</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">5</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">clusters</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,{</span><span class="dv">0</span><span class="ot">,</span><span class="dv">0</span><span class="ot">,</span>  <span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">clusters</span>
+ <span class="dv">0</span>           <span class="dv">0</span>         
+ <span class="dv">1</span>           <span class="dv">1</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1131c30</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1131d00</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="kw">res</span><span class="ot">,</span> <span class="kw">C</span> <span class="ot">=</span> <span class="kw">clustering</span><span class="ot">.</span><span class="kw">kmeans</span><span class="ot">.</span>matrix<span class="ot">{</span> 
+    <span class="kw">data</span> <span class="ot">=</span> <span class="kw">data</span><span class="ot">,</span>
+    <span class="kw">centroids</span> <span class="ot">=</span> <span class="kw">clusters</span>
+  <span class="ot">}</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">res</span>
+<span class="dv">3.999998196261</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">C</span>
+ <span class="dv">1</span>           <span class="dv">2</span>         
+ <span class="dv">6</span>           <span class="dv">7</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1131c30</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1131d00</span><span class="ot">]</span></code></pre>
+<h4 id="starting-from-scratch"><a href="#starting-from-scratch"><span class="header-section-number">23.2.2.1</span> Starting from <strong>scratch</strong></a></h4>
+<p>In this case, the algorithm is implemented in two parts, first the <strong>refine</strong> algorithm published by <a href="http://research.microsoft.com/apps/pubs/default.aspx?id=68490">P.S. Bradley and U.M. Fayyad</a> is used to initialize the centroids <code>matrix</code>. After that, the standard clustering algorithm will be used. The given table argument must contain the following fields:</p>
+<ul>
+<li><p><code>data</code>: it is a <code>matrix</code> where the data points are ordered by rows.</p></li>
+<li><p><code>K</code>: a number indicating <em>how many</em> clusters you want to compute using refine algorithm.</p></li>
+<li><p><code>random</code>: a <code>random</code> object used by the refine algorithm.</p></li>
+<li><p><code>subsamples=10</code>: how many random subsamples of the data will be used in the refine algorithm, by default it is <code>subsamples=10</code>.</p></li>
+<li><p><code>percentage=0.01</code>: a percentage of the data used by refine algorithm, by default it is <code>percentage=0.01</code>, that is, a 1%.</p></li>
+<li><p><code>max_iter=100</code>: the maximum number of clustering iterations, by default it is <code>max_iter=100</code>.</p></li>
+<li><p><code>threshold=1e-05</code>: the threshold for stopping clustering algorithm, by default it is <code>threshold=1e-05</code>.</p></li>
+<li><p><code>verbose=false</code>: a boolean indicating verbosity.</p></li>
+</ul>
+<p>The algorithm is executed and a centroids <code>matrix</code> will be returned.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">data</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">5</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">res</span><span class="ot">,</span><span class="kw">C</span> <span class="ot">=</span> <span class="kw">clustering</span><span class="ot">.</span><span class="kw">kmeans</span><span class="ot">.</span>matrix<span class="ot">{</span> 
+    <span class="kw">data</span> <span class="ot">=</span> <span class="kw">data</span><span class="ot">,</span>
+    <span class="kw">K</span> <span class="ot">=</span> <span class="dv">2</span><span class="ot">,</span>
+    <span class="fu">random</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">),</span>
+  <span class="ot">}</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">res</span>
+<span class="dv">3.999998196261</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">C</span>
+ <span class="dv">2</span>           <span class="dv">3</span>         
+ <span class="dv">7</span>           <span class="dv">8</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x25d1180</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x25d1250</span><span class="ot">]</span></code></pre>
+<h3 id="scoretclustering.kmeans.matrix.find_clustersxc-t-verbose"><a href="#scoretclustering.kmeans.matrix.find_clustersxc-t-verbose"><span class="header-section-number">23.2.3</span> <code>score,T=clustering.kmeans.matrix.find_clusters(X,C [,T [,verbose]])</code></a></h3>
+<p>This function classifies <code>X</code> (a <code>matrix</code> with data) in the closest centroid <code>C</code> (a <code>matrix</code> with the centroids), and returns the <code>score</code> of the classification and the tags <code>T</code> (a <code>matrixInt32</code>). The function receives positional arguments:</p>
+<ol style="list-style-type: decimal">
+<li><p><code>X</code>: a <code>matrix</code> with the data ordered by rows (N rows, D columns).</p></li>
+<li><p><code>C</code>: a <code>matrix</code> with the centroids ordered by rows (K centroids).</p></li>
+<li><p><code>T</code>: a <code>matrixInt32</code> with size Nx1, which contains for every row of <code>X</code> the number of its closest centroid. This argument is optional, if not given, a new <code>martrixInt32</code> will be allocated.</p></li>
+<li><p><code>verbose=false</code>: a boolean indicating if verbosity is desired. By default it is <code>false</code></p></li>
+</ol>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">data</span>
+ <span class="dv">0</span>           <span class="dv">1</span>         
+ <span class="dv">2</span>           <span class="dv">3</span>         
+ <span class="dv">4</span>           <span class="dv">5</span>         
+ <span class="dv">6</span>           <span class="dv">7</span>         
+ <span class="dv">8</span>           <span class="dv">9</span>         
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1717960</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1714f10</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="kw">score</span><span class="ot">,</span><span class="kw">T</span> <span class="ot">=</span> <span class="kw">clustering</span><span class="ot">.</span><span class="kw">kmeans</span><span class="ot">.</span><span class="kw">matrix</span><span class="ot">.</span>find_clusters<span class="ot">(</span><span class="kw">data</span><span class="ot">,</span><span class="kw">C</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">score</span>
+<span class="ot">-</span><span class="dv">51.4</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">T</span>
+          <span class="dv">1</span>
+          <span class="dv">1</span>
+          <span class="dv">1</span>
+          <span class="dv">2</span>
+          <span class="dv">2</span>
+<span class="ot">#</span> <span class="kw">MatrixInt32</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2862a70</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x282e830</span><span class="ot">]</span></code></pre>
+<h1 id="knn-package"><a href="#knn-package"><span class="header-section-number">24</span> <code>knn</code> package</a></h1>
+<h2 id="introduction-21"><a href="#introduction-21"><span class="header-section-number">24.1</span> Introduction</a></h2>
+<p>The package <code>knn</code> contains algorithms to deal with K-Nearest-Neighbors algorithm. Currently, an implementation based on <a href="https://en.wikipedia.org/wiki/K-d_tree">k-d tree</a> is available, allowing to work with large databases (as far as it could be loaded into main memory), but with low dimensionality.</p>
+<h2 id="class-knn.kdtree"><a href="#class-knn.kdtree"><span class="header-section-number">24.2</span> Class <code>knn.kdtree</code></a></h2>
+<p>This class is the basic implementation of the k-d tree for KNN classification. It allows to work with matrices of data (as many matrices as you want). After all the data is given, the tree is <strong>built</strong>. No insertion or remove operations are implemented, but it is possible to insert new data and build it again if needed. After the tree is ready, it is possible to query for the nearest-neighbor or the K-nearest-neighbors.</p>
+<h3 id="constructor-kdt-knn.kdtreedrandom"><a href="#constructor-kdt-knn.kdtreedrandom"><span class="header-section-number">24.2.1</span> Constructor: <code>kdt = knn.kdtree(D,random)</code></a></h3>
+<p>The constructor receives two values, a number <code>D</code> with the number of dimensions (columns) of your data, and a <code>random</code> object (used at build method).</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">D</span> <span class="ot">=</span> <span class="dv">6</span>
+<span class="ot">&gt;</span> <span class="kw">kdt</span> <span class="ot">=</span> <span class="kw">knn</span><span class="ot">.</span>kdtree<span class="ot">(</span><span class="kw">D</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">9248</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">kdt</span>
+<span class="kw">instance</span> <span class="dv">0x214ad70</span> <span class="kw">of</span> <span class="kw">knn</span><span class="ot">.</span><span class="kw">kdtree</span></code></pre>
+<h3 id="kdt-kdtpushmatrix"><a href="#kdt-kdtpushmatrix"><span class="header-section-number">24.2.2</span> <code>kdt = kdt:push(matrix)</code></a></h3>
+<p>This method receives a <code>matrix</code> with data ordered by rows, and returns the caller <code>kdtree</code> object. The <code>matrix</code> pointer is retained by the <code>kdtree</code>, but it is not inserted into the structure, the <strong>build</strong> method is who will perform the insertion.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">rnd</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">m1</span>  <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">100</span><span class="ot">,</span><span class="kw">D</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">m2</span>  <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">200</span><span class="ot">,</span><span class="kw">D</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">kdt</span>:push<span class="ot">(</span><span class="kw">m1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">kdt</span>:push<span class="ot">(</span><span class="kw">m2</span><span class="ot">)</span></code></pre>
+<h3 id="kdt-kdtbuild"><a href="#kdt-kdtbuild"><span class="header-section-number">24.2.3</span> <code>kdt = kdt:build()</code></a></h3>
+<p>This method processes all the given data matrices, and builds the k-d tree structure.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">kdt</span>:build<span class="ot">()</span> <span class="co">-- after that, it is ready to queries</span></code></pre>
+<h3 id="iddistance-kdtsearchnnmatrix"><a href="#iddistance-kdtsearchnnmatrix"><span class="header-section-number">24.2.4</span> <code>id,distance = kdt:searchNN(matrix)</code></a></h3>
+<p>This method allows to query a <em>built</em> <code>kdtree</code> object for the nearest-neighbor. It receives a bi-dimensional <code>matrix</code> with size <code>1xD</code>, and returns two values:</p>
+<ul>
+<li><p><code>id</code> is the position of the nearest-neighbor. If you take all the <em>pushed</em> matrices ordered by rows, this number is the <code>row</code> corresponding to the sample in the concatenated data.</p></li>
+<li><p><code>distance</code> is a number with the square of the euclidean distance.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">id</span><span class="ot">,</span><span class="kw">dist</span> <span class="ot">=</span> <span class="kw">kdt</span>:searchNN<span class="ot">(</span>matrix<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="kw">D</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">id</span>
+<span class="dv">26</span>
+<span class="ot">&gt;</span> <span class="co">-- the 26 is located at the first matrix</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">dist</span>
+<span class="dv">0.49883383064235</span>
+<span class="ot">&gt;</span> <span class="kw">id</span><span class="ot">,</span><span class="kw">dist</span> <span class="ot">=</span> <span class="kw">kdt</span>:searchNN<span class="ot">(</span>matrix<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="kw">D</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">id</span>
+<span class="dv">178</span>
+<span class="ot">&gt;</span> <span class="co">-- the 178 is located at the second matrix</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">dist</span>
+<span class="dv">0.3402419188674</span></code></pre>
+<h3 id="pointmatrix-kdtget_point_matrixid"><a href="#pointmatrix-kdtget_point_matrixid"><span class="header-section-number">24.2.5</span> <code>point,matrix = kdt:get_point_matrix(id)</code></a></h3>
+<p>This method receives a number <code>id</code> of a point in the <code>kdtree</code> object (as returned by <code>kdt:searchNN(...)</code> method), and returns a <code>point</code> which is a <code>matrix</code> of size <code>1xD</code> with the corresponding point data, and the <code>matrix</code> object where the point is contained. Be careful, this method returns a reference to the original data, any change in the data will led to unexpected behavior of the <code>kdtree</code> object.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">NN</span> <span class="ot">=</span> <span class="kw">kdt</span>:get_point_matrix<span class="ot">(</span><span class="kw">id</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">NN</span>
+ <span class="dv">0.657501</span>   <span class="ot">-</span><span class="dv">0.604099</span>    <span class="dv">0.426221</span>   <span class="ot">-</span><span class="dv">0.421949</span>   <span class="ot">-</span><span class="dv">0.32904</span>     <span class="dv">0.75809</span>   
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span><span class="ot">,</span><span class="dv">6</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xc80410</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xc754b0</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> m2<span class="ot">(</span><span class="kw">id</span><span class="ot">-</span><span class="dv">100</span><span class="ot">,</span><span class="st">':'</span><span class="ot">)</span>
+ <span class="dv">0.657501</span>   <span class="ot">-</span><span class="dv">0.604099</span>    <span class="dv">0.426221</span>   <span class="ot">-</span><span class="dv">0.421949</span>   <span class="ot">-</span><span class="dv">0.32904</span>     <span class="dv">0.75809</span>   
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span><span class="ot">,</span><span class="dv">6</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xc7ceb0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xc754b0</span><span class="ot">]</span></code></pre>
+<h3 id="result-kdtsearchknnkmatrix"><a href="#result-kdtsearchknnkmatrix"><span class="header-section-number">24.2.6</span> <code>result = kdt:searchKNN(K,matrix)</code></a></h3>
+<p>This method performs the K-Nearest-Neighbors search, using the given <code>K</code> as number of neighbors and the given <code>matrix</code> (with size <code>1xD</code>) as data point. The method returns a table with pairs <code>id,distance</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">result</span> <span class="ot">=</span> <span class="kw">kdt</span>:searchKNN<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span>matrix<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="kw">D</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">result</span>
+<span class="kw">table</span>: <span class="dv">0x197caa0</span>
+<span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,#</span><span class="kw">result</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">result</span><span class="ot">[</span><span class="kw">i</span><span class="ot">][</span><span class="dv">1</span><span class="ot">],</span> <span class="kw">result</span><span class="ot">[</span><span class="kw">i</span><span class="ot">][</span><span class="dv">2</span><span class="ot">])</span> <span class="kw">end</span>
+<span class="dv">152</span> <span class="dv">0.42534565841526</span>
+<span class="dv">40</span>  <span class="dv">0.54756417013329</span>
+<span class="dv">101</span> <span class="dv">0.5931407024824</span>
+<span class="dv">166</span> <span class="dv">0.66157509210318</span></code></pre>
+<h3 id="class-knn.kdtree.classifyknnresult-get_class_function"><a href="#class-knn.kdtree.classifyknnresult-get_class_function"><span class="header-section-number">24.2.7</span> <code>class = knn.kdtree.classifyKNN(result, get_class_function)</code></a></h3>
+<p>This method receives the result of <code>kdt:searchKNN(...)</code> method and a function which transforms a pattern <code>id</code> in a class. All the result pairs are traversed, computing the corresponding class from each <code>id</code>. The majority vote class will be returned. Normally, the <code>get_class_function</code> will be a function which looks into a <code>dataset</code>, a Lua table, or a <code>matrix</code>, looking for the class of the corresponding <code>id</code> number. In some tasks, because of the order of the data, it is possible to compute the class with a math operation. It depends on your data and your experiment framework how to implement this function.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">best_class</span> <span class="ot">=</span> <span class="kw">knn</span><span class="ot">.</span><span class="kw">kdtree</span><span class="ot">.</span>classifyKNN<span class="ot">(</span><span class="kw">result</span><span class="ot">,</span>
+                                      <span class="kw">function</span><span class="ot">(</span><span class="kw">id</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">id</span>%<span class="dv">10</span> <span class="kw">end</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">best_class</span>
+<span class="dv">2</span></code></pre>
+<h1 id="hyperparameter-optimization-tool"><a href="#hyperparameter-optimization-tool"><span class="header-section-number">25</span> Hyperparameter Optimization tool</a></h1>
+<h2 id="introduction-22"><a href="#introduction-22"><span class="header-section-number">25.1</span> Introduction</a></h2>
 <p>Currently, the most widely used hyperparameter optimization technique is grid search. Recently, random search is proposed as an easy method which could obtain interesting good results (competitive with grid search, even better in some tasks) <a href="http://jmlr.csail.mit.edu/papers/volume13/bergstra12a/bergstra12a.pdf">2012 Bergstra and Bengio</a>.</p>
-<h2 id="random-search-hyperparameter-optimization"><a href="#random-search-hyperparameter-optimization"><span class="header-section-number">23.2</span> Random search hyperparameter optimization</a></h2>
+<h2 id="random-search-hyperparameter-optimization"><a href="#random-search-hyperparameter-optimization"><span class="header-section-number">25.2</span> Random search hyperparameter optimization</a></h2>
 <p>In April-ANN it is possible to do random search hyperparameter optimization using the script located at:</p>
 <p><code>tools/trainable/random-search-hyperparemeter-optimization.lua</code></p>
 <p>This scripts receives a configuration Lua file like this:</p>
@@ -4620,18 +4778,18 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <p>The random search executes a script which receives non positional command line options. The <code>option</code> field indicates the string which will be concatenated as prefix of the value. So, if the script needs an option like this: <code>--blah=NUMBER</code>, the field may be: <code>option=&quot;--blah=&quot;</code>.</p>
 <p>An <code>option</code> field could be <code>nil</code>, indicating that this hyperparameter is not used at the script, but it is needed in <code>filter</code> functions.</p>
 <p><strong>WARNING!!!</strong> variable params of each filter funtion always has string type, in order to ensure that the required number of precission digits is correct. So, you need to use <code>tonumber(hyperparam[TAG])</code> in order to compare two numbers, and also is recommended to modify hyperaparams using string type values.</p>
-<h3 id="command-line-execution"><a href="#command-line-execution"><span class="header-section-number">23.2.1</span> Command line execution</a></h3>
+<h3 id="command-line-execution"><a href="#command-line-execution"><span class="header-section-number">25.2.1</span> Command line execution</a></h3>
 <p>The execution of the procedure follows this syntax:</p>
 <p><code>april-ann tools/trainable/random-search-hyperparemeter-optimization.lua configuration-script.lua [ARGS]</code></p>
 <p>where <code>ARGS</code> follows this syntax:</p>
 <p><code>ARGS : ARGS [ &quot;all_hyperparams.TAG.value='blah'&quot; | &quot;global_vars.working_dir='blah'&quot; | &quot;global_vars.n=blah&quot; ... ]</code></p>
 <p>where <code>all_hyperparams</code> is a Lua table (associates tag names with hyperparmeter fields) which contains the fixed and randomized parameters of <code>configuration-script.lua</code>, so it is possible to modify any parameter field (option, value/s, sampling, prec, tag, values.min, values.max, ...) from the command line, and <code>global_vars</code> is a Lua table which contains the rest parameters of <code>configuration-script.lua</code> (seed, n, exec, script, working_dir, filter). All this command line arguments must be valid Lua code.</p>
-<h1 id="faq"><a href="#faq"><span class="header-section-number">24</span> FAQ</a></h1>
+<h1 id="faq"><a href="#faq"><span class="header-section-number">26</span> FAQ</a></h1>
 <ol style="list-style-type: decimal">
 <li><p><a href="99-FAQ#is-it-possible-to-use-a-larger-bunch_size-at-validation-step">Is it possible to use a larger bunch_size at validation step?</a></p></li>
 <li><p><a href="99-FAQ#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions">Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></p></li>
 </ol>
-<h5 id="is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><a href="#is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><span class="header-section-number">24.0.0.0.1</span> Is it possible to use a larger <code>bunch_size</code> at validation step?</a></h5>
+<h5 id="is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><a href="#is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><span class="header-section-number">26.0.0.0.1</span> Is it possible to use a larger <code>bunch_size</code> at validation step?</a></h5>
 <p>Yes, it is. A field <code>bunch_size</code> could be defined at the table received by <code>train_dataset</code> and <code>validate_dataset</code> methods of <code>trainable.supervised_trainer</code> objects:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">trainer</span>:train_dataset<span class="ot">{</span>
   <span class="kw">input_dataset</span>  <span class="ot">=</span> <span class="kw">in_ds</span><span class="ot">,</span>
@@ -4644,7 +4802,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
   <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">out_ds</span><span class="ot">,</span>
   <span class="kw">bunch_size</span>     <span class="ot">=</span> <span class="dv">1024</span><span class="ot">,</span> <span class="co">-- VALIDATION BUNCH SIZE</span>
 <span class="ot">}</span></code></pre>
-<h5 id="why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><a href="#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><span class="header-section-number">24.0.0.0.2</span> Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></h5>
+<h5 id="why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><a href="#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><span class="header-section-number">26.0.0.0.2</span> Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></h5>
 <p>It is a common mistake, probably you forget to use the parameter which is received by <code>noise_pipeline</code> functions. See this example:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">INPUT_DATASET</span> <span class="ot">=</span> <span class="kw">whatever</span><span class="ot">...</span>
  <span class="ot">...</span>
@@ -4662,13 +4820,13 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
                                 <span class="ot">}</span>
                        <span class="kw">end</span> <span class="ot">}</span>
  <span class="ot">...</span></code></pre>
-<h1 id="license"><a href="#license"><span class="header-section-number">25</span> LICENSE</a></h1>
+<h1 id="license"><a href="#license"><span class="header-section-number">27</span> LICENSE</a></h1>
 <ul>
 <li><p>April-ANN, Copyright (c) 2012-2014, ESET, Universidad CEU-Cardenal Herrera, (F. Zamora)</p></li>
 <li><p>April-ANN, Copyright (c) 2012-2014, DSIC, Universitat Politècncia de València (S. España, J. Pastor, A. Palacios)</p></li>
 <li><p>April, Copyright (c) 2006-2012, DSIC, Universitat Politècnica de València (S. España, J. Gorbe, F. Zamora)</p></li>
 </ul>
-<h2 id="gnu-general-public-license"><a href="#gnu-general-public-license"><span class="header-section-number">25.1</span> GNU GENERAL PUBLIC LICENSE</a></h2>
+<h2 id="gnu-general-public-license"><a href="#gnu-general-public-license"><span class="header-section-number">27.1</span> GNU GENERAL PUBLIC LICENSE</a></h2>
 <pre><code>                GNU GENERAL PUBLIC LICENSE
                    Version 3, 29 June 2007</code></pre>
 <p>Copyright (C) 2007 Free Software Foundation, Inc. <a href="http://fsf.org/">http://fsf.org/</a> Everyone is permitted to copy and distribute verbatim copies of this license document, but changing it is not allowed.</p>
@@ -4910,9 +5068,9 @@ under certain conditions; type `show c' for details.</code></pre>
 <p>The hypothetical commands <code>show w' and</code>show c' should show the appropriate parts of the General Public License. Of course, your program's commands might be different; for a GUI interface, you would use an &quot;about box&quot;.</p>
 <p>You should also get your employer (if you work as a programmer) or school, if any, to sign a &quot;copyright disclaimer&quot; for the program, if necessary. For more information on this, and how to apply and follow the GNU GPL, see <a href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>.</p>
 <p>The GNU General Public License does not permit incorporating your program into proprietary programs. If your program is a subroutine library, you may consider it more useful to permit linking proprietary applications with the library. If this is what you want to do, use the GNU Lesser General Public License instead of this License. But first, please read <a href="http://www.gnu.org/philosophy/why-not-lgpl.html">http://www.gnu.org/philosophy/why-not-lgpl.html</a>.</p>
-<h2 id="lua-license"><a href="#lua-license"><span class="header-section-number">25.2</span> Lua license</a></h2>
+<h2 id="lua-license"><a href="#lua-license"><span class="header-section-number">27.2</span> Lua license</a></h2>
 <p>Lua originaly is under the terms of MIT license. However the version used here has minimal modifications and is sublicensed as GPL v3.</p>
-<h3 id="lua-original-license"><a href="#lua-original-license"><span class="header-section-number">25.2.1</span> Lua original License</a></h3>
+<h3 id="lua-original-license"><a href="#lua-original-license"><span class="header-section-number">27.2.1</span> Lua original License</a></h3>
 <p>Lua is licensed under the terms of the MIT license reproduced below. This means that Lua is free software and can be used for both academic and commercial purposes at absolutely no cost.</p>
 <p>For details and rationale, see http://www.lua.org/license.html .</p>
 <p>Copyright © 1994–2013 Lua.org, PUC-Rio.</p>
