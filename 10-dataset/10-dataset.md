@@ -25,7 +25,8 @@ patterns (numPatterns rows and patternSize columns).
 
 ## `dataset.matrix`
 
-This is the most important kind of dataset, allowing to create patterns moving a multi-dimensional window through a `matrix` object:
+This is the most important kind of dataset, allowing to create patterns moving a multi-dimensional window through a `matrix` object. This `dataset` takes the `matrix` by **reference**, so any change in the
+`matrix` will be reflected in the patterns produced by the `dataset`:
 
 ```Lua
 xor_in = matrix(4,2, {0,0,
