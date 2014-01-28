@@ -882,7 +882,7 @@ so, it keeps the model which has the best validation loss during the training.
 A tolerance in the relative error could be used to decided a minimum improvement
 to take the model as the best. The following **methods** are defined.
 
-#### `train_func = trainable.train_wo_validation{ ... }`
+#### `train_func = trainable.train_holdout_validation{ ... }`
 
 The constructor, which receives a table with the following fields:
 
