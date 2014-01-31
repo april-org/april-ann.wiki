@@ -92,7 +92,8 @@ J=\frac{1}{2N} \sum_{i,j} \left( h_i^j - t_i^j \right)^2
 
 ![MSE](images/l6tb755.png)
 
-Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`, component
+Where `N` is the number of patterns, `h_i^j` is the position `(i,j)` in the input matrix
+(pattern `i`, component
 `j`), and `t_i^j` is the same position at the target matrix.
 
 ## Mean absolute error (MAE)
@@ -118,7 +119,8 @@ J=\frac{1}{NM}\sum_{i,j} | h_i^j - t_i^j |
 
 ![MAE](images/lyp7tdk.png)
 
-Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`, component
+Where `N` is the number of patterns, `M` is the number of outputs,
+`h_i^j` is the position `(i,j)` in the input matrix (pattern `i`, component
 `j`), and `t_i^j` is the same position at the target matrix.
 
 ## Cross entropy
@@ -145,7 +147,7 @@ J = \frac{1}{N} \sum_{i,j} - \left[ t_i_j \log h_i^j + (1 - t_i_j) \log (1-h_i^j
 
 ![CE](images/l9m2euz.png)
 
-Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`,
+Where `N` is the number of patterns, `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`,
 component `j`, in natural scale), and `t_i^j` is the same position at the target
 matrix.
 
@@ -173,7 +175,7 @@ J = \frac{1}{N} \sum_{i,j} - t_i_j \log h_i^j
 
 ![CE](images/kes9gq3.png)
 
-Where `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`,
+Where `N` is the number of patterns, `h_i^j` is the position `(i,j)` in the input matrix (pattern `i`,
 component `j`, in natural scale), and `t_i^j` is the same position at the target
 matrix.
 
@@ -209,7 +211,8 @@ J = \frac{1}{M} \sum_j \frac{ (1 + b^2) h_j \cdot t_j }{ ( \sum o_j ) + b^2 ( \s
 
 ![FM](images/pkoh86g.png)
 
-Where `b` is the beta parameter of the F-mesaure, `h_j · t_j` is the dot
+Where `M` is the number of outputs,
+`b` is the beta parameter of the F-mesaure, `h_j · t_j` is the dot
 product between column vectors with input/target values of class `j`, and
 `sum(o_j)` and `sum(t_j)` is the sum of all the elements in the column vectors.
 
