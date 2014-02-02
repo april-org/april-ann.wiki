@@ -933,61 +933,72 @@ needs to be sorted.
 
 ### String table extensions
 
-#### `string = string.truncate(str, columns, prefix)`
+#### Operator `%`
 
-#### `string = string.basename(path)`
+Inspired in penlight library, a Python-like operator `%` has been defined. It allows
+to produce formatted strings, and implements map-like substitutions:
+
+```Lua
+> = "$obj1 = %.4f\n$obj2 = %.4f" % {20.4, 12.36, obj1="cat", obj2="dog"}
+cat = 20.4000
+dog = 12.3600
+```
+
+#### `string = str:truncate(columns, prefix)`
+
+#### `string = path:basename()`
 
 Returns the basename (the last filename) of a given path.
 
 ```Lua
-> print(string.basename("/a/path/to/my/file.txt"))
+> print(("/a/path/to/my/file.txt"):basename())
 file.txt
 ```
 
-#### `string,string = string.remove_extension(path)`
+#### `string,string = path:remove_extension()`
 
 Removes the extension of the filename in the given path, and returns the path without the extension
 and the extension string.
 
 ```Lua
-> print(string.remove_extension("/a/path/to/my/file.txt"))
+> print(("/a/path/to/my/file.txt"):remove_extension())
 /a/path/to/my/file	txt
 ```
 
-#### `string = string.get_extension(path)`
+#### `string = path:get_extension()`
 
 Returns only the extension of the given path string.
 
 ```Lua
-> print(string.get_extension("/a/path/to/my/file.txt"))
+> print(("/a/path/to/my/file.txt"):get_extension())
 txt
 ```
 
-#### `string = string.get_path(path_with_filename, sep)`
+#### `string = path_with_filename:get_path(sep)`
 
 Returns the path, removing the basename.
 
 ```Lua
-> print(string.get_path("/a/path/to/my/file.txt"))
+> print(("/a/path/to/my/file.txt"):get_path())
 /a/path/to/my/
 ```
 
-#### `string = string.lines_of(string)`
+#### `string = str:lines_of()`
 
 Returns an iterator function which traverses the given string splited by newline character.
 
 ```Lua
-> for line in string.lines_of("one\ntwo") do print(line) end
+> for line in ("one\ntwo"):lines_of() do print(line) end
 one
 two
 ```
 
-#### `iterator = string.chars_of(s)`
+#### `iterator = str:chars_of()`
 
 Returns an iterator function which traverses the given string splited by chars.
 
 ```Lua
-> for i,ch in string.chars_of("one two") do print(i,ch) end
+> for i,ch in ("one two"):chars_of() do print(i,ch) end
 1	o
 2	n
 3	e
@@ -997,12 +1008,12 @@ Returns an iterator function which traverses the given string splited by chars.
 7	o
 ```
 
-#### `table = string.tokenize(str,sep=' \t\n\r')`
+#### `table = str:tokenize(sep=' \t\n\r')`
 
 Returns a table with the string tokenized using the given `sep` set of characters.
 
 ```Lua
-> for i,token in ipairs(string.tokenize(" one\ntwo\tthree four", "\t\n ")) do print(i,token) end
+> for i,token in ipairs((" one\ntwo\tthree four"):tokenize("\t\n ")) do print(i,token) end
 1	one
 2	two
 3	three
@@ -1013,7 +1024,7 @@ Returns a table with the string tokenized using the given `sep` set of character
 3	four
 ```
 
-#### `table = string.tokenize_width(str,width=1)`
+#### `table = str:tokenize_width(width=1)`
 
 #### `string.join = table.concat`
 
