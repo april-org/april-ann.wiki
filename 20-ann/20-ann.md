@@ -579,21 +579,255 @@ The following functions implement this functionality:
 
 ## Components list
 
+The ANN models are modular components which can be sorted in several ways to
+produce different topologies.
+
 ### Basic components
 
 #### `ann.components.base`
 
+The class `ann.components.base` is the base of all ANN components. It is
+possible to instance an object of this class, and it performs identity function.
+The constructor receives optionally the `name` of the component.
+
+```Lua
+> c1 = ann.components.base{ name="base1" }
+> c2 = ann.components.base()
+> input = matrix.col_major(10,10):uniformf(0,1,random(237))
+> output = c2:forward(input):get_matrix()
+> = output:equals(input)
+true
+```
+
 #### `ann.components.bias`
+
+The class `ann.components.bias` implements an additive bias of a given size. The
+bias is added iteratively to all the patterns in the bunch (mini-batch). The
+constructor receives two fields:
+
+- `name` of the component, an **optional** field.
+
+- `weights` name of the component, an **optional** field.
+
+- `size` the size of the bias vector.
+
+This components contains a vector of `SIZEx1`, which is added transposed to all
+the input patterns (first dimension of the bunch).
+
+```Lua
+> b1 = ann.components.bias{ name='b1', weights='b1', size=5 }
+> _,weights = b1:build()
+> weights('b1'):linspace()
+> = weights('b1')
+ 1         
+ 2         
+ 3         
+ 4         
+ 5         
+# Matrix of size [5,1] in col_major [0x162eb00 data= 0x16b0260]
+> input = matrix.col_major(4,5):linspace()
+> = input
+ 1           2           3           4           5         
+ 6           7           8           9           10        
+ 11          12          13          14          15        
+ 16          17          18          19          20        
+# Matrix of size [4,5] in col_major [0x185a3d0 data= 0x17e18d0]
+> output = b1:forward(input):get_matrix()
+> = output
+ 2           4           6           8           10        
+ 7           9           11          13          15        
+ 12          14          16          18          20        
+ 17          19          21          23          25        
+# Matrix of size [4,5] in col_major [0x185b370 data= 0x1718450]
+> -- the bias component executes the following operation
+> for i=1,input:dim(1) do input(i,':'):axpy(1.0, weights('b1'):transpose()) end
+> = input
+ 2           4           6           8           10        
+ 7           9           11          13          15        
+ 12          14          16          18          20        
+ 17          19          21          23          25        
+# Matrix of size [4,5] in col_major [0x185a3d0 data= 0x17e18d0]
+```
 
 #### `ann.components.dot_product`
 
-#### `ann.components.hyplerplane`
+The class `ann.components.dot_product` implements the dot product between a
+weights vector of every neuron and the given input vector, which is a
+vector-matrix product. If the input is a matrix with a bunch of patterns, the
+component executes a matrix-matrix product. The component contains a weights
+`matrix` with size `OxI`, where `O` is the number of neurons (output size),
+and `I` is the number of inputs (input size). The constructor receives:
+
+- `name` is a string with the component name, **optional**.
+
+- `weights` is a string with the weights name, **optional**.
+
+- `input` is a number with the input size.
+
+- `output` is the number of neurons.
+
+- `transpose=false` is a boolean indicating if the weights `matrix` is
+  transposed. It is **optional**, by default it is `transpose=false`.
+
+```Lua
+> c = ann.components.dot_product{ weights='w1', input=4, output=5 }
+> _,weights = c:build()
+> weights('w1'):linspace()
+> = weights('w1')
+ 1           2           3           4         
+ 5           6           7           8         
+ 9           10          11          12        
+ 13          14          15          16        
+ 17          18          19          20        
+# Matrix of size [5,4] in col_major [0x186e620 data= 0x182b050]
+> input = matrix.col_major(3,4):linspace()
+> = input
+ 1           2           3           4         
+ 5           6           7           8         
+ 9           10          11          12        
+# Matrix of size [3,4] in col_major [0x168f420 data= 0x1835190]
+> output = c:forward(input):get_matrix()
+> = output
+ 30          70          110         150         190       
+ 70          174         278         382         486       
+ 110         278         446         614         782       
+# Matrix of size [3,5] in col_major [0x185ee70 data= 0x18655c0]
+> -- the performed operation is
+> = input * weights('w1'):transpose()
+ 30          70          110         150         190       
+ 70          174         278         382         486       
+ 110         278         446         614         782       
+# Matrix of size [3,5] in col_major [0x1869f50 data= 0x1645e60]
+```
+
+In case of very sparse inputs, it is possible to replace the input `matrix` by
+a `tokens.sparse.vector`, allowing to improve the efficiency of the operation.
+
+```Lua
+> input = tokens.vector.bunch()
+> -- a vector with two components active, the 3 with 1, and the 2 with 0.5
+> -- NOTE that the index is given starting at 0
+> input:push_back( tokens.vector.sparse():push_back(1,0.5):push_back(2,1) )
+> -- a vector with two components active, the 1 with 0.3
+> input:push_back( tokens.vector.sparse():push_back(0,0.3) )
+> output = c:forward(input):get_matrix()
+> = output
+ 4           10          16          22          28        
+ 0.3         1.5         2.7         3.9         5.1       
+# Matrix of size [2,5] in col_major [0x18612d0 data= 0x17fb8a0]
+> -- it is equivalent to this operation
+> input = matrix.col_major(2,4):zeros():set(1,3,1):set(1,2,0.5):set(2,1,0.3)
+> = input
+ 0           0.5         1           0         
+ 0.3         0           0           0         
+# Matrix of size [2,4] in col_major [0x1869f50 data= 0x17d0fc0]
+> output = input * weights('b1'):transpose()
+ 4           10          16          22          28        
+ 0.3         1.5         2.7         3.9         5.1       
+# Matrix of size [2,5] in col_major [0x185ee70 data= 0x1636e60]
+```
+
+#### `ann.components.hyperplane`
+
+The class `ann.components.hyperplane` is a wrapper around a `bias` and a
+`dot_product` components, implementing an hyperplane separator. The constructor
+receives:
+
+- `name` an **optional** string with the component name.
+
+- `dot_product` an **optional** string with the `dot_product` component name.
+
+- `bias` an **optional** string with the `bias` component name.
+
+- `dot_product_weights` an **optional** string with the `dot_product` component
+  weights name.
+  
+- `bias_weights` an **optional** string with the `bias` component
+  weights name.
+  
+- `input` a number with the input size.
+
+- `output` a number with the input size.
+
+- `transpose=false` a boolean indicating if the `dot_product` weights will be
+  transposed in the operation.
+
+```Lua
+> c = ann.components.hyperplane{ dot_product_weights='w1', bias_weights='b1',
+                                 input=128, output=256 }
+> _,weights = c:build()
+> for name,w in pairs(weights) do print(name) print(w) end
+w1
+Large matrix, not printed to display
+# Matrix of size [256,128] in col_major [0x185ee70 data= 0x16ae840]
+b1
+Large matrix, not printed to display
+# Matrix of size [256,1] in col_major [0x1869120 data= 0x165d540]
+```
+### Activation function components
+
+#### `ann.components.actf.logistic`
+
+#### `ann.components.actf.log_logistic`
+
+#### `ann.components.actf.softmax`
+
+#### `ann.components.actf.log_softmax`
+
+#### `ann.components.actf.tanh`
+
+#### `ann.components.actf.hardtanh`
+
+#### `ann.components.actf.relu`
+
+#### `ann.components.actf.softplus`
+
+#### `ann.components.actf.sin`
 
 ### Container components
 
+#### `ann.components.stack`
+
+```Lua
+> ann.components.reset_id_counters() -- reset ID name generator
+> mlp = ann.components.stack()
+> mlp:push( ann.components.hyperplane{ input=100, output=200 } )
+> mlp:push( ann.components.actf.logistic() )
+> mlp:push( ann.components.hyperplane{ input=200, output=40 } )
+> mlp:push( ann.components.actf.log_softmax() )
+> _,weights = mlp:build()
+> for name,w in pairs(weights) do print(name) print(w) end
+w0
+Large matrix, not printed to display
+# Matrix of size [200,100] in col_major [0x1863df0 data= 0x1668030]
+w2
+Large matrix, not printed to display
+# Matrix of size [40,200] in col_major [0x186bfd0 data= 0x17c71b0]
+b1
+Large matrix, not printed to display
+# Matrix of size [200,1] in col_major [0x186aee0 data= 0x18159f0]
+b3
+Large matrix, not printed to display
+# Matrix of size [40,1] in col_major [0x186d6d0 data= 0x175c910]
+```
+
 #### `ann.components.join`
 
-#### `ann.components.stack`
+### Filter components
+
+#### `ann.components.dropout`
+
+```Lua
+> c = ann.components.dropout{ random=random(3284), prob=0.5, value=0.0 }
+```
+
+#### `ann.components.select`
+
+#### `ann.components.slice`
+
+#### `ann.components.gaussian_noise`
+
+#### `ann.components.salt_and_pepper`
 
 ### Convolutional components
 
@@ -733,11 +967,3 @@ which is the number of patterns).
 ### Other components
 
 #### `ann.components.copy`
-
-#### `ann.components.select`
-
-#### `ann.components.slice`
-
-#### `ann.components.gaussian_noise`
-
-#### `ann.components.salt_and_pepper`
