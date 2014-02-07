@@ -132,3 +132,31 @@ how to implement this function.
 > = best_class
 2
 ```
+
+### `table = knn.kdtree.posteriorKNN(result, get_class_function)`
+
+This method receives the result of `kdt:searchKNN(...)` method
+and a function which transforms a pattern `id` in a class. All the result
+pairs are traversed, computing the class posterior probability. A table with
+pairs of `{class,log posterior}` is returned. The posterior is computed
+considering the negative of euclidean squared distances as log-scores, and
+normalizing over all the log-scores in the `result` table. In theory,
+as more `K` neighbors were taken, the better posterior will be obtained.
+However, in practice, with values of `K` between 10 and 20 could be enough.
+
+```Lua
+> result = kdt:searchKNN(4,matrix(1,D):uniformf(-1,1,rnd))
+> posteriors = knn.kdtree.posteriorKNN(result,
+                                       function(id) return id%10 end)
+> for c,p in pairs(posteriors) do print(c,p) end
+1	-3.3052420168408
+2	-2.7092774252334
+4	-2.289865236587
+5	-2.4045060888367
+6	-1.8979527591223
+7	-2.0151971414884
+8	-2.0497985519464
+0	-2.2390630830692
+9	-1.6785405659992
+> -- in this example, the best class is 9, has the maximum posterior
+```
