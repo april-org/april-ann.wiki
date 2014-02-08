@@ -178,9 +178,15 @@ so the posteriors table is not an array, it could contains gaps.
 This function receives a `result` table and a `get_tgt_func`, and computes
 a prediction which is a weighted mean of the neighbors in `result`, weighted by
 the posteriors computed in a similar fashion as `posteriorsKNN` function, but
-ignoring the marginalization over classes. The `get_target_function`
-must return an instance of `matrix`, a Lua `table` or a Lua `number`. In any case,
-the `predicted` value will be a `matrix`. Additionally, this functions returns
+ignoring the marginalization over classes.
+
+The `get_tgt_func` is a Lua function
+which receives a training pattern `id` and returns the target (predicted)
+value associated with it. The returned value must be an instance of `matrix`,
+a Lua `table` or a Lua `number`. In any case,
+the `predicted` value will be a `matrix`.
+
+Additionally, this functions returns
 the the `logp` with the log-posterior of every neighbor.
 
 ```Lua
