@@ -164,4 +164,11 @@ so the posteriors table is not an array, it could contains gaps.
 0	-2.2390630830692
 9	-1.6785405659992
 > -- in this example, the best class is 9, has the maximum posterior
+> -- the maximum could be taken by
+> best = iterator(pairs(posteriors)):map(table.pack):
+  reduce(function(acc,b)
+           return (b>acc[2] and return { b[1], b[2] }) or acc
+         end, { nil, -math.huge })
+> print(best[1],best[2])
+9	-1.6785405659992
 ```
