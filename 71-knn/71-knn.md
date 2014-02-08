@@ -150,7 +150,7 @@ identifiers not all the classes has to be present in the `result` table,
 so the posteriors table is not an array, it could contains gaps.
 
 ```Lua
-> result = kdt:searchKNN(4,matrix(1,D):uniformf(-1,1,rnd))
+> result = kdt:searchKNN(20,matrix(1,D):uniformf(-1,1,rnd))
 > posteriors = knn.kdtree.posteriorKNN(result,
                                        function(id) return id%10 end)
 > for c,p in pairs(posteriors) do print(c,p) end
