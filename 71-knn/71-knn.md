@@ -173,15 +173,15 @@ so the posteriors table is not an array, it could contains gaps.
 9	-1.6785405659992
 ```
 
-### `predicted,posteriors = knn.kdtree.regressionKNN(result, get_target_function)`
+### `predicted,logp = knn.kdtree.regressionKNN(result, get_tgt_func)`
 
-This function receives a `result` table and a `get_target_function`, and computes
+This function receives a `result` table and a `get_tgt_func`, and computes
 a prediction which is a weighted mean of the neighbors in `result`, weighted by
 the posteriors computed in a similar fashion as `posteriorsKNN` function, but
 ignoring the marginalization over classes. The `get_target_function`
 must return an instance of `matrix`, a Lua `table` or a Lua `number`. In any case,
 the `predicted` value will be a `matrix`. Additionally, this functions returns
-the `posteriors` table with the log-posterior of every neighbor.
+the the `logp` with the log-posterior of every neighbor.
 
 ```Lua
 > function price(id)
