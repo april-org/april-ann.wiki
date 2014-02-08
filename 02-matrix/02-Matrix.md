@@ -1416,7 +1416,7 @@ Returns the minimum and its position in the matrix.
 1	1
 ```
 
-### `matrix = m:min(dim [, matrix] )`
+### `matrix,matrixInt32 = m:min(dim [, matrix[, matrixInt32]] )`
 
 Applies the min operator over the elements of the given dimension, and returns a matrix with the same number
 of dimensions, but with the size of dimension `dim` equals 1. The second matrix argument is optional,
@@ -1446,7 +1446,7 @@ Returns the maximum and its position in the matrix.
 12	8
 ```
 
-### `matrix = m:max(dim [, matrix] )`
+### `matrix,matrixInt32 = m:max(dim [, matrix[, matrixInt32] ] )`
 
 Applies the max operator over the elements of the given dimension, and returns a matrix with the same number
 of dimensions, but with the size of dimension `dim` equals 1. The second matrix argument is optional,
@@ -1464,6 +1464,20 @@ and if given, the returned matrix will be this second argument.
  12        
  11        
 ```
+
+### `matrix = m:lt(value)`
+
+This method computes **in-place** a comparison between all the components
+with the given value, and converts the component in 1 or 0 if it is
+less than the given value or not. If the value is another `matrix`,
+both matrices will be compared component-by-component.
+
+### `matrix = m:gt(value)`
+
+This method computes **in-place** a comparison between all the components
+with the given value, and converts the component in 1 or 0 if it is
+greater than the given value or not. If the value is another `matrix`,
+both matrices will be compared component-by-component.
 
 ### `number = m:sum( )`
 
