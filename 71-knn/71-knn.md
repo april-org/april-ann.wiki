@@ -143,6 +143,11 @@ considering the negative of euclidean squared distances as log-scores, and
 normalizing over all the log-scores in the `result` table. In theory,
 as more `K` neighbors were taken, the better posterior will be obtained.
 However, in practice, with values of `K` between 10 and 20 could be enough.
+**Note** that the posteriors table is traversed using `pairs`, not `ipairs`,
+because two reasons: first, the class identifier could be anything, not only a number,
+it depends in your `get_class_function`; and second, even with numeric class,
+identifiers not all the classes has to be present in the `result` table,
+so the posteriors table is not an array, it could contains gaps.
 
 ```Lua
 > result = kdt:searchKNN(4,matrix(1,D):uniformf(-1,1,rnd))
