@@ -133,10 +133,11 @@ how to implement this function.
 2
 ```
 
-### `table = knn.kdtree.posteriorKNN(result, get_class_function)`
+### `table,cls,best = knn.kdtree.posteriorKNN(result, get_cls_func)`
 
 This method receives the result of `kdt:searchKNN(...)` method
-and a function which transforms a pattern `id` in a class. All the result
+and a function `get_cls_func` which transforms a
+pattern `id` in a class. All the result
 pairs are traversed, computing the class posterior probability. A table with
 pairs of `{class,log posterior}` is returned. The posterior is computed
 considering the negative of euclidean squared distances as log-scores, and
@@ -149,10 +150,13 @@ it depends in your `get_class_function`; and second, even with numeric class,
 identifiers not all the classes has to be present in the `result` table,
 so the posteriors table is not an array, it could contains gaps.
 
+Additionally to the `posteriors` table, this function returns the maximum
+posterior `cls` class and its value `best`.
+
 ```Lua
 > result = kdt:searchKNN(20,matrix(1,D):uniformf(-1,1,rnd))
-> posteriors = knn.kdtree.posteriorKNN(result,
-                                       function(id) return id%10 end)
+> posteriors,bestcls,best = knn.kdtree.posteriorKNN(result,
+                                                    function(id) return id%10 end)
 > for c,p in pairs(posteriors) do print(c,p) end
 1	-3.3052420168408
 2	-2.7092774252334
@@ -164,12 +168,7 @@ so the posteriors table is not an array, it could contains gaps.
 0	-2.2390630830692
 9	-1.6785405659992
 > -- in this example, the best class is 9, has the maximum posterior
-> -- the maximum could be taken by
-> best = iterator(pairs(posteriors)):map(table.pack):
-  reduce(function(acc,b)
-           return (b>acc[2] and return { b[1], b[2] }) or acc
-         end, { nil, -math.huge })
-> print(best[1],best[2])
+> print(bestcls,best)
 9	-1.6785405659992
 ```
 
