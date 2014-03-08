@@ -825,11 +825,31 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <p>This method loads a matrix from a given filename, formatted as done by <code>matrix.toTabFilename</code>. The size of the <code>matrix</code> is computed in a first loop over all the data, so this method needs two passes to load the matrix. It allows to load compressed files using GZIP, if the filename has '.gz' extension. The second argument is optional, and if present it could be <code>row_major</code> o or <code>col_major</code>, indicating in which format you want to load the <code>matrix</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromTabFilename<span class="ot">(</span><span class="st">&quot;a.mat&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromTabFilename<span class="ot">(</span><span class="st">&quot;a.mat.gz&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="mtommapfilename"><a href="#mtommapfilename"><span class="header-section-number">2.6.8</span> <code>m:toMMap(filename)</code></a></h3>
+<h3 id="mtotabstreamfile"><a href="#mtotabstreamfile"><span class="header-section-number">2.6.8</span> <code>m:toTabStream(file)</code></a></h3>
+<p>This method appends a matrix in a given file object, following the same format mas <code>m:toTabFilename(...)</code>. This method allows to append several matrices in the same file object (stream), which could be opened using <code>io.open</code>, and could be a standard text file or a gzipped file. The destination file must be opened for writing, otherwise the method will fail with error:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">stdin</span>:<span class="dv">1</span>: calling <span class="st">'toTabStream'</span> <span class="kw">on</span> <span class="kw">bad</span> self <span class="ot">(</span><span class="kw">FILE</span><span class="ot">*</span> <span class="kw">expected</span><span class="ot">,</span> <span class="kw">got</span> <span class="kw">nil</span><span class="ot">)</span></code></pre>
+<p>The following is an example of how this method works:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">b</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">dest</span> <span class="ot">=</span> <span class="fu">io.open</span><span class="ot">(</span><span class="st">&quot;dest.mat.gz&quot;</span><span class="ot">,</span> <span class="st">&quot;w&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">a</span>:toTabStream<span class="ot">(</span><span class="kw">dest</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">b</span>:toTabStream<span class="ot">(</span><span class="kw">dest</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">dest</span>:<span class="fu">close</span><span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">aux</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromTabFilename<span class="ot">(</span><span class="st">&quot;dest.mat.gz&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">aux</span>
+ <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>         
+ <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>         
+ <span class="dv">7</span>           <span class="dv">8</span>           <span class="dv">9</span>         
+ <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>         
+ <span class="dv">4</span>           <span class="dv">5</span>           <span class="dv">6</span>         
+ <span class="dv">7</span>           <span class="dv">8</span>           <span class="dv">9</span>         
+ <span class="dv">10</span>          <span class="dv">11</span>          <span class="dv">12</span>        
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">7</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x29e0240</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x299e2a0</span><span class="ot">]</span></code></pre>
+<h3 id="mtommapfilename"><a href="#mtommapfilename"><span class="header-section-number">2.6.9</span> <code>m:toMMap(filename)</code></a></h3>
 <p>Stores the <code>matrix</code> in a file in a binary machine-dependent format, so it could be loaded using mmap function (<code>matrix.fromMMap</code>). The endianism must be the same between machines where matrix is stored/loaded.</p>
-<h3 id="matrix-matrix.frommmapfilename-write-shared"><a href="#matrix-matrix.frommmapfilename-write-shared"><span class="header-section-number">2.6.9</span> <code>matrix = matrix.fromMMap(filename [,write [,shared]])</code></a></h3>
+<h3 id="matrix-matrix.frommmapfilename-write-shared"><a href="#matrix-matrix.frommmapfilename-write-shared"><span class="header-section-number">2.6.10</span> <code>matrix = matrix.fromMMap(filename [,write [,shared]])</code></a></h3>
 <p>Loads the <code>matrix</code> from a file in a binary machine-dependent format, by using the mmap function (<code>matrix.toMMap</code>). The endianism must be the same between machines where matrix is stored/loaded. <em>Two additional boolean</em> arguments are allowed. The <strong>second</strong> boolean argument indicates if <em>writing</em> is available, by default it is <code>true</code>. Be careful, if writing is set to <code>false</code>, any attempt of writing will throw a segmentation fault. The <strong>third</strong> boolean argument indicates if the data is <em>shared</em> between different processes, by default it is <code>true</code>. If both arguments are <code>true</code>, any writing will be available to any process which shares this map. Besides, writings will be synchronized in the hard disk (but not instantly). If writing is <code>true</code>, but shared is <code>false</code>, then the memory is mapped as <em>copy-on-write</em>. For more info, see the manual page of mmap function (PROTECT_WRITE, MAP_SHARED and MAP_PRIVATE).</p>
-<h3 id="table-mtotable"><a href="#table-mtotable"><span class="header-section-number">2.6.10</span> <code>table = m:toTable()</code></a></h3>
+<h3 id="table-mtotable"><a href="#table-mtotable"><span class="header-section-number">2.6.11</span> <code>table = m:toTable()</code></a></h3>
 <p>This method returns a plain Lua table (one-dimensional table) which contains the matrix data in <code>row_order</code>, as expected by <code>matrix</code> constructors.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>
@@ -1875,10 +1895,6 @@ april_help<span class="ot">(</span><span class="st">&quot;ann.components.base.bu
 <li><p><code>trainer:set_layerwise_option(layer_name_match,option_name,value)</code>: sets a layerwise learning option value of all the connection weight objects whose name <em>matches</em> the given <code>layer_name_match</code> Lua pattern string.</p></li>
 <li><p><code>value=trainer:get_option_of(layer_name,option_name)</code>: gets the option value applicable to the given layer.</p></li>
 </ul>
-<p>Additionally, some ANN components has some internal parameters which are configurable via <code>trainer</code> objects:</p>
-<ul>
-<li><code>trainer:set_component_option(component_name_match,option_name,value)</code>: sets the option of a given <code>component_name_match</code> Lua pattern string.</li>
-</ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">trainer</span>:build<span class="ot">()</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;learning_rate&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;momentum&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
@@ -1892,12 +1908,8 @@ april_help<span class="ot">(</span><span class="st">&quot;ann.components.base.bu
 
 <span class="co">-- dropout is a very especial option, it modifies training, but also modifies</span>
 <span class="co">-- validation (or test) phase. Also it must be applied carefully to not apply</span>
-<span class="co">-- dropout at the output of your model. Dropout is applied to</span>
-<span class="co">-- activation_function_components. A function like this will help to not apply</span>
-<span class="co">-- it to the output activation function:</span>
-<span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_seed&quot;</span><span class="ot">,</span>  <span class="kw">number</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="st">&quot;actf.*&quot;</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.5</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_component_option<span class="ot">(</span><span class="kw">LAST_ACTF_NAME</span><span class="ot">,</span> <span class="st">&quot;dropout_factor&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span></code></pre>
+<span class="co">-- dropout at the output of your model. Dropout is applied as another component</span>
+<span class="co">-- which acts as a stochastic filter.</span></code></pre>
 <h2 id="supervised-trainer-description"><a href="#supervised-trainer-description"><span class="header-section-number">6.4</span> Supervised trainer description</a></h2>
 <p>See the documentation for <code>trainable</code> package.</p>
 <h3 id="stopping-criteria"><a href="#stopping-criteria"><span class="header-section-number">6.4.1</span> Stopping criteria</a></h3>
