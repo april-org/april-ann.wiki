@@ -755,6 +755,39 @@ extension. The second argument is optional, and if present it could be
 > a = matrix.fromTabFilename("a.mat.gz")
 ```
 
+### `m:toTabStream(file)`
+
+This method appends a matrix in a given file object, following the same format
+mas `m:toTabFilename(...)`. This method allows to append several matrices
+in the same file object (stream), which could be opened using `io.open`, and
+could be a standard text file or a gzipped file. The destination file must
+be opened for writing, otherwise the method will fail with error:
+
+```Lua
+stdin:1: calling 'toTabStream' on bad self (FILE* expected, got nil)
+```
+
+The following is an example of how this method works:
+
+```Lua
+> a = matrix(3,3)
+> b = matrix(4,3)
+> dest = io.open("dest.mat.gz", "w")
+> a:toTabStream(dest)
+> b:toTabStream(dest)
+> dest:close()
+> aux = matrix.fromTabFilename("dest.mat.gz")
+> = aux
+ 1           2           3         
+ 4           5           6         
+ 7           8           9         
+ 1           2           3         
+ 4           5           6         
+ 7           8           9         
+ 10          11          12        
+# Matrix of size [7,3] in row_major [0x29e0240 data= 0x299e2a0]
+```
+
 ### `m:toMMap(filename)`
 
 Stores the `matrix` in a file in a binary machine-dependent format, so it could be
