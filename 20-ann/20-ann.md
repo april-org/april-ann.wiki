@@ -298,13 +298,6 @@ object:
 - `value=trainer:get_option_of(layer_name,option_name)`: gets the option value
   applicable to the given layer.
 
-Additionally, some ANN components has some internal parameters which are
-configurable via `trainer` objects:
-
-- `trainer:set_component_option(component_name_match,option_name,value)`: sets
-  the option of a given `component_name_match` Lua pattern string.
-
-
 ```Lua
 trainer:build()
 trainer:set_option("learning_rate", number)
@@ -319,12 +312,8 @@ trainer:set_layerwise_option("b.*", "max_norm_penalty", -1.0)
 
 -- dropout is a very especial option, it modifies training, but also modifies
 -- validation (or test) phase. Also it must be applied carefully to not apply
--- dropout at the output of your model. Dropout is applied to
--- activation_function_components. A function like this will help to not apply
--- it to the output activation function:
-trainer:set_component_option("actf.*", "dropout_seed",  number)
-trainer:set_component_option("actf.*", "dropout_factor", 0.5)
-trainer:set_component_option(LAST_ACTF_NAME, "dropout_factor", 0.0)
+-- dropout at the output of your model. Dropout is applied as another component
+-- which acts as a stochastic filter.
 ```
 
 ## Supervised trainer description
