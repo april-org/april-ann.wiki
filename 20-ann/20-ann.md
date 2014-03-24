@@ -573,11 +573,13 @@ produce different topologies.
 
 ### Basic components
 
-#### `ann.components.base`
+#### `ann.components.base{ size=0, [name=STRING] }`
 
 The class `ann.components.base` is the base of all ANN components. It is
 possible to instance an object of this class, and it performs identity function.
-The constructor receives optionally the `name` of the component.
+The constructor receives optionally the `name` of the component. The constructor
+receives two optional arguments, the `size=0`, by default it allows any input
+size, and the `name` of the component.
 
 ```Lua
 > c1 = ann.components.base{ name="base1" }
@@ -588,7 +590,7 @@ The constructor receives optionally the `name` of the component.
 true
 ```
 
-#### `ann.components.bias`
+#### `ann.components.bias{ size=NUMBER, [name=STRING], [weights=STRING] }`
 
 The class `ann.components.bias` implements an additive bias of a given size. The
 bias is added iteratively to all the patterns in the bunch (mini-batch). The
@@ -638,7 +640,7 @@ the input patterns (first dimension of the bunch).
 # Matrix of size [4,5] in col_major [0x185a3d0 data= 0x17e18d0]
 ```
 
-#### `ann.components.dot_product`
+#### `ann.components.dot_product{ ... }`
 
 The class `ann.components.dot_product` implements the dot product between a
 weights vector of every neuron and the given input vector, which is a
@@ -716,7 +718,7 @@ a `tokens.sparse.vector`, allowing to improve the efficiency of the operation.
 # Matrix of size [2,5] in col_major [0x185ee70 data= 0x1636e60]
 ```
 
-#### `ann.components.hyperplane`
+#### `ann.components.hyperplane{ ... }`
 
 The class `ann.components.hyperplane` is a wrapper around a `bias` and a
 `dot_product` components, implementing an hyperplane separator. The constructor
@@ -755,27 +757,27 @@ Large matrix, not printed to display
 ```
 ### Activation function components
 
-#### `ann.components.actf.logistic`
+#### `ann.components.actf.logistic()`
 
-#### `ann.components.actf.log_logistic`
+#### `ann.components.actf.log_logistic()`
 
-#### `ann.components.actf.softmax`
+#### `ann.components.actf.softmax()`
 
-#### `ann.components.actf.log_softmax`
+#### `ann.components.actf.log_softmax()`
 
-#### `ann.components.actf.tanh`
+#### `ann.components.actf.tanh()`
 
-#### `ann.components.actf.hardtanh`
+#### `ann.components.actf.hardtanh()`
 
-#### `ann.components.actf.relu`
+#### `ann.components.actf.relu()`
 
-#### `ann.components.actf.softplus`
+#### `ann.components.actf.softplus()`
 
-#### `ann.components.actf.sin`
+#### `ann.components.actf.sin()`
 
 ### Container components
 
-#### `ann.components.stack`
+#### `ann.components.stack()`
 
 ```Lua
 > ann.components.reset_id_counters() -- reset ID name generator
@@ -800,23 +802,23 @@ Large matrix, not printed to display
 # Matrix of size [40,1] in col_major [0x186d6d0 data= 0x175c910]
 ```
 
-#### `ann.components.join`
+#### `ann.components.join()`
 
 ### Filter components
 
-#### `ann.components.dropout`
+#### `ann.components.dropout()`
 
 ```Lua
 > c = ann.components.dropout{ random=random(3284), prob=0.5, value=0.0 }
 ```
 
-#### `ann.components.select`
+#### `ann.components.select()`
 
-#### `ann.components.slice`
+#### `ann.components.slice()`
 
-#### `ann.components.gaussian_noise`
+#### `ann.components.gaussian_noise{ random, prob, var, mean }`
 
-#### `ann.components.salt_and_pepper`
+#### `ann.components.salt_and_pepper{ random, prob, zero, one }`
 
 ### Convolutional components
 
@@ -863,7 +865,7 @@ push( ann.components.hyperplane{ input=hidden, output= 10 } ):
 push( ann.components.actf.log_softmax() )
 ```
 
-#### `ann.components.convolution`
+#### `ann.components.convolution{ kernel, step, n, name, weights, ... }`
 
 A convolutional component could be created as:
 
@@ -911,7 +913,7 @@ By default, `input_planes_dim=1`, so the output size will be simplified as:
 - output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i=2,...,`#kernel`
 
 
-#### `ann.components.convolution_bias`
+#### `ann.components.convolution_bias{ n, ndims, name, weights }`
 
 ```Lua
 > c = ann.components.convolution_bias{ n=10, ndims=3,
@@ -925,7 +927,7 @@ By default, `input_planes_dim=1`, so the output size will be simplified as:
 
 - `name` and `weights` as usual
 
-#### `ann.components.max_pooling`
+#### `ann.components.max_pooling{ kernel, name }`
 
 ```Lua
 > c = ann.components.max_pooling{ kernel={1, 2, 2}, name="pool-2" }
@@ -942,7 +944,7 @@ PLANES size.
 
 - `name` as usual.
 
-#### `ann.components.flatten`
+#### `ann.components.flatten{ [name] }`
 
 This components converts an input matrix formed by N patterns of any
 dimensionality to an output bidimensional matrix with N rows and M columns,
