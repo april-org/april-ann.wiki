@@ -196,6 +196,44 @@ weights of every neuron to be less than the given parameter.
 > opt = ann.optimizer.sgd() -- an instance
 ```
 
+## Averaged Stochastic Gradient Descent
+
+The `ann.optimizer.asgd` class trains the neural network following the
+*Averaged Stochastic Grandient Descent* algorithm, taken from
+[Leon Bottou, *Stochastic Gradient Descent Tricks*, Microsoft Research, 2012](http://research.microsoft.com/pubs/192769/tricks-2012.pdf).
+It incorporates regularization and learning rate decay hyperparameters.
+
+```Lua
+> opt = ann.optimizer.asgd()
+> loss,gradients = opt:execute(function()
+                                 -- HERE YOUR CODE
+                                 return loss,gradients
+                               end,
+                               -- The connections
+                               cnns)
+```
+
+Its options are (default values are indicated with `=` symbol):
+
+- `learning_rate`: the learning rate controls the portion of the gradient used
+  to update the weights.
+
+- `lr_decay=0.75`: controls the learning rate decay. The effective learning rate
+is computed as `lr / (1 + lr*t)^lr_decay`, being `t` the number of presentations,
+which has not to be confused with number of epochs. Number of presentations would
+be higher of number of epochs.
+
+- `t0=0`: when to start averaging. Before `t0`, the algorithm will be *SGD*. As before,
+`t0` is indicated in number of presentations, i.e. one epoch will be
+`t0 = ceil( number_of_patterns / bunch_size )`. It is recommended to set this option to
+at least one epoch.
+
+- `weight_decay=0`: a L2 regularization term.
+
+```Lua
+> opt = ann.optimizer.asgd() -- an instance
+```
+
 ## Resilient backpropagation (RProp)
 
 The `ann.optimizer.rprop` class trains the neural network following the [*RProp*](https://en.wikipedia.org/wiki/Rprop)
