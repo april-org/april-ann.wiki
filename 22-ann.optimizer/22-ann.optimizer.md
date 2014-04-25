@@ -100,7 +100,7 @@ trainer:set_layerwise_option("b.*", "max_norm_penalty", 0.0)
 ```
 
 Doing this, when you call `trainer:train_dataset(...)` or
-trainer:validate_dataset(...)`, the object implements a default
+`trainer:validate_dataset(...)`, the object implements a default
 `eval` function for the optimizer.
 
 ### From the *scratch*
