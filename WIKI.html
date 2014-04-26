@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Style-Type" content="text/css" />
   <meta name="generator" content="pandoc" />
   <meta name="author" content="ALL AUTHORS" />
-  <title>APRIL-ANN -- A Pattern Recognizer in Lua (with ANNs) --           v0.3.1-alpha</title>
+  <title>APRIL-ANN -- A Pattern Recognizer in Lua (with ANNs) --        APRIL-ANN Lua        v0.3.1-alpha</title>
   <style type="text/css">code{white-space: pre;}</style>
   <style type="text/css">
 table.sourceCode, tr.sourceCode, td.lineNumbers, td.sourceCode {
@@ -102,9 +102,10 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#introduction-5"><span class="toc-section-number">7.8</span> Introduction</a></li>
 <li><a href="#coupling-anns-with-optimizer"><span class="toc-section-number">7.9</span> Coupling ANNs with optimizer</a></li>
 <li><a href="#stochastic-gradient-descent"><span class="toc-section-number">7.10</span> Stochastic Gradient Descent</a></li>
-<li><a href="#resilient-backpropagation-rprop"><span class="toc-section-number">7.11</span> Resilient backpropagation (RProp)</a></li>
-<li><a href="#conjugate-gradient-cg"><span class="toc-section-number">7.12</span> Conjugate Gradient (CG)</a></li>
-<li><a href="#quickprop"><span class="toc-section-number">7.13</span> Quickprop</a></li>
+<li><a href="#averaged-stochastic-gradient-descent"><span class="toc-section-number">7.11</span> Averaged Stochastic Gradient Descent</a></li>
+<li><a href="#resilient-backpropagation-rprop"><span class="toc-section-number">7.12</span> Resilient backpropagation (RProp)</a></li>
+<li><a href="#conjugate-gradient-cg"><span class="toc-section-number">7.13</span> Conjugate Gradient (CG)</a></li>
+<li><a href="#quickprop"><span class="toc-section-number">7.14</span> Quickprop</a></li>
 </ul></li>
 <li><a href="#ann.autoencoders-package"><span class="toc-section-number">8</span> <code>ann.autoencoders</code> package</a><ul>
 <li><a href="#introduction-6"><span class="toc-section-number">8.1</span> Introduction</a></li>
@@ -477,7 +478,12 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>:dim<span class="ot">(</span><span class="dv">1</span><span class="ot">),</span> <span class="kw">a</span>:dim<span class="ot">(</span><span class="dv">2</span><span class="ot">),</span> <span class="kw">a</span>:dim<span class="ot">(</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">4</span>   <span class="dv">3</span>   <span class="dv">2</span></code></pre>
 <h3 id="number-mgetp1-p2-..."><a href="#number-mgetp1-p2-..."><span class="header-section-number">2.4.2</span> <code>number = m:get(p1, p2, ...)</code></a></h3>
-<p>This method returns the value of a given matrix position. <code>Lua &gt; a = matrix(3,4,{1,2,3,4, 5,6,7,8, 10,11,12,13}) &gt; = a:get(1,1) 1 &gt; = a:get(2,3) 7</code></p>
+<p>This method returns the value of a given matrix position.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span> <span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span><span class="dv">11</span><span class="ot">,</span><span class="dv">12</span><span class="ot">,</span><span class="dv">13</span><span class="ot">})</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>:get<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">)</span>
+<span class="dv">1</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>:get<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
+<span class="dv">7</span></code></pre>
 <h3 id="matrix-msetp1-p2-...-value"><a href="#matrix-msetp1-p2-...-value"><span class="header-section-number">2.4.3</span> <code>matrix = m:set(p1, p2, ..., value)</code></a></h3>
 <p>This method sets the value of a matrix position, and returns the caller matrix, allowing a sequence of sets.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span> <span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span><span class="dv">11</span><span class="ot">,</span><span class="dv">12</span><span class="ot">,</span><span class="dv">13</span><span class="ot">})</span>
@@ -2025,15 +2031,15 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 <h2 id="components-list"><a href="#components-list"><span class="header-section-number">6.6</span> Components list</a></h2>
 <p>The ANN models are modular components which can be sorted in several ways to produce different topologies.</p>
 <h3 id="basic-components"><a href="#basic-components"><span class="header-section-number">6.6.1</span> Basic components</a></h3>
-<h4 id="ann.components.base"><a href="#ann.components.base"><span class="header-section-number">6.6.1.1</span> <code>ann.components.base</code></a></h4>
-<p>The class <code>ann.components.base</code> is the base of all ANN components. It is possible to instance an object of this class, and it performs identity function. The constructor receives optionally the <code>name</code> of the component.</p>
+<h4 id="ann.components.base-size0-namestring"><a href="#ann.components.base-size0-namestring"><span class="header-section-number">6.6.1.1</span> <code>ann.components.base{ size=0, [name=STRING] }</code></a></h4>
+<p>The class <code>ann.components.base</code> is the base of all ANN components. It is possible to instance an object of this class, and it performs identity function. The constructor receives optionally the <code>name</code> of the component. The constructor receives two optional arguments, the <code>size=0</code>, by default it allows any input size, and the <code>name</code> of the component.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c1</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>base<span class="ot">{</span> <span class="kw">name</span><span class="ot">=</span><span class="st">&quot;base1&quot;</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> <span class="kw">c2</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>base<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">input</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>col_major<span class="ot">(</span><span class="dv">10</span><span class="ot">,</span><span class="dv">10</span><span class="ot">)</span>:uniformf<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">237</span><span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="kw">output</span> <span class="ot">=</span> <span class="kw">c2</span>:forward<span class="ot">(</span><span class="kw">input</span><span class="ot">)</span>:get_matrix<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">output</span>:equals<span class="ot">(</span><span class="kw">input</span><span class="ot">)</span>
 <span class="kw">true</span></code></pre>
-<h4 id="ann.components.bias"><a href="#ann.components.bias"><span class="header-section-number">6.6.1.2</span> <code>ann.components.bias</code></a></h4>
+<h4 id="ann.components.bias-sizenumber-namestring-weightsstring"><a href="#ann.components.bias-sizenumber-namestring-weightsstring"><span class="header-section-number">6.6.1.2</span> <code>ann.components.bias{ size=NUMBER, [name=STRING], [weights=STRING] }</code></a></h4>
 <p>The class <code>ann.components.bias</code> implements an additive bias of a given size. The bias is added iteratively to all the patterns in the bunch (mini-batch). The constructor receives two fields:</p>
 <ul>
 <li><p><code>name</code> of the component, an <strong>optional</strong> field.</p></li>
@@ -2073,7 +2079,7 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
  <span class="dv">12</span>          <span class="dv">14</span>          <span class="dv">16</span>          <span class="dv">18</span>          <span class="dv">20</span>        
  <span class="dv">17</span>          <span class="dv">19</span>          <span class="dv">21</span>          <span class="dv">23</span>          <span class="dv">25</span>        
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x185a3d0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x17e18d0</span><span class="ot">]</span></code></pre>
-<h4 id="ann.components.dot_product"><a href="#ann.components.dot_product"><span class="header-section-number">6.6.1.3</span> <code>ann.components.dot_product</code></a></h4>
+<h4 id="ann.components.dot_product-..."><a href="#ann.components.dot_product-..."><span class="header-section-number">6.6.1.3</span> <code>ann.components.dot_product{ ... }</code></a></h4>
 <p>The class <code>ann.components.dot_product</code> implements the dot product between a weights vector of every neuron and the given input vector, which is a vector-matrix product. If the input is a matrix with a bunch of patterns, the component executes a matrix-matrix product. The component contains a weights <code>matrix</code> with size <code>OxI</code>, where <code>O</code> is the number of neurons (output size), and <code>I</code> is the number of inputs (input size). The constructor receives:</p>
 <ul>
 <li><p><code>name</code> is a string with the component name, <strong>optional</strong>.</p></li>
@@ -2132,7 +2138,7 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
  <span class="dv">4</span>           <span class="dv">10</span>          <span class="dv">16</span>          <span class="dv">22</span>          <span class="dv">28</span>        
  <span class="dv">0.3</span>         <span class="dv">1.5</span>         <span class="dv">2.7</span>         <span class="dv">3.9</span>         <span class="dv">5.1</span>       
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x185ee70</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1636e60</span><span class="ot">]</span></code></pre>
-<h4 id="ann.components.hyperplane"><a href="#ann.components.hyperplane"><span class="header-section-number">6.6.1.4</span> <code>ann.components.hyperplane</code></a></h4>
+<h4 id="ann.components.hyperplane-..."><a href="#ann.components.hyperplane-..."><span class="header-section-number">6.6.1.4</span> <code>ann.components.hyperplane{ ... }</code></a></h4>
 <p>The class <code>ann.components.hyperplane</code> is a wrapper around a <code>bias</code> and a <code>dot_product</code> components, implementing an hyperplane separator. The constructor receives:</p>
 <ul>
 <li><p><code>name</code> an <strong>optional</strong> string with the component name.</p></li>
@@ -2155,17 +2161,17 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 <span class="kw">Large</span> <span class="kw">matrix</span><span class="ot">,</span> <span class="kw">not</span> <span class="kw">printed</span> <span class="kw">to</span> <span class="kw">display</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">256</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x1869120</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x165d540</span><span class="ot">]</span></code></pre>
 <h3 id="activation-function-components"><a href="#activation-function-components"><span class="header-section-number">6.6.2</span> Activation function components</a></h3>
-<h4 id="ann.components.actf.logistic"><a href="#ann.components.actf.logistic"><span class="header-section-number">6.6.2.1</span> <code>ann.components.actf.logistic</code></a></h4>
-<h4 id="ann.components.actf.log_logistic"><a href="#ann.components.actf.log_logistic"><span class="header-section-number">6.6.2.2</span> <code>ann.components.actf.log_logistic</code></a></h4>
-<h4 id="ann.components.actf.softmax"><a href="#ann.components.actf.softmax"><span class="header-section-number">6.6.2.3</span> <code>ann.components.actf.softmax</code></a></h4>
-<h4 id="ann.components.actf.log_softmax"><a href="#ann.components.actf.log_softmax"><span class="header-section-number">6.6.2.4</span> <code>ann.components.actf.log_softmax</code></a></h4>
-<h4 id="ann.components.actf.tanh"><a href="#ann.components.actf.tanh"><span class="header-section-number">6.6.2.5</span> <code>ann.components.actf.tanh</code></a></h4>
-<h4 id="ann.components.actf.hardtanh"><a href="#ann.components.actf.hardtanh"><span class="header-section-number">6.6.2.6</span> <code>ann.components.actf.hardtanh</code></a></h4>
-<h4 id="ann.components.actf.relu"><a href="#ann.components.actf.relu"><span class="header-section-number">6.6.2.7</span> <code>ann.components.actf.relu</code></a></h4>
-<h4 id="ann.components.actf.softplus"><a href="#ann.components.actf.softplus"><span class="header-section-number">6.6.2.8</span> <code>ann.components.actf.softplus</code></a></h4>
-<h4 id="ann.components.actf.sin"><a href="#ann.components.actf.sin"><span class="header-section-number">6.6.2.9</span> <code>ann.components.actf.sin</code></a></h4>
+<h4 id="ann.components.actf.logistic"><a href="#ann.components.actf.logistic"><span class="header-section-number">6.6.2.1</span> <code>ann.components.actf.logistic()</code></a></h4>
+<h4 id="ann.components.actf.log_logistic"><a href="#ann.components.actf.log_logistic"><span class="header-section-number">6.6.2.2</span> <code>ann.components.actf.log_logistic()</code></a></h4>
+<h4 id="ann.components.actf.softmax"><a href="#ann.components.actf.softmax"><span class="header-section-number">6.6.2.3</span> <code>ann.components.actf.softmax()</code></a></h4>
+<h4 id="ann.components.actf.log_softmax"><a href="#ann.components.actf.log_softmax"><span class="header-section-number">6.6.2.4</span> <code>ann.components.actf.log_softmax()</code></a></h4>
+<h4 id="ann.components.actf.tanh"><a href="#ann.components.actf.tanh"><span class="header-section-number">6.6.2.5</span> <code>ann.components.actf.tanh()</code></a></h4>
+<h4 id="ann.components.actf.hardtanh"><a href="#ann.components.actf.hardtanh"><span class="header-section-number">6.6.2.6</span> <code>ann.components.actf.hardtanh()</code></a></h4>
+<h4 id="ann.components.actf.relu"><a href="#ann.components.actf.relu"><span class="header-section-number">6.6.2.7</span> <code>ann.components.actf.relu()</code></a></h4>
+<h4 id="ann.components.actf.softplus"><a href="#ann.components.actf.softplus"><span class="header-section-number">6.6.2.8</span> <code>ann.components.actf.softplus()</code></a></h4>
+<h4 id="ann.components.actf.sin"><a href="#ann.components.actf.sin"><span class="header-section-number">6.6.2.9</span> <code>ann.components.actf.sin()</code></a></h4>
 <h3 id="container-components"><a href="#container-components"><span class="header-section-number">6.6.3</span> Container components</a></h3>
-<h4 id="ann.components.stack"><a href="#ann.components.stack"><span class="header-section-number">6.6.3.1</span> <code>ann.components.stack</code></a></h4>
+<h4 id="ann.components.stack"><a href="#ann.components.stack"><span class="header-section-number">6.6.3.1</span> <code>ann.components.stack()</code></a></h4>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>reset_id_counters<span class="ot">()</span> <span class="co">-- reset ID name generator</span>
 <span class="ot">&gt;</span> <span class="kw">mlp</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>stack<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">mlp</span>:push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>hyperplane<span class="ot">{</span> <span class="kw">input</span><span class="ot">=</span><span class="dv">100</span><span class="ot">,</span> <span class="kw">output</span><span class="ot">=</span><span class="dv">200</span> <span class="ot">}</span> <span class="ot">)</span>
@@ -2186,14 +2192,14 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 <span class="kw">b3</span>
 <span class="kw">Large</span> <span class="kw">matrix</span><span class="ot">,</span> <span class="kw">not</span> <span class="kw">printed</span> <span class="kw">to</span> <span class="kw">display</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">40</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">col_major</span> <span class="ot">[</span><span class="dv">0x186d6d0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x175c910</span><span class="ot">]</span></code></pre>
-<h4 id="ann.components.join"><a href="#ann.components.join"><span class="header-section-number">6.6.3.2</span> <code>ann.components.join</code></a></h4>
+<h4 id="ann.components.join"><a href="#ann.components.join"><span class="header-section-number">6.6.3.2</span> <code>ann.components.join()</code></a></h4>
 <h3 id="filter-components"><a href="#filter-components"><span class="header-section-number">6.6.4</span> Filter components</a></h3>
-<h4 id="ann.components.dropout"><a href="#ann.components.dropout"><span class="header-section-number">6.6.4.1</span> <code>ann.components.dropout</code></a></h4>
+<h4 id="ann.components.dropout"><a href="#ann.components.dropout"><span class="header-section-number">6.6.4.1</span> <code>ann.components.dropout()</code></a></h4>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>dropout<span class="ot">{</span> <span class="fu">random</span><span class="ot">=</span><span class="fu">random</span><span class="ot">(</span><span class="dv">3284</span><span class="ot">),</span> <span class="kw">prob</span><span class="ot">=</span><span class="dv">0.5</span><span class="ot">,</span> <span class="kw">value</span><span class="ot">=</span><span class="dv">0.0</span> <span class="ot">}</span></code></pre>
-<h4 id="ann.components.select"><a href="#ann.components.select"><span class="header-section-number">6.6.4.2</span> <code>ann.components.select</code></a></h4>
-<h4 id="ann.components.slice"><a href="#ann.components.slice"><span class="header-section-number">6.6.4.3</span> <code>ann.components.slice</code></a></h4>
-<h4 id="ann.components.gaussian_noise"><a href="#ann.components.gaussian_noise"><span class="header-section-number">6.6.4.4</span> <code>ann.components.gaussian_noise</code></a></h4>
-<h4 id="ann.components.salt_and_pepper"><a href="#ann.components.salt_and_pepper"><span class="header-section-number">6.6.4.5</span> <code>ann.components.salt_and_pepper</code></a></h4>
+<h4 id="ann.components.select"><a href="#ann.components.select"><span class="header-section-number">6.6.4.2</span> <code>ann.components.select()</code></a></h4>
+<h4 id="ann.components.slice"><a href="#ann.components.slice"><span class="header-section-number">6.6.4.3</span> <code>ann.components.slice()</code></a></h4>
+<h4 id="ann.components.gaussian_noise-random-prob-var-mean"><a href="#ann.components.gaussian_noise-random-prob-var-mean"><span class="header-section-number">6.6.4.4</span> <code>ann.components.gaussian_noise{ random, prob, var, mean }</code></a></h4>
+<h4 id="ann.components.salt_and_pepper-random-prob-zero-one"><a href="#ann.components.salt_and_pepper-random-prob-zero-one"><span class="header-section-number">6.6.4.5</span> <code>ann.components.salt_and_pepper{ random, prob, zero, one }</code></a></h4>
 <h3 id="convolutional-components"><a href="#convolutional-components"><span class="header-section-number">6.6.5</span> Convolutional components</a></h3>
 <p>This components are used to build Convolutional Neural Networks. This components work with input matrices at <code>col_major</code> order. If you use <code>dataset.matrix</code>, your patterns will be flattened at converted into a one dimensional matrix. This forces to add a <code>rewrap</code> components at the beginning of your ANN. Besides, the dimensions ordering is backwards, so if your <code>dataset.matrix</code> is working with images of 20x30 pixels, your need to rewrap the images to 1x30x20 pixels (the first dimension is the number of planes). If you have a RGB color image, be sure that your <code>row_major</code> matrix is of 20x30x3, so your ANN rewraps it to 3x30x20 (having 3 input planes). Follows an example of a FULL CNN for MNIST task (28x28 pixels, images of digits):</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- tables for the CNN configuration</span>
@@ -2225,7 +2231,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">actf</span><span class="ot">.</span>tanh<span class="ot">()</span> <span class="ot">)</span>:
 push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>hyperplane<span class="ot">{</span> <span class="kw">input</span><span class="ot">=</span><span class="kw">hidden</span><span class="ot">,</span> <span class="kw">output</span><span class="ot">=</span> <span class="dv">10</span> <span class="ot">}</span> <span class="ot">)</span>:
 push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">actf</span><span class="ot">.</span>log_softmax<span class="ot">()</span> <span class="ot">)</span></code></pre>
-<h4 id="ann.components.convolution"><a href="#ann.components.convolution"><span class="header-section-number">6.6.5.1</span> <code>ann.components.convolution</code></a></h4>
+<h4 id="ann.components.convolution-kernel-step-n-name-weights-..."><a href="#ann.components.convolution-kernel-step-n-name-weights-..."><span class="header-section-number">6.6.5.1</span> <code>ann.components.convolution{ kernel, step, n, name, weights, ... }</code></a></h4>
 <p>A convolutional component could be created as:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>convolution<span class="ot">{</span> <span class="kw">kernel</span><span class="ot">={</span><span class="dv">3</span><span class="ot">,</span> <span class="dv">5</span><span class="ot">,</span> <span class="dv">5</span><span class="ot">},</span> <span class="kw">step</span><span class="ot">={</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">},</span> <span class="kw">n</span><span class="ot">=</span><span class="dv">10</span><span class="ot">,</span>
                                   <span class="kw">name</span><span class="ot">=</span><span class="st">&quot;conv-W1&quot;</span><span class="ot">,</span> <span class="kw">weights</span><span class="ot">=</span><span class="st">&quot;W1&quot;</span><span class="ot">,</span>
@@ -2249,7 +2255,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p>output_size[1]=<code>n</code></p></li>
 <li><p>output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i=2,...,<code>#kernel</code></p></li>
 </ul>
-<h4 id="ann.components.convolution_bias"><a href="#ann.components.convolution_bias"><span class="header-section-number">6.6.5.2</span> <code>ann.components.convolution_bias</code></a></h4>
+<h4 id="ann.components.convolution_bias-n-ndims-name-weights"><a href="#ann.components.convolution_bias-n-ndims-name-weights"><span class="header-section-number">6.6.5.2</span> <code>ann.components.convolution_bias{ n, ndims, name, weights }</code></a></h4>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>convolution_bias<span class="ot">{</span> <span class="kw">n</span><span class="ot">=</span><span class="dv">10</span><span class="ot">,</span> <span class="kw">ndims</span><span class="ot">=</span><span class="dv">3</span><span class="ot">,</span>
                                        <span class="kw">name</span><span class="ot">=</span><span class="st">&quot;conv-B1&quot;</span><span class="ot">,</span> <span class="kw">weights</span><span class="ot">=</span><span class="st">&quot;B1&quot;</span> <span class="ot">}</span></code></pre>
 <ul>
@@ -2257,13 +2263,13 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p><code>ndims</code> is the number of dimensions expected at the input matrix.</p></li>
 <li><p><code>name</code> and <code>weights</code> as usual</p></li>
 </ul>
-<h4 id="ann.components.max_pooling"><a href="#ann.components.max_pooling"><span class="header-section-number">6.6.5.3</span> <code>ann.components.max_pooling</code></a></h4>
+<h4 id="ann.components.max_pooling-kernel-name"><a href="#ann.components.max_pooling-kernel-name"><span class="header-section-number">6.6.5.3</span> <code>ann.components.max_pooling{ kernel, name }</code></a></h4>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>max_pooling<span class="ot">{</span> <span class="kw">kernel</span><span class="ot">={</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">},</span> <span class="kw">name</span><span class="ot">=</span><span class="st">&quot;pool-2&quot;</span> <span class="ot">}</span></code></pre>
 <ul>
 <li><p><code>kernel</code> is a table with the sizes of the kernel applied to the input matrix. Depending on this the behavior of the max-pooling could be to do a down-sampling of an input matrix (as in the example), or to convert the input in a fixed size feature vector (<code>kernel = {1, 0, 0}</code>). The <code>0</code> value at one component means to fit this dimension with the same dimension of input matrix. So, the last example <code>{1, 0, 0}</code> will be a max-pooling computed over all positions for each input plane, producing as output a feature vector of INPUT PLANES size.</p></li>
 <li><p><code>name</code> as usual.</p></li>
 </ul>
-<h4 id="ann.components.flatten"><a href="#ann.components.flatten"><span class="header-section-number">6.6.5.4</span> <code>ann.components.flatten</code></a></h4>
+<h4 id="ann.components.flatten-name"><a href="#ann.components.flatten-name"><span class="header-section-number">6.6.5.4</span> <code>ann.components.flatten{ [name] }</code></a></h4>
 <p>This components converts an input matrix formed by N patterns of any dimensionality to an output bidimensional matrix with N rows and M columns, where M is the product of all input matrix dimensions (except the first one which is the number of patterns).</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>flatten<span class="ot">{</span> <span class="kw">name</span><span class="ot">=</span><span class="st">&quot;flatten&quot;</span> <span class="ot">}</span></code></pre>
 <h3 id="other-components"><a href="#other-components"><span class="header-section-number">6.6.6</span> Other components</a></h3>
@@ -2452,7 +2458,7 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;L1_norm&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;max_norm_penalty&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span></code></pre>
-<p>Doing this, when you call <code>trainer:train_dataset(...)</code> or trainer:validate_dataset(...)<code>, the object implements a default</code>eval` function for the optimizer.</p>
+<p>Doing this, when you call <code>trainer:train_dataset(...)</code> or <code>trainer:validate_dataset(...)</code>, the object implements a default <code>eval</code> function for the optimizer.</p>
 <h3 id="from-the-scratch"><a href="#from-the-scratch"><span class="header-section-number">7.9.2</span> From the <em>scratch</em></a></h3>
 <p>First, you need to construct the ANN component, the loss function and the optimizer instance, and the configuration of the optimizer.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">local</span> <span class="kw">thenet</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">mlp</span><span class="ot">.</span><span class="kw">all_all</span><span class="ot">.</span>generate<span class="ot">(</span><span class="st">&quot;256 inputs 128 tanh 10 log_softmax&quot;</span><span class="ot">)</span>
@@ -2503,7 +2509,24 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <p><code>w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')</code></p>
 <p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code>, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
-<h2 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">7.11</span> Resilient backpropagation (RProp)</a></h2>
+<h2 id="averaged-stochastic-gradient-descent"><a href="#averaged-stochastic-gradient-descent"><span class="header-section-number">7.11</span> Averaged Stochastic Gradient Descent</a></h2>
+<p>The <code>ann.optimizer.asgd</code> class trains the neural network following the <em>Averaged Stochastic Grandient Descent</em> algorithm, taken from <a href="http://research.microsoft.com/pubs/192769/tricks-2012.pdf">Leon Bottou, <em>Stochastic Gradient Descent Tricks</em>, Microsoft Research, 2012</a>. It incorporates regularization and learning rate decay hyperparameters.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>asgd<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+                                 <span class="co">-- HERE YOUR CODE</span>
+                                 <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
+                               <span class="kw">end</span><span class="ot">,</span>
+                               <span class="co">-- The connections</span>
+                               <span class="kw">cnns</span><span class="ot">)</span></code></pre>
+<p>Its options are (default values are indicated with <code>=</code> symbol):</p>
+<ul>
+<li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights.</p></li>
+<li><p><code>lr_decay=0.75</code>: controls the learning rate decay. The effective learning rate is computed as <code>lr / (1 + lr*t)^lr_decay</code>, being <code>t</code> the number of presentations, which has not to be confused with number of epochs. Number of presentations would be higher of number of epochs.</p></li>
+<li><p><code>t0=0</code>: when to start averaging. Before <code>t0</code>, the algorithm will be <em>SGD</em>. As before, <code>t0</code> is indicated in number of presentations, i.e. one epoch will be <code>t0 = ceil( number_of_patterns / bunch_size )</code>. It is recommended to set this option to at least one epoch.</p></li>
+<li><p><code>weight_decay=0</code>: a L2 regularization term.</p></li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>asgd<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
+<h2 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">7.12</span> Resilient backpropagation (RProp)</a></h2>
 <p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <a href="https://en.wikipedia.org/wiki/Rprop"><em>RProp</em></a> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyperparameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
@@ -2528,7 +2551,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <pre><code>w = w' - sign(grad(w')/grad(L)) * step(i)</code></pre>
 <p>In the above equations, <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations and <code>sign(grad(.)/grad(L))</code> is the sign of the gradient of the loss function at the given weight. Note that the <code>step</code> is saturated with the values <code>max_step</code> and <code>min_step</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
-<h2 id="conjugate-gradient-cg"><a href="#conjugate-gradient-cg"><span class="header-section-number">7.12</span> Conjugate Gradient (CG)</a></h2>
+<h2 id="conjugate-gradient-cg"><a href="#conjugate-gradient-cg"><span class="header-section-number">7.13</span> Conjugate Gradient (CG)</a></h2>
 <p>The <code>ann.optimizer.cg</code> class trains the neural network following the <a href="https://en.wikipedia.org/wiki/Conjugate_gradient"><em>CG</em></a> algorithm. It is a second order Hessian Free optimizer. Its convergence is usually faster than SGD algorithm.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>cg<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
@@ -2552,7 +2575,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 </ul>
 <p>This implementation is rewrite of Torch 7 <a href="https://github.com/torch/optim/blob/master/cg.lua">optim package</a>, which is a rewrite of <code>minimize.m</code> written by Carl E. Rasmussen.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>cg<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
-<h2 id="quickprop"><a href="#quickprop"><span class="header-section-number">7.13</span> Quickprop</a></h2>
+<h2 id="quickprop"><a href="#quickprop"><span class="header-section-number">7.14</span> Quickprop</a></h2>
 <p>The <code>ann.optimizer.quickprop</code> class trains the neural network following the <a href="https://en.wikipedia.org/wiki/Quickprop"><em>Quickprop</em></a> algorithm. It is a second order optimizer which uses a quadratic approximation to speed-up the learning convergence. It is usually faster than SGD, but can suffer of chaotic oscillations.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>quickprop<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
@@ -3869,7 +3892,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">c</span><span class="ot">)</span>
  <span class="dv">2</span><span class="ot">+</span>4i</code></pre>
 <h2 id="math-operations"><a href="#math-operations"><span class="header-section-number">16.3</span> Math operations</a></h2>
-<p>The opreators '==', '*', '/', '+', '-' are defined to work with <code>complex</code> objects. If the other operand is a <em>number</em>, it is converted to a complex with only real part. If the other operand is a <em>string</em>, it will be converted to a complex number using the constructor from string.</p>
+<p>The opreators '==', '<em>', '/', '+', '-' are defined to work with <code>complex</code> objects. If the other operand is a </em>number<em>, it is converted to a complex with only real part. If the other operand is a </em>string*, it will be converted to a complex number using the constructor from string.</p>
 <p>Besides previous operations, the following math methods are available:</p>
 <ul>
 <li><p><code>self = c:conj()</code> conjugates the given object. It is done <strong>in-place</strong>, so the object will be modified. Returns the caller object (self).</p></li>
