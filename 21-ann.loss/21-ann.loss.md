@@ -269,7 +269,8 @@ check will be ignored.
 It could receive an **optional** second parameter which by default is `0.5`. This
 second parameter is the threshold which defines when the output is taken as 1.
 **NOTE** that if you are using `log_logistic` outputs, this threshold must
-be set to `math.log(0.5)`.
+be set to `math.log(0.5)`. This parameter is only useful when the model has one output,
+that is, for **two-class** problems.
 
 This object is **not derivable**, so the `compute_gradient` method is forbidden.
 The loss function could be use to compute validation error, but not for
