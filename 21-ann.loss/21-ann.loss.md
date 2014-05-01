@@ -258,13 +258,18 @@ between the input/target matrices re-interpreted as two column vectors, and
 This loss function is defined at the object `ann.loss.zero_one`:
 
 ```Lua
-> loss = ann.loss.zero_one()
+> loss = ann.loss.zero_one([0, [, 0.5 ] ])
 ```
 
-The constructor could receive an **optional** parameter with the expected number
+The constructor could receive an **optional** first parameter with the expected number
 of outputs at the ANN component. *If given*, it will be used as sanity check
 forcing to be equal to the given input/target sizes. *If not given*, the size
 check will be ignored.
+
+It could receive an **optional** second parameter which by default is `0.5`. This
+second parameter is the threshold which defines when the output is taken as 1.
+**NOTE** that if you are using `log_logistic` outputs, this threshold must
+be set to `math.log(0.5)`.
 
 This object is **not derivable**, so the `compute_gradient` method is forbidden.
 The loss function could be use to compute validation error, but not for
