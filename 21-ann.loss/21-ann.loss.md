@@ -258,7 +258,7 @@ between the input/target matrices re-interpreted as two column vectors, and
 This loss function is defined at the object `ann.loss.zero_one`:
 
 ```Lua
-> loss = ann.loss.zero_one([0, [, 0.5 ] ])
+> loss = ann.loss.zero_one([nil, [, 0.5 ] ])
 ```
 
 The constructor could receive an **optional** first parameter with the expected number
