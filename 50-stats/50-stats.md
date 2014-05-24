@@ -48,42 +48,32 @@ variance from all the calls to `add` method.
 
 ## Bootstrapping and confidence intervals
 
-### `a,b = stats.confidence_interval(data [, confidence=0.95 ])`
+### `table = stats.boot{ ... }`
 
-This function receives a table with data (**the data must be sorted before**)
-and returns the confidence interval for the given `confidence` value.
-It returns two numbers, the left limit, and the right limit, being the
-interval `[a,b]`. An example is shown at the next function documentation.
-
-### `table = stats.bootstrap_resampling{ ... }`
-
-This function receives a population of data, performs a random resampling of
-the data and computes a given aggregation function. The procedure is repeated
+This function receives a data sample, performs a random resampling of
+the data and gives it to a statistic function. The procedure is repeated
 several times (bootstrapping technique), and the function returns a table with
-the aggregation computed for all the repetitions.
+the statistics computed for all the repetitions.
 
 The function receives a table with this fields:
 
-- `population_size=number` the size of the population.
+- `data=table or matrix` the sample population.
 
-- `repetitions=number` the number of repetitions of the procedure.
+- `R=number` the number of repetitions of the procedure.
 
-- `sampling=function` a function which returns a random sample from the
-  population.
-
-- `initial=function` a function which returns the initial value of the
-  aggregated.
-  
-- `reducer=function` a function which receives (at least) two values, the
-  aggregated and the value returned by the `sampling` function, and returns
-  a new aggregated value.
-  
-- `postprocess=function` an **optional** field with a function which takes
-  the aggregated computed at the end of a repetition, and post-process in the
-  desired way to return the value. By default it is the identity function.
+- `statistic=function` a function which receives an iterator to a resample of
+  data and computes k statistics (with k>=1). The function must return a number
+  if `k=1` or a table if `k>1`.
 
 - `verbose=false` an **optional** boolean indicating if you want or not a
   verbose output. By default it is `false`.
+
+- `seed=1234` an **optional** number indicating the initial seed for random
+  numbers, by default it is `1234`.
+
+- `ncores=1` an **optional** number indicating the number of CPU cores to use
+  for the computation. It allows to speed-up large bootstraps. By default it
+  is `1`.
   
 The following example takes `1000` random values and performs bootstrap
 resampling over them, computing the mean of the resampled population:
@@ -95,19 +85,25 @@ local errors = iterator(range(1,1000)):
 map(function()return rnd:randNorm(0.0,1.0)end):table()
 
 -- executes the bootstrap resampling function
-local resampled_data = stats.bootstrap_resampling{
-  population_size = #errors,
-  repetitions     = 1000,
-  sampling        = function() return rnd:choose(errors) end,
-  initial         = function() return stats.mean_var() end,
-  reducer         = function(acc,v) return acc:add(v) end,
-  postprocess     = function(acc) return acc:compute() end,
+local resampled_data = stats.boot{
+  data = errors, R = 1000, seed = 1234,
+  statistic = function(it)
+    local mv = stats.mean_var()
+    for k,v in it do mv:add(v) end
+    -- this function returns a table with the mean and the variance (k=2)
+    return { mv:compute() }
+  end,
 }
--- the data needs to be sorted
-table.sort(resampled_data, function(a,b) return a[1] < b[1] end)
 -- the 95% confidence interval is computed, being the range [a,b]
-local a,b = stats.confidence_interval(resampled_data, 0.95)
+local a,b = stats.confidence_interval(resampled_data, 0.95, 1)
 ```
+
+### `a,b = stats.boot.ci(data [, confidence=0.95 ])`
+
+This function receives a table with data computed by `stats.boot`
+and returns the confidence interval for the given `confidence` value.
+It returns two numbers, the left limit, and the right limit, being the
+interval `[a,b]`.
 
 ## Principal Components Analysis
 

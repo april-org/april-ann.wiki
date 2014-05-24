@@ -581,16 +581,18 @@ Returns a list of filenames which match all the wildcard arguments received by t
 > for i,filename in ipairs(glob("*.lua", "*.h")) do print(filename) end
 ```
 
-#### `parallel_foreach(num_processes, array, func [, serializer ] )`
+#### `parallel_foreach(num_processes, array or number, func [, serializer ] )`
 
-Executes a function over the given array table, but forking the calling process in
-`num_processes`, improving the performance of the operation. **NOTE** that the parallelization
-is performed forking the caller process, so all child processes could access to the memory variables
-assigned and allocated before the fork, but they **don't share** the memory. This function is useful
-to execute works which produces its results to a external storage (not in memory).
+Executes a function over the given array table or the given number of
+repetitions, but forking the calling process in `num_processes`, improving the
+performance of the operation. **NOTE** that the parallelization is performed
+forking the caller process, so all child processes could access to the memory
+variables assigned and allocated before the fork, but they **don't share** the
+memory. This function is useful to execute works which produces its results to a
+external storage (not in memory).
 
 ```Lua
-> t = map(function(v)return v end, range(1,10))
+> t = map(function(v)return v end, 10)
 > parallel_foreach(2, t, function(value) print(value*100) end)
 200
 400
@@ -611,9 +613,7 @@ power needed by the processes. In this case, `serializer` will receive the outpu
 `func`, and must produce as result a string which represents in Lua the given output value.
 
 ```Lua
-> t = map(function(v)return v end, range(1,10))
-> ret = parallel_foreach(2, t,
->>                       function(value) return value*100 end,
+> ret = parallel_foreach(2, 10, function(value) return value*100 end,
 >>		         function(v) return string.format("%d",v) end)
 > print(table.concat(ret, "\n"))
 100
