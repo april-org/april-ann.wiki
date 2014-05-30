@@ -1,4 +1,4 @@
-## April-ANN v0.3.1-alpha
+## April-ANN v0.3.1
 
 Welcome to the April-ANN wiki! The following sections are eternally
 incomplete. Please, don't hesitate to contact with us if you have any
@@ -40,6 +40,11 @@ This documentation is also available in the following formats:
 99. [FAQ](wiki/99-FAQ)
 
 ## Previous releases documentation
+
+- v0.3.1 WIKI
+  [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.3.1.pdf),
+  and in
+  [HTML one-page](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.3.1.html).
 
 - v0.3.1-alpha WIKI
   [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.3.1-alpha.pdf),
