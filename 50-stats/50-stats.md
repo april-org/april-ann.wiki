@@ -98,12 +98,20 @@ local resampled_data = stats.boot{
 local a,b = stats.confidence_interval(resampled_data, 0.95, 1)
 ```
 
-### `a,b = stats.boot.ci(data [, confidence=0.95 ])`
+### `a,b = stats.boot.ci(data [, confidence=0.95 [, pos=1 ]])`
 
 This function receives a table with data computed by `stats.boot`
-and returns the confidence interval for the given `confidence` value.
+and returns the confidence interval for the given `confidence` value and
+the given statistic function position.
 It returns two numbers, the left limit, and the right limit, being the
 interval `[a,b]`.
+
+```Lua
+-- the 95% confidence interval [a,b] of sample mean
+local a,b = stats.confidence_interval(resampled_data, 0.95, 1)
+-- the 95% confidence interval [a,b] of sample variance
+local a,b = stats.confidence_interval(resampled_data, 0.95, 2)
+```
 
 ## Principal Components Analysis
 
