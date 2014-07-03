@@ -7,22 +7,68 @@ Simple Lua scripts could be implemented to run ANNs experiments. Some examples a
 Take note that April-ANN offers an inline help with two basic commands:
 
 ```Lua
-april_help()
-april_dir()
-april_list()
+april_help(...)
+april_dir(...)
+april_list(...)
 ```
 
-The `april_help(string)` function takes a string as a parameter and shows
-the corresponding help via standard output.
+The `april_help(object)` function takes an object (Lua table, function, userdata, ...)
+as a parameter and shows the corresponding help via standard output.
 
-The `april_dir(string)` function takes a string as a parameter and shows
+The `april_dir(object)` function takes an object as a parameter and shows
 the corresponding help via standard output. It is the same as `april_help` but
 a lot less verbose.
 
 The `april_list(table)` function takes a table and shows its content using `pairs` function. It has nothing to do with inline help, but is useful in a lot of circumstances when developing scripts.
 
-Play a little with it, so execute `april_help("ann.components")` and after
-`april_help("ann.components.base")` and see what happens ;)
+Play a little with it, so execute `april_help(ann.components)` and after
+`april_help(ann.components.base)` and see what happens ;)
+
+If you want to access instance methods documentation, you have two ways:
+
+1. Use the operator `..` (that is, `__concat` metamethod) with a class table plus method
+   name string:
+
+```Lua
+> april_help(ann.components.base .. "forward")
+method  Computes forward step with the given token
+
+description: Computes forward step with the given token
+
+parameters:
+	                1 An input token
+	                2 A boolean indicating if the forward is
+                          during_training or not. This information is used by
+                          ann.components.actf objects to apply dropout
+                          during training, and to halve the activation during
+                          validation (or test). It is [optional], by default
+                          is false.
+
+outputs:
+	                1 An output token
+```
+
+2. Declare an instance of the class and execute `april_help(obj)`:
+
+```Lua
+> c = ann.components.base()
+> april_help(c.forward)
+method  Computes forward step with the given token
+
+description: Computes forward step with the given token
+
+parameters:
+	                1 An input token
+	                2 A boolean indicating if the forward is
+                          during_training or not. This information is used by
+                          ann.components.actf objects to apply dropout
+                          during training, and to halve the activation during
+                          validation (or test). It is [optional], by default
+                          is false.
+
+outputs:
+	                1 An output token
+```
 
 ## Auto-completion
 
