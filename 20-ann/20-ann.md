@@ -5,7 +5,7 @@ Several packages contain neural networks stuff: `require("aprilann.ann")`,
 `require("aprilann.trainable")`.
 
 This page describe the utilities to build and train ANNs. Four main sections are
-written: a desciprion of ANN concepts in April-ANN, the easy building procedure
+written: a desciprion of ANN concepts in APRIL-ANN, the easy building procedure
 for MLPs, the training helpers, and finally the full description of the
 `aprilann.ann` package.
 

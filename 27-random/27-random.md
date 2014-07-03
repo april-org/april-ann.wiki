@@ -4,7 +4,7 @@ Package `random` could be loaded via the standalone binary, or in Lua with
 `require("aprilann.random)`.
 
 The `random` class is useful to generate pseudo-random numbers, and is widely
-used by ANN components and other classes of April-ANN. It is based on
+used by ANN components and other classes of APRIL-ANN. It is based on
 [Mersenne Twister](http://en.wikipedia.org/wiki/Mersenne_twister), basically it
 is a binding of the original C++ code of Mersenne Twister.
 

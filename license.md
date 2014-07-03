@@ -1,9 +1,9 @@
 # LICENSE
 
-- April-ANN, Copyright (c) 2012-2014, ESET, Universidad CEU-Cardenal Herrera,
+- APRIL-ANN, Copyright (c) 2012-2014, ESET, Universidad CEU-Cardenal Herrera,
   (F. Zamora)
 
-- April-ANN, Copyright (c) 2012-2014, DSIC, Universitat Politècncia de València
+- APRIL-ANN, Copyright (c) 2012-2014, DSIC, Universitat Politècncia de València
   (S. España, J. Pastor, A. Palacios)
 
 - April, Copyright (c) 2006-2012, DSIC, Universitat Politècnica de València

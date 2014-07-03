@@ -1,10 +1,10 @@
-April-ANN (A Pattern Recognizer In Lua with Artificial Neural Networks) is more than an ANNs toolkit. It is pattern recognizer project.
+APRIL-ANN (A Pattern Recognizer In Lua with Artificial Neural Networks) is more than an ANNs toolkit. It is pattern recognizer project.
 
 Simple Lua scripts could be implemented to run ANNs experiments. Some examples are below.
 
 ## Inline help
 
-Take note that April-ANN offers an inline help with two basic commands:
+Take note that APRIL-ANN offers an inline help with two basic commands:
 
 ```Lua
 april_help(...)
@@ -72,9 +72,9 @@ outputs:
 
 ## Auto-completion
 
-April-ANN incorporates an adaptation of
+APRIL-ANN incorporates an adaptation of
 [https://github.com/rrthomas/lua-rlcompleter](Lua rlcompleter module) for Lua
-5.2, and for the April-ANN object oriented implementation. It allows to
+5.2, and for the APRIL-ANN object oriented implementation. It allows to
 auto-complete pathnames, global names, table fields, and object methods, by using
 the `<tab>` key.
 
@@ -181,7 +181,7 @@ and using as desired output the given `output_dataset`. Patterns
 are grouped at mini-batches of size 4 (bunch_size), and each training epoch is
 the training with the full dataset.
 
-This simple example gives you some insight about how to use April-ANN toolkit,
+This simple example gives you some insight about how to use APRIL-ANN toolkit,
 but it is not useful in a bit more complicated problems. Next section will
 explain DIGITS problem, which trains an ANN to classify handwritten digits.
 
@@ -360,10 +360,10 @@ printf("# Validation error: %f", result.best_val_error)
 ## Final remarks
 
 This introduction explains you the basic steps to write and execute scripts for
-pattern recognition using ANNs and the toolkit April-ANN. Please, feel free to
+pattern recognition using ANNs and the toolkit APRIL-ANN. Please, feel free to
 use this scripts as initial template for yours ;)
 
-April-ANN has a lot of interesting features. The following list show the most
+APRIL-ANN has a lot of interesting features. The following list show the most
 important features, which are detailed in the following sections of this
 documentation:
 
@@ -401,7 +401,7 @@ documentation:
 - Statistics package. Look here for some statistics standard techniques. PCA,
   running mean and variance computation, pearson correlation, ...
   
-- Complex numbers. In experimental phase, April-ANN allows to work with complex
+- Complex numbers. In experimental phase, APRIL-ANN allows to work with complex
   numbers, and complex matrices.
   
 - Util package. It contains a lot of utilities for Lua script development.

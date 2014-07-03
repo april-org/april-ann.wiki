@@ -1,6 +1,6 @@
 Related with module `require("aprilann.ann.loss")`.
 
-This package defines the loss functions included in April-ANN. All loss
+This package defines the loss functions included in APRIL-ANN. All loss
 functions share the same interface. Normally, they are implemented in C++ and
 binded to Lua.
 

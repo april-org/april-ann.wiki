@@ -8,7 +8,7 @@ tasks)
 
 ## Random search hyperparameter optimization
 
-In April-ANN it is possible to do random search hyperparameter optimization using the script located at:
+In APRIL-ANN it is possible to do random search hyperparameter optimization using the script located at:
 
 `tools/trainable/random-search-hyperparemeter-optimization.lua`
 

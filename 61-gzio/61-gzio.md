@@ -5,7 +5,7 @@ Package `gzio` could be loaded via the standalone binary, or in Lua with
 
 ## `gzio` class, GZip files
 
-**NOTE** that `io.open` is overwritten by April-ANN to automatically open gzipped files by using `gzio`
+**NOTE** that `io.open` is overwritten by APRIL-ANN to automatically open gzipped files by using `gzio`
 class, if the filename has `.gz` extension.
 
 The `gzio` class is compatible with standard Lua `file`. See [Lua documentation](http://www.lua.org/manual/5.2/manual.html#pdf-file:close) for more details

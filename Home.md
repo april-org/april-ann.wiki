@@ -1,6 +1,6 @@
-## April-ANN v0.3.1
+## APRIL-ANN v0.3.1
 
-Welcome to the April-ANN wiki! The following sections are eternally
+Welcome to the APRIL-ANN wiki! The following sections are eternally
 incomplete. Please, don't hesitate to contact with us if you have any
 question. You can write an *issue* or an email:
 `francisco ( dot ) zamora ( at ) uch ( dot ) ceu (dot) es`
@@ -13,7 +13,7 @@ This documentation is also available in the following formats:
 
 ### Wiki sections
 
-1. [Introduction to April-ANN](wiki/01-Intro)
+1. [Introduction to APRIL-ANN](wiki/01-Intro)
 2. Package [matrix](wiki/02-matrix) description and reference
 3. Package [tokens](wiki/03-tokens) description and reference
 10. Package [dataset](wiki/10-dataset) description and reference

@@ -158,7 +158,7 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#util-package"><span class="toc-section-number">17</span> <code>util</code> package</a><ul>
 <li><a href="#introduction-15"><span class="toc-section-number">17.1</span> Introduction</a></li>
-<li><a href="#april-ann-lua-classes"><span class="toc-section-number">17.2</span> April-ANN Lua classes</a></li>
+<li><a href="#april-ann-lua-classes"><span class="toc-section-number">17.2</span> APRIL-ANN Lua classes</a></li>
 <li><a href="#functions"><span class="toc-section-number">17.3</span> Functions</a></li>
 <li><a href="#miscellaneous-classes"><span class="toc-section-number">17.4</span> Miscellaneous classes</a></li>
 </ul></li>
@@ -203,25 +203,60 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul>
 </div>
 <h1 id="introduction"><a href="#introduction"><span class="header-section-number">1</span> Introduction</a></h1>
-<p>April-ANN (A Pattern Recognizer In Lua with Artificial Neural Networks) is more than an ANNs toolkit. It is pattern recognizer project.</p>
+<p>APRIL-ANN (A Pattern Recognizer In Lua with Artificial Neural Networks) is more than an ANNs toolkit. It is pattern recognizer project.</p>
 <p>Simple Lua scripts could be implemented to run ANNs experiments. Some examples are below.</p>
 <h2 id="inline-help"><a href="#inline-help"><span class="header-section-number">1.1</span> Inline help</a></h2>
-<p>Take note that April-ANN offers an inline help with two basic commands:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">()</span>
-april_dir<span class="ot">()</span>
-april_list<span class="ot">()</span></code></pre>
-<p>The <code>april_help(string)</code> function takes a string as a parameter and shows the corresponding help via standard output.</p>
-<p>The <code>april_dir(string)</code> function takes a string as a parameter and shows the corresponding help via standard output. It is the same as <code>april_help</code> but a lot less verbose.</p>
+<p>Take note that APRIL-ANN offers an inline help with two basic commands:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(...)</span>
+april_dir<span class="ot">(...)</span>
+april_list<span class="ot">(...)</span></code></pre>
+<p>The <code>april_help(object)</code> function takes an object (Lua table, function, userdata, ...) as a parameter and shows the corresponding help via standard output.</p>
+<p>The <code>april_dir(object)</code> function takes an object as a parameter and shows the corresponding help via standard output. It is the same as <code>april_help</code> but a lot less verbose.</p>
 <p>The <code>april_list(table)</code> function takes a table and shows its content using <code>pairs</code> function. It has nothing to do with inline help, but is useful in a lot of circumstances when developing scripts.</p>
-<p>Play a little with it, so execute <code>april_help(&quot;ann.components&quot;)</code> and after <code>april_help(&quot;ann.components.base&quot;)</code> and see what happens ;)</p>
+<p>Play a little with it, so execute <code>april_help(ann.components)</code> and after <code>april_help(ann.components.base)</code> and see what happens ;)</p>
+<p>If you want to access instance methods documentation, you have two ways:</p>
+<ul>
+<li>Use the operator <code>..</code> (that is, <code>__concat</code> metamethod) with a class table plus method name string:</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> april_help<span class="ot">(</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">base</span> <span class="ot">..</span> <span class="st">&quot;forward&quot;</span><span class="ot">)</span>
+<span class="kw">method</span>  <span class="kw">Computes</span> <span class="kw">forward</span> <span class="kw">step</span> <span class="kw">with</span> <span class="kw">the</span> <span class="kw">given</span> <span class="kw">token</span>
+
+<span class="kw">description</span>: <span class="kw">Computes</span> <span class="kw">forward</span> <span class="kw">step</span> <span class="kw">with</span> <span class="kw">the</span> <span class="kw">given</span> <span class="kw">token</span>
+
+<span class="kw">parameters</span>:
+                    <span class="dv">1</span> <span class="kw">An</span> <span class="kw">input</span> <span class="kw">token</span>
+                    <span class="dv">2</span> <span class="kw">A</span> <span class="kw">boolean</span> <span class="kw">indicating</span> <span class="kw">if</span> <span class="kw">the</span> <span class="kw">forward</span> <span class="kw">is</span>
+                          <span class="kw">during_training</span> <span class="kw">or</span> <span class="kw">not</span><span class="ot">.</span> <span class="kw">This</span> <span class="kw">information</span> <span class="kw">is</span> <span class="kw">used</span> <span class="kw">by</span>
+                          <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">actf</span> <span class="kw">objects</span> <span class="kw">to</span> <span class="kw">apply</span> <span class="kw">dropout</span>
+                          <span class="kw">during</span> <span class="kw">training</span><span class="ot">,</span> <span class="kw">and</span> <span class="kw">to</span> <span class="kw">halve</span> <span class="kw">the</span> <span class="kw">activation</span> <span class="kw">during</span>
+                          validation <span class="ot">(</span><span class="kw">or</span> <span class="kw">test</span><span class="ot">).</span> <span class="kw">It</span> <span class="kw">is</span> <span class="ot">[</span><span class="kw">optional</span><span class="ot">],</span> <span class="kw">by</span> <span class="kw">default</span>
+                          <span class="kw">is</span> <span class="kw">false</span><span class="ot">.</span>
+
+<span class="kw">outputs</span>:
+                    <span class="dv">1</span> <span class="kw">An</span> <span class="kw">output</span> <span class="kw">token</span></code></pre>
+<ul>
+<li>Declare an instance of the class and execute <code>april_help(obj)</code>:</li>
+</ul>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>base<span class="ot">()</span>
+<span class="ot">&gt;</span> april_help<span class="ot">(</span><span class="kw">c</span><span class="ot">.</span><span class="kw">forward</span><span class="ot">)</span>
+<span class="kw">method</span>  <span class="kw">Computes</span> <span class="kw">forward</span> <span class="kw">step</span> <span class="kw">with</span> <span class="kw">the</span> <span class="kw">given</span> <span class="kw">token</span>
+
+<span class="kw">description</span>: <span class="kw">Computes</span> <span class="kw">forward</span> <span class="kw">step</span> <span class="kw">with</span> <span class="kw">the</span> <span class="kw">given</span> <span class="kw">token</span>
+
+<span class="kw">parameters</span>:
+                    <span class="dv">1</span> <span class="kw">An</span> <span class="kw">input</span> <span class="kw">token</span>
+                    <span class="dv">2</span> <span class="kw">A</span> <span class="kw">boolean</span> <span class="kw">indicating</span> <span class="kw">if</span> <span class="kw">the</span> <span class="kw">forward</span> <span class="kw">is</span>
+                          <span class="kw">during_training</span> <span class="kw">or</span> <span class="kw">not</span><span class="ot">.</span> <span class="kw">This</span> <span class="kw">information</span> <span class="kw">is</span> <span class="kw">used</span> <span class="kw">by</span>
+                          <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">actf</span> <span class="kw">objects</span> <span class="kw">to</span> <span class="kw">apply</span> <span class="kw">dropout</span>
+                          <span class="kw">during</span> <span class="kw">training</span><span class="ot">,</span> <span class="kw">and</span> <span class="kw">to</span> <span class="kw">halve</span> <span class="kw">the</span> <span class="kw">activation</span> <span class="kw">during</span>
+                          validation <span class="ot">(</span><span class="kw">or</span> <span class="kw">test</span><span class="ot">).</span> <span class="kw">It</span> <span class="kw">is</span> <span class="ot">[</span><span class="kw">optional</span><span class="ot">],</span> <span class="kw">by</span> <span class="kw">default</span>
+                          <span class="kw">is</span> <span class="kw">false</span><span class="ot">.</span>
+
+<span class="kw">outputs</span>:
+                    <span class="dv">1</span> <span class="kw">An</span> <span class="kw">output</span> <span class="kw">token</span></code></pre>
 <h2 id="auto-completion"><a href="#auto-completion"><span class="header-section-number">1.2</span> Auto-completion</a></h2>
-<p>April-ANN incorporates an adaptation of <a href="Lua%20rlcompleter%20module">https://github.com/rrthomas/lua-rlcompleter</a> for Lua 5.2, and for the April-ANN object oriented implementation. It allows to auto-complete pathnames, global names, table fields, and object methods, by using the <code>&lt;tab&gt;</code> key.</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">April</span><span class="ot">-</span><span class="kw">ANN</span> <span class="kw">v0</span><span class="dv">.3.1</span><span class="ot">-</span><span class="kw">beta</span> <span class="kw">COMMIT</span> <span class="dv">1278</span>  Copyright <span class="ot">(</span><span class="kw">C</span><span class="ot">)</span> <span class="dv">2012</span><span class="ot">-</span><span class="dv">2014</span> <span class="kw">DSIC</span><span class="ot">-</span><span class="kw">UPV</span><span class="ot">,</span> <span class="kw">CEU</span><span class="ot">-</span><span class="kw">UCH</span>
-<span class="kw">This</span> <span class="kw">program</span> <span class="kw">comes</span> <span class="kw">with</span> <span class="kw">ABSOLUTELY</span> <span class="kw">NO</span> <span class="kw">WARRANTY</span><span class="ot">;</span> <span class="kw">for</span> <span class="kw">details</span> <span class="kw">see</span> <span class="kw">LICENSE</span><span class="ot">.</span><span class="kw">txt</span><span class="ot">.</span>
-<span class="kw">This</span> <span class="kw">is</span> <span class="kw">free</span> <span class="kw">software</span><span class="ot">,</span> <span class="kw">and</span> <span class="kw">you</span> <span class="kw">are</span> <span class="kw">welcome</span> <span class="kw">to</span> <span class="kw">redistribute</span> <span class="kw">it</span>
-<span class="kw">under</span> <span class="kw">certain</span> <span class="kw">conditions</span><span class="ot">;</span> <span class="kw">see</span> <span class="kw">LICENSE</span><span class="ot">.</span><span class="kw">txt</span> <span class="kw">for</span> <span class="kw">details</span><span class="ot">.</span>
-<span class="kw">Lua</span> <span class="dv">5.2.2</span>  Copyright <span class="ot">(</span><span class="kw">C</span><span class="ot">)</span> <span class="dv">1994</span><span class="ot">-</span><span class="dv">2013</span> <span class="kw">Lua</span><span class="ot">.</span><span class="kw">org</span><span class="ot">,</span> <span class="kw">PUC</span><span class="ot">-</span><span class="kw">Rio</span>
-<span class="ot">&gt;</span> <span class="kw">matrix</span><span class="ot">.&lt;</span><span class="kw">tab</span><span class="ot">&gt;&lt;</span><span class="kw">tab</span><span class="ot">&gt;</span>
+<p>APRIL-ANN incorporates an adaptation of <a href="Lua%20rlcompleter%20module">https://github.com/rrthomas/lua-rlcompleter</a> for Lua 5.2, and for the APRIL-ANN object oriented implementation. It allows to auto-complete pathnames, global names, table fields, and object methods, by using the <code>&lt;tab&gt;</code> key.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">matrix</span><span class="ot">.&lt;</span><span class="kw">tab</span><span class="ot">&gt;&lt;</span><span class="kw">tab</span><span class="ot">&gt;</span>
 <span class="kw">_NAME</span>               <span class="kw">dict</span>                <span class="kw">fromString</span>          <span class="kw">meta_instance</span>
 <span class="fu">_VERSION</span>            <span class="kw">fromFilename</span>        <span class="kw">fromTabFilename</span>     <span class="kw">row_major</span>
 <span class="kw">__sliding_window__</span>  <span class="kw">fromHEX</span>             <span class="kw">join</span>                <span class="kw">saveImage</span>
@@ -270,7 +305,7 @@ april_list<span class="ot">()</span></code></pre>
   <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span><span class="ot">,</span> <span class="fu">error</span><span class="ot">)</span>
 <span class="kw">end</span></code></pre>
 <p>This code trains the ANN for 10,000 epochs, feeding the ANN with <code>input_dataset</code> and using as desired output the given <code>output_dataset</code>. Patterns are grouped at mini-batches of size 4 (bunch_size), and each training epoch is the training with the full dataset.</p>
-<p>This simple example gives you some insight about how to use April-ANN toolkit, but it is not useful in a bit more complicated problems. Next section will explain DIGITS problem, which trains an ANN to classify handwritten digits.</p>
+<p>This simple example gives you some insight about how to use APRIL-ANN toolkit, but it is not useful in a bit more complicated problems. Next section will explain DIGITS problem, which trains an ANN to classify handwritten digits.</p>
 <h2 id="digits-task"><a href="#digits-task"><span class="header-section-number">1.4</span> DIGITS task</a></h2>
 <p>The task aborded at this section is classification of handwritten digits. The code is at <code>EXAMPLES/digits.lua</code> , and could be executed following this command: <code>april-ann digits.lua</code>. This task uses as data a large PNG image with handwritten digits ordered by columns and rows. Each columns corresponds to each digit class (from 0 to 9), and each row contains 10 examples (one for each class). There are 1000 patterns (100 for each clasS). So, first the image is loaded using this code, and converted to a matrix where 0 represents white color and 1 represents black color:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">digits_image</span> <span class="ot">=</span> <span class="kw">ImageIO</span><span class="ot">.</span>read<span class="ot">(</span><span class="kw">string</span><span class="ot">.</span>get_path<span class="ot">(</span><span class="kw">arg</span><span class="ot">[</span><span class="dv">0</span><span class="ot">])..</span><span class="st">&quot;digits.png&quot;</span><span class="ot">)</span>
@@ -321,7 +356,7 @@ april_list<span class="ot">()</span></code></pre>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">bunch_size</span> <span class="ot">=</span> <span class="dv">64</span>
 <span class="kw">thenet</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">mlp</span><span class="ot">.</span><span class="kw">all_all</span><span class="ot">.</span>generate<span class="ot">(</span><span class="st">&quot;256 inputs 128 tanh 10 log_softmax&quot;</span><span class="ot">)</span>
 <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">thenet</span><span class="ot">,</span>
-                                       <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>multi_class_cross_entropy<span class="ot">(</span><span class="dv">10</span><span class="ot">),</span>
+                                       <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>multi_class_cross_entropy<span class="ot">(),</span>
                                        <span class="kw">bunch_size</span><span class="ot">)</span>
 <span class="kw">trainer</span>:build<span class="ot">()</span>
 <span class="kw">trainer</span>:randomize_weights<span class="ot">{</span>
@@ -372,8 +407,8 @@ printf<span class="ot">(</span><span class="st">&quot;# Wall total time: %.3f   
 printf<span class="ot">(</span><span class="st">&quot;# CPU  total time: %.3f    per epoch: %.3f</span><span class="ot">\n</span><span class="st">&quot;</span><span class="ot">,</span> <span class="kw">cpu</span><span class="ot">,</span> <span class="kw">cpu</span><span class="ot">/</span><span class="kw">num_epochs</span><span class="ot">)</span>
 printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quot;</span><span class="ot">,</span> <span class="kw">result</span><span class="ot">.</span><span class="kw">best_val_error</span><span class="ot">)</span></code></pre>
 <h2 id="final-remarks"><a href="#final-remarks"><span class="header-section-number">1.5</span> Final remarks</a></h2>
-<p>This introduction explains you the basic steps to write and execute scripts for pattern recognition using ANNs and the toolkit April-ANN. Please, feel free to use this scripts as initial template for yours ;)</p>
-<p>April-ANN has a lot of interesting features. The following list show the most important features, which are detailed in the following sections of this documentation:</p>
+<p>This introduction explains you the basic steps to write and execute scripts for pattern recognition using ANNs and the toolkit APRIL-ANN. Please, feel free to use this scripts as initial template for yours ;)</p>
+<p>APRIL-ANN has a lot of interesting features. The following list show the most important features, which are detailed in the following sections of this documentation:</p>
 <ul>
 <li><p>Multidimensional <code>matrix</code> library. It allows to perform efficient mathematical operations in Lua.</p></li>
 <li><p>Abstract token definition. A token represents <em>anything</em>, and is used in several parts of the toolkit for information interchange.</p></li>
@@ -384,7 +419,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <li><p>Automatic differentiation. For more advanced machine learning, an experimental library for automatic differentiation has been added. It allows to specify totally more general models than ANNs abstraction, but with an important loss in efficiency. However, it is useful to do cool things for research with a little implementation effort, before implement them in ANNs.</p></li>
 <li><p>Matlab package. It allows to load (not save) matrices and data in <strong>MAT</strong> format. It stills in experimental phase, but the most important things are available.</p></li>
 <li><p>Statistics package. Look here for some statistics standard techniques. PCA, running mean and variance computation, pearson correlation, ...</p></li>
-<li><p>Complex numbers. In experimental phase, April-ANN allows to work with complex numbers, and complex matrices.</p></li>
+<li><p>Complex numbers. In experimental phase, APRIL-ANN allows to work with complex numbers, and complex matrices.</p></li>
 <li><p>Util package. It contains a lot of utilities for Lua script development.</p></li>
 <li><p>GZIO package. This is the binding of libZ for load/save of compressed files.</p></li>
 <li><p>Image and ImageIO packages. The class Image allows to work with color or gray images. The package ImageIO implements useful functions for generic read/write of images, depending in their extension.</p></li>
@@ -1767,7 +1802,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <h1 id="ann-package"><a href="#ann-package"><span class="header-section-number">6</span> <code>ann</code> package</a></h1>
 <h2 id="introduction-4"><a href="#introduction-4"><span class="header-section-number">6.1</span> Introduction</a></h2>
 <p>Several packages contain neural networks stuff: <code>require(&quot;aprilann.ann&quot;)</code>, <code>require(&quot;aprilann.ann.loss&quot;)</code>, <code>require(&quot;aprilann.ann.optimizer&quot;)</code>, <code>require(&quot;aprilann.trainable&quot;)</code>.</p>
-<p>This page describe the utilities to build and train ANNs. Four main sections are written: a desciprion of ANN concepts in April-ANN, the easy building procedure for MLPs, the training helpers, and finally the full description of the <code>aprilann.ann</code> package.</p>
+<p>This page describe the utilities to build and train ANNs. Four main sections are written: a desciprion of ANN concepts in APRIL-ANN, the easy building procedure for MLPs, the training helpers, and finally the full description of the <code>aprilann.ann</code> package.</p>
 <h2 id="ann-components"><a href="#ann-components"><span class="header-section-number">6.2</span> ANN components</a></h2>
 <p>Inspired by other toolkits (as Torch 7 or pyBrain), ANNs are described as a composition of blocks call ANN components, so one component is a neural network itself. A list of all available components appears executing:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span><span class="st">&quot;ann.components&quot;</span><span class="ot">)</span></code></pre>
@@ -2276,7 +2311,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <h4 id="ann.components.copy"><a href="#ann.components.copy"><span class="header-section-number">6.6.6.1</span> <code>ann.components.copy</code></a></h4>
 <h1 id="ann.loss-package"><a href="#ann.loss-package"><span class="header-section-number">7</span> <code>ann.loss</code> package</a></h1>
 <p>Related with module <code>require(&quot;aprilann.ann.loss&quot;)</code>.</p>
-<p>This package defines the loss functions included in April-ANN. All loss functions share the same interface. Normally, they are implemented in C++ and binded to Lua.</p>
+<p>This package defines the loss functions included in APRIL-ANN. All loss functions share the same interface. Normally, they are implemented in C++ and binded to Lua.</p>
 <p>The interface of loss functions is the following:</p>
 <ul>
 <li><p><code>loss,loss_matrix = loss:compute_loss(input,target)</code>: this method computes the loss between two <code>tokens</code>, the <code>input</code> and the <code>target</code>. Normally they are <code>tokens.matrix</code> containing a bi-dimensional <code>matrix</code> with size NxM, where N is the number of patterns in the bunch (mini-batch), and M is the number of outputs in the ANN component. The method returns two values, the <code>loss</code>, which is a number with the mean loss in the given bunch of patterns. The <code>loss_matrix</code>, which is a one-dimensional <code>matrix</code> of size N containing the loss for every pattern. In some cases, as for example in FMeasure-based loss functions, this loss <code>matrix</code> is of size 1, because the loss function is computed over the bunch of patterns, and is not separable.</p></li>
@@ -3364,7 +3399,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h1 id="random-package"><a href="#random-package"><span class="header-section-number">10</span> <code>random</code> package</a></h1>
 <h2 id="introduction-8"><a href="#introduction-8"><span class="header-section-number">10.1</span> Introduction</a></h2>
 <p>Package <code>random</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.random)</code>.</p>
-<p>The <code>random</code> class is useful to generate pseudo-random numbers, and is widely used by ANN components and other classes of April-ANN. It is based on <a href="http://en.wikipedia.org/wiki/Mersenne_twister">Mersenne Twister</a>, basically it is a binding of the original C++ code of Mersenne Twister.</p>
+<p>The <code>random</code> class is useful to generate pseudo-random numbers, and is widely used by ANN components and other classes of APRIL-ANN. It is based on <a href="http://en.wikipedia.org/wiki/Mersenne_twister">Mersenne Twister</a>, basically it is a binding of the original C++ code of Mersenne Twister.</p>
 <h2 id="methods-of-random-class"><a href="#methods-of-random-class"><span class="header-section-number">10.2</span> Methods of <code>random</code> class</a></h2>
 <p><code>random</code> contains the following methods:</p>
 <h3 id="obj-random-seed"><a href="#obj-random-seed"><span class="header-section-number">10.2.1</span> <code>obj = random( [seed] )</code></a></h3>
@@ -3404,7 +3439,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h1 id="autodiff-package"><a href="#autodiff-package"><span class="header-section-number">11</span> <code>autodiff</code> package</a></h1>
 <h2 id="introduction-9"><a href="#introduction-9"><span class="header-section-number">11.1</span> Introduction</a></h2>
 <p>Related with package <code>require(&quot;aprilann.autodiff&quot;)</code>.</p>
-<p>The <code>autodiff</code> package is an <strong>in-development</strong> package, which adds <a href="https://en.wikipedia.org/wiki/Automatic_differentiation">automatic differentiation</a> to April-ANN toolkit. It is inspired into <a href="http://www.deeplearning.net/software/theano/">Theano</a>, but, in this case, using Lua and April-ANN matrix library instead of tensors in Python.</p>
+<p>The <code>autodiff</code> package is an <strong>in-development</strong> package, which adds <a href="https://en.wikipedia.org/wiki/Automatic_differentiation">automatic differentiation</a> to APRIL-ANN toolkit. It is inspired into <a href="http://www.deeplearning.net/software/theano/">Theano</a>, but, in this case, using Lua and APRIL-ANN matrix library instead of tensors in Python.</p>
 <p>This packages works over three main data types: constants, scalars, matrices. For example, the addition of two scalars will need the following code:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">AD</span> <span class="ot">=</span> <span class="kw">autodiff</span> <span class="co">-- for simplicity</span>
 <span class="ot">&gt;</span> <span class="kw">a</span><span class="ot">,</span><span class="kw">b</span> <span class="ot">=</span> <span class="kw">AD</span><span class="ot">.</span>scalar<span class="ot">(</span><span class="st">'a b'</span><span class="ot">)</span>
@@ -3637,7 +3672,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x283c6a0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x26e4a40</span><span class="ot">]</span>
 <span class="ot">#</span> <span class="ot">}</span></code></pre>
 <h2 id="loading-matrices"><a href="#loading-matrices"><span class="header-section-number">13.4</span> Loading matrices</a></h2>
-<p>When a <em>MAT-file</em> with MAT-matrix variables is loaded, every MAT-matrix is converted to <em>April-ANN</em> matrix objects. Five matrices are available, depending on the MAT-matrix data-type: <code>matrix</code> for <strong>float</strong>, <code>matrixDouble</code> for <strong>double</strong>, <code>matrixInt32</code> for <strong>int32</strong>, <code>matrixComplex</code> for <strong>float complex</strong> numbers, and <code>matrixChar</code> for <strong>char</strong>.</p>
+<p>When a <em>MAT-file</em> with MAT-matrix variables is loaded, every MAT-matrix is converted to <em>APRIL-ANN</em> matrix objects. Five matrices are available, depending on the MAT-matrix data-type: <code>matrix</code> for <strong>float</strong>, <code>matrixDouble</code> for <strong>double</strong>, <code>matrixInt32</code> for <strong>int32</strong>, <code>matrixComplex</code> for <strong>float complex</strong> numbers, and <code>matrixChar</code> for <strong>char</strong>.</p>
 <h2 id="loading-cell-arrays"><a href="#loading-cell-arrays"><span class="header-section-number">13.5</span> Loading <em>Cell Arrays</em></a></h2>
 <p>If any of the variables is a <em>Cell Array</em>, it becomes a Lua object (a table with methamethods) which has the following methods:</p>
 <ul>
@@ -3753,8 +3788,12 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="ot">}</span>
 <span class="co">-- the 95% confidence interval is computed, being the range [a,b]</span>
 <span class="kw">local</span> <span class="kw">a</span><span class="ot">,</span><span class="kw">b</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>confidence_interval<span class="ot">(</span><span class="kw">resampled_data</span><span class="ot">,</span> <span class="dv">0.95</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">)</span></code></pre>
-<h3 id="ab-stats.boot.cidata-confidence0.95"><a href="#ab-stats.boot.cidata-confidence0.95"><span class="header-section-number">14.3.2</span> <code>a,b = stats.boot.ci(data [, confidence=0.95 ])</code></a></h3>
-<p>This function receives a table with data computed by <code>stats.boot</code> and returns the confidence interval for the given <code>confidence</code> value. It returns two numbers, the left limit, and the right limit, being the interval <code>[a,b]</code>.</p>
+<h3 id="ab-stats.boot.cidata-confidence0.95-pos1"><a href="#ab-stats.boot.cidata-confidence0.95-pos1"><span class="header-section-number">14.3.2</span> <code>a,b = stats.boot.ci(data [, confidence=0.95 [, pos=1 ]])</code></a></h3>
+<p>This function receives a table with data computed by <code>stats.boot</code> and returns the confidence interval for the given <code>confidence</code> value and the given statistic function position. It returns two numbers, the left limit, and the right limit, being the interval <code>[a,b]</code>.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- the 95% confidence interval [a,b] of sample mean</span>
+<span class="kw">local</span> <span class="kw">a</span><span class="ot">,</span><span class="kw">b</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>confidence_interval<span class="ot">(</span><span class="kw">resampled_data</span><span class="ot">,</span> <span class="dv">0.95</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">)</span>
+<span class="co">-- the 95% confidence interval [a,b] of sample variance</span>
+<span class="kw">local</span> <span class="kw">a</span><span class="ot">,</span><span class="kw">b</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>confidence_interval<span class="ot">(</span><span class="kw">resampled_data</span><span class="ot">,</span> <span class="dv">0.95</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">)</span></code></pre>
 <h2 id="principal-components-analysis"><a href="#principal-components-analysis"><span class="header-section-number">14.4</span> Principal Components Analysis</a></h2>
 <h3 id="matrix-stats.mean_centered_by_patternmatrix"><a href="#matrix-stats.mean_centered_by_patternmatrix"><span class="header-section-number">14.4.1</span> <code>matrix = stats.mean_centered_by_pattern(matrix)</code></a></h3>
 <p>This function modifies <strong>in-place</strong> the given <code>matrix</code>, centering all the patterns to have zero-mean. The patterns must be ordered by rows, and the features by columns. The function returns the same <code>matrix</code> as given.</p>
@@ -3924,10 +3963,10 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <h2 id="introduction-15"><a href="#introduction-15"><span class="header-section-number">17.1</span> Introduction</a></h2>
 <p>Package <code>util</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.util)</code>. This package is the most important and dangerous. It extends standard Lua tables with new functionalities, and adds several utilities at GLOBALs table.</p>
 <p>List of utilities added to Lua for scripting purposes.</p>
-<h2 id="april-ann-lua-classes"><a href="#april-ann-lua-classes"><span class="header-section-number">17.2</span> April-ANN Lua classes</a></h2>
-<p>April-ANN adds to Lua Object-Oriented (OO) programming with simple hieritance. The following functions allows to declare new classes, produce object instantiation, and so on.</p>
+<h2 id="april-ann-lua-classes"><a href="#april-ann-lua-classes"><span class="header-section-number">17.2</span> APRIL-ANN Lua classes</a></h2>
+<p>APRIL-ANN adds to Lua Object-Oriented (OO) programming with simple hieritance. The following functions allows to declare new classes, produce object instantiation, and so on.</p>
 <ul>
-<li><code>methods,class_metatable=class(classname [, parentclass ] )</code>: This function recieves a Lua string name (with dots if you want), and an optional parentclass table, and creates the given table associated with classname string generating metatable and indexes for interpret the given classname as an OO-class. It returns two tables, the first one must be the place where object methods will be written, and the second one is the metatable of the class which will be the place where define <code>__call</code> constructor method. If you want to add methods to the metatable of the class instances, use the table <code>classname.meta_instance</code>, but be careful, because the meta-method <code>__index</code> is reserved by April-ANN, if you overwrite it, the <code>class</code> won't work. The <code>class</code> function esay creates sub-classes of other pure Lua classes. For C++ binded classes, a call to <code>class_wrapper</code> function will be needed at the end of the constructor. Doing this, you could rewrite any function of the original C++ binding.</li>
+<li><code>methods,class_metatable=class(classname [, parentclass ] )</code>: This function recieves a Lua string name (with dots if you want), and an optional parentclass table, and creates the given table associated with classname string generating metatable and indexes for interpret the given classname as an OO-class. It returns two tables, the first one must be the place where object methods will be written, and the second one is the metatable of the class which will be the place where define <code>__call</code> constructor method. If you want to add methods to the metatable of the class instances, use the table <code>classname.meta_instance</code>, but be careful, because the meta-method <code>__index</code> is reserved by APRIL-ANN, if you overwrite it, the <code>class</code> won't work. The <code>class</code> function esay creates sub-classes of other pure Lua classes. For C++ binded classes, a call to <code>class_wrapper</code> function will be needed at the end of the constructor. Doing this, you could rewrite any function of the original C++ binding.</li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">local</span> <span class="kw">methods</span><span class="ot">,</span> <span class="kw">class_metatable</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;mytable.myclass&quot;</span><span class="ot">)</span> <span class="co">-- mytable.myclass is now a Class</span>
 <span class="ot">&gt;</span> <span class="co">-- this is the constructor of myclass</span>
@@ -4238,7 +4277,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="kw">three</span>   <span class="dv">3</span></code></pre>
 <p>Using objects of this class, it is possible to produce code like this:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- This example computes the dot product of two array tables. math.mul and math.sum are</span>
-<span class="co">-- auxiliary functions implemented in April-ANN for the fast development of reductions.</span>
+<span class="co">-- auxiliary functions implemented in APRIL-ANN for the fast development of reductions.</span>
 <span class="ot">&gt;</span> <span class="kw">v</span> <span class="ot">=</span> iterator<span class="ot">(</span>multiple_ipairs<span class="ot">({</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">},{</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">}))</span>:select<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:
 <span class="ot">&gt;&gt;</span>    map<span class="ot">(</span><span class="kw">math</span><span class="ot">.</span>mul<span class="ot">())</span>:
 <span class="ot">&gt;&gt;</span>    reduce<span class="ot">(</span><span class="kw">math</span><span class="ot">.</span>add<span class="ot">(),</span> <span class="dv">0</span><span class="ot">)</span>
@@ -4259,7 +4298,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <h4 id="april_dirstring"><a href="#april_dirstring"><span class="header-section-number">17.3.2.3</span> <code>april_dir(string)</code></a></h4>
 <p>This is a the same has <code>april_help</code>, but less verbose.</p>
 <h4 id="luatypewhatever"><a href="#luatypewhatever"><span class="header-section-number">17.3.2.4</span> <code>luatype(whatever)</code></a></h4>
-<p>The original <code>type</code> function is replaced by April-ANN with a new function which returns the object id if it is a class instance. If you need to know the <em>exact</em> type given by Lua, this function is what you need.</p>
+<p>The original <code>type</code> function is replaced by APRIL-ANN with a new function which returns the object id if it is a class instance. If you need to know the <em>exact</em> type given by Lua, this function is what you need.</p>
 <h4 id="boolean-check_versionmajorminorcommit"><a href="#boolean-check_versionmajorminorcommit"><span class="header-section-number">17.3.2.5</span> <code>boolean = check_version(major,minor,commit)</code></a></h4>
 <p>Checks if the version of the software is major.minor with the given commit, returning true if success, and returning false and showing a message in stderr otherwise.</p>
 <h4 id="april_print_script_headerarg-filestdout"><a href="#april_print_script_headerarg-filestdout"><span class="header-section-number">17.3.2.6</span> <code>april_print_script_header(arg, file=stdout)</code></a></h4>
@@ -4617,7 +4656,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <h2 id="introduction-16"><a href="#introduction-16"><span class="header-section-number">18.1</span> Introduction</a></h2>
 <p>Package <code>gzio</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.gzio)</code>.</p>
 <h2 id="gzio-class-gzip-files"><a href="#gzio-class-gzip-files"><span class="header-section-number">18.2</span> <code>gzio</code> class, GZip files</a></h2>
-<p><strong>NOTE</strong> that <code>io.open</code> is overwritten by April-ANN to automatically open gzipped files by using <code>gzio</code> class, if the filename has <code>.gz</code> extension.</p>
+<p><strong>NOTE</strong> that <code>io.open</code> is overwritten by APRIL-ANN to automatically open gzipped files by using <code>gzio</code> class, if the filename has <code>.gz</code> extension.</p>
 <p>The <code>gzio</code> class is compatible with standard Lua <code>file</code>. See <a href="http://www.lua.org/manual/5.2/manual.html#pdf-file:close">Lua documentation</a> for more details</p>
 <ul>
 <li><p><code>obj = gzio.open(path,mode=&quot;r&quot;)</code> constructs the object and opens the given path using the given mode.</p></li>
@@ -4644,10 +4683,10 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <h2 id="serialization-and-deserialization"><a href="#serialization-and-deserialization"><span class="header-section-number">19.2</span> Serialization and deserialization</a></h2>
 <p>It is possible to load an <code>ImageRGB</code> by using the package <code>ImageIO</code>. In the same way, it is possible to store an <code>Image</code> or <code>ImageRGB</code> using the package <code>ImageIO</code>.</p>
 <h2 id="visualization"><a href="#visualization"><span class="header-section-number">19.3</span> Visualization</a></h2>
-<p>A tool module has been deployed to facilitate visualization of images and matrices. It depends on <a href="https://github.com/pavouk/lgi"><strong>lgi</strong></a> binding library for Lua 5.2, and uses the GTK binding. In order to do the <code>require &quot;tools.lgi.gtk&quot;</code> you need to have the April-ANN <em>ROOT</em> directory in your <code>package.path</code> Lua variable, or in your <code>LUA_PATH</code> environment variable. By default, the current directory is included, so if you execute the <code>require</code> being your working directory the April-ANN GIT root directory, it will work. In any case, <strong>NEVER</strong> add the april_tools directory to the LUA_PATH, because the <em>lgi</em> module will collide with the <em>tools.lgi</em> module.</p>
+<p>A tool module has been deployed to facilitate visualization of images and matrices. It depends on <a href="https://github.com/pavouk/lgi"><strong>lgi</strong></a> binding library for Lua 5.2, and uses the GTK binding. In order to do the <code>require &quot;tools.lgi.gtk&quot;</code> you need to have the APRIL-ANN <em>ROOT</em> directory in your <code>package.path</code> Lua variable, or in your <code>LUA_PATH</code> environment variable. By default, the current directory is included, so if you execute the <code>require</code> being your working directory the APRIL-ANN GIT root directory, it will work. In any case, <strong>NEVER</strong> add the april_tools directory to the LUA_PATH, because the <em>lgi</em> module will collide with the <em>tools.lgi</em> module.</p>
 <pre><code>&gt; gtk = require &quot;tools.lgi.gtk&quot;
 &gt; gtk.show(&quot;sheared.png&quot;)</code></pre>
-<p>If it doesn't work, try add the April-ANN ROOT directory to the <code>package.path</code> variable.</p>
+<p>If it doesn't work, try add the APRIL-ANN ROOT directory to the <code>package.path</code> variable.</p>
 <pre><code>&gt; package.path = &quot;YOUR_APRIL_ANN_PATH/?.lua;&quot; .. package.path
 &gt; gtk = require &quot;tools.lgi.gtk&quot;
 &gt; gtk.show(&quot;sheared.png&quot;)</code></pre>
@@ -4964,7 +5003,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <h2 id="introduction-22"><a href="#introduction-22"><span class="header-section-number">24.1</span> Introduction</a></h2>
 <p>Currently, the most widely used hyperparameter optimization technique is grid search. Recently, random search is proposed as an easy method which could obtain interesting good results (competitive with grid search, even better in some tasks) <a href="http://jmlr.csail.mit.edu/papers/volume13/bergstra12a/bergstra12a.pdf">2012 Bergstra and Bengio</a>.</p>
 <h2 id="random-search-hyperparameter-optimization"><a href="#random-search-hyperparameter-optimization"><span class="header-section-number">24.2</span> Random search hyperparameter optimization</a></h2>
-<p>In April-ANN it is possible to do random search hyperparameter optimization using the script located at:</p>
+<p>In APRIL-ANN it is possible to do random search hyperparameter optimization using the script located at:</p>
 <p><code>tools/trainable/random-search-hyperparemeter-optimization.lua</code></p>
 <p>This scripts receives a configuration Lua file like this:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">return</span> <span class="ot">{</span>
@@ -5047,8 +5086,8 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
  <span class="ot">...</span></code></pre>
 <h1 id="license"><a href="#license"><span class="header-section-number">26</span> LICENSE</a></h1>
 <ul>
-<li><p>April-ANN, Copyright (c) 2012-2014, ESET, Universidad CEU-Cardenal Herrera, (F. Zamora)</p></li>
-<li><p>April-ANN, Copyright (c) 2012-2014, DSIC, Universitat Politècncia de València (S. España, J. Pastor, A. Palacios)</p></li>
+<li><p>APRIL-ANN, Copyright (c) 2012-2014, ESET, Universidad CEU-Cardenal Herrera, (F. Zamora)</p></li>
+<li><p>APRIL-ANN, Copyright (c) 2012-2014, DSIC, Universitat Politècncia de València (S. España, J. Pastor, A. Palacios)</p></li>
 <li><p>April, Copyright (c) 2006-2012, DSIC, Universitat Politècnica de València (S. España, J. Gorbe, F. Zamora)</p></li>
 </ul>
 <h2 id="gnu-general-public-license"><a href="#gnu-general-public-license"><span class="header-section-number">26.1</span> GNU GENERAL PUBLIC LICENSE</a></h2>

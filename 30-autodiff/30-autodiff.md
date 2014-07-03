@@ -4,9 +4,9 @@ Related with package `require("aprilann.autodiff")`.
 
 The `autodiff` package is an **in-development** package, which adds
 [automatic differentiation](https://en.wikipedia.org/wiki/Automatic_differentiation)
-to April-ANN toolkit. It is inspired into
+to APRIL-ANN toolkit. It is inspired into
 [Theano](http://www.deeplearning.net/software/theano/), but, in this case, using
-Lua and April-ANN matrix library instead of tensors in Python.
+Lua and APRIL-ANN matrix library instead of tensors in Python.
 
 This packages works over three main data types: constants, scalars, matrices.
 For example, the addition of two scalars will need the following code:

@@ -7,9 +7,9 @@ at GLOBALs table.
 
 List of utilities added to Lua for scripting purposes.
 
-## April-ANN Lua classes
+## APRIL-ANN Lua classes
 
-April-ANN adds to Lua Object-Oriented (OO) programming with simple hieritance. The following
+APRIL-ANN adds to Lua Object-Oriented (OO) programming with simple hieritance. The following
 functions allows to declare new classes, produce object instantiation, and so on.
 
 - `methods,class_metatable=class(classname [, parentclass ] )`:
@@ -20,7 +20,7 @@ where object methods will be written, and the second one is the metatable of the
 be the place where define `__call` constructor method.
 If you want to add methods to the metatable of the class instances, use the table
 `classname.meta_instance`, but be careful, because the meta-method `__index` is reserved by
-April-ANN, if you overwrite it, the `class` won't work.
+APRIL-ANN, if you overwrite it, the `class` won't work.
 The `class` function esay creates sub-classes of other pure Lua classes. For C++ binded
 classes, a call to `class_wrapper` function will be needed at the end of the constructor.
 Doing this, you could rewrite any function of the original C++ binding.
@@ -505,7 +505,7 @@ Using objects of this class, it is possible to produce code like this:
 
 ```Lua
 -- This example computes the dot product of two array tables. math.mul and math.sum are
--- auxiliary functions implemented in April-ANN for the fast development of reductions.
+-- auxiliary functions implemented in APRIL-ANN for the fast development of reductions.
 > v = iterator(multiple_ipairs({1,2,3},{4,5,6})):select(2,3):
 >>    map(math.mul()):
 >>    reduce(math.add(), 0)
@@ -536,7 +536,7 @@ This is a the same has `april_help`, but less verbose.
 
 #### `luatype(whatever)`
 
-The original `type` function is replaced by April-ANN with a new function which returns the
+The original `type` function is replaced by APRIL-ANN with a new function which returns the
 object id if it is a class instance. If you need to know the *exact* type given by Lua, this
 function is what you need.
 
