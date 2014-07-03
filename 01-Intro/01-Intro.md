@@ -284,7 +284,7 @@ used with log_logistic outputs:
 bunch_size = 64
 thenet = ann.mlp.all_all.generate("256 inputs 128 tanh 10 log_softmax")
 trainer = trainable.supervised_trainer(thenet,
-                                       ann.loss.multi_class_cross_entropy(10),
+                                       ann.loss.multi_class_cross_entropy(),
                                        bunch_size)
 trainer:build()
 trainer:randomize_weights{
