@@ -46,7 +46,6 @@ parameters:
 outputs:
 	                1 An output token
 ```
-
 2. Declare an instance of the class and execute `april_help(obj)`:
 ```Lua
 > c = ann.components.base()
