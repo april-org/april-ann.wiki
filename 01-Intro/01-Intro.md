@@ -79,11 +79,6 @@ auto-complete pathnames, global names, table fields, and object methods, by usin
 the `<tab>` key.
 
 ```Lua
-April-ANN v0.3.1-beta COMMIT 1278  Copyright (C) 2012-2014 DSIC-UPV, CEU-UCH
-This program comes with ABSOLUTELY NO WARRANTY; for details see LICENSE.txt.
-This is free software, and you are welcome to redistribute it
-under certain conditions; see LICENSE.txt for details.
-Lua 5.2.2  Copyright (C) 1994-2013 Lua.org, PUC-Rio
 > matrix.<tab><tab>
 _NAME               dict                fromString          meta_instance
 _VERSION            fromFilename        fromTabFilename     row_major
