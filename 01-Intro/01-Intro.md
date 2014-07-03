@@ -28,7 +28,6 @@ If you want to access instance methods documentation, you have two ways:
 
 1. Use the operator `..` (that is, `__concat` metamethod) with a class table plus method
    name string:
-
 ```Lua
 > april_help(ann.components.base .. "forward")
 method  Computes forward step with the given token
@@ -49,7 +48,6 @@ outputs:
 ```
 
 2. Declare an instance of the class and execute `april_help(obj)`:
-
 ```Lua
 > c = ann.components.base()
 > april_help(c.forward)
