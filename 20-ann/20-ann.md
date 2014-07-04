@@ -239,19 +239,19 @@ by its name). Optimizers implement the following API:
 
 - `optimizer:set_option(name, value)`: sets the *global* value of a given
   learning option name.
-  
+
 - `optimizer:set_layerwise_option(layer_name, option_name, value)`: sets a
   *layerwise* option.
-  
+
 - `value = optimizer:get_layerwise_option(layer_name, option_name)`: returns the
   *layerwise* option of the given.
-  
+
 - `value = optimizer:get_option_of(layer_name, option_name)`: returns the option
   which is applicable to the given `layer_name`. If a *layerwise* option was
   previously defined, the method returns its value. Otherwise, the value of the
   *global* option will be returned.
 
-#### `ann.optimizer.sgd` 
+#### `ann.optimizer.sgd`
 
 Different `optimizer` objects are implemented. They train the neural network
 following different algorithms which rely in the computation of gradients done
@@ -267,7 +267,7 @@ hyperparameters. They options are algorithm dependentendt. In case of
 
 - `momentum`: is a inertial hyperparameter which applies a portion of the weight
   update in the previous iteration.
-  
+
 - `weight_decay`: a L2 regularization term.
 
 - `L1_norm`: a L1 regularization term.
@@ -294,7 +294,7 @@ object:
 - `trainer:set_layerwise_option(layer_name_match,option_name,value)`: sets a
   layerwise learning option value of all the connection weight objects whose
   name *matches* the given `layer_name_match` Lua pattern string.
-  
+
 - `value=trainer:get_option_of(layer_name,option_name)`: gets the option value
   applicable to the given layer.
 
@@ -347,7 +347,7 @@ for ANNs:
 
 - `tokens.matrix` is a token which contains a `matrix` instance.
 
-- `tokens.vector.sparse` is a token which represents an sparse array.
+- `tokens.sparse_matrix` is a token which contains a `matrix.sparse` instance.
 
 The `tokens.matrix` abstraction could be constructed as follows:
 
@@ -366,7 +366,8 @@ For simplicity, any token instance has the method `get_matrix()` defined, which
 returns the underlying matrix or `nil` in case of a the given token is not a
 `tokens.matrix` instance.
 
-**NOTE** that ANN components work with `col_major` matrices.
+**NOTE** that ANN components work with `col_major` matrices, and with `csr`
+sparse matrices.
 
 ### Components basis
 
@@ -466,7 +467,7 @@ hyper-parameter and other stuff in a component-wise manner.
 
 - `number = c:get_input_size()`: returns the size of the input for the caller
   component. In case of unknown input size, a zero will be returned.
-  
+
 - `number = c:get_output_size()`: returns the size of the output for the caller
   component. In case of unknown output size, a zero will be returned.
 
@@ -496,7 +497,7 @@ of each output neuron), and returns another token with the output error
 
 - `gradients = c:compute_gradients( gradients )` returns the weight gradients
   computed using the tokens given at `forward` and `backprop` methods.
-  
+
 - `c:reset()` releases the retained tokens in `forward` and `backprop` steps.
 
 #### Getters of produced and retained tokens
@@ -610,33 +611,33 @@ the input patterns (first dimension of the bunch).
 > _,weights = b1:build()
 > weights('b1'):linspace()
 > = weights('b1')
- 1         
- 2         
- 3         
- 4         
- 5         
+ 1
+ 2
+ 3
+ 4
+ 5
 # Matrix of size [5,1] in col_major [0x162eb00 data= 0x16b0260]
 > input = matrix.col_major(4,5):linspace()
 > = input
- 1           2           3           4           5         
- 6           7           8           9           10        
- 11          12          13          14          15        
- 16          17          18          19          20        
+ 1           2           3           4           5
+ 6           7           8           9           10
+ 11          12          13          14          15
+ 16          17          18          19          20
 # Matrix of size [4,5] in col_major [0x185a3d0 data= 0x17e18d0]
 > output = b1:forward(input):get_matrix()
 > = output
- 2           4           6           8           10        
- 7           9           11          13          15        
- 12          14          16          18          20        
- 17          19          21          23          25        
+ 2           4           6           8           10
+ 7           9           11          13          15
+ 12          14          16          18          20
+ 17          19          21          23          25
 # Matrix of size [4,5] in col_major [0x185b370 data= 0x1718450]
 > -- the bias component executes the following operation
 > for i=1,input:dim(1) do input(i,':'):axpy(1.0, weights('b1'):transpose()) end
 > = input
- 2           4           6           8           10        
- 7           9           11          13          15        
- 12          14          16          18          20        
- 17          19          21          23          25        
+ 2           4           6           8           10
+ 7           9           11          13          15
+ 12          14          16          18          20
+ 17          19          21          23          25
 # Matrix of size [4,5] in col_major [0x185a3d0 data= 0x17e18d0]
 ```
 
@@ -665,56 +666,57 @@ and `I` is the number of inputs (input size). The constructor receives:
 > _,weights = c:build()
 > weights('w1'):linspace()
 > = weights('w1')
- 1           2           3           4         
- 5           6           7           8         
- 9           10          11          12        
- 13          14          15          16        
- 17          18          19          20        
+ 1           2           3           4
+ 5           6           7           8
+ 9           10          11          12
+ 13          14          15          16
+ 17          18          19          20
 # Matrix of size [5,4] in col_major [0x186e620 data= 0x182b050]
 > input = matrix.col_major(3,4):linspace()
 > = input
- 1           2           3           4         
- 5           6           7           8         
- 9           10          11          12        
+ 1           2           3           4
+ 5           6           7           8
+ 9           10          11          12
 # Matrix of size [3,4] in col_major [0x168f420 data= 0x1835190]
 > output = c:forward(input):get_matrix()
 > = output
- 30          70          110         150         190       
- 70          174         278         382         486       
- 110         278         446         614         782       
+ 30          70          110         150         190
+ 70          174         278         382         486
+ 110         278         446         614         782
 # Matrix of size [3,5] in col_major [0x185ee70 data= 0x18655c0]
 > -- the performed operation is
 > = input * weights('w1'):transpose()
- 30          70          110         150         190       
- 70          174         278         382         486       
- 110         278         446         614         782       
+ 30          70          110         150         190
+ 70          174         278         382         486
+ 110         278         446         614         782
 # Matrix of size [3,5] in col_major [0x1869f50 data= 0x1645e60]
 ```
 
 In case of very sparse inputs, it is possible to replace the input `matrix` by
-a `tokens.sparse.vector`, allowing to improve the efficiency of the operation.
+a `tokens.sparse_matrix`, allowing to improve the efficiency of the operation.
+**Transformation of matrices into tokens is automatically performed** but not
+from tokens to matrices.
 
 ```Lua
-> input = tokens.vector.bunch()
-> -- a vector with two components active, the 3 with 1, and the 2 with 0.5
-> -- NOTE that the index is given starting at 0
-> input:push_back( tokens.vector.sparse():push_back(1,0.5):push_back(2,1) )
-> -- a vector with two components active, the 1 with 0.3
-> input:push_back( tokens.vector.sparse():push_back(0,0.3) )
+> -- a matrix with two rows:
+> -- first row: active components are the 3 with 1, and the 2 with 0.5
+> -- second row: active components are the 1 with 0.3
+> dense_input = matrix.col_major(2,4):zeros():set(1,3,1):set(1,2,0.5):set(2,1,0.3)
+> sparse_input = matrix.sparse( dense_input )
+> = sparse_input
+ 0           0.5         1           0
+ 0.3         0           0           0
+# SparseMatrix of size [2,4] in csr [0x17deaa0 data= 0x17864b0 0x17c9540 0x167cdb0], 3 non-zeros
 > output = c:forward(input):get_matrix()
 > = output
- 4           10          16          22          28        
- 0.3         1.5         2.7         3.9         5.1       
+ 4           10          16          22          28
+ 0.3         1.5         2.7         3.9         5.1
 # Matrix of size [2,5] in col_major [0x18612d0 data= 0x17fb8a0]
-> -- it is equivalent to this operation
-> input = matrix.col_major(2,4):zeros():set(1,3,1):set(1,2,0.5):set(2,1,0.3)
-> = input
- 0           0.5         1           0         
- 0.3         0           0           0         
-# Matrix of size [2,4] in col_major [0x1869f50 data= 0x17d0fc0]
-> output = input * weights('b1'):transpose()
- 4           10          16          22          28        
- 0.3         1.5         2.7         3.9         5.1       
+> -- which is equivalent to the following
+> output = c:forward(dense_input):get_matrix()
+> = output
+ 4           10          16          22          28
+ 0.3         1.5         2.7         3.9         5.1
 # Matrix of size [2,5] in col_major [0x185ee70 data= 0x1636e60]
 ```
 
@@ -732,10 +734,10 @@ receives:
 
 - `dot_product_weights` an **optional** string with the `dot_product` component
   weights name.
-  
+
 - `bias_weights` an **optional** string with the `bias` component
   weights name.
-  
+
 - `input` a number with the input size.
 
 - `output` a number with the input size.
