@@ -1100,26 +1100,23 @@ The available traversal modes are:
     - `input_dataset` a `dataset` with the data for input of ANN components.
     - `output_dataset` a `dataset` with the data for target outputs of ANN
       components (supervision).
-    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
-      the bunch size instantiated at the `trainer` will be used.
+    - `bunch_size` the mini-batch size.
 
 - **Traverse all the patterns in shuffled way**: the fields of the given
     table are:
     - `input_dataset` a `dataset` with the data for input of ANN components.
     - `output_dataset` a `dataset` with the data for target outputs of ANN
       components (supervision).
-    - `random` a `random` object instance, used to shuffle the patterns.
-    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
-      the bunch size instantiated at the `trainer` will be used.
+    - `shuffle` a `random` object instance, used to shuffle the patterns.
+    - `bunch_size` the mini-batch size.
 
 - **Traverse with replacement**: the fields of the given table are:
     - `input_dataset` a `dataset` with the data for input of ANN components.
     - `output_dataset` a `dataset` with the data for target outputs of ANN
       components (supervision).
-    - `random` a `random` object instance, used to shuffle the patterns.
+    - `shuffle` a `random` object instance, used to shuffle the patterns.
     - `replacement` a given number with the size of the replacement.
-    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
-      the bunch size instantiated at the `trainer` will be used.
+    - `bunch_size` the mini-batch size.
 
 - **Traverse with distribution**: the fields of the given table are:
     - `distribution` is an array of tables, where each table contains:
@@ -1128,10 +1125,9 @@ The available traversal modes are:
             components (supervision).
           - `prob` a number with the probability of taken a pattern from this
             data source.
-    - `random` a `random` object instance, used to shuffle the patterns.
+    - `shuffle` a `random` object instance, used to shuffle the patterns.
     - `replacement` a given number with the size of the replacement.
-    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
-      the bunch size instantiated at the `trainer` will be used.
+    - `bunch_size` the mini-batch size.
 
 ```Lua
 > ds_params = { input_dataset = my_input_ds, output_dataset = my_output_ds }
@@ -1154,32 +1150,28 @@ The available traversal modes are:
 - **Traverse all the patterns, in sequential way**: the fields of the given
     table are:
     - `datasets`: a Lua table with the list of dataset for traversal.
-    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
-      the bunch size instantiated at the `trainer` will be used.
+    - `bunch_size` the mini-batch size.
 
 - **Traverse all the patterns in shuffled way**: the fields of the given
     table are:
     - `datasets`: a Lua table with the list of dataset for traversal.
-    - `random` a `random` object instance, used to shuffle the patterns.
-    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
-      the bunch size instantiated at the `trainer` will be used.
+    - `shuffle` a `random` object instance, used to shuffle the patterns.
+    - `bunch_size` the mini-batch size.
 
 - **Traverse with replacement**: the fields of the given table are:
     - `datasets`: a Lua table with the list of dataset for traversal.
-    - `random` a `random` object instance, used to shuffle the patterns.
+    - `shuffle` a `random` object instance, used to shuffle the patterns.
     - `replacement` a given number with the size of the replacement.
-    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
-      the bunch size instantiated at the `trainer` will be used.
+    - `bunch_size` the mini-batch size.
 
 - **Traverse with distribution**: the fields of the given table are:
     - `distribution` is an array of tables, where each table contains:
           - `datasets`: a Lua table with the list of dataset for traversal.
           - `prob` a number with the probability of taken a pattern from this
             data source.
-    - `random` a `random` object instance, used to shuffle the patterns.
+    - `shuffle` a `random` object instance, used to shuffle the patterns.
     - `replacement` a given number with the size of the replacement.
-    - `bunch_size` the mini-batch size, **optional** parameter. If not given,
-      the bunch size instantiated at the `trainer` will be used.
+    - `bunch_size` the mini-batch size.
 
 ```Lua
 > ds_params = { datasets = { my_ds1, my_ds2, my_ds3 } }
