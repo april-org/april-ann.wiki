@@ -16,7 +16,7 @@ composition of blocks call ANN components, so one component is a neural network
 itself. A list of all available components appears executing:
 
 ```Lua
-april_help("ann.components")
+april_help(ann.components)
 ```
 
 Nevertheless, the composition procedure will be explained later. An ANN
@@ -37,8 +37,8 @@ section presents an abstraction for train MLPs which automatically does a lot of
 this work:
 
 ```Lua
-april_help("ann.components.base")
-april_help("ann.components.base.build")
+april_help(ann.components.base)
+april_help(ann.components.base.build)
 ```
 
 ## The easy way: all-all MLP
@@ -127,7 +127,7 @@ returns the connection weigths object given its weigths_name attribute.
 More info about `trainable.supervised_trainer` doing:
 
 ```Lua
-april_help("trainable.supervised_trainer")
+april_help(trainable.supervised_trainer)
 ```
 
 ### Load and save ###
@@ -191,7 +191,7 @@ training, being a very useful abstraction of standard training procedures.
 Detailed information about loss functions is in:
 
 ```Lua
-april_help("ann.loss")
+april_help(ann.loss)
 ```
 
 The loss function could be set at trainer constructor, or using the method
@@ -330,7 +330,7 @@ ANNs are implemented as a composition of components which implements define the
 three main operations of an ANN: forward step (compute outputs), backprop
 step (neuron gradient computation), and gradient computation step (weight gradients).
 All components are child classes of `ann.components.base`.
-See `april_help("ann.components.base")` for on-line documentation.
+See `april_help(ann.components.base)` for on-line documentation.
 
 Two main remarks before continue following sections. The components has two special properties:
 

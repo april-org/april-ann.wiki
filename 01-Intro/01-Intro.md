@@ -105,7 +105,7 @@ The object `thenet` is a Multilayer Perceptron (MLP) with 2 inputs, a hidden
 layer with 2 neurons with logistic activation function, and 1 output neuron with
 logistic activation function. Some activation functions are available: logistic,
 tanh, linear, softmax, log_logistic, sin, softsign, softplus, .... (see
-`april_help("ann.components.actf")`).
+`april_help(ann.components.actf)`).
 
 Now, in order to do easy and fast development of scripts, a trainer helper
 wrapper can be used:

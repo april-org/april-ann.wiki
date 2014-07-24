@@ -269,7 +269,7 @@ april_list<span class="ot">(...)</span></code></pre>
 <h2 id="xor-problem"><a href="#xor-problem"><span class="header-section-number">1.3</span> XOR problem</a></h2>
 <p>The code described here is at the repo path <code>EXAMPLES/xor.lua</code>. First, we need to create an ANN component object which will be trained:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">thenet</span>  <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">mlp</span><span class="ot">.</span><span class="kw">all_all</span><span class="ot">.</span>generate<span class="ot">(</span><span class="st">&quot;2 inputs 2 logistic 1 logistic&quot;</span><span class="ot">)</span></code></pre>
-<p>The object <code>thenet</code> is a Multilayer Perceptron (MLP) with 2 inputs, a hidden layer with 2 neurons with logistic activation function, and 1 output neuron with logistic activation function. Some activation functions are available: logistic, tanh, linear, softmax, log_logistic, sin, softsign, softplus, .... (see <code>april_help(&quot;ann.components.actf&quot;)</code>).</p>
+<p>The object <code>thenet</code> is a Multilayer Perceptron (MLP) with 2 inputs, a hidden layer with 2 neurons with logistic activation function, and 1 output neuron with logistic activation function. Some activation functions are available: logistic, tanh, linear, softmax, log_logistic, sin, softsign, softplus, .... (see <code>april_help(ann.components.actf)</code>).</p>
 <p>Now, in order to do easy and fast development of scripts, a trainer helper wrapper can be used:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">bunch_size</span><span class="ot">=</span><span class="dv">4</span>
 <span class="kw">trainer</span> <span class="ot">=</span> <span class="kw">trainable</span><span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="kw">thenet</span><span class="ot">,</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">(</span><span class="dv">1</span><span class="ot">),</span> <span class="kw">bunch_size</span><span class="ot">)</span></code></pre>
@@ -1809,12 +1809,12 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <p>This page describe the utilities to build and train ANNs. Four main sections are written: a desciprion of ANN concepts in APRIL-ANN, the easy building procedure for MLPs, the training helpers, and finally the full description of the <code>aprilann.ann</code> package.</p>
 <h2 id="ann-components"><a href="#ann-components"><span class="header-section-number">6.2</span> ANN components</a></h2>
 <p>Inspired by other toolkits (as Torch 7 or pyBrain), ANNs are described as a composition of blocks call ANN components, so one component is a neural network itself. A list of all available components appears executing:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span><span class="st">&quot;ann.components&quot;</span><span class="ot">)</span></code></pre>
+<pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">)</span></code></pre>
 <p>Nevertheless, the composition procedure will be explained later. An ANN component is identified by a name string (which will be automatically generated if not given). The name must be unique. Some components contains weights in their core, which are estimated by gradient descent algorithm (backpropagation). Connection weights objects are identified by a weights name parameter, which could be reused. If two components have the <strong>same</strong> weights name, then they <strong>share</strong> the same connections object.</p>
 <p>All components have an input and output size, which defines the number of weights (if needed) and the fan-in/fan-out of the component. Components need to be build (build method) once they are constructed. Build procedure allocates memory for connections and checks input/output sizes of components.</p>
 <p>More accurate description is available at <code>april_help</code>, but don't be affraid, the next section presents an abstraction for train MLPs which automatically does a lot of this work:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span><span class="st">&quot;ann.components.base&quot;</span><span class="ot">)</span>
-april_help<span class="ot">(</span><span class="st">&quot;ann.components.base.build&quot;</span><span class="ot">)</span></code></pre>
+<pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">base</span><span class="ot">)</span>
+april_help<span class="ot">(</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span><span class="kw">base</span><span class="ot">.</span><span class="kw">build</span><span class="ot">)</span></code></pre>
 <h2 id="the-easy-way-all-all-mlp"><a href="#the-easy-way-all-all-mlp"><span class="header-section-number">6.3</span> The easy way: all-all MLP</a></h2>
 <p>The simpliest kind of ANN is a Multilayer Perceptron (MLP) where each layer is fully connected with the next layer (feed-forward, all-all connections).</p>
 <h3 id="building-the-mlp-ann.mlp.all_all.generate"><a href="#building-the-mlp-ann.mlp.all_all.generate"><span class="header-section-number">6.3.1</span> Building the MLP: <code>ann.mlp.all_all.generate</code></a></h3>
@@ -1864,7 +1864,7 @@ april_help<span class="ot">(</span><span class="st">&quot;ann.components.base.bu
 <p>So, our MLP contains two bias vectors (b1 and b2, corresponding with b1 and b2 components), and two weights matrixes (w1 and w2, corresponding with w1 and w2 components). All MLPs generated automatically assign this names to its components and weights.</p>
 <p>One time the component is build by using a trainer instance, the trainer exposes two interesting methods <code>trainer:component(COMPONENT_NAME_STRING)</code> which returns the component given its name, and <code>trainer:weights(WEIGTHS_NAME_STRING)</code> which returns the connection weigths object given its weigths_name attribute.</p>
 <p>More info about <code>trainable.supervised_trainer</code> doing:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span><span class="st">&quot;trainable.supervised_trainer&quot;</span><span class="ot">)</span></code></pre>
+<pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span><span class="kw">trainable</span><span class="ot">.</span><span class="kw">supervised_trainer</span><span class="ot">)</span></code></pre>
 <h3 id="load-and-save"><a href="#load-and-save"><span class="header-section-number">6.3.2</span> Load and save</a></h3>
 <p>Two save/load schemes are implemented for all-all MLPs. The first is related to the component all-all (generated throught function <code>ann.mlp.all_all.generate</code>). The second is related to the <code>trainable.supervised_trainer</code> object, and will be detailed in following sections.</p>
 <h4 id="all-all-component-save-and-load-ann.mlp.all_all.load-and-ann.mlp.all_all.save"><a href="#all-all-component-save-and-load-ann.mlp.all_all.load-and-ann.mlp.all_all.save"><span class="header-section-number">6.3.2.1</span> All-All component save and load: <code>ann.mlp.all_all.load</code> and <code>ann.mlp.all_all.save</code></a></h4>
@@ -1900,7 +1900,7 @@ april_help<span class="ot">(</span><span class="st">&quot;ann.components.base.bu
 <h3 id="loss-functions-ann.loss"><a href="#loss-functions-ann.loss"><span class="header-section-number">6.3.3</span> Loss functions: <code>ann.loss</code></a></h3>
 <p>The loss function is used to train the ANNs via gradient descent algorithm. Trainer objects needs an instance of a loss function to perform training, being a very useful abstraction of standard training procedures.</p>
 <p>Detailed information about loss functions is in:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span><span class="st">&quot;ann.loss&quot;</span><span class="ot">)</span></code></pre>
+<pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">)</span></code></pre>
 <p>The loss function could be set at trainer constructor, or using the method set_loss_function:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">trainer</span>:set_loss_function<span class="ot">(</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">.</span>mse<span class="ot">())</span></code></pre>
 <p>Three main error functions are implemented: mean square error (MSE), two class cross-entropy, and multi-class cross-entropy. Note that cross-entropy like functions are specialized for log_logistic or log_softmax output activation functions. Almost all the constructors accepts a <code>SIZE=0</code> parameter, which means that the layer has a dynamic size.:</p>
@@ -1960,7 +1960,7 @@ april_help<span class="ot">(</span><span class="st">&quot;ann.components.base.bu
 <h3 id="stopping-criteria"><a href="#stopping-criteria"><span class="header-section-number">6.4.1</span> Stopping criteria</a></h3>
 <p>See the documentation for <code>trainable</code> package.</p>
 <h2 id="ann-package-reference"><a href="#ann-package-reference"><span class="header-section-number">6.5</span> <code>ann</code> package reference</a></h2>
-<p>ANNs are implemented as a composition of components which implements define the three main operations of an ANN: forward step (compute outputs), backprop step (neuron gradient computation), and gradient computation step (weight gradients). All components are child classes of <code>ann.components.base</code>. See <code>april_help(&quot;ann.components.base&quot;)</code> for on-line documentation.</p>
+<p>ANNs are implemented as a composition of components which implements define the three main operations of an ANN: forward step (compute outputs), backprop step (neuron gradient computation), and gradient computation step (weight gradients). All components are child classes of <code>ann.components.base</code>. See <code>april_help(ann.components.base)</code> for on-line documentation.</p>
 <p>Two main remarks before continue following sections. The components has two special properties:</p>
 <ul>
 <li>name: is a string which identifies the component in a unique manner, is forbidden that two components sharing the same name.</li>
@@ -3325,22 +3325,22 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <ul>
 <li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
 <li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
-<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>bunch_size</code> the mini-batch size.</li>
 </ul></li>
 <li><strong>Traverse all the patterns in shuffled way</strong>: the fields of the given table are:
 <ul>
 <li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
 <li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
-<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
-<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>shuffle</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>bunch_size</code> the mini-batch size.</li>
 </ul></li>
 <li><strong>Traverse with replacement</strong>: the fields of the given table are:
 <ul>
 <li><code>input_dataset</code> a <code>dataset</code> with the data for input of ANN components.</li>
 <li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
-<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>shuffle</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
 <li><code>replacement</code> a given number with the size of the replacement.</li>
-<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>bunch_size</code> the mini-batch size.</li>
 </ul></li>
 <li><strong>Traverse with distribution</strong>: the fields of the given table are:
 <ul>
@@ -3350,9 +3350,9 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><code>output_dataset</code> a <code>dataset</code> with the data for target outputs of ANN components (supervision).</li>
 <li><code>prob</code> a number with the probability of taken a pattern from this data source.</li>
 </ul></li>
-<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>shuffle</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
 <li><code>replacement</code> a given number with the size of the replacement.</li>
-<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>bunch_size</code> the mini-batch size.</li>
 </ul></li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">ds_params</span> <span class="ot">=</span> <span class="ot">{</span> <span class="kw">input_dataset</span> <span class="ot">=</span> <span class="kw">my_input_ds</span><span class="ot">,</span> <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">my_output_ds</span> <span class="ot">}</span>
@@ -3367,20 +3367,20 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><strong>Traverse all the patterns, in sequential way</strong>: the fields of the given table are:
 <ul>
 <li><code>datasets</code>: a Lua table with the list of dataset for traversal.</li>
-<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>bunch_size</code> the mini-batch size.</li>
 </ul></li>
 <li><strong>Traverse all the patterns in shuffled way</strong>: the fields of the given table are:
 <ul>
 <li><code>datasets</code>: a Lua table with the list of dataset for traversal.</li>
-<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
-<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>shuffle</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>bunch_size</code> the mini-batch size.</li>
 </ul></li>
 <li><strong>Traverse with replacement</strong>: the fields of the given table are:
 <ul>
 <li><code>datasets</code>: a Lua table with the list of dataset for traversal.</li>
-<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>shuffle</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
 <li><code>replacement</code> a given number with the size of the replacement.</li>
-<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>bunch_size</code> the mini-batch size.</li>
 </ul></li>
 <li><strong>Traverse with distribution</strong>: the fields of the given table are:
 <ul>
@@ -3389,9 +3389,9 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><code>datasets</code>: a Lua table with the list of dataset for traversal.</li>
 <li><code>prob</code> a number with the probability of taken a pattern from this data source.</li>
 </ul></li>
-<li><code>random</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
+<li><code>shuffle</code> a <code>random</code> object instance, used to shuffle the patterns.</li>
 <li><code>replacement</code> a given number with the size of the replacement.</li>
-<li><code>bunch_size</code> the mini-batch size, <strong>optional</strong> parameter. If not given, the bunch size instantiated at the <code>trainer</code> will be used.</li>
+<li><code>bunch_size</code> the mini-batch size.</li>
 </ul></li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">ds_params</span> <span class="ot">=</span> <span class="ot">{</span> <span class="kw">datasets</span> <span class="ot">=</span> <span class="ot">{</span> <span class="kw">my_ds1</span><span class="ot">,</span> <span class="kw">my_ds2</span><span class="ot">,</span> <span class="kw">my_ds3</span> <span class="ot">}</span> <span class="ot">}</span>
@@ -4296,8 +4296,36 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <h3 id="basic-functions"><a href="#basic-functions"><span class="header-section-number">17.3.2</span> Basic functions</a></h3>
 <h4 id="april_listtable"><a href="#april_listtable"><span class="header-section-number">17.3.2.1</span> <code>april_list(table)</code></a></h4>
 <p>This function is this piece of code: <code>for i,v in pairs(table) do print(i,v) end</code></p>
-<h4 id="april_helpstring"><a href="#april_helpstring"><span class="header-section-number">17.3.2.2</span> <code>april_help(string)</code></a></h4>
-<p>Shows the documentation of the class, method, function, or table, given its Lua string name.</p>
+<h4 id="april_helpobj"><a href="#april_helpobj"><span class="header-section-number">17.3.2.2</span> <code>april_help(obj)</code></a></h4>
+<p>Shows the documentation of the object given as argument. If the object is a class, you can access to instance methods by using <code>..</code> operator:</p>
+<pre><code>&gt; -- using .. operator to access instance method get_state_table
+&gt; april_help(trainable.train_holdout_validation..&quot;get_state_table&quot;)
+method  Returns the state table of the training
+
+description: Returns the state table of the training
+
+outputs:
+                 best Best trained model
+           best_epoch Best epoch
+       best_val_error Best epoch validation loss
+        current_epoch Current epoch
+                 last Last trained model
+          train_error Train loss
+     validation_error Validation loss
+
+&gt; -- showing help of the given class
+&gt; april_help(trainable.train_holdout_validation)
+ID: trainable.train_holdout_validation
+class  Training class using holdout validation
+
+description: This training class defines a train_func which follows a training
+             schedule based on validation error or in number of epochs. Method
+             execute receives a function which trains one epoch and returns the
+             trainer object, the training loss and the validation loss. This
+             method returns true in case the training continues, or false if the
+             stop criterion is true.
+
+...</code></pre>
 <h4 id="april_dirstring"><a href="#april_dirstring"><span class="header-section-number">17.3.2.3</span> <code>april_dir(string)</code></a></h4>
 <p>This is a the same has <code>april_help</code>, but less verbose.</p>
 <h4 id="luatypewhatever"><a href="#luatypewhatever"><span class="header-section-number">17.3.2.4</span> <code>luatype(whatever)</code></a></h4>

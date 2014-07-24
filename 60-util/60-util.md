@@ -526,9 +526,41 @@ Using objects of this class, it is possible to produce code like this:
 
 This function is this piece of code: `for i,v in pairs(table) do print(i,v) end`
 
-#### `april_help(string)`
+#### `april_help(obj)`
 
-Shows the documentation of the class, method, function, or table, given its Lua string name.
+Shows the documentation of the object given as argument. If the object is a
+class, you can access to instance methods by using `..` operator:
+
+```
+> -- using .. operator to access instance method get_state_table
+> april_help(trainable.train_holdout_validation.."get_state_table")
+method  Returns the state table of the training
+
+description: Returns the state table of the training
+
+outputs:
+	             best Best trained model
+	       best_epoch Best epoch
+	   best_val_error Best epoch validation loss
+	    current_epoch Current epoch
+	             last Last trained model
+	      train_error Train loss
+	 validation_error Validation loss
+
+> -- showing help of the given class
+> april_help(trainable.train_holdout_validation)
+ID: trainable.train_holdout_validation
+class  Training class using holdout validation
+
+description: This training class defines a train_func which follows a training
+             schedule based on validation error or in number of epochs. Method
+             execute receives a function which trains one epoch and returns the
+             trainer object, the training loss and the validation loss. This
+             method returns true in case the training continues, or false if the
+             stop criterion is true.
+
+...
+```
 
 #### `april_dir(string)`
 
