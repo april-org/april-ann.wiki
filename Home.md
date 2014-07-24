@@ -11,6 +11,9 @@ This documentation is also available in the following formats:
 
 - [HTML one-page](https://rawgithub.com/wiki/pakozm/april-ann/WIKI.html).
 
+Tutorials are available at [april-ann-tutorials](https://github.com/pakozm/april-ann-tutorials) 
+repository.
+
 ### Wiki sections
 
 1. [Introduction to APRIL-ANN](wiki/01-Intro)
