@@ -19,6 +19,7 @@
 62. [Image](https://github.com/pakozm/april-ann/wiki/62-Image)
 63. [ImageIO](https://github.com/pakozm/april-ann/wiki/63-ImageIO)
 64. [AffineTransform2D](https://github.com/pakozm/april-ann/wiki/64-AffineTransform2D)
+65. [class](https://github.com/pakozm/april-ann/wiki/65-class)
 70. [clustering](https://github.com/pakozm/april-ann/wiki/70-clustering)
 71. [knn](https://github.com/pakozm/april-ann/wiki/71-knn)
 80. [hyperopt](https://github.com/pakozm/april-ann/wiki/80-hyperparameter)
