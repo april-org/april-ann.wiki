@@ -39,10 +39,9 @@ Tt is possible to develop new loss functions by implementing Lua classes derived
 from `ann.loss` class, following this example:
 
 ```Lua
-> myloss_methods,myloss_class_metatable = class("myloss",ann.loss)
-> function myloss_class_metatable:__call()
-    -- YOUR CODE
-    return obj
+> myloss,myloss_methods = class("myloss",ann.loss)
+> function myloss:constructor()
+    -- Your code to initialize self reference
   end
 > function myloss_methods:compute_loss(input,target)
     -- YOUR CODE

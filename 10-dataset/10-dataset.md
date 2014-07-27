@@ -372,9 +372,9 @@ behavior of `dataset.join`, but using tokens. `token_matrix` type is needed for 
 want to join.
 
 ```Lua
-class("utilities.ds_join")
+ds_join,ds_join_methods = class("utilities.ds_join", nil, )
 
-function utilities.ds_join:__call(t)
+function ds_join:constructor(t)
   assert(type(t)=="table" and #t>0,
          "Needs an array of dataset.token instances as argument")
   local psize = 0  -- we sum here the pattern size of all the given datasets
@@ -388,15 +388,16 @@ function utilities.ds_join:__call(t)
     nump = aux_nump
     table.insert(data, v)
   end
-  local obj = { data=data, num_patterns=nump, pattern_size=psize }
-  return class_instance(obj, self)
+  self.data=data
+  self.num_patterns=nump
+  self.pattern_size=psize
 end
 
-function utilities.ds_join:numPatterns() return self.num_patterns end
+function ds_join_methods:numPatterns() return self.num_patterns end
 
-function utilities.ds_join:patternSize() return self.pattern_size end
+function ds_join_methods:patternSize() return self.pattern_size end
  
-function utilities.ds_join:getPattern(idx)
+function ds_join_methods:getPattern(idx)
   -- use the given matrix or construct a new one
   local m = matrix.col_major(1,self:patternSize())
   local col_pos = 1
@@ -409,7 +410,7 @@ function utilities.ds_join:getPattern(idx)
   return tokens.matrix(m)
 end
 
-function utilities.ds_join:getPatternBunch(idxs)
+function ds_join_methods:getPatternBunch(idxs)
   -- use the given matrix or construct a new one
   local m = matrix.col_major(#idxs,self:patternSize())
   assert(m:dim(1)==#idxs and m:dim(2)==self:patternSize())

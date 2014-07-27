@@ -158,9 +158,8 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#util-package"><span class="toc-section-number">17</span> <code>util</code> package</a><ul>
 <li><a href="#introduction-15"><span class="toc-section-number">17.1</span> Introduction</a></li>
-<li><a href="#april-ann-lua-classes"><span class="toc-section-number">17.2</span> APRIL-ANN Lua classes</a></li>
-<li><a href="#functions"><span class="toc-section-number">17.3</span> Functions</a></li>
-<li><a href="#miscellaneous-classes"><span class="toc-section-number">17.4</span> Miscellaneous classes</a></li>
+<li><a href="#functions"><span class="toc-section-number">17.2</span> Functions</a></li>
+<li><a href="#miscellaneous-classes"><span class="toc-section-number">17.3</span> Miscellaneous classes</a></li>
 </ul></li>
 <li><a href="#gzio-package"><span class="toc-section-number">18</span> <code>gzio</code> package</a><ul>
 <li><a href="#introduction-16"><span class="toc-section-number">18.1</span> Introduction</a></li>
@@ -183,22 +182,27 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#introduction-19"><span class="toc-section-number">21.1</span> Introduction</a></li>
 <li><a href="#affinetransform2d-class"><span class="toc-section-number">21.2</span> <code>AffineTransform2D</code> class</a></li>
 </ul></li>
-<li><a href="#clustering-package"><span class="toc-section-number">22</span> <code>clustering</code> package</a><ul>
+<li><a href="#class-package"><span class="toc-section-number">22</span> <code>class</code> package</a><ul>
 <li><a href="#introduction-20"><span class="toc-section-number">22.1</span> Introduction</a></li>
-<li><a href="#package-clustering.kmeans.matrix"><span class="toc-section-number">22.2</span> Package <code>clustering.kmeans.matrix</code></a></li>
+<li><a href="#description"><span class="toc-section-number">22.2</span> Description</a></li>
+<li><a href="#reference"><span class="toc-section-number">22.3</span> Reference</a></li>
 </ul></li>
-<li><a href="#knn-package"><span class="toc-section-number">23</span> <code>knn</code> package</a><ul>
+<li><a href="#clustering-package"><span class="toc-section-number">23</span> <code>clustering</code> package</a><ul>
 <li><a href="#introduction-21"><span class="toc-section-number">23.1</span> Introduction</a></li>
-<li><a href="#class-knn.kdtree"><span class="toc-section-number">23.2</span> Class <code>knn.kdtree</code></a></li>
+<li><a href="#package-clustering.kmeans.matrix"><span class="toc-section-number">23.2</span> Package <code>clustering.kmeans.matrix</code></a></li>
 </ul></li>
-<li><a href="#hyperparameter-optimization-tool"><span class="toc-section-number">24</span> Hyperparameter Optimization tool</a><ul>
+<li><a href="#knn-package"><span class="toc-section-number">24</span> <code>knn</code> package</a><ul>
 <li><a href="#introduction-22"><span class="toc-section-number">24.1</span> Introduction</a></li>
-<li><a href="#random-search-hyperparameter-optimization"><span class="toc-section-number">24.2</span> Random search hyperparameter optimization</a></li>
+<li><a href="#class-knn.kdtree"><span class="toc-section-number">24.2</span> Class <code>knn.kdtree</code></a></li>
 </ul></li>
-<li><a href="#faq"><span class="toc-section-number">25</span> FAQ</a></li>
-<li><a href="#license"><span class="toc-section-number">26</span> LICENSE</a><ul>
-<li><a href="#gnu-general-public-license"><span class="toc-section-number">26.1</span> GNU GENERAL PUBLIC LICENSE</a></li>
-<li><a href="#lua-license"><span class="toc-section-number">26.2</span> Lua license</a></li>
+<li><a href="#hyperparameter-optimization-tool"><span class="toc-section-number">25</span> Hyperparameter Optimization tool</a><ul>
+<li><a href="#introduction-23"><span class="toc-section-number">25.1</span> Introduction</a></li>
+<li><a href="#random-search-hyperparameter-optimization"><span class="toc-section-number">25.2</span> Random search hyperparameter optimization</a></li>
+</ul></li>
+<li><a href="#faq"><span class="toc-section-number">26</span> FAQ</a></li>
+<li><a href="#license"><span class="toc-section-number">27</span> LICENSE</a><ul>
+<li><a href="#gnu-general-public-license"><span class="toc-section-number">27.1</span> GNU GENERAL PUBLIC LICENSE</a></li>
+<li><a href="#lua-license"><span class="toc-section-number">27.2</span> Lua license</a></li>
 </ul></li>
 </ul>
 </div>
@@ -1753,9 +1757,9 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <h2 id="my-own-lua-dataset.token"><a href="#my-own-lua-dataset.token"><span class="header-section-number">5.1</span> My own Lua <code>dataset.token</code></a></h2>
 <p>It is possible to develop Lua <code>dataset</code> classes which has to complain interface of <code>dataset.token</code> class. The unique restriction is that your Lua <code>dataset</code> couldn't be used as input to other C++ <code>dataset</code> objects. However, the Lua <code>dataset</code> can use C++ objects or Lua objects without making any distinction.</p>
 <p>The following is a piece of a pure Lua <code>dataset.token</code> which replicates the behavior of <code>dataset.join</code>, but using tokens. <code>token_matrix</code> type is needed for instances which you want to join.</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua">class<span class="ot">(</span><span class="st">&quot;utilities.ds_join&quot;</span><span class="ot">)</span>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">ds_join</span><span class="ot">,</span><span class="kw">ds_join_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;utilities.ds_join&quot;</span><span class="ot">,</span> <span class="kw">nil</span><span class="ot">,</span> <span class="ot">)</span>
 
-<span class="kw">function</span> <span class="kw">utilities</span><span class="ot">.</span><span class="kw">ds_join</span>:__call<span class="ot">(</span><span class="kw">t</span><span class="ot">)</span>
+<span class="kw">function</span> <span class="kw">ds_join</span>:constructor<span class="ot">(</span><span class="kw">t</span><span class="ot">)</span>
   <span class="fu">assert</span><span class="ot">(</span><span class="fu">type</span><span class="ot">(</span><span class="kw">t</span><span class="ot">)==</span><span class="st">&quot;table&quot;</span> <span class="kw">and</span> <span class="ot">#</span><span class="kw">t</span><span class="ot">&gt;</span><span class="dv">0</span><span class="ot">,</span>
          <span class="st">&quot;Needs an array of dataset.token instances as argument&quot;</span><span class="ot">)</span>
   <span class="kw">local</span> <span class="kw">psize</span> <span class="ot">=</span> <span class="dv">0</span>  <span class="co">-- we sum here the pattern size of all the given datasets</span>
@@ -1769,15 +1773,16 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
     <span class="kw">nump</span> <span class="ot">=</span> <span class="kw">aux_nump</span>
     <span class="fu">table.insert</span><span class="ot">(</span><span class="kw">data</span><span class="ot">,</span> <span class="kw">v</span><span class="ot">)</span>
   <span class="kw">end</span>
-  <span class="kw">local</span> <span class="kw">obj</span> <span class="ot">=</span> <span class="ot">{</span> <span class="kw">data</span><span class="ot">=</span><span class="kw">data</span><span class="ot">,</span> <span class="kw">num_patterns</span><span class="ot">=</span><span class="kw">nump</span><span class="ot">,</span> <span class="kw">pattern_size</span><span class="ot">=</span><span class="kw">psize</span> <span class="ot">}</span>
-  <span class="kw">return</span> class_instance<span class="ot">(</span><span class="kw">obj</span><span class="ot">,</span> <span class="kw">self</span><span class="ot">)</span>
+  <span class="kw">self</span><span class="ot">.</span><span class="kw">data</span><span class="ot">=</span><span class="kw">data</span>
+  <span class="kw">self</span><span class="ot">.</span><span class="kw">num_patterns</span><span class="ot">=</span><span class="kw">nump</span>
+  <span class="kw">self</span><span class="ot">.</span><span class="kw">pattern_size</span><span class="ot">=</span><span class="kw">psize</span>
 <span class="kw">end</span>
 
-<span class="kw">function</span> <span class="kw">utilities</span><span class="ot">.</span><span class="kw">ds_join</span>:numPatterns<span class="ot">()</span> <span class="kw">return</span> <span class="kw">self</span><span class="ot">.</span><span class="kw">num_patterns</span> <span class="kw">end</span>
+<span class="kw">function</span> <span class="kw">ds_join_methods</span>:numPatterns<span class="ot">()</span> <span class="kw">return</span> <span class="kw">self</span><span class="ot">.</span><span class="kw">num_patterns</span> <span class="kw">end</span>
 
-<span class="kw">function</span> <span class="kw">utilities</span><span class="ot">.</span><span class="kw">ds_join</span>:patternSize<span class="ot">()</span> <span class="kw">return</span> <span class="kw">self</span><span class="ot">.</span><span class="kw">pattern_size</span> <span class="kw">end</span>
+<span class="kw">function</span> <span class="kw">ds_join_methods</span>:patternSize<span class="ot">()</span> <span class="kw">return</span> <span class="kw">self</span><span class="ot">.</span><span class="kw">pattern_size</span> <span class="kw">end</span>
  
-<span class="kw">function</span> <span class="kw">utilities</span><span class="ot">.</span><span class="kw">ds_join</span>:getPattern<span class="ot">(</span><span class="kw">idx</span><span class="ot">)</span>
+<span class="kw">function</span> <span class="kw">ds_join_methods</span>:getPattern<span class="ot">(</span><span class="kw">idx</span><span class="ot">)</span>
   <span class="co">-- use the given matrix or construct a new one</span>
   <span class="kw">local</span> <span class="kw">m</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>col_major<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="kw">self</span>:patternSize<span class="ot">())</span>
   <span class="kw">local</span> <span class="kw">col_pos</span> <span class="ot">=</span> <span class="dv">1</span>
@@ -1790,7 +1795,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
   <span class="kw">return</span> <span class="kw">tokens</span><span class="ot">.</span>matrix<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
 <span class="kw">end</span>
 
-<span class="kw">function</span> <span class="kw">utilities</span><span class="ot">.</span><span class="kw">ds_join</span>:getPatternBunch<span class="ot">(</span><span class="kw">idxs</span><span class="ot">)</span>
+<span class="kw">function</span> <span class="kw">ds_join_methods</span>:getPatternBunch<span class="ot">(</span><span class="kw">idxs</span><span class="ot">)</span>
   <span class="co">-- use the given matrix or construct a new one</span>
   <span class="kw">local</span> <span class="kw">m</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>col_major<span class="ot">(#</span><span class="kw">idxs</span><span class="ot">,</span><span class="kw">self</span>:patternSize<span class="ot">())</span>
   <span class="fu">assert</span><span class="ot">(</span><span class="kw">m</span>:dim<span class="ot">(</span><span class="dv">1</span><span class="ot">)==#</span><span class="kw">idxs</span> <span class="kw">and</span> <span class="kw">m</span>:dim<span class="ot">(</span><span class="dv">2</span><span class="ot">)==</span><span class="kw">self</span>:patternSize<span class="ot">())</span>
@@ -2324,10 +2329,9 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <li><p><code>mean,variance = loss:get_accum_loss()</code>: this method returns two numbers, the <code>mean</code> and the <code>variance</code> of the accumulated loss in the internal state of the loss function object.</p></li>
 </ul>
 <p>Tt is possible to develop new loss functions by implementing Lua classes derived from <code>ann.loss</code> class, following this example:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">myloss_methods</span><span class="ot">,</span><span class="kw">myloss_class_metatable</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;myloss&quot;</span><span class="ot">,</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">)</span>
-<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">myloss_class_metatable</span>:__call<span class="ot">()</span>
-    <span class="co">-- YOUR CODE</span>
-    <span class="kw">return</span> <span class="kw">obj</span>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">myloss</span><span class="ot">,</span><span class="kw">myloss_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;myloss&quot;</span><span class="ot">,</span><span class="kw">ann</span><span class="ot">.</span><span class="kw">loss</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">myloss</span>:constructor<span class="ot">()</span>
+    <span class="co">-- Your code to initialize self reference</span>
   <span class="kw">end</span>
 <span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">myloss_methods</span>:compute_loss<span class="ot">(</span><span class="kw">input</span><span class="ot">,</span><span class="kw">target</span><span class="ot">)</span>
     <span class="co">-- YOUR CODE</span>
@@ -3966,94 +3970,11 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <h2 id="introduction-15"><a href="#introduction-15"><span class="header-section-number">17.1</span> Introduction</a></h2>
 <p>Package <code>util</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.util)</code>. This package is the most important and dangerous. It extends standard Lua tables with new functionalities, and adds several utilities at GLOBALs table.</p>
 <p>List of utilities added to Lua for scripting purposes.</p>
-<h2 id="april-ann-lua-classes"><a href="#april-ann-lua-classes"><span class="header-section-number">17.2</span> APRIL-ANN Lua classes</a></h2>
-<p>APRIL-ANN adds to Lua Object-Oriented (OO) programming with simple hieritance. The following functions allows to declare new classes, produce object instantiation, and so on.</p>
-<ul>
-<li><code>methods,class_metatable=class(classname [, parentclass ] )</code>: This function recieves a Lua string name (with dots if you want), and an optional parentclass table, and creates the given table associated with classname string generating metatable and indexes for interpret the given classname as an OO-class. It returns two tables, the first one must be the place where object methods will be written, and the second one is the metatable of the class which will be the place where define <code>__call</code> constructor method. If you want to add methods to the metatable of the class instances, use the table <code>classname.meta_instance</code>, but be careful, because the meta-method <code>__index</code> is reserved by APRIL-ANN, if you overwrite it, the <code>class</code> won't work. The <code>class</code> function esay creates sub-classes of other pure Lua classes. For C++ binded classes, a call to <code>class_wrapper</code> function will be needed at the end of the constructor. Doing this, you could rewrite any function of the original C++ binding.</li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">local</span> <span class="kw">methods</span><span class="ot">,</span> <span class="kw">class_metatable</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;mytable.myclass&quot;</span><span class="ot">)</span> <span class="co">-- mytable.myclass is now a Class</span>
-<span class="ot">&gt;</span> <span class="co">-- this is the constructor of myclass</span>
-<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">class_metatable</span>:__call<span class="ot">()</span> <span class="kw">return</span> class_instance<span class="ot">({},</span> <span class="kw">self</span><span class="ot">)</span> <span class="kw">end</span>
-<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">methods</span>:foo<span class="ot">()</span> <span class="fu">print</span><span class="ot">(</span><span class="st">&quot;bar&quot;</span><span class="ot">)</span> <span class="kw">end</span>
-<span class="ot">&gt;</span> <span class="kw">myobject</span> <span class="ot">=</span> <span class="kw">mytable</span><span class="ot">.</span>myclass<span class="ot">()</span> <span class="co">-- an instance of previous class</span>
-<span class="ot">&gt;</span> <span class="kw">myobject</span>:foo<span class="ot">()</span>
-<span class="kw">bar</span>
-<span class="ot">&gt;</span> <span class="kw">local</span> <span class="kw">child_methods</span><span class="ot">,</span> <span class="kw">child_class_metatable</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;mytable.mychild&quot;</span><span class="ot">,</span><span class="kw">mytable</span><span class="ot">.</span><span class="kw">myclass</span><span class="ot">)</span>
-<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">child_class_metatable</span>:__call<span class="ot">()</span> <span class="kw">return</span> class_instance<span class="ot">({},</span><span class="kw">self</span><span class="ot">)</span> <span class="kw">end</span>
-<span class="ot">&gt;</span> <span class="kw">mychild</span> <span class="ot">=</span> <span class="kw">mytable</span><span class="ot">.</span>mychild<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="kw">mychild</span>:foo<span class="ot">()</span>
-<span class="kw">bar</span>
-<span class="ot">&gt;</span>
-<span class="ot">&gt;</span> <span class="co">-- the operator # could be overwritten by adding __len function</span>
-<span class="ot">&gt;</span> <span class="co">-- to the meta_instance table</span>
-<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">mytable</span><span class="ot">.</span><span class="kw">myclass</span><span class="ot">.</span><span class="kw">meta_instance</span>:__len<span class="ot">()</span> <span class="kw">return</span> <span class="dv">10</span> <span class="kw">end</span></code></pre>
-<ul>
-<li><code>table = class_instance(table, class_table [, nil_safe ])</code> This function receives a table, a class table, and an optional nil_safe boolean, and sets the metatable of the given table to be an instance of the given class_table.</li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">obj</span> <span class="ot">=</span> class_instance<span class="ot">(</span><span class="kw">obj</span><span class="ot">,</span> <span class="kw">mytable</span><span class="ot">.</span><span class="kw">myclass</span><span class="ot">)</span></code></pre>
-<ul>
-<li><p><code>boolean = is_class( class_table)</code> Returns <code>true</code> if the given table is a class.</p></li>
-<li><p><code>boolean = isa( object_instance_table, base_class_table )</code> This function returns true if the given object_instance_table is actually an instance of base_class_table.</p></li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span> isa<span class="ot">(</span> <span class="kw">obj</span><span class="ot">,</span> <span class="kw">mytable</span><span class="ot">.</span><span class="kw">myclass</span> <span class="ot">))</span>
-<span class="kw">true</span>
-<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span> isa<span class="ot">(</span> <span class="ot">{},</span> <span class="kw">mytable</span><span class="ot">.</span><span class="kw">myclass</span> <span class="ot">))</span>
-<span class="kw">false</span></code></pre>
-<ul>
-<li><code>table = class_wrapper(object,table)</code> Returns the given table but converted in a wrapper of the object instance of a class. If no table is given, then a new table will be returned. It could be a C++ binded class or a pure Lua class, but it is only useful for binded C++ classes because their instances are userdata, not tables, and you couldn't overwrite functions. For pure Lua classes this function is useless, because you could overwrite any function in any moment. The returned table overwrites all the functions and methods of the given object, even for its super-classes, implementing closures which are equivalent to the original methods and functions, but they could be overwritten by the user. At the end, the table is assigned to be a derived class of the given object class. The given table could be a Lua object (class instance), but then, the class must be non-derived (when calling <code>class</code> function, super-class is non given).</li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:uniformf<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
- <span class="dv">0.785659</span>    <span class="dv">0.0457928</span> 
- <span class="dv">0.682056</span>    <span class="dv">0.516731</span>  
-<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x17fe120</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1631ab0</span><span class="ot">]</span>
-<span class="ot">&gt;</span> <span class="kw">obj</span> <span class="ot">=</span> class_wrapper<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
-<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span><span class="ot">)</span>
- <span class="dv">0.785659</span>    <span class="dv">0.0457928</span> 
- <span class="dv">0.682056</span>    <span class="dv">0.516731</span>  
-<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x17fe120</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1631ab0</span><span class="ot">]</span>
-<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>isa<span class="ot">(</span><span class="kw">obj</span><span class="ot">,</span><span class="kw">matrix</span><span class="ot">))</span>
-<span class="kw">true</span>
-<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:get<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">))</span>
-<span class="dv">0.78565871715546</span>
-<span class="ot">&gt;</span> <span class="co">-- implementing a new get method</span>
-<span class="ot">&gt;</span> <span class="kw">function</span> <span class="kw">obj</span>:get<span class="ot">(</span><span class="kw">a</span><span class="ot">,</span><span class="kw">b</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="st">&quot;ITS ME&quot;</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">m</span>:get<span class="ot">(</span><span class="kw">a</span><span class="ot">,</span><span class="kw">b</span><span class="ot">)</span> <span class="kw">end</span>
-<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:get<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">))</span>
-<span class="kw">ITS</span> <span class="kw">ME</span>
-<span class="dv">0.78565871715546</span></code></pre>
-<ul>
-<li><code>whatever = class_get(class_table, key_string)</code> It returns the value associated with the given <code>key_string</code> in the given <code>class_table</code>. Normally, the value will be a function, but it could be anything. This function only works with values associated with class instances, not with static values in the <code>class_table</code>.</li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>class_get<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;sqrt&quot;</span><span class="ot">))</span>
-<span class="kw">function</span>: <span class="dv">0x4f7630</span></code></pre>
-<ul>
-<li><p><code>whatever = class_get_value_of_key(class_table, key_string)</code> A synonym of previous method.</p></li>
-<li><p><code>class_extension(class, key_string, value)</code> Extends a class (C++ or Lua class) by adding the given key,value pair. It is useful to add your own pure Lua functions, or to overwrite existing methods. This function could be combined with the previous one, allowing to overwrite calling the original method.</p></li>
-</ul>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> class_extension<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;lua_test&quot;</span><span class="ot">,</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">self</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">self</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">)</span>
-<span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="kw">m</span>:lua_test<span class="ot">()</span>
- <span class="dv">0</span>           <span class="dv">1</span>         
- <span class="dv">2</span>           <span class="dv">3</span>         
-<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1e16960</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1e16a60</span><span class="ot">]</span>
-<span class="ot">&gt;</span>
-<span class="ot">&gt;</span> <span class="kw">old_value</span> <span class="ot">=</span> class_get<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;linear&quot;</span><span class="ot">)</span>
-<span class="ot">&gt;</span> class_extension<span class="ot">(</span><span class="kw">matrix</span><span class="ot">,</span> <span class="st">&quot;linear&quot;</span><span class="ot">,</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">self</span><span class="ot">,...)</span> <span class="fu">print</span><span class="ot">(</span><span class="st">&quot;HELLO&quot;</span><span class="ot">)</span> old_value<span class="ot">(</span><span class="kw">self</span><span class="ot">,...)</span> <span class="kw">end</span><span class="ot">)</span>
-<span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>
-<span class="ot">&gt;</span> <span class="kw">m</span>:linear<span class="ot">()</span>
-<span class="kw">HELLO</span>
-<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
- <span class="dv">0</span>           <span class="dv">1</span>         
- <span class="dv">2</span>           <span class="dv">3</span>         
-<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f08cc0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f08dc0</span><span class="ot">]</span></code></pre>
-<ul>
-<li><code>string = get_object_id(obj)</code> This function returns the id of the given object. This is equals to <code>type(obj)</code> when <code>obj</code> is a class (C++ or Lua class). <strong>NOTE</strong> that it is better to use <code>isa</code> function if what you want is type-checking.</li>
-</ul>
-<h2 id="functions"><a href="#functions"><span class="header-section-number">17.3</span> Functions</a></h2>
+<h2 id="functions"><a href="#functions"><span class="header-section-number">17.2</span> Functions</a></h2>
 <p>Package <code>util</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.util)</code>.</p>
-<h3 id="functional-programming-extensions"><a href="#functional-programming-extensions"><span class="header-section-number">17.3.1</span> Functional programming extensions</a></h3>
+<h3 id="functional-programming-extensions"><a href="#functional-programming-extensions"><span class="header-section-number">17.2.1</span> Functional programming extensions</a></h3>
 <p>Lua ha been extended by the addition of new functions which works on the top of Lua iterators. Basic concepts as <em>map</em>, <em>reduce</em>, and <em>filter</em> has been implemented.</p>
-<h4 id="whatever-reducefunction-initial_value-iterator"><a href="#whatever-reducefunction-initial_value-iterator"><span class="header-section-number">17.3.1.1</span> <code>whatever = reduce(function, initial_value, iterator)</code></a></h4>
+<h4 id="whatever-reducefunction-initial_value-iterator"><a href="#whatever-reducefunction-initial_value-iterator"><span class="header-section-number">17.2.1.1</span> <code>whatever = reduce(function, initial_value, iterator)</code></a></h4>
 <p>The <code>reduce</code> function applies a <code>function</code> operator by pairs of values, the first argument is the accumulated value of the reduction until current iteration, and the second argument is value at current iteration. If the iterator returns two or more elements every time it is called, the second will be taken.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">value</span> <span class="ot">=</span> reduce<span class="ot">(</span><span class="fu">math.min</span><span class="ot">,</span> <span class="kw">math</span><span class="ot">.</span><span class="kw">huge</span><span class="ot">,</span> <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">4</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">}))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">value</span><span class="ot">)</span>
@@ -4061,7 +3982,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="ot">&gt;</span> <span class="kw">value</span> <span class="ot">=</span> reduce<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">acc</span><span class="ot">,</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">acc</span><span class="ot">*</span><span class="dv">2</span><span class="ot">+</span><span class="kw">v</span> <span class="kw">end</span><span class="ot">,</span> <span class="dv">0</span><span class="ot">,</span> <span class="kw">string</span><span class="ot">.</span>gmatch<span class="ot">(</span><span class="st">&quot;01101&quot;</span><span class="ot">,</span> <span class="st">&quot;.&quot;</span> <span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">value</span><span class="ot">)</span>
 <span class="dv">13</span></code></pre>
-<h4 id="applyfunc-iterator"><a href="#applyfunc-iterator"><span class="header-section-number">17.3.1.2</span> <code>apply(func, iterator)</code></a></h4>
+<h4 id="applyfunc-iterator"><a href="#applyfunc-iterator"><span class="header-section-number">17.2.1.2</span> <code>apply(func, iterator)</code></a></h4>
 <p>Applies a function to all the elements produced by the iterator. The function is called passing all the elements returned by one iterator call.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;a&quot;</span><span class="ot">,</span> <span class="st">&quot;c&quot;</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">2</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> apply<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">i</span><span class="ot">,</span><span class="kw">v1</span><span class="ot">,</span><span class="kw">v2</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span><span class="ot">,</span><span class="kw">v1</span><span class="ot">,</span><span class="kw">v2</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">,</span> multiple_ipairs<span class="ot">(</span><span class="kw">t</span><span class="ot">,</span><span class="kw">t</span><span class="ot">))</span>
@@ -4069,17 +3990,17 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="dv">2</span>   <span class="kw">c</span>       <span class="kw">c</span>
 <span class="dv">3</span>   <span class="dv">3</span>       <span class="dv">3</span>
 <span class="dv">4</span>   <span class="dv">2</span>       <span class="dv">2</span></code></pre>
-<h4 id="table-mapfunc-iterator"><a href="#table-mapfunc-iterator"><span class="header-section-number">17.3.1.3</span> <code>table = map(func, iterator)</code></a></h4>
+<h4 id="table-mapfunc-iterator"><a href="#table-mapfunc-iterator"><span class="header-section-number">17.2.1.3</span> <code>table = map(func, iterator)</code></a></h4>
 <p>Returns a table which is the result of apply the given function over all the items of the given iterator function.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">tmapped</span> <span class="ot">=</span> map<span class="ot">(</span><span class="kw">math</span><span class="ot">.</span>mul<span class="ot">(</span><span class="dv">2</span><span class="ot">),</span> <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">}))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span><span class="kw">tmapped</span><span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">2</span> <span class="dv">4</span> <span class="dv">6</span> <span class="dv">8</span></code></pre>
-<h4 id="table-map2func-iterator"><a href="#table-map2func-iterator"><span class="header-section-number">17.3.1.4</span> <code>table = map2(func, iterator)</code></a></h4>
+<h4 id="table-map2func-iterator"><a href="#table-map2func-iterator"><span class="header-section-number">17.2.1.4</span> <code>table = map2(func, iterator)</code></a></h4>
 <p>The same as the previous, but given the function the pair key,value.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">tmapped</span> <span class="ot">=</span> map2<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">k</span><span class="ot">,</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">k</span><span class="ot">+</span><span class="kw">v</span><span class="ot">*</span><span class="dv">2</span> <span class="kw">end</span><span class="ot">,</span> <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">}))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span><span class="kw">tmapped</span><span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">3</span> <span class="dv">6</span> <span class="dv">9</span> <span class="dv">12</span></code></pre>
-<h4 id="table-mapnfunc-iterator"><a href="#table-mapnfunc-iterator"><span class="header-section-number">17.3.1.5</span> <code>table = mapn(func, iterator)</code></a></h4>
+<h4 id="table-mapnfunc-iterator"><a href="#table-mapnfunc-iterator"><span class="header-section-number">17.2.1.5</span> <code>table = mapn(func, iterator)</code></a></h4>
 <p>The same as the previous, but given the function all the elements returned by the iterator at each iteration.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">tmapped</span> <span class="ot">=</span> mapn<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">idx</span><span class="ot">,</span> <span class="ot">...)</span> <span class="kw">return</span> <span class="kw">table</span><span class="ot">.</span>pack<span class="ot">(...)</span> <span class="kw">end</span><span class="ot">,</span>
 <span class="ot">&gt;&gt;</span>          multiple_ipairs<span class="ot">({</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">},{</span><span class="dv">5</span><span class="ot">,</span> <span class="dv">6</span><span class="ot">,</span> <span class="dv">7</span><span class="ot">,</span> <span class="dv">8</span><span class="ot">}))</span>
@@ -4088,12 +4009,12 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="dv">2</span>   <span class="dv">2</span> <span class="dv">6</span>
 <span class="dv">3</span>   <span class="dv">3</span> <span class="dv">7</span>
 <span class="dv">4</span>   <span class="dv">4</span> <span class="dv">8</span></code></pre>
-<h4 id="table-filterfunc-iterator"><a href="#table-filterfunc-iterator"><span class="header-section-number">17.3.1.6</span> <code>table = filter(func, iterator)</code></a></h4>
+<h4 id="table-filterfunc-iterator"><a href="#table-filterfunc-iterator"><span class="header-section-number">17.2.1.6</span> <code>table = filter(func, iterator)</code></a></h4>
 <p>Returns a table which contains only the elements produced by the iterator which were evaluated with true by the given <code>func</code> function. The function receives only one value.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">v</span>%<span class="dv">2</span> <span class="ot">==</span> <span class="dv">0</span> <span class="kw">end</span><span class="ot">,</span> <span class="fu">ipairs</span><span class="ot">{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span><span class="kw">t</span><span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">2</span> <span class="dv">4</span> <span class="dv">6</span></code></pre>
-<h4 id="another_iterator-iterable_mapfunc-iterator"><a href="#another_iterator-iterable_mapfunc-iterator"><span class="header-section-number">17.3.1.7</span> <code>another_iterator = iterable_map(func, iterator)</code></a></h4>
+<h4 id="another_iterator-iterable_mapfunc-iterator"><a href="#another_iterator-iterable_mapfunc-iterator"><span class="header-section-number">17.2.1.7</span> <code>another_iterator = iterable_map(func, iterator)</code></a></h4>
 <p>Returns an iterator which every time is called maps the given function <code>func</code> using the given <code>iterator</code>. It allows multiple returned values from the given <code>iterator</code> (<code>map</code> and <code>map2</code> only allow pairs key,value).</p>
 <p>Additionally, using <code>coroutine.yield(...)</code>, the mapping function could return more than one set of values at each iteration, allowing the implementation of ConcatMap iterators.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- standard map using iterable_map</span>
@@ -4153,7 +4074,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="kw">Zamora</span>
 <span class="kw">Mart</span>í<span class="kw">nez</span></code></pre>
 <p><strong>This function is taken from <a href="http://www.corsix.org/content/mapping-and-lua-iterators">http://www.corsix.org/content/mapping-and-lua-iterators</a></strong>.</p>
-<h4 id="another_iterator-iterable_filterfunc-iterator"><a href="#another_iterator-iterable_filterfunc-iterator"><span class="header-section-number">17.3.1.8</span> <code>another_iterator = iterable_filter(func, iterator)</code></a></h4>
+<h4 id="another_iterator-iterable_filterfunc-iterator"><a href="#another_iterator-iterable_filterfunc-iterator"><span class="header-section-number">17.2.1.8</span> <code>another_iterator = iterable_filter(func, iterator)</code></a></h4>
 <p>Returns an iterator which every time is called filters using the given function <code>func</code> the elements produced by the given <code>iterator</code>. It allows multiple returned values from the given <code>iterator</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">v</span> <span class="kw">in</span> iterable_filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">key</span><span class="ot">,</span><span class="kw">value</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">value</span>%<span class="dv">2</span><span class="ot">==</span><span class="dv">0</span> <span class="kw">end</span><span class="ot">,</span>
 <span class="ot">&gt;&gt;</span>                         <span class="fu">ipairs</span><span class="ot">{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">})</span> <span class="kw">do</span>
@@ -4162,7 +4083,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="dv">2</span>
 <span class="dv">4</span>
 <span class="dv">6</span></code></pre>
-<h4 id="iterator-class"><a href="#iterator-class"><span class="header-section-number">17.3.1.9</span> <code>iterator</code> class</a></h4>
+<h4 id="iterator-class"><a href="#iterator-class"><span class="header-section-number">17.2.1.9</span> <code>iterator</code> class</a></h4>
 <p>The <code>iterator</code> class is developed to provide an easy and natural interface with previous and newer functions. The most important advantage is that <code>iterator</code> class relies always in Lua iterators, so, it is <strong>lazy</strong> in the way that the code is not executed <em>until</em> the iterator is <em>traversed</em>. <code>iterator</code> class is a wrapper of Lua iterators.</p>
 <p>The following methods returns an iterator object or a Lua iterator:</p>
 <ul>
@@ -4293,10 +4214,10 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="ot">&gt;&gt;</span>                        multiple_ipairs<span class="ot">({</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">},{</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span>
 <span class="dv">32</span></code></pre>
-<h3 id="basic-functions"><a href="#basic-functions"><span class="header-section-number">17.3.2</span> Basic functions</a></h3>
-<h4 id="april_listtable"><a href="#april_listtable"><span class="header-section-number">17.3.2.1</span> <code>april_list(table)</code></a></h4>
+<h3 id="basic-functions"><a href="#basic-functions"><span class="header-section-number">17.2.2</span> Basic functions</a></h3>
+<h4 id="april_listtable"><a href="#april_listtable"><span class="header-section-number">17.2.2.1</span> <code>april_list(table)</code></a></h4>
 <p>This function is this piece of code: <code>for i,v in pairs(table) do print(i,v) end</code></p>
-<h4 id="april_helpobj"><a href="#april_helpobj"><span class="header-section-number">17.3.2.2</span> <code>april_help(obj)</code></a></h4>
+<h4 id="april_helpobj"><a href="#april_helpobj"><span class="header-section-number">17.2.2.2</span> <code>april_help(obj)</code></a></h4>
 <p>Shows the documentation of the object given as argument. If the object is a class, you can access to instance methods by using <code>..</code> operator:</p>
 <pre><code>&gt; -- using .. operator to access instance method get_state_table
 &gt; april_help(trainable.train_holdout_validation..&quot;get_state_table&quot;)
@@ -4326,30 +4247,30 @@ description: This training class defines a train_func which follows a training
              stop criterion is true.
 
 ...</code></pre>
-<h4 id="april_dirstring"><a href="#april_dirstring"><span class="header-section-number">17.3.2.3</span> <code>april_dir(string)</code></a></h4>
+<h4 id="april_dirstring"><a href="#april_dirstring"><span class="header-section-number">17.2.2.3</span> <code>april_dir(string)</code></a></h4>
 <p>This is a the same has <code>april_help</code>, but less verbose.</p>
-<h4 id="luatypewhatever"><a href="#luatypewhatever"><span class="header-section-number">17.3.2.4</span> <code>luatype(whatever)</code></a></h4>
+<h4 id="luatypewhatever"><a href="#luatypewhatever"><span class="header-section-number">17.2.2.4</span> <code>luatype(whatever)</code></a></h4>
 <p>The original <code>type</code> function is replaced by APRIL-ANN with a new function which returns the object id if it is a class instance. If you need to know the <em>exact</em> type given by Lua, this function is what you need.</p>
-<h4 id="boolean-check_versionmajorminorcommit"><a href="#boolean-check_versionmajorminorcommit"><span class="header-section-number">17.3.2.5</span> <code>boolean = check_version(major,minor,commit)</code></a></h4>
+<h4 id="boolean-check_versionmajorminorcommit"><a href="#boolean-check_versionmajorminorcommit"><span class="header-section-number">17.2.2.5</span> <code>boolean = check_version(major,minor,commit)</code></a></h4>
 <p>Checks if the version of the software is major.minor with the given commit, returning true if success, and returning false and showing a message in stderr otherwise.</p>
-<h4 id="april_print_script_headerarg-filestdout"><a href="#april_print_script_headerarg-filestdout"><span class="header-section-number">17.3.2.6</span> <code>april_print_script_header(arg, file=stdout)</code></a></h4>
+<h4 id="april_print_script_headerarg-filestdout"><a href="#april_print_script_headerarg-filestdout"><span class="header-section-number">17.2.2.6</span> <code>april_print_script_header(arg, file=stdout)</code></a></h4>
 <p>This function writes at the given file (or stdout if not given) the given arg table (normally the arg received by the script), besides information about the HOST where the script is executed and the current DATETIME:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> april_print_script_header<span class="ot">({</span> <span class="ot">[</span><span class="dv">0</span><span class="ot">]=</span><span class="st">&quot;hello&quot;</span> <span class="ot">})</span>
 <span class="ot">#</span> <span class="kw">HOST</span>:  <span class="kw">django</span>
 <span class="ot">#</span> <span class="kw">DATE</span>:  <span class="kw">dv</span> <span class="kw">jul</span>  <span class="dv">5</span> <span class="dv">14</span>:<span class="dv">16</span>:<span class="dv">53</span> <span class="kw">CEST</span> <span class="dv">2013</span>
 <span class="ot">#</span> <span class="kw">CMD</span>:   <span class="kw">hello</span> </code></pre>
-<h4 id="iteratorsv-multiple_ipairs..."><a href="#iteratorsv-multiple_ipairs..."><span class="header-section-number">17.3.2.7</span> <code>iterator,s,v = multiple_ipairs(...)</code></a></h4>
+<h4 id="iteratorsv-multiple_ipairs..."><a href="#iteratorsv-multiple_ipairs..."><span class="header-section-number">17.2.2.7</span> <code>iterator,s,v = multiple_ipairs(...)</code></a></h4>
 <p>Returns an iterator which traverses a several number of tables. If they don't have the same size, the remaining elements will be <code>nil</code>, ensuring that in all the iterations the number of returned elements is equals to the maximum size of given tables.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">,</span><span class="kw">a</span><span class="ot">,</span><span class="kw">b</span><span class="ot">,</span><span class="kw">c</span> <span class="kw">in</span> multiple_ipairs<span class="ot">({</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">},{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">},{</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">})</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span><span class="ot">,</span><span class="kw">a</span><span class="ot">,</span><span class="kw">b</span><span class="ot">,</span><span class="kw">c</span><span class="ot">)</span> <span class="kw">end</span>
 <span class="dv">1</span>   <span class="dv">1</span>   <span class="dv">1</span>   <span class="dv">3</span>
 <span class="dv">2</span>   <span class="dv">2</span>   <span class="dv">2</span>   <span class="dv">4</span>
 <span class="dv">3</span>   <span class="dv">3</span>   <span class="kw">nil</span> <span class="dv">5</span>
 <span class="dv">4</span>   <span class="dv">4</span>   <span class="kw">nil</span> <span class="kw">nil</span></code></pre>
-<h4 id="table-glob..."><a href="#table-glob..."><span class="header-section-number">17.3.2.8</span> <code>table = glob(...)</code></a></h4>
+<h4 id="table-glob..."><a href="#table-glob..."><span class="header-section-number">17.2.2.8</span> <code>table = glob(...)</code></a></h4>
 <p>Returns a list of filenames which match all the wildcard arguments received by the function.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- prints the name of all the files which have .lua or .h extensions</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">,</span><span class="kw">filename</span> <span class="kw">in</span> <span class="fu">ipairs</span><span class="ot">(</span>glob<span class="ot">(</span><span class="st">&quot;*.lua&quot;</span><span class="ot">,</span> <span class="st">&quot;*.h&quot;</span><span class="ot">))</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">filename</span><span class="ot">)</span> <span class="kw">end</span></code></pre>
-<h4 id="parallel_foreachnum_processes-array-or-number-func-serializer"><a href="#parallel_foreachnum_processes-array-or-number-func-serializer"><span class="header-section-number">17.3.2.9</span> <code>parallel_foreach(num_processes, array or number, func [, serializer ] )</code></a></h4>
+<h4 id="parallel_foreachnum_processes-array-or-number-func-serializer"><a href="#parallel_foreachnum_processes-array-or-number-func-serializer"><span class="header-section-number">17.2.2.9</span> <code>parallel_foreach(num_processes, array or number, func [, serializer ] )</code></a></h4>
 <p>Executes a function over the given array table or the given number of repetitions, but forking the calling process in <code>num_processes</code>, improving the performance of the operation. <strong>NOTE</strong> that the parallelization is performed forking the caller process, so all child processes could access to the memory variables assigned and allocated before the fork, but they <strong>don't share</strong> the memory. This function is useful to execute works which produces its results to a external storage (not in memory).</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> map<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span><span class="kw">return</span> <span class="kw">v</span> <span class="kw">end</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">)</span>
 <span class="ot">&gt;</span> parallel_foreach<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span> <span class="kw">t</span><span class="ot">,</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">value</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">value</span><span class="ot">*</span><span class="dv">100</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">)</span>
@@ -4377,13 +4298,13 @@ description: This training class defines a train_func which follows a training
 <span class="dv">800</span>
 <span class="dv">900</span>
 <span class="dv">1000</span></code></pre>
-<h4 id="clrscr"><a href="#clrscr"><span class="header-section-number">17.3.2.10</span> <code>clrscr()</code></a></h4>
+<h4 id="clrscr"><a href="#clrscr"><span class="header-section-number">17.2.2.10</span> <code>clrscr()</code></a></h4>
 <p>Clears the screen.</p>
-<h4 id="printf..."><a href="#printf..."><span class="header-section-number">17.3.2.11</span> <code>printf(...)</code></a></h4>
+<h4 id="printf..."><a href="#printf..."><span class="header-section-number">17.2.2.11</span> <code>printf(...)</code></a></h4>
 <p>Equivalent to C <code>printf</code> function.</p>
-<h4 id="fprintffile..."><a href="#fprintffile..."><span class="header-section-number">17.3.2.12</span> <code>fprintf(file,...)</code></a></h4>
+<h4 id="fprintffile..."><a href="#fprintffile..."><span class="header-section-number">17.2.2.12</span> <code>fprintf(file,...)</code></a></h4>
 <p>Idem, but for the C <code>fprintf</code> function.</p>
-<h4 id="rangeinfsup-step1"><a href="#rangeinfsup-step1"><span class="header-section-number">17.3.2.13</span> <code>range(inf,sup, step=1 )</code></a></h4>
+<h4 id="rangeinfsup-step1"><a href="#rangeinfsup-step1"><span class="header-section-number">17.2.2.13</span> <code>range(inf,sup, step=1 )</code></a></h4>
 <p>This function returns an iterator which starts at <code>inf</code>, ends at <code>sup</code>, and performs steps of the given <code>step</code> size.</p>
 <pre><code>&gt; for i in range(10,20,2) do print(i) end
 10
@@ -4392,17 +4313,17 @@ description: This training class defines a train_func which follows a training
 16
 18
 20</code></pre>
-<h4 id="majorminorcommit-util.version"><a href="#majorminorcommit-util.version"><span class="header-section-number">17.3.2.14</span> <code>major,minor,commit = util.version()</code></a></h4>
+<h4 id="majorminorcommit-util.version"><a href="#majorminorcommit-util.version"><span class="header-section-number">17.2.2.14</span> <code>major,minor,commit = util.version()</code></a></h4>
 <p>Returns the version numbers.</p>
-<h4 id="util.omp_set_num_threadsnumber"><a href="#util.omp_set_num_threadsnumber"><span class="header-section-number">17.3.2.15</span> <code>util.omp_set_num_threads(number)</code></a></h4>
+<h4 id="util.omp_set_num_threadsnumber"><a href="#util.omp_set_num_threadsnumber"><span class="header-section-number">17.2.2.15</span> <code>util.omp_set_num_threads(number)</code></a></h4>
 <p>Modifies the number of threads for OMP.</p>
 <pre><code>&gt; util.omp_set_num_threads(8)</code></pre>
-<h4 id="number-util.omp_get_num_threads"><a href="#number-util.omp_get_num_threads"><span class="header-section-number">17.3.2.16</span> <code>number = util.omp_get_num_threads()</code></a></h4>
+<h4 id="number-util.omp_get_num_threads"><a href="#number-util.omp_get_num_threads"><span class="header-section-number">17.2.2.16</span> <code>number = util.omp_get_num_threads()</code></a></h4>
 <p>Returns the number of threads used by OMP.</p>
 <pre><code>&gt; print(util.omp_get_num_threads())
 8</code></pre>
-<h3 id="math-table-extensions"><a href="#math-table-extensions"><span class="header-section-number">17.3.3</span> Math table extensions</a></h3>
-<h4 id="number-or-function-math.add-a-b"><a href="#number-or-function-math.add-a-b"><span class="header-section-number">17.3.3.1</span> <code>number or function = math.add( [ a [,b ] ] )</code></a></h4>
+<h3 id="math-table-extensions"><a href="#math-table-extensions"><span class="header-section-number">17.2.3</span> Math table extensions</a></h3>
+<h4 id="number-or-function-math.add-a-b"><a href="#number-or-function-math.add-a-b"><span class="header-section-number">17.2.3.1</span> <code>number or function = math.add( [ a [,b ] ] )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.add()</code>: returns a function which receives two arguments and computes its addition.</p></li>
@@ -4418,7 +4339,7 @@ description: This training class defines a train_func which follows a training
 <span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>add<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
 <span class="ot">&gt;</span> f<span class="ot">(</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">5</span></code></pre>
-<h4 id="number-or-function-math.sub-a-nil-b-nil"><a href="#number-or-function-math.sub-a-nil-b-nil"><span class="header-section-number">17.3.3.2</span> <code>number or function = math.sub( a | nil , b | nil )</code></a></h4>
+<h4 id="number-or-function-math.sub-a-nil-b-nil"><a href="#number-or-function-math.sub-a-nil-b-nil"><span class="header-section-number">17.2.3.2</span> <code>number or function = math.sub( a | nil , b | nil )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.sub()</code>: returns a function which receives two arguments and computes its substraction.</p></li>
@@ -4437,7 +4358,7 @@ description: This training class defines a train_func which follows a training
 <span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>sub<span class="ot">(</span><span class="kw">nil</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">)</span>
 <span class="ot">&gt;</span> f<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
 <span class="ot">-</span><span class="dv">1</span></code></pre>
-<h4 id="number-or-function-math.mul-a-b"><a href="#number-or-function-math.mul-a-b"><span class="header-section-number">17.3.3.3</span> <code>number or function = math.mul( [ a [,b ] ] )</code></a></h4>
+<h4 id="number-or-function-math.mul-a-b"><a href="#number-or-function-math.mul-a-b"><span class="header-section-number">17.2.3.3</span> <code>number or function = math.mul( [ a [,b ] ] )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.mul()</code>: returns a function which receives two arguments and computes its multiplication.</p></li>
@@ -4453,7 +4374,7 @@ description: This training class defines a train_func which follows a training
 <span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>mul<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
 <span class="ot">&gt;</span> f<span class="ot">(</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">6</span></code></pre>
-<h4 id="number-or-function-math.div-a-nil-b-nil"><a href="#number-or-function-math.div-a-nil-b-nil"><span class="header-section-number">17.3.3.4</span> <code>number or function = math.div( a | nil, b | nil )</code></a></h4>
+<h4 id="number-or-function-math.div-a-nil-b-nil"><a href="#number-or-function-math.div-a-nil-b-nil"><span class="header-section-number">17.2.3.4</span> <code>number or function = math.div( a | nil, b | nil )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.div()</code>: returns a function which receives two arguments and computes its division.</p></li>
@@ -4472,7 +4393,7 @@ description: This training class defines a train_func which follows a training
 <span class="ot">&gt;</span> <span class="kw">f</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>div<span class="ot">(</span><span class="kw">nil</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">)</span>
 <span class="ot">&gt;</span> f<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
 <span class="dv">0.66666666666667</span></code></pre>
-<h4 id="number-or-function-math.eq-a-b"><a href="#number-or-function-math.eq-a-b"><span class="header-section-number">17.3.3.5</span> <code>number or function = math.eq( [ a [,b ] ] )</code></a></h4>
+<h4 id="number-or-function-math.eq-a-b"><a href="#number-or-function-math.eq-a-b"><span class="header-section-number">17.2.3.5</span> <code>number or function = math.eq( [ a [,b ] ] )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.eq()</code>: returns a function which receives two arguments and computes its equality function.</p></li>
@@ -4480,7 +4401,7 @@ description: This training class defines a train_func which follows a training
 <li><p><code>math.eq(nil,b)</code>: forbidden.</p></li>
 <li><p><code>math.eq(a,b)</code>: returns the result of <code>a==b</code>.</p></li>
 </ul>
-<h4 id="number-or-function-math.lt-a-nil-b-nil"><a href="#number-or-function-math.lt-a-nil-b-nil"><span class="header-section-number">17.3.3.6</span> <code>number or function = math.lt( a | nil, b | nil )</code></a></h4>
+<h4 id="number-or-function-math.lt-a-nil-b-nil"><a href="#number-or-function-math.lt-a-nil-b-nil"><span class="header-section-number">17.2.3.6</span> <code>number or function = math.lt( a | nil, b | nil )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.lt()</code>: returns a function which receives two arguments and computes its less than inequality.</p></li>
@@ -4488,7 +4409,7 @@ description: This training class defines a train_func which follows a training
 <li><p><code>math.lt(nil,b)</code>: returns a function which receives the number <code>n</code> and computes <code>n&lt;b</code>.</p></li>
 <li><p><code>math.lt(a,b)</code>: returns the result of <code>a&lt;b</code>.</p></li>
 </ul>
-<h4 id="number-or-function-math.le-a-nil-b-nil"><a href="#number-or-function-math.le-a-nil-b-nil"><span class="header-section-number">17.3.3.7</span> <code>number or function = math.le( a | nil, b | nil )</code></a></h4>
+<h4 id="number-or-function-math.le-a-nil-b-nil"><a href="#number-or-function-math.le-a-nil-b-nil"><span class="header-section-number">17.2.3.7</span> <code>number or function = math.le( a | nil, b | nil )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.le()</code>: returns a function which receives two arguments and computes its less than or equal inequality.</p></li>
@@ -4496,7 +4417,7 @@ description: This training class defines a train_func which follows a training
 <li><p><code>math.le(nil,b)</code>: returns a function which receives the number <code>n</code> and computes <code>n&lt;=b</code>.</p></li>
 <li><p><code>math.le(a,b)</code>: returns the result of <code>a&lt;=b</code>.</p></li>
 </ul>
-<h4 id="number-or-function-math.gt-a-nil-b-nil"><a href="#number-or-function-math.gt-a-nil-b-nil"><span class="header-section-number">17.3.3.8</span> <code>number or function = math.gt( a | nil, b | nil )</code></a></h4>
+<h4 id="number-or-function-math.gt-a-nil-b-nil"><a href="#number-or-function-math.gt-a-nil-b-nil"><span class="header-section-number">17.2.3.8</span> <code>number or function = math.gt( a | nil, b | nil )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.gt()</code>: returns a function which receives two arguments and computes its greater than inequality.</p></li>
@@ -4504,7 +4425,7 @@ description: This training class defines a train_func which follows a training
 <li><p><code>math.gt(nil,b)</code>: returns a function which receives the number <code>n</code> and computes <code>n&gt;b</code>.</p></li>
 <li><p><code>math.gt(a,b)</code>: returns the result of <code>a&gt;b</code>.</p></li>
 </ul>
-<h4 id="number-or-function-math.le-a-nil-b-nil-1"><a href="#number-or-function-math.le-a-nil-b-nil-1"><span class="header-section-number">17.3.3.9</span> <code>number or function = math.le( a | nil, b | nil )</code></a></h4>
+<h4 id="number-or-function-math.le-a-nil-b-nil-1"><a href="#number-or-function-math.le-a-nil-b-nil-1"><span class="header-section-number">17.2.3.9</span> <code>number or function = math.le( a | nil, b | nil )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.ge()</code>: returns a function which receives two arguments and computes its greater than or equal inequality.</p></li>
@@ -4512,7 +4433,7 @@ description: This training class defines a train_func which follows a training
 <li><p><code>math.ge(nil,b)</code>: returns a function which receives the number <code>n</code> and computes <code>n&gt;=b</code>.</p></li>
 <li><p><code>math.ge(a,b)</code>: returns the result of <code>a&gt;=b</code>.</p></li>
 </ul>
-<h4 id="number-or-function-math.land-a-b"><a href="#number-or-function-math.land-a-b"><span class="header-section-number">17.3.3.10</span> <code>number or function = math.land( [ a [,b ] ] )</code></a></h4>
+<h4 id="number-or-function-math.land-a-b"><a href="#number-or-function-math.land-a-b"><span class="header-section-number">17.2.3.10</span> <code>number or function = math.land( [ a [,b ] ] )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.land()</code>: returns a function which receives two arguments and computes its and function.</p></li>
@@ -4520,7 +4441,7 @@ description: This training class defines a train_func which follows a training
 <li><p><code>math.land(nil,b)</code>: forbidden.</p></li>
 <li><p><code>math.land(a,b)</code>: returns the result of <code>a and b</code>.</p></li>
 </ul>
-<h4 id="number-or-function-math.lor-a-b"><a href="#number-or-function-math.lor-a-b"><span class="header-section-number">17.3.3.11</span> <code>number or function = math.lor( [ a [,b ] ] )</code></a></h4>
+<h4 id="number-or-function-math.lor-a-b"><a href="#number-or-function-math.lor-a-b"><span class="header-section-number">17.2.3.11</span> <code>number or function = math.lor( [ a [,b ] ] )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.lor()</code>: returns a function which receives two arguments and computes its or function.</p></li>
@@ -4528,55 +4449,55 @@ description: This training class defines a train_func which follows a training
 <li><p><code>math.lor(nil,b)</code>: forbidden.</p></li>
 <li><p><code>math.lor(a,b)</code>: returns the result of <code>a or b</code>.</p></li>
 </ul>
-<h4 id="number-or-function-math.lnot-a"><a href="#number-or-function-math.lnot-a"><span class="header-section-number">17.3.3.12</span> <code>number or function = math.lnot( [ a ] )</code></a></h4>
+<h4 id="number-or-function-math.lnot-a"><a href="#number-or-function-math.lnot-a"><span class="header-section-number">17.2.3.12</span> <code>number or function = math.lnot( [ a ] )</code></a></h4>
 <p>The returning value depends in the number of arguments:</p>
 <ul>
 <li><p><code>math.lnot()</code>: returns a function which receives one argument and computes its not function.</p></li>
 <li><p><code>math.lnot(a)</code>: returns the result of <code>not a</code>.</p></li>
 </ul>
-<h4 id="number-math.roundnumber"><a href="#number-math.roundnumber"><span class="header-section-number">17.3.3.13</span> <code>number = math.round(number)</code></a></h4>
+<h4 id="number-math.roundnumber"><a href="#number-math.roundnumber"><span class="header-section-number">17.2.3.13</span> <code>number = math.round(number)</code></a></h4>
 <p>Returns the rounding integer number for the given real number.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">math</span><span class="ot">.</span>round<span class="ot">(</span><span class="dv">4</span><span class="ot">/</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">1</span></code></pre>
-<h4 id="number-math.clampvaluelowerupper"><a href="#number-math.clampvaluelowerupper"><span class="header-section-number">17.3.3.14</span> <code>number = math.clamp(value,lower,upper)</code></a></h4>
+<h4 id="number-math.clampvaluelowerupper"><a href="#number-math.clampvaluelowerupper"><span class="header-section-number">17.2.3.14</span> <code>number = math.clamp(value,lower,upper)</code></a></h4>
 <p>Clamp the given value to be between [lower,upper], if it is out of the range, it is forced to be at the limit.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">math</span><span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">15</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">6</span><span class="ot">),</span> <span class="kw">math</span><span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">6</span><span class="ot">),</span> <span class="kw">math</span><span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">6</span><span class="ot">))</span>
 <span class="dv">6</span>        <span class="dv">3</span>        <span class="dv">4</span></code></pre>
-<h4 id="meantotal-math.meant-ini1-fint"><a href="#meantotal-math.meant-ini1-fint"><span class="header-section-number">17.3.3.15</span> <code>mean,total = math.mean(t, ini=1, fin=#t)</code></a></h4>
+<h4 id="meantotal-math.meant-ini1-fint"><a href="#meantotal-math.meant-ini1-fint"><span class="header-section-number">17.2.3.15</span> <code>mean,total = math.mean(t, ini=1, fin=#t)</code></a></h4>
 <p>Computes the mean, and returns the mean and the sum of all the elements of the given table <code>t</code> (an array).</p>
-<h4 id="stddevtotal-math.stdt-ini1-fint"><a href="#stddevtotal-math.stdt-ini1-fint"><span class="header-section-number">17.3.3.16</span> <code>stddev,total = math.std(t, ini=1, fin=#t)</code></a></h4>
+<h4 id="stddevtotal-math.stdt-ini1-fint"><a href="#stddevtotal-math.stdt-ini1-fint"><span class="header-section-number">17.2.3.16</span> <code>stddev,total = math.std(t, ini=1, fin=#t)</code></a></h4>
 <p>Computes the stddev, and returns the stddev and the sum of all the elements of the given table <code>t</code> (an array).</p>
-<h4 id="median-math.mediant-ini1-fint"><a href="#median-math.mediant-ini1-fint"><span class="header-section-number">17.3.3.17</span> <code>median = math.median(t, ini=1, fin=#t)</code></a></h4>
+<h4 id="median-math.mediant-ini1-fint"><a href="#median-math.mediant-ini1-fint"><span class="header-section-number">17.2.3.17</span> <code>median = math.median(t, ini=1, fin=#t)</code></a></h4>
 <p>Computes and returns the median of the given table <code>t</code> (an array). The table needs to be sorted.</p>
-<h3 id="string-table-extensions"><a href="#string-table-extensions"><span class="header-section-number">17.3.4</span> String table extensions</a></h3>
-<h4 id="operator"><a href="#operator"><span class="header-section-number">17.3.4.1</span> Operator <code>%</code></a></h4>
+<h3 id="string-table-extensions"><a href="#string-table-extensions"><span class="header-section-number">17.2.4</span> String table extensions</a></h3>
+<h4 id="operator"><a href="#operator"><span class="header-section-number">17.2.4.1</span> Operator <code>%</code></a></h4>
 <p>Inspired in penlight library, a Python-like operator <code>%</code> has been defined. It allows to produce formatted strings, and implements map-like substitutions:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="st">&quot;$obj1 = %.4f</span><span class="ot">\n</span><span class="st">$obj2 = %.4f&quot;</span> % <span class="ot">{</span><span class="dv">20.4</span><span class="ot">,</span> <span class="dv">12.36</span><span class="ot">,</span> <span class="kw">obj1</span><span class="ot">=</span><span class="st">&quot;cat&quot;</span><span class="ot">,</span> <span class="kw">obj2</span><span class="ot">=</span><span class="st">&quot;dog&quot;</span><span class="ot">}</span>
 <span class="kw">cat</span> <span class="ot">=</span> <span class="dv">20.4000</span>
 <span class="kw">dog</span> <span class="ot">=</span> <span class="dv">12.3600</span></code></pre>
-<h4 id="string-strtruncatecolumns-prefix"><a href="#string-strtruncatecolumns-prefix"><span class="header-section-number">17.3.4.2</span> <code>string = str:truncate(columns, prefix)</code></a></h4>
-<h4 id="string-pathbasename"><a href="#string-pathbasename"><span class="header-section-number">17.3.4.3</span> <code>string = path:basename()</code></a></h4>
+<h4 id="string-strtruncatecolumns-prefix"><a href="#string-strtruncatecolumns-prefix"><span class="header-section-number">17.2.4.2</span> <code>string = str:truncate(columns, prefix)</code></a></h4>
+<h4 id="string-pathbasename"><a href="#string-pathbasename"><span class="header-section-number">17.2.4.3</span> <code>string = path:basename()</code></a></h4>
 <p>Returns the basename (the last filename) of a given path.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">((</span><span class="st">&quot;/a/path/to/my/file.txt&quot;</span><span class="ot">)</span>:basename<span class="ot">())</span>
 <span class="kw">file</span><span class="ot">.</span><span class="kw">txt</span></code></pre>
-<h4 id="stringstring-pathremove_extension"><a href="#stringstring-pathremove_extension"><span class="header-section-number">17.3.4.4</span> <code>string,string = path:remove_extension()</code></a></h4>
+<h4 id="stringstring-pathremove_extension"><a href="#stringstring-pathremove_extension"><span class="header-section-number">17.2.4.4</span> <code>string,string = path:remove_extension()</code></a></h4>
 <p>Removes the extension of the filename in the given path, and returns the path without the extension and the extension string.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">((</span><span class="st">&quot;/a/path/to/my/file.txt&quot;</span><span class="ot">)</span>:remove_extension<span class="ot">())</span>
 <span class="ot">/</span><span class="kw">a</span><span class="ot">/</span><span class="kw">path</span><span class="ot">/</span><span class="kw">to</span><span class="ot">/</span><span class="kw">my</span><span class="ot">/</span><span class="kw">file</span>  <span class="kw">txt</span></code></pre>
-<h4 id="string-pathget_extension"><a href="#string-pathget_extension"><span class="header-section-number">17.3.4.5</span> <code>string = path:get_extension()</code></a></h4>
+<h4 id="string-pathget_extension"><a href="#string-pathget_extension"><span class="header-section-number">17.2.4.5</span> <code>string = path:get_extension()</code></a></h4>
 <p>Returns only the extension of the given path string.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">((</span><span class="st">&quot;/a/path/to/my/file.txt&quot;</span><span class="ot">)</span>:get_extension<span class="ot">())</span>
 <span class="kw">txt</span></code></pre>
-<h4 id="string-path_with_filenameget_pathsep"><a href="#string-path_with_filenameget_pathsep"><span class="header-section-number">17.3.4.6</span> <code>string = path_with_filename:get_path(sep)</code></a></h4>
+<h4 id="string-path_with_filenameget_pathsep"><a href="#string-path_with_filenameget_pathsep"><span class="header-section-number">17.2.4.6</span> <code>string = path_with_filename:get_path(sep)</code></a></h4>
 <p>Returns the path, removing the basename.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">((</span><span class="st">&quot;/a/path/to/my/file.txt&quot;</span><span class="ot">)</span>:get_path<span class="ot">())</span>
 <span class="ot">/</span><span class="kw">a</span><span class="ot">/</span><span class="kw">path</span><span class="ot">/</span><span class="kw">to</span><span class="ot">/</span><span class="kw">my</span><span class="ot">/</span></code></pre>
-<h4 id="string-strlines_of"><a href="#string-strlines_of"><span class="header-section-number">17.3.4.7</span> <code>string = str:lines_of()</code></a></h4>
+<h4 id="string-strlines_of"><a href="#string-strlines_of"><span class="header-section-number">17.2.4.7</span> <code>string = str:lines_of()</code></a></h4>
 <p>Returns an iterator function which traverses the given string splited by newline character.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">line</span> <span class="kw">in</span> <span class="ot">(</span><span class="st">&quot;one</span><span class="ot">\n</span><span class="st">two&quot;</span><span class="ot">)</span>:lines_of<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">line</span><span class="ot">)</span> <span class="kw">end</span>
 <span class="kw">one</span>
 <span class="kw">two</span></code></pre>
-<h4 id="iterator-strchars_of"><a href="#iterator-strchars_of"><span class="header-section-number">17.3.4.8</span> <code>iterator = str:chars_of()</code></a></h4>
+<h4 id="iterator-strchars_of"><a href="#iterator-strchars_of"><span class="header-section-number">17.2.4.8</span> <code>iterator = str:chars_of()</code></a></h4>
 <p>Returns an iterator function which traverses the given string splited by chars.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">,</span><span class="kw">ch</span> <span class="kw">in</span> <span class="ot">(</span><span class="st">&quot;one two&quot;</span><span class="ot">)</span>:chars_of<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span><span class="ot">,</span><span class="kw">ch</span><span class="ot">)</span> <span class="kw">end</span>
 <span class="dv">1</span>   <span class="kw">o</span>
@@ -4586,7 +4507,7 @@ description: This training class defines a train_func which follows a training
 <span class="dv">5</span>   <span class="kw">t</span>
 <span class="dv">6</span>   <span class="kw">w</span>
 <span class="dv">7</span>   <span class="kw">o</span></code></pre>
-<h4 id="table-strtokenizesep-tnr"><a href="#table-strtokenizesep-tnr"><span class="header-section-number">17.3.4.9</span> <code>table = str:tokenize(sep=' \t\n\r')</code></a></h4>
+<h4 id="table-strtokenizesep-tnr"><a href="#table-strtokenizesep-tnr"><span class="header-section-number">17.2.4.9</span> <code>table = str:tokenize(sep=' \t\n\r')</code></a></h4>
 <p>Returns a table with the string tokenized using the given <code>sep</code> set of characters.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">,</span><span class="kw">token</span> <span class="kw">in</span> <span class="fu">ipairs</span><span class="ot">((</span><span class="st">&quot; one</span><span class="ot">\n</span><span class="st">two</span><span class="ot">\t</span><span class="st">three four&quot;</span><span class="ot">)</span>:tokenize<span class="ot">(</span><span class="st">&quot;</span><span class="ot">\t\n</span><span class="st"> &quot;</span><span class="ot">))</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span><span class="ot">,</span><span class="kw">token</span><span class="ot">)</span> <span class="kw">end</span>
 <span class="dv">1</span>   <span class="kw">one</span>
@@ -4597,19 +4518,19 @@ description: This training class defines a train_func which follows a training
 <span class="dv">1</span>   <span class="kw">one</span>
 <span class="dv">2</span>   <span class="kw">two</span> <span class="kw">three</span>
 <span class="dv">3</span>   <span class="kw">four</span></code></pre>
-<h4 id="table-strtokenize_widthwidth1"><a href="#table-strtokenize_widthwidth1"><span class="header-section-number">17.3.4.10</span> <code>table = str:tokenize_width(width=1)</code></a></h4>
-<h4 id="string.join-table.concat"><a href="#string.join-table.concat"><span class="header-section-number">17.3.4.11</span> <code>string.join = table.concat</code></a></h4>
+<h4 id="table-strtokenize_widthwidth1"><a href="#table-strtokenize_widthwidth1"><span class="header-section-number">17.2.4.10</span> <code>table = str:tokenize_width(width=1)</code></a></h4>
+<h4 id="string.join-table.concat"><a href="#string.join-table.concat"><span class="header-section-number">17.2.4.11</span> <code>string.join = table.concat</code></a></h4>
 <p>The <code>string.join</code> function is equivalent to Lua <code>table.concat</code> function.</p>
-<h3 id="table-table-extensions"><a href="#table-table-extensions"><span class="header-section-number">17.3.5</span> Table table extensions</a></h3>
-<h4 id="table-table.inserttablevalue"><a href="#table-table.inserttablevalue"><span class="header-section-number">17.3.5.1</span> <code>table = table.insert(table,value)</code></a></h4>
+<h3 id="table-table-extensions"><a href="#table-table-extensions"><span class="header-section-number">17.2.5</span> Table table extensions</a></h3>
+<h4 id="table-table.inserttablevalue"><a href="#table-table.inserttablevalue"><span class="header-section-number">17.2.5.1</span> <code>table = table.insert(table,value)</code></a></h4>
 <p>The original <code>table.insert</code> function was replaced with a new one which returns the table given as first argument. It is combinable with <code>reduce</code> function.</p>
-<h4 id="table.luainserttablevalue"><a href="#table.luainserttablevalue"><span class="header-section-number">17.3.5.2</span> <code>table.luainsert(table,value)</code></a></h4>
+<h4 id="table.luainserttablevalue"><a href="#table.luainserttablevalue"><span class="header-section-number">17.2.5.2</span> <code>table.luainsert(table,value)</code></a></h4>
 <p>The original Lua <code>table.insert</code> function.</p>
-<h4 id="table.cleartable"><a href="#table.cleartable"><span class="header-section-number">17.3.5.3</span> <code>table.clear(table)</code></a></h4>
+<h4 id="table.cleartable"><a href="#table.cleartable"><span class="header-section-number">17.2.5.3</span> <code>table.clear(table)</code></a></h4>
 <p>Removes all the elements of a table, but it doesn't forces Lua to deallocate the memory. This function is useful if you want to reuse a table variable several times inside a loop, it is better to clear the table than to allocate a new one table.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{}</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1000</span> <span class="kw">do</span> <span class="kw">table</span><span class="ot">.</span>clear<span class="ot">(</span><span class="kw">t</span><span class="ot">)</span> <span class="kw">STUFF</span> <span class="kw">USING</span> <span class="kw">t</span> <span class="kw">end</span></code></pre>
-<h4 id="table.unpack_ontable-dest_table"><a href="#table.unpack_ontable-dest_table"><span class="header-section-number">17.3.5.4</span> <code>table.unpack_on(table, dest_table)</code></a></h4>
+<h4 id="table.unpack_ontable-dest_table"><a href="#table.unpack_ontable-dest_table"><span class="header-section-number">17.2.5.4</span> <code>table.unpack_on(table, dest_table)</code></a></h4>
 <p>This function puts the fields of the given table at the table <code>dest_table</code>. It is useful to put table fields on the global scope of Lua.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span><span class="ot">,</span> <span class="kw">b</span><span class="ot">,</span> <span class="kw">c</span><span class="ot">)</span>
 <span class="kw">nil</span> <span class="kw">nil</span> <span class="kw">nil</span>
@@ -4617,7 +4538,7 @@ description: This training class defines a train_func which follows a training
 <span class="ot">&gt;</span> <span class="kw">table</span><span class="ot">.</span>unpack_on<span class="ot">(</span><span class="kw">t</span><span class="ot">,</span> <span class="kw">_G</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span><span class="ot">,</span> <span class="kw">b</span><span class="ot">,</span> <span class="kw">c</span><span class="ot">)</span>
 <span class="dv">1</span>   <span class="dv">2</span>   <span class="dv">3</span></code></pre>
-<h4 id="table-table.inverttable"><a href="#table-table.inverttable"><span class="header-section-number">17.3.5.5</span> <code>table = table.invert(table)</code></a></h4>
+<h4 id="table-table.inverttable"><a href="#table-table.inverttable"><span class="header-section-number">17.2.5.5</span> <code>table = table.invert(table)</code></a></h4>
 <p>Returns the table resulting from the inversion of key,value pairs of the given table argument.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;a&quot;</span><span class="ot">,</span> <span class="st">&quot;b&quot;</span><span class="ot">,</span> <span class="st">&quot;c&quot;</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> <span class="kw">t_inv</span> <span class="ot">=</span> <span class="kw">table</span><span class="ot">.</span>invert<span class="ot">(</span><span class="kw">t</span><span class="ot">)</span>
@@ -4625,39 +4546,39 @@ description: This training class defines a train_func which follows a training
 <span class="kw">a</span>   <span class="dv">1</span>
 <span class="kw">c</span>   <span class="dv">3</span>
 <span class="kw">b</span>   <span class="dv">2</span></code></pre>
-<h4 id="table-table.slicet-ini-fin"><a href="#table-table.slicet-ini-fin"><span class="header-section-number">17.3.5.6</span> <code>table = table.slice(t, ini, fin)</code></a></h4>
+<h4 id="table-table.slicet-ini-fin"><a href="#table-table.slicet-ini-fin"><span class="header-section-number">17.2.5.6</span> <code>table = table.slice(t, ini, fin)</code></a></h4>
 <p>Returns from the given table the slice of elements starting at <code>ini</code> and finishing at <code>fin</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">,</span> <span class="dv">5</span><span class="ot">,</span> <span class="dv">6</span><span class="ot">,</span> <span class="dv">7</span><span class="ot">,</span> <span class="dv">8</span><span class="ot">,</span> <span class="dv">9</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">unpack</span><span class="ot">(</span><span class="kw">table</span><span class="ot">.</span>slice<span class="ot">(</span><span class="kw">t</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">)))</span>
 <span class="dv">2</span>   <span class="dv">3</span>   <span class="dv">4</span></code></pre>
-<h4 id="key-table.search_key_from_valuetablevalue"><a href="#key-table.search_key_from_valuetablevalue"><span class="header-section-number">17.3.5.7</span> <code>key = table.search_key_from_value(table,value)</code></a></h4>
+<h4 id="key-table.search_key_from_valuetablevalue"><a href="#key-table.search_key_from_valuetablevalue"><span class="header-section-number">17.2.5.7</span> <code>key = table.search_key_from_value(table,value)</code></a></h4>
 <p>This function searchs a value at the given table and returns its key. If the value is repeated (obviously using different keys), any of the possible keys will be returned, but it is not possible to determine which one.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">table</span><span class="ot">.</span>search_key_from_value<span class="ot">({</span> <span class="kw">a</span><span class="ot">=</span><span class="dv">15</span><span class="ot">,</span> <span class="kw">b</span><span class="ot">=</span><span class="dv">12</span> <span class="ot">},</span> <span class="dv">12</span><span class="ot">))</span>
 <span class="kw">b</span></code></pre>
-<h4 id="whatever-table.reducetablefunctioninitial_value"><a href="#whatever-table.reducetablefunctioninitial_value"><span class="header-section-number">17.3.5.8</span> <code>whatever = table.reduce(table,function,initial_value)</code></a></h4>
+<h4 id="whatever-table.reducetablefunctioninitial_value"><a href="#whatever-table.reducetablefunctioninitial_value"><span class="header-section-number">17.2.5.8</span> <code>whatever = table.reduce(table,function,initial_value)</code></a></h4>
 <p>Equivalent to <code>reduce(function, initial_value, pairs(table))</code>.</p>
-<h4 id="table-table.imaptablefunction"><a href="#table-table.imaptablefunction"><span class="header-section-number">17.3.5.9</span> <code>table = table.imap(table,function)</code></a></h4>
+<h4 id="table-table.imaptablefunction"><a href="#table-table.imaptablefunction"><span class="header-section-number">17.2.5.9</span> <code>table = table.imap(table,function)</code></a></h4>
 <p>Equivalent to <code>map(function, ipairs(table))</code>.</p>
-<h4 id="table-table.maptablefunction"><a href="#table-table.maptablefunction"><span class="header-section-number">17.3.5.10</span> <code>table = table.map(table,function)</code></a></h4>
+<h4 id="table-table.maptablefunction"><a href="#table-table.maptablefunction"><span class="header-section-number">17.2.5.10</span> <code>table = table.map(table,function)</code></a></h4>
 <p>Equivalent to <code>map(function, pairs(table))</code>.</p>
-<h4 id="table-table.imap2tablefunction"><a href="#table-table.imap2tablefunction"><span class="header-section-number">17.3.5.11</span> <code>table = table.imap2(table,function)</code></a></h4>
+<h4 id="table-table.imap2tablefunction"><a href="#table-table.imap2tablefunction"><span class="header-section-number">17.2.5.11</span> <code>table = table.imap2(table,function)</code></a></h4>
 <p>Equivalent to <code>map2(function, ipairs(table))</code>.</p>
-<h4 id="table-function-table.map2tablefunction"><a href="#table-function-table.map2tablefunction"><span class="header-section-number">17.3.5.12</span> <code>table = function table.map2(table,function)</code></a></h4>
+<h4 id="table-function-table.map2tablefunction"><a href="#table-function-table.map2tablefunction"><span class="header-section-number">17.2.5.12</span> <code>table = function table.map2(table,function)</code></a></h4>
 <p>Equivalent to <code>map2(function, pairs(table))</code>.</p>
-<h4 id="table-table.ifiltertablefunction"><a href="#table-table.ifiltertablefunction"><span class="header-section-number">17.3.5.13</span> <code>table = table.ifilter(table,function)</code></a></h4>
+<h4 id="table-table.ifiltertablefunction"><a href="#table-table.ifiltertablefunction"><span class="header-section-number">17.2.5.13</span> <code>table = table.ifilter(table,function)</code></a></h4>
 <p>This functions traverses the given table as an array (using ipairs function), and returns a new table which contains only the elements where the given function returns true. The function is called passing the pair key,value as two arguments.</p>
-<h4 id="table-table.filtertablefunction"><a href="#table-table.filtertablefunction"><span class="header-section-number">17.3.5.14</span> <code>table = table.filter(table,function)</code></a></h4>
+<h4 id="table-table.filtertablefunction"><a href="#table-table.filtertablefunction"><span class="header-section-number">17.2.5.14</span> <code>table = table.filter(table,function)</code></a></h4>
 <p>Idem as the previous one but for general tables (using pairs functions).</p>
-<h4 id="table-table.joint1t2"><a href="#table-table.joint1t2"><span class="header-section-number">17.3.5.15</span> <code>table = table.join(t1,t2)</code></a></h4>
+<h4 id="table-table.joint1t2"><a href="#table-table.joint1t2"><span class="header-section-number">17.2.5.15</span> <code>table = table.join(t1,t2)</code></a></h4>
 <p>Returns a table which is the concatenation of the two given tables.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="kw">table</span><span class="ot">.</span>join<span class="ot">({</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">},</span> <span class="ot">{</span><span class="dv">10</span><span class="ot">,</span><span class="dv">11</span><span class="ot">,</span><span class="dv">12</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span><span class="kw">t</span><span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">10</span> <span class="dv">11</span> <span class="dv">12</span></code></pre>
-<h4 id="table-table.deep_copytable"><a href="#table-table.deep_copytable"><span class="header-section-number">17.3.5.16</span> <code>table = table.deep_copy(table)</code></a></h4>
+<h4 id="table-table.deep_copytable"><a href="#table-table.deep_copytable"><span class="header-section-number">17.2.5.16</span> <code>table = table.deep_copy(table)</code></a></h4>
 <p>Returns a table which is a deep copy of the Lua data-values contained at the given table, and a shallow copy (copied by reference) of its C++ references.</p>
-<h4 id="table-table.linearizetable"><a href="#table-table.linearizetable"><span class="header-section-number">17.3.5.17</span> <code>table = table.linearize(table)</code></a></h4>
+<h4 id="table-table.linearizetable"><a href="#table-table.linearizetable"><span class="header-section-number">17.2.5.17</span> <code>table = table.linearize(table)</code></a></h4>
 <p>Converts an unsorted dictionary in an array, throwing away the keys. The order of the array is not determined.</p>
-<h4 id="string-table.tostringtable"><a href="#string-table.tostringtable"><span class="header-section-number">17.3.5.18</span> <code>string = table.tostring(table)</code></a></h4>
+<h4 id="string-table.tostringtable"><a href="#string-table.tostringtable"><span class="header-section-number">17.2.5.18</span> <code>string = table.tostring(table)</code></a></h4>
 <p>This function converts the given table to a string which contains the table values, and which could be loaded as a Lua chunk. It only works with tables which doesn't contain C++ references.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="kw">a</span><span class="ot">={</span> <span class="ot">[</span><span class="st">&quot;foo&quot;</span><span class="ot">]</span> <span class="ot">=</span> <span class="st">&quot;bar&quot;</span> <span class="ot">}</span> <span class="ot">}</span>
 <span class="ot">&gt;</span>  <span class="fu">print</span><span class="ot">(</span><span class="kw">table</span><span class="ot">.</span>tostring<span class="ot">(</span><span class="kw">t</span><span class="ot">))</span>
@@ -4667,22 +4588,22 @@ description: This training class defines a train_func which follows a training
 <span class="ot">[</span><span class="st">&quot;foo&quot;</span><span class="ot">]=</span><span class="st">&quot;bar&quot;</span>
 <span class="ot">}</span>
 <span class="ot">}</span></code></pre>
-<h4 id="numberindex-table.maxtable"><a href="#numberindex-table.maxtable"><span class="header-section-number">17.3.5.19</span> <code>number,index = table.max(table)</code></a></h4>
+<h4 id="numberindex-table.maxtable"><a href="#numberindex-table.maxtable"><span class="header-section-number">17.2.5.19</span> <code>number,index = table.max(table)</code></a></h4>
 <p>This function returns the maximum value and the index of the key which contains it. The table is traversed using pairs function.</p>
-<h4 id="numberindex-table.mintable"><a href="#numberindex-table.mintable"><span class="header-section-number">17.3.5.20</span> <code>number,index = table.min(table)</code></a></h4>
+<h4 id="numberindex-table.mintable"><a href="#numberindex-table.mintable"><span class="header-section-number">17.2.5.20</span> <code>number,index = table.min(table)</code></a></h4>
 <p>This function returns the minimum value and the index of the key which contains it. The table is traversed using pairs function.</p>
-<h4 id="index-table.argmaxtable"><a href="#index-table.argmaxtable"><span class="header-section-number">17.3.5.21</span> <code>index = table.argmax(table)</code></a></h4>
+<h4 id="index-table.argmaxtable"><a href="#index-table.argmaxtable"><span class="header-section-number">17.2.5.21</span> <code>index = table.argmax(table)</code></a></h4>
 <p>This function is equivalent to <code>table.max</code> returning only the index.</p>
-<h4 id="index-table.argmintable"><a href="#index-table.argmintable"><span class="header-section-number">17.3.5.22</span> <code>index = table.argmin(table)</code></a></h4>
+<h4 id="index-table.argmintable"><a href="#index-table.argmintable"><span class="header-section-number">17.2.5.22</span> <code>index = table.argmin(table)</code></a></h4>
 <p>This function is equivalent to <code>table.min</code> returning only the index.</p>
-<h3 id="io-table-extensions"><a href="#io-table-extensions"><span class="header-section-number">17.3.6</span> Io table extensions</a></h3>
-<h4 id="iterator-io.uncommented_lines-filename"><a href="#iterator-io.uncommented_lines-filename"><span class="header-section-number">17.3.6.1</span> <code>iterator = io.uncommented_lines( [filename] )</code></a></h4>
+<h3 id="io-table-extensions"><a href="#io-table-extensions"><span class="header-section-number">17.2.6</span> Io table extensions</a></h3>
+<h4 id="iterator-io.uncommented_lines-filename"><a href="#iterator-io.uncommented_lines-filename"><span class="header-section-number">17.2.6.1</span> <code>iterator = io.uncommented_lines( [filename] )</code></a></h4>
 <p>Returns a function iterator which traverses the given filename (if not given, it uses <code>io.stdin</code>), removing the lines which begins with <code>#</code> symbol.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">line</span> <span class="kw">io</span><span class="ot">.</span>uncommented_lines<span class="ot">()</span> <span class="kw">do</span> <span class="kw">STUFF</span> <span class="kw">end</span></code></pre>
-<h2 id="miscellaneous-classes"><a href="#miscellaneous-classes"><span class="header-section-number">17.4</span> Miscellaneous classes</a></h2>
-<h3 id="util.stopwatch"><a href="#util.stopwatch"><span class="header-section-number">17.4.1</span> <code>util.stopwatch</code></a></h3>
-<h3 id="util.vector_uint"><a href="#util.vector_uint"><span class="header-section-number">17.4.2</span> <code>util.vector_uint</code></a></h3>
-<h3 id="util.vector_float"><a href="#util.vector_float"><span class="header-section-number">17.4.3</span> <code>util.vector_float</code></a></h3>
+<h2 id="miscellaneous-classes"><a href="#miscellaneous-classes"><span class="header-section-number">17.3</span> Miscellaneous classes</a></h2>
+<h3 id="util.stopwatch"><a href="#util.stopwatch"><span class="header-section-number">17.3.1</span> <code>util.stopwatch</code></a></h3>
+<h3 id="util.vector_uint"><a href="#util.vector_uint"><span class="header-section-number">17.3.2</span> <code>util.vector_uint</code></a></h3>
+<h3 id="util.vector_float"><a href="#util.vector_float"><span class="header-section-number">17.3.3</span> <code>util.vector_float</code></a></h3>
 <h1 id="gzio-package"><a href="#gzio-package"><span class="header-section-number">18</span> <code>gzio</code> package</a></h1>
 <h2 id="introduction-16"><a href="#introduction-16"><span class="header-section-number">18.1</span> Introduction</a></h2>
 <p>Package <code>gzio</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.gzio)</code>.</p>
@@ -4854,15 +4775,186 @@ description: This training class defines a train_func which follows a training
 <h3 id="obj-objtranslatex-y"><a href="#obj-objtranslatex-y"><span class="header-section-number">21.2.5</span> <code>obj = obj:translate(x, y)</code></a></h3>
 <h3 id="obj-objshearangle_x-angle_y"><a href="#obj-objshearangle_x-angle_y"><span class="header-section-number">21.2.6</span> <code>obj = obj:shear(angle_x, angle_y)</code></a></h3>
 <h3 id="dstxdsty-objtransformx-y"><a href="#dstxdsty-objtransformx-y"><span class="header-section-number">21.2.7</span> <code>dstx,dsty = obj:transform(x, y)</code></a></h3>
-<h1 id="clustering-package"><a href="#clustering-package"><span class="header-section-number">22</span> <code>clustering</code> package</a></h1>
+<h1 id="class-package"><a href="#class-package"><span class="header-section-number">22</span> <code>class</code> package</a></h1>
 <h2 id="introduction-20"><a href="#introduction-20"><span class="header-section-number">22.1</span> Introduction</a></h2>
+<p>Package <code>class</code> is a copy of the code avaiable at <a href="https://github.com/pakozm/lua-oop-iter">Lua OOP-iter</a> for deploying OOP to Lua. It could be loaded by using <code>require &quot;aprilann.class&quot;</code>, or if you have installed the Lua OOP-iter module, by doing <code>class = require &quot;oop-iter.class&quot;</code>.</p>
+<p>See <a href="https://github.com/pakozm/lua-oop-iter/blob/master/test-class.lua">test-class.lua</a> file for an example of how to use this package. More updated version of this documentation is in <a href="https://github.com/pakozm/lua-oop-iter/blob/master/README.md">Lua OOP-iter README.md</a>, at <code>class</code> module section.</p>
+<h2 id="description"><a href="#description"><span class="header-section-number">22.2</span> Description</a></h2>
+<p>The class module implements OOP for Lua in a similar way as luabind does for C++ classes. So, the class module functions are compatible with it. The OOP is implemented by defining several tables for each desired class. Every class has a name, which allow to store it into a weak table in order to retrieve the class by its name in any moment. A class is defined by doing:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">class_table</span><span class="ot">,</span> <span class="kw">methods_table</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">'myClassName'</span><span class="ot">[,</span> <span class="kw">parent_class_table</span><span class="ot">[,</span> <span class="kw">class_table</span><span class="ot">]])</span></code></pre>
+<p>Two tables are returned as result of this call, the <code>class_table</code> which allows to construct instances by using the <code>class_table</code> as a function (it has implemented the <code>__call</code> metamethod), and a <code>methods_table</code> where instance methods must be defined. Class methods will be defined into <code>class_table</code>, and special names constructor/destructor allow to define the behavior of the object at these specific stages. So, the first is to define a constructor and a destructor (NOTE: both are optional):</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">class_table</span>:constructor<span class="ot">(</span><span class="kw">whatever</span><span class="ot">)</span> <span class="kw">self</span><span class="ot">.</span><span class="kw">blah</span> <span class="ot">=</span> <span class="kw">whatever</span> <span class="kw">end</span>
+<span class="kw">class_table</span>:destructor<span class="ot">()</span> free_resource<span class="ot">(</span><span class="kw">self</span><span class="ot">.</span><span class="kw">blah</span><span class="ot">)</span> <span class="kw">end</span></code></pre>
+<p>In the same way, instance methods will be defined in <code>methods_table</code>:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">methods_table</span>:my_method<span class="ot">()</span> <span class="kw">return</span> <span class="kw">self</span><span class="ot">.</span><span class="kw">blah</span> <span class="kw">end</span></code></pre>
+<p>Additionally, instance metamethods can be defined using the <code>class.extend_metamethod</code> function. Be carefule, <code>__gc</code> and <code>__index</code> metamethods are defined by default and them cannot be modified, any change will produce an unexpected behavior:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">class</span><span class="ot">.</span>extend_metamethod<span class="ot">(</span><span class="kw">class_table</span><span class="ot">,</span> <span class="st">&quot;__tostring&quot;</span><span class="ot">,</span> <span class="kw">function</span><span class="ot">()</span> <span class="fu">print</span><span class="ot">(</span><span class="st">&quot;foo&quot;</span><span class="ot">)</span> <span class="kw">end</span><span class="ot">)</span></code></pre>
+<p>Looking with more detail inside the architecture, the <code>class(...)</code> function call defines the following hierarchy of tables:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua">  <span class="kw">class_table</span> <span class="ot">=</span> <span class="ot">{</span>
+    <span class="kw">constructor</span> <span class="ot">=</span> <span class="kw">default_constructor</span><span class="ot">,</span> <span class="co">-- it does nothing</span>
+    <span class="kw">destructor</span> <span class="ot">=</span> <span class="kw">default_destructor</span><span class="ot">,</span>   <span class="co">-- it does nothing</span>
+    <span class="co">-- the meta_instance table contains the metatable of instance objects</span>
+    <span class="kw">meta_instance</span> <span class="ot">=</span> <span class="ot">{</span>
+      <span class="kw">id</span>  <span class="ot">=</span> <span class="kw">class_name_string</span><span class="ot">,</span>
+      <span class="kw">cls</span> <span class="ot">=</span> <span class="kw">class_table_reference</span><span class="ot">,</span>
+      <span class="kw">__tostring</span> <span class="ot">=</span> <span class="kw">default_tostring_metamethod</span><span class="ot">,</span> <span class="co">-- it is safe to be overwritten</span>
+      <span class="kw">__index</span> <span class="ot">=</span> <span class="kw">methods_table</span><span class="ot">,</span> <span class="co">-- the table where instance methods are defined</span>
+      <span class="kw">__gc</span> <span class="ot">=</span> <span class="kw">default_gc_metamethod</span><span class="ot">,</span>
+    <span class="ot">}</span>
+  <span class="ot">}</span>
+
+  <span class="co">-- class_table metatable contains:</span>
+  <span class="ot">{</span>
+    <span class="kw">id</span>     <span class="ot">=</span> <span class="kw">class_name</span> <span class="ot">..</span> <span class="st">&quot; class&quot;</span><span class="ot">,</span>
+    <span class="kw">parent</span> <span class="ot">=</span> <span class="kw">parentclass</span><span class="ot">,</span> <span class="co">-- if given any</span>
+    <span class="kw">__tostring</span> <span class="ot">=</span> <span class="kw">default_tostring_metamethod</span><span class="ot">,</span>
+    <span class="kw">__concat</span>   <span class="ot">=</span> <span class="kw">default_concat_metamethod</span><span class="ot">,</span>
+    <span class="kw">__call</span>     <span class="ot">=</span> <span class="kw">constructor_call</span><span class="ot">,</span>
+  <span class="ot">}</span></code></pre>
+<p>The <code>class(...)</code> function call returns first the <code>class_table</code> and second the <code>class_table.meta_instance.__index</code> field, letting the user to define class methods and instance methods there. By default constructor and destructor functions does nothing, and they are implemented at <code>class_table.constructor</code> and <code>class_table.destructor</code> fields. <code>class_table.meta_instance</code> table can be safety modified by calling to <code>class.extend_metamethod(...)</code>, or writing non-safety manual changes into <code>class_table.meta_instance</code>.</p>
+<h3 id="single-hieritance"><a href="#single-hieritance"><span class="header-section-number">22.2.1</span> Single hieritance</a></h3>
+<p>Single hieritance has been implemented by defining a metatable for the <code>class_table.meta_instance.__index</code> table. Having a class table <code>myClass1</code>, you can define the class <code>myClass2</code> as a child of previous one by writing:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- parent class</span>
+<span class="ot">&gt;</span> <span class="kw">myClass1</span><span class="ot">,</span><span class="kw">myClass1Methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;myClass1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">myClass1</span>:constructor<span class="ot">(...)</span> <span class="kw">whatever</span> <span class="kw">stuff</span> <span class="kw">here</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="co">-- derived or child class</span>
+<span class="ot">&gt;</span> <span class="kw">myClass2</span><span class="ot">,</span><span class="kw">myClass2Methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;myClass2&quot;</span><span class="ot">,</span> <span class="kw">myClass1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">myClass2</span>:constructor<span class="ot">(...)</span> <span class="kw">myClass1</span><span class="ot">.</span>constructor<span class="ot">(</span><span class="kw">self</span><span class="ot">,</span> <span class="ot">...)</span> <span class="kw">more</span> <span class="kw">stuff</span> <span class="kw">here</span> <span class="kw">end</span></code></pre>
+<p>Note that parent constructor call is not made by default, and <code>myClass2:constructor</code> calls explicitly <code>myClass1.constructor</code> function passing the <code>self</code> reference. In this way, whatever construction stuff done in <code>myClass1</code> will be done for <code>myClass2</code>. It is not mandatory to do this, but in many cases it will be helpful. However, you can build <code>myClass2</code> instances in whatever way you want if the result is compatible with the methods inherited from <code>myClass1</code>.</p>
+<p><code>myClass2Methods</code> can overwrite or not methods defined at <code>myClass1Methods</code>. Non overwritten methods will be delegated calling <code>myClass1</code> implementation, so be careful to ensure both objects are compatible.</p>
+<p>Destructors are called following the hierarchy, first child destructor and after the parent class.</p>
+<h2 id="reference"><a href="#reference"><span class="header-section-number">22.3</span> Reference</a></h2>
+<p>The following public functions are available:</p>
+<h3 id="object-classname-parent_class-class_table"><a href="#object-classname-parent_class-class_table"><span class="header-section-number">22.3.1</span> object = class(name[, parent_class[, class_table]])</a></h3>
+<p>Creates a class table with a given class_name. It receives an optional parent class to implement simple heritance. It returns the class table; another table which will contain the methods of the object. Constructor and destructor methods will be declared into the class table as <code>class_name:constructor(...)</code> and <code>class_name:destructor()</code>. Additionally, a third optional argument is given, which allows to give a predefined <code>class_table</code>, useful is you want to make global instead of local variables, or to convert into a class an existent table.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- a simple class with name cls1</span>
+<span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- a derived class from cls1</span>
+<span class="ot">&gt;</span> <span class="kw">cls2</span><span class="ot">,</span><span class="kw">cls2_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls2&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- a nested class defined into cls2 table</span>
+<span class="ot">&gt;</span> <span class="kw">cls2</span><span class="ot">.</span><span class="kw">nested1</span> <span class="ot">=</span> <span class="ot">{}</span>
+<span class="ot">&gt;</span> <span class="kw">nested1</span><span class="ot">,</span><span class="kw">nested1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls2.nested1&quot;</span><span class="ot">,</span> <span class="kw">nil</span><span class="ot">,</span> <span class="kw">cls2</span><span class="ot">.</span><span class="kw">nested1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- a derived nested class</span>
+<span class="ot">&gt;</span> <span class="kw">cls2</span><span class="ot">.</span><span class="kw">nested2</span> <span class="ot">=</span> <span class="ot">{}</span>
+<span class="ot">&gt;</span> <span class="kw">nested2</span><span class="ot">,</span><span class="kw">nested2_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls2.nested2&quot;</span><span class="ot">,</span> <span class="kw">cls2</span><span class="ot">.</span><span class="kw">nested1</span><span class="ot">,</span> <span class="kw">cls2</span><span class="ot">.</span><span class="kw">nested2</span><span class="ot">)</span></code></pre>
+<p>A class_name cannot be used two times, that is, a class can't be redefined. If you need to redefine a class, use <code>class.forget(class_name)</code> before. Otherwise the following error message will be displayed:</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">./</span><span class="kw">oop</span><span class="ot">-</span><span class="kw">iter</span><span class="ot">/</span><span class="kw">class</span><span class="ot">.</span><span class="kw">lua</span>:<span class="dv">40</span>: <span class="kw">cls1</span> <span class="kw">class</span> <span class="kw">name</span> <span class="kw">exists</span>
+<span class="kw">stack</span> <span class="kw">traceback</span>:
+    <span class="ot">[</span><span class="kw">C</span><span class="ot">]</span>: <span class="kw">in</span> <span class="kw">function</span> <span class="st">'assert'</span>
+    <span class="ot">./</span><span class="kw">oop</span><span class="ot">-</span><span class="kw">iter</span><span class="ot">/</span><span class="kw">class</span><span class="ot">.</span><span class="kw">lua</span>:<span class="dv">40</span>: <span class="kw">in</span> <span class="kw">function</span> <span class="st">'register_class_table'</span>
+    <span class="ot">./</span><span class="kw">oop</span><span class="ot">-</span><span class="kw">iter</span><span class="ot">/</span><span class="kw">class</span><span class="ot">.</span><span class="kw">lua</span>:<span class="dv">289</span>: <span class="kw">in</span> <span class="kw">function</span> <span class="st">'class'</span>
+    <span class="kw">stdin</span>:<span class="dv">1</span>: <span class="kw">in</span> <span class="kw">main</span> <span class="kw">chunk</span>
+    <span class="ot">[</span><span class="kw">C</span><span class="ot">]</span>: <span class="kw">in</span> ?</code></pre>
+<h3 id="boolean-class.is_aobject-class_table"><a href="#boolean-class.is_aobject-class_table"><span class="header-section-number">22.3.2</span> boolean = class.is_a(object, class_table)</a></h3>
+<p>Predicate which returns true if a given object instance is a subclass of a given Lua class table.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">cls2</span><span class="ot">,</span><span class="kw">cls2_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls2&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">cls3</span><span class="ot">,</span><span class="kw">cls3_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls3&quot;</span><span class="ot">,</span> <span class="kw">cls1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">cls3</span> <span class="ot">=</span> cls3<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">class</span><span class="ot">.</span>is_a<span class="ot">(</span><span class="kw">o1</span><span class="ot">,</span> <span class="kw">cls1</span><span class="ot">)</span>
+<span class="kw">true</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">class</span><span class="ot">.</span>is_a<span class="ot">(</span><span class="kw">o1</span><span class="ot">,</span> <span class="kw">cls2</span><span class="ot">)</span>
+<span class="kw">false</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">class</span><span class="ot">.</span>is_a<span class="ot">(</span><span class="kw">o1</span><span class="ot">,</span> <span class="kw">cls3</span><span class="ot">)</span>
+<span class="kw">true</span></code></pre>
+<h3 id="super_class_table-class.superclass_table"><a href="#super_class_table-class.superclass_table"><span class="header-section-number">22.3.3</span> super_class_table = class.super(class_table)</a></h3>
+<p>Returns the super class table of a given derived class table. Throws an error if the given class has not a super class.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">cls2</span><span class="ot">,</span><span class="kw">cls2_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls2&quot;</span><span class="ot">,</span> <span class="kw">cls1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="ot">(</span> <span class="kw">class</span><span class="ot">.</span>super<span class="ot">(</span><span class="kw">cls2</span><span class="ot">)</span> <span class="ot">==</span> <span class="kw">cls1</span> <span class="ot">)</span>
+<span class="kw">true</span></code></pre>
+<h3 id="class_table-class.ofobject"><a href="#class_table-class.ofobject"><span class="header-section-number">22.3.4</span> class_table = class.of(object)</a></h3>
+<p>Returns the class table of the given object instance.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">o</span> <span class="ot">=</span> cls1<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="ot">(</span> <span class="kw">class</span><span class="ot">.</span>of<span class="ot">(</span><span class="kw">o</span><span class="ot">)</span> <span class="ot">==</span> <span class="kw">cls1</span> <span class="ot">)</span>
+<span class="kw">true</span></code></pre>
+<h3 id="class.extendclass_table-key-value"><a href="#class.extendclass_table-key-value"><span class="header-section-number">22.3.5</span> class.extend(class_table, key, value)</a></h3>
+<p>Extends the given class table with the addition of a new key=value pair into the object instance table. It throws an error if the 1st parameter is not a class table.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">foo</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">()</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">class</span><span class="ot">.</span>extend<span class="ot">(</span><span class="kw">cls1</span><span class="ot">,</span> <span class="st">&quot;foo&quot;</span><span class="ot">,</span> <span class="kw">foo</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">(</span> <span class="kw">cls1_methods</span><span class="ot">.</span><span class="kw">foo</span> <span class="ot">==</span> <span class="kw">foo</span> <span class="ot">)</span>
+<span class="kw">true</span></code></pre>
+<h3 id="class.extend_metamethodclass_table-key-value"><a href="#class.extend_metamethodclass_table-key-value"><span class="header-section-number">22.3.6</span> class.extend_metamethod(class_table, key, value)</a></h3>
+<p>Extends the given class table with the addition of a new key=value pair into the object <code>meta_instance</code> table, where metamethods are stored. It throws an error if the 1st parameter is not a class table. Be careful, several metamethods (<code>__index</code>, <code>__gc</code>) and keys (<code>id</code>, <code>cls</code>) are defined by default in order to implement OOP, overwritten them will produce unexpected errors. The call will throw an error if you try to overwrite any of them. However, <code>__tostring</code> metamethod is also defined but it is totally safe to overwrite it.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">foo</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">()</span> <span class="kw">return</span> <span class="st">&quot;Hello world!&quot;</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">class</span><span class="ot">.</span>extend_metamethod<span class="ot">(</span><span class="kw">cls1</span><span class="ot">,</span> <span class="st">&quot;__concat&quot;</span><span class="ot">,</span> <span class="kw">foo</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">o</span> <span class="ot">=</span> cls1<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">o</span> <span class="ot">..</span> <span class="kw">o</span>
+<span class="kw">Hello</span> <span class="kw">world</span>!</code></pre>
+<h3 id="value-class.consultclass_table-key"><a href="#value-class.consultclass_table-key"><span class="header-section-number">22.3.7</span> value = class.consult(class_table, key)</a></h3>
+<p>Returns the value associated with the given key at the given class_table. Throws an error if the 1st parameter is not a class table.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">cls1_methods</span><span class="ot">.</span><span class="kw">foo</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">()</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="ot">(</span> <span class="kw">class</span><span class="ot">.</span>consult<span class="ot">(</span><span class="kw">cls1</span><span class="ot">,</span> <span class="st">&quot;foo&quot;</span><span class="ot">)</span> <span class="ot">==</span> <span class="kw">cls1_methods</span><span class="ot">.</span><span class="kw">foo</span> <span class="ot">)</span>
+<span class="kw">true</span></code></pre>
+<h3 id="value-class_table-..-key"><a href="#value-class_table-..-key"><span class="header-section-number">22.3.8</span> value = class_table .. key</a></h3>
+<p>Equivalent to previous one.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">cls1_methods</span><span class="ot">.</span><span class="kw">foo</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">()</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="ot">(</span> <span class="kw">cls1</span><span class="ot">..</span><span class="st">&quot;foo&quot;</span> <span class="ot">==</span> <span class="kw">cls1_methods</span><span class="ot">.</span><span class="kw">foo</span> <span class="ot">)</span>
+<span class="kw">true</span></code></pre>
+<h3 id="value-class.consult_metamethodclass_table-key"><a href="#value-class.consult_metamethodclass_table-key"><span class="header-section-number">22.3.9</span> value = class.consult_metamethod(class_table, key)</a></h3>
+<p>Returns the value associated with the given key at the given class_table meta_instance (instance metatable). Throws an error if the 1st parameter is not a class table.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">foo</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">()</span> <span class="kw">return</span> <span class="st">&quot;Hello world!&quot;</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">class</span><span class="ot">.</span>extend_metamethod<span class="ot">(</span><span class="kw">cls1</span><span class="ot">,</span> <span class="st">&quot;__concat&quot;</span><span class="ot">,</span> <span class="kw">foo</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="ot">(</span> <span class="kw">class</span><span class="ot">.</span>consult_metamethod<span class="ot">(</span><span class="kw">cls1</span><span class="ot">,</span> <span class="st">&quot;__concat&quot;</span><span class="ot">)</span> <span class="ot">==</span>  <span class="kw">foo</span> <span class="ot">)</span>
+<span class="kw">true</span></code></pre>
+<h3 id="value-class.callclass_table-method-..."><a href="#value-class.callclass_table-method-..."><span class="header-section-number">22.3.10</span> value = class.call(class_table, method, ...)</a></h3>
+<p>Calls a method in a given class_table using the given vararg arguments. It throws an error if the 1st parameter is not a class table or if the given method doesn't exist.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">cls1_methods</span><span class="ot">.</span><span class="kw">foo</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">self</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">self</span><span class="ot">.</span><span class="kw">n</span><span class="ot">)</span> <span class="kw">end</span>
+<span class="ot">&gt;</span> <span class="kw">class</span><span class="ot">.</span>call<span class="ot">(</span><span class="kw">cls1</span><span class="ot">,</span> <span class="st">&quot;foo&quot;</span><span class="ot">,</span> <span class="ot">{</span> <span class="kw">n</span><span class="ot">=</span><span class="dv">5</span> <span class="ot">})</span>
+<span class="dv">5</span></code></pre>
+<h3 id="boolean-class.is_classclass_table"><a href="#boolean-class.is_classclass_table"><span class="header-section-number">22.3.11</span> boolean = class.is_class(class_table)</a></h3>
+<p>Returns true/false if the given Lua value is a class table.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">class</span><span class="ot">.</span>is_class<span class="ot">(</span><span class="kw">cls1</span><span class="ot">)</span>
+<span class="kw">true</span></code></pre>
+<h3 id="boolean-class.is_derivedobject"><a href="#boolean-class.is_derivedobject"><span class="header-section-number">22.3.12</span> boolean = class.is_derived(object)</a></h3>
+<p>Returns true/false if the given instance object is an instance of a derived class.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">cls2</span><span class="ot">,</span><span class="kw">cls2_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls2&quot;</span><span class="ot">,</span> <span class="kw">cls1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">o1</span> <span class="ot">=</span> cls1<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">o2</span> <span class="ot">=</span> cls2<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">class</span><span class="ot">.</span>is_derived<span class="ot">(</span><span class="kw">o1</span><span class="ot">)</span>
+<span class="kw">false</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">class</span><span class="ot">.</span>is_derived<span class="ot">(</span><span class="kw">o2</span><span class="ot">)</span>
+<span class="kw">true</span></code></pre>
+<h3 id="class_tablemethods_table-class.findclass_name"><a href="#class_tablemethods_table-class.findclass_name"><span class="header-section-number">22.3.13</span> class_table,methods_table = class.find(class_name)</a></h3>
+<p>Returns the class table associated with the given class_name.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">aux_cls1</span><span class="ot">,</span><span class="kw">aux_cls1_methods</span> <span class="ot">=</span> <span class="kw">class</span><span class="ot">.</span>find<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="ot">(</span> <span class="kw">cls1</span> <span class="ot">==</span> <span class="kw">aux_cls1</span> <span class="kw">and</span> <span class="kw">cls1_methods</span> <span class="ot">==</span> <span class="kw">aux_cls1_methods</span> <span class="ot">)</span></code></pre>
+<h3 id="class.forgetclass_name"><a href="#class.forgetclass_name"><span class="header-section-number">22.3.14</span> class.forget(class_name)</a></h3>
+<p>Removes the given class_name from the auxiliary table of classes, allowing to redifine this class. <strong>Notice</strong> that the class can't be removed at all because your scripts can have taken the class tables as upvalue, and the instantiated objects will continue working as expected.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">cls1</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">./</span><span class="kw">oop</span><span class="ot">-</span><span class="kw">iter</span><span class="ot">/</span><span class="kw">class</span><span class="ot">.</span><span class="kw">lua</span>:<span class="dv">40</span>: <span class="kw">cls1</span> <span class="kw">class</span> <span class="kw">name</span> <span class="kw">exists</span>
+<span class="kw">stack</span> <span class="kw">traceback</span>:
+    <span class="ot">[</span><span class="kw">C</span><span class="ot">]</span>: <span class="kw">in</span> <span class="kw">function</span> <span class="st">'assert'</span>
+    <span class="ot">./</span><span class="kw">oop</span><span class="ot">-</span><span class="kw">iter</span><span class="ot">/</span><span class="kw">class</span><span class="ot">.</span><span class="kw">lua</span>:<span class="dv">40</span>: <span class="kw">in</span> <span class="kw">function</span> <span class="st">'register_class_table'</span>
+    <span class="ot">./</span><span class="kw">oop</span><span class="ot">-</span><span class="kw">iter</span><span class="ot">/</span><span class="kw">class</span><span class="ot">.</span><span class="kw">lua</span>:<span class="dv">289</span>: <span class="kw">in</span> <span class="kw">function</span> <span class="st">'class'</span>
+    <span class="kw">stdin</span>:<span class="dv">1</span>: <span class="kw">in</span> <span class="kw">main</span> <span class="kw">chunk</span>
+    <span class="ot">[</span><span class="kw">C</span><span class="ot">]</span>: <span class="kw">in</span> ?
+<span class="ot">&gt;</span> <span class="kw">class</span><span class="ot">.</span>forget<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="kw">second_cls1</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="ot">(</span> <span class="kw">cls1</span> <span class="ot">==</span> <span class="kw">second_cls1</span> <span class="ot">)</span>
+<span class="kw">false</span></code></pre>
+<h1 id="clustering-package"><a href="#clustering-package"><span class="header-section-number">23</span> <code>clustering</code> package</a></h1>
+<h2 id="introduction-21"><a href="#introduction-21"><span class="header-section-number">23.1</span> Introduction</a></h2>
 <p>Package <code>clustering.kmeans.matrix</code>, available in Lua with <code>require(&quot;aprilann.clustering.kmeans.matrix&quot;)</code>.</p>
 <p>The package <code>clustering</code> is developed to contain different clustering implementations. Currently, only one is available.</p>
-<h2 id="package-clustering.kmeans.matrix"><a href="#package-clustering.kmeans.matrix"><span class="header-section-number">22.2</span> Package <code>clustering.kmeans.matrix</code></a></h2>
+<h2 id="package-clustering.kmeans.matrix"><a href="#package-clustering.kmeans.matrix"><span class="header-section-number">23.2</span> Package <code>clustering.kmeans.matrix</code></a></h2>
 <p>This package contains an implementation of <a href="https://en.wikipedia.org/wiki/K-means_clustering">k-means clustering</a> designed to be very efficient with large databases (as large as it could be contained in your main memory), but with a small number of clusters.</p>
-<h3 id="distortioncentroids-clustering.kmeans.matrix-..."><a href="#distortioncentroids-clustering.kmeans.matrix-..."><span class="header-section-number">22.2.1</span> <code>distortion,centroids = clustering.kmeans.matrix{ ... }</code></a></h3>
+<h3 id="distortioncentroids-clustering.kmeans.matrix-..."><a href="#distortioncentroids-clustering.kmeans.matrix-..."><span class="header-section-number">23.2.1</span> <code>distortion,centroids = clustering.kmeans.matrix{ ... }</code></a></h3>
 <p>This is the main function of the clustering algorithm. It receives a table with different input arguments, and depending on them, the algorithm could be specialized. The function returns a number with the distortion of the clustering result, and a <code>matrix</code> with the centroids (ordered by rows).</p>
-<h4 id="starting-from-a-set-of-known-centroids"><a href="#starting-from-a-set-of-known-centroids"><span class="header-section-number">22.2.1.1</span> Starting from a set of known centroids</a></h4>
+<h4 id="starting-from-a-set-of-known-centroids"><a href="#starting-from-a-set-of-known-centroids"><span class="header-section-number">23.2.1.1</span> Starting from a set of known centroids</a></h4>
 <p>In this case, the function receives a <code>matrix</code> with the initial set of centroids. The given table argument must contain the following fields:</p>
 <ul>
 <li><p><code>data</code>: it is a <code>matrix</code> where the data points are ordered by rows.</p></li>
@@ -4888,7 +4980,7 @@ description: This training class defines a train_func which follows a training
  <span class="dv">1</span>           <span class="dv">2</span>         
  <span class="dv">6</span>           <span class="dv">7</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1131c30</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1131d00</span><span class="ot">]</span></code></pre>
-<h4 id="starting-from-scratch"><a href="#starting-from-scratch"><span class="header-section-number">22.2.1.2</span> Starting from <strong>scratch</strong></a></h4>
+<h4 id="starting-from-scratch"><a href="#starting-from-scratch"><span class="header-section-number">23.2.1.2</span> Starting from <strong>scratch</strong></a></h4>
 <p>In this case, the algorithm is implemented in two parts, first the <strong>refine</strong> algorithm published by <a href="http://research.microsoft.com/apps/pubs/default.aspx?id=68490">P.S. Bradley and U.M. Fayyad</a> is used to initialize the centroids <code>matrix</code>. After that, the standard clustering algorithm will be used. The given table argument must contain the following fields:</p>
 <ul>
 <li><p><code>data</code>: it is a <code>matrix</code> where the data points are ordered by rows.</p></li>
@@ -4913,7 +5005,7 @@ description: This training class defines a train_func which follows a training
  <span class="dv">2</span>           <span class="dv">3</span>         
  <span class="dv">7</span>           <span class="dv">8</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x25d1180</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x25d1250</span><span class="ot">]</span></code></pre>
-<h3 id="scoretclustering.kmeans.matrix.find_clustersxc-t-verbose"><a href="#scoretclustering.kmeans.matrix.find_clustersxc-t-verbose"><span class="header-section-number">22.2.2</span> <code>score,T=clustering.kmeans.matrix.find_clusters(X,C [,T [,verbose]])</code></a></h3>
+<h3 id="scoretclustering.kmeans.matrix.find_clustersxc-t-verbose"><a href="#scoretclustering.kmeans.matrix.find_clustersxc-t-verbose"><span class="header-section-number">23.2.2</span> <code>score,T=clustering.kmeans.matrix.find_clusters(X,C [,T [,verbose]])</code></a></h3>
 <p>This function classifies <code>X</code> (a <code>matrix</code> with data) in the closest centroid <code>C</code> (a <code>matrix</code> with the centroids), and returns the <code>score</code> of the classification and the tags <code>T</code> (a <code>matrixInt32</code>). The function receives positional arguments:</p>
 <ol style="list-style-type: decimal">
 <li><p><code>X</code>: a <code>matrix</code> with the data ordered by rows (N rows, D columns).</p></li>
@@ -4938,28 +5030,28 @@ description: This training class defines a train_func which follows a training
           <span class="dv">2</span>
           <span class="dv">2</span>
 <span class="ot">#</span> <span class="kw">MatrixInt32</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2862a70</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x282e830</span><span class="ot">]</span></code></pre>
-<h1 id="knn-package"><a href="#knn-package"><span class="header-section-number">23</span> <code>knn</code> package</a></h1>
-<h2 id="introduction-21"><a href="#introduction-21"><span class="header-section-number">23.1</span> Introduction</a></h2>
+<h1 id="knn-package"><a href="#knn-package"><span class="header-section-number">24</span> <code>knn</code> package</a></h1>
+<h2 id="introduction-22"><a href="#introduction-22"><span class="header-section-number">24.1</span> Introduction</a></h2>
 <p>The package <code>knn</code> contains algorithms to deal with K-Nearest-Neighbors algorithm. Currently, an implementation based on <a href="https://en.wikipedia.org/wiki/K-d_tree">k-d tree</a> is available, allowing to work with large databases (as far as it could be loaded into main memory), but with low dimensionality.</p>
-<h2 id="class-knn.kdtree"><a href="#class-knn.kdtree"><span class="header-section-number">23.2</span> Class <code>knn.kdtree</code></a></h2>
+<h2 id="class-knn.kdtree"><a href="#class-knn.kdtree"><span class="header-section-number">24.2</span> Class <code>knn.kdtree</code></a></h2>
 <p>This class is the basic implementation of the k-d tree for KNN classification. It allows to work with matrices of data (as many matrices as you want). After all the data is given, the tree is <strong>built</strong>. No insertion or remove operations are implemented, but it is possible to insert new data and build it again if needed. After the tree is ready, it is possible to query for the nearest-neighbor or the K-nearest-neighbors.</p>
-<h3 id="constructor-kdt-knn.kdtreedrandom"><a href="#constructor-kdt-knn.kdtreedrandom"><span class="header-section-number">23.2.1</span> Constructor: <code>kdt = knn.kdtree(D,random)</code></a></h3>
+<h3 id="constructor-kdt-knn.kdtreedrandom"><a href="#constructor-kdt-knn.kdtreedrandom"><span class="header-section-number">24.2.1</span> Constructor: <code>kdt = knn.kdtree(D,random)</code></a></h3>
 <p>The constructor receives two values, a number <code>D</code> with the number of dimensions (columns) of your data, and a <code>random</code> object (used at build method).</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">D</span> <span class="ot">=</span> <span class="dv">6</span>
 <span class="ot">&gt;</span> <span class="kw">kdt</span> <span class="ot">=</span> <span class="kw">knn</span><span class="ot">.</span>kdtree<span class="ot">(</span><span class="kw">D</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">9248</span><span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">kdt</span>
 <span class="kw">instance</span> <span class="dv">0x214ad70</span> <span class="kw">of</span> <span class="kw">knn</span><span class="ot">.</span><span class="kw">kdtree</span></code></pre>
-<h3 id="kdt-kdtpushmatrix"><a href="#kdt-kdtpushmatrix"><span class="header-section-number">23.2.2</span> <code>kdt = kdt:push(matrix)</code></a></h3>
+<h3 id="kdt-kdtpushmatrix"><a href="#kdt-kdtpushmatrix"><span class="header-section-number">24.2.2</span> <code>kdt = kdt:push(matrix)</code></a></h3>
 <p>This method receives a <code>matrix</code> with data ordered by rows, and returns the caller <code>kdtree</code> object. The <code>matrix</code> pointer is retained by the <code>kdtree</code>, but it is not inserted into the structure, the <strong>build</strong> method is who will perform the insertion.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">rnd</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">m1</span>  <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">100</span><span class="ot">,</span><span class="kw">D</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">m2</span>  <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">200</span><span class="ot">,</span><span class="kw">D</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">kdt</span>:push<span class="ot">(</span><span class="kw">m1</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">kdt</span>:push<span class="ot">(</span><span class="kw">m2</span><span class="ot">)</span></code></pre>
-<h3 id="kdt-kdtbuild"><a href="#kdt-kdtbuild"><span class="header-section-number">23.2.3</span> <code>kdt = kdt:build()</code></a></h3>
+<h3 id="kdt-kdtbuild"><a href="#kdt-kdtbuild"><span class="header-section-number">24.2.3</span> <code>kdt = kdt:build()</code></a></h3>
 <p>This method processes all the given data matrices, and builds the k-d tree structure.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">kdt</span>:build<span class="ot">()</span> <span class="co">-- after that, it is ready to queries</span></code></pre>
-<h3 id="iddistance-kdtsearchnnmatrix"><a href="#iddistance-kdtsearchnnmatrix"><span class="header-section-number">23.2.4</span> <code>id,distance = kdt:searchNN(matrix)</code></a></h3>
+<h3 id="iddistance-kdtsearchnnmatrix"><a href="#iddistance-kdtsearchnnmatrix"><span class="header-section-number">24.2.4</span> <code>id,distance = kdt:searchNN(matrix)</code></a></h3>
 <p>This method allows to query a <em>built</em> <code>kdtree</code> object for the nearest-neighbor. It receives a bi-dimensional <code>matrix</code> with size <code>1xD</code>, and returns two values:</p>
 <ul>
 <li><p><code>id</code> is the position of the nearest-neighbor. If you take all the <em>pushed</em> matrices ordered by rows, this number is the <code>row</code> corresponding to the sample in the concatenated data.</p></li>
@@ -4977,7 +5069,7 @@ description: This training class defines a train_func which follows a training
 <span class="ot">&gt;</span> <span class="co">-- the 178 is located at the second matrix</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">dist</span>
 <span class="dv">0.3402419188674</span></code></pre>
-<h3 id="pointmatrix-kdtget_point_matrixid"><a href="#pointmatrix-kdtget_point_matrixid"><span class="header-section-number">23.2.5</span> <code>point,matrix = kdt:get_point_matrix(id)</code></a></h3>
+<h3 id="pointmatrix-kdtget_point_matrixid"><a href="#pointmatrix-kdtget_point_matrixid"><span class="header-section-number">24.2.5</span> <code>point,matrix = kdt:get_point_matrix(id)</code></a></h3>
 <p>This method receives a number <code>id</code> of a point in the <code>kdtree</code> object (as returned by <code>kdt:searchNN(...)</code> method), and returns a <code>point</code> which is a <code>matrix</code> of size <code>1xD</code> with the corresponding point data, and the <code>matrix</code> object where the point is contained. Be careful, this method returns a reference to the original data, any change in the data will led to unexpected behavior of the <code>kdtree</code> object.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">NN</span> <span class="ot">=</span> <span class="kw">kdt</span>:get_point_matrix<span class="ot">(</span><span class="kw">id</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">NN</span>
@@ -4986,7 +5078,7 @@ description: This training class defines a train_func which follows a training
 <span class="ot">&gt;</span> <span class="ot">=</span> m2<span class="ot">(</span><span class="kw">id</span><span class="ot">-</span><span class="dv">100</span><span class="ot">,</span><span class="st">':'</span><span class="ot">)</span>
  <span class="dv">0.657501</span>   <span class="ot">-</span><span class="dv">0.604099</span>    <span class="dv">0.426221</span>   <span class="ot">-</span><span class="dv">0.421949</span>   <span class="ot">-</span><span class="dv">0.32904</span>     <span class="dv">0.75809</span>   
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span><span class="ot">,</span><span class="dv">6</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xc7ceb0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xc754b0</span><span class="ot">]</span></code></pre>
-<h3 id="result-kdtsearchknnkmatrix"><a href="#result-kdtsearchknnkmatrix"><span class="header-section-number">23.2.6</span> <code>result = kdt:searchKNN(K,matrix)</code></a></h3>
+<h3 id="result-kdtsearchknnkmatrix"><a href="#result-kdtsearchknnkmatrix"><span class="header-section-number">24.2.6</span> <code>result = kdt:searchKNN(K,matrix)</code></a></h3>
 <p>This method performs the K-Nearest-Neighbors search, using the given <code>K</code> as number of neighbors and the given <code>matrix</code> (with size <code>1xD</code>) as data point. The method returns a table with pairs <code>id,distance</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">result</span> <span class="ot">=</span> <span class="kw">kdt</span>:searchKNN<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span>matrix<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="kw">D</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">result</span>
@@ -4996,13 +5088,13 @@ description: This training class defines a train_func which follows a training
 <span class="dv">40</span>  <span class="dv">0.54756417013329</span>
 <span class="dv">101</span> <span class="dv">0.5931407024824</span>
 <span class="dv">166</span> <span class="dv">0.66157509210318</span></code></pre>
-<h3 id="class-knn.kdtree.classifyknnresult-get_class_function"><a href="#class-knn.kdtree.classifyknnresult-get_class_function"><span class="header-section-number">23.2.7</span> <code>class = knn.kdtree.classifyKNN(result, get_class_function)</code></a></h3>
+<h3 id="class-knn.kdtree.classifyknnresult-get_class_function"><a href="#class-knn.kdtree.classifyknnresult-get_class_function"><span class="header-section-number">24.2.7</span> <code>class = knn.kdtree.classifyKNN(result, get_class_function)</code></a></h3>
 <p>This method receives the result of <code>kdt:searchKNN(...)</code> method and a function which transforms a pattern <code>id</code> in a class. All the result pairs are traversed, computing the corresponding class from each <code>id</code>. The majority vote class will be returned. Normally, the <code>get_class_function</code> will be a function which looks into a <code>dataset</code>, a Lua table, or a <code>matrix</code>, looking for the class of the corresponding <code>id</code> number. In some tasks, because of the order of the data, it is possible to compute the class with a math operation. It depends on your data and your experiment framework how to implement this function.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">best_class</span> <span class="ot">=</span> <span class="kw">knn</span><span class="ot">.</span><span class="kw">kdtree</span><span class="ot">.</span>classifyKNN<span class="ot">(</span><span class="kw">result</span><span class="ot">,</span>
                                       <span class="kw">function</span><span class="ot">(</span><span class="kw">id</span><span class="ot">)</span> <span class="kw">return</span> <span class="kw">id</span>%<span class="dv">10</span> <span class="kw">end</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">best_class</span>
 <span class="dv">2</span></code></pre>
-<h3 id="tableclsbest-knn.kdtree.posteriorknnresult-get_cls_func"><a href="#tableclsbest-knn.kdtree.posteriorknnresult-get_cls_func"><span class="header-section-number">23.2.8</span> <code>table,cls,best = knn.kdtree.posteriorKNN(result, get_cls_func)</code></a></h3>
+<h3 id="tableclsbest-knn.kdtree.posteriorknnresult-get_cls_func"><a href="#tableclsbest-knn.kdtree.posteriorknnresult-get_cls_func"><span class="header-section-number">24.2.8</span> <code>table,cls,best = knn.kdtree.posteriorKNN(result, get_cls_func)</code></a></h3>
 <p>This method receives the result of <code>kdt:searchKNN(...)</code> method and a function <code>get_cls_func</code> which transforms a pattern <code>id</code> in a class. All the result pairs are traversed, computing the class posterior probability. A table with pairs of <code>{class,log posterior}</code> is returned. The posterior is computed considering the negative of euclidean squared distances as log-scores, and normalizing over all the log-scores in the <code>result</code> table. In theory, as more <code>K</code> neighbors were taken, the better posterior will be obtained. However, in practice, with values of <code>K</code> between 10 and 20 could be enough. <strong>Note</strong> that the posteriors table is traversed using <code>pairs</code>, not <code>ipairs</code>, because two reasons: first, the class identifier could be anything, not only a number, it depends in your <code>get_class_function</code>; and second, even with numeric class, identifiers not all the classes has to be present in the <code>result</code> table, so the posteriors table is not an array, it could contains gaps.</p>
 <p>Additionally to the <code>posteriors</code> table, this function returns the maximum posterior <code>cls</code> class and its value <code>best</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">result</span> <span class="ot">=</span> <span class="kw">kdt</span>:searchKNN<span class="ot">(</span><span class="dv">20</span><span class="ot">,</span>matrix<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="kw">D</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">))</span>
@@ -5021,7 +5113,7 @@ description: This training class defines a train_func which follows a training
 <span class="ot">&gt;</span> <span class="co">-- in this example, the best class is 9, has the maximum posterior</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">bestcls</span><span class="ot">,</span><span class="kw">best</span><span class="ot">)</span>
 <span class="dv">9</span>   <span class="ot">-</span><span class="dv">1.6785405659992</span></code></pre>
-<h3 id="predictedlogp-knn.kdtree.regressionknnresult-get_tgt_func"><a href="#predictedlogp-knn.kdtree.regressionknnresult-get_tgt_func"><span class="header-section-number">23.2.9</span> <code>predicted,logp = knn.kdtree.regressionKNN(result, get_tgt_func)</code></a></h3>
+<h3 id="predictedlogp-knn.kdtree.regressionknnresult-get_tgt_func"><a href="#predictedlogp-knn.kdtree.regressionknnresult-get_tgt_func"><span class="header-section-number">24.2.9</span> <code>predicted,logp = knn.kdtree.regressionKNN(result, get_tgt_func)</code></a></h3>
 <p>This function receives a <code>result</code> table and a <code>get_tgt_func</code>, and computes a prediction which is a weighted mean of the neighbors in <code>result</code>, weighted by the posteriors computed in a similar fashion as <code>posteriorsKNN</code> function, but ignoring the marginalization over classes.</p>
 <p>The <code>get_tgt_func</code> is a Lua function which receives a training pattern <code>id</code> and returns the target (predicted) value associated with it. The returned value must be an instance of <code>matrix</code>, a Lua <code>table</code> or a Lua <code>number</code>. In any case, the <code>predicted</code> value will be a <code>matrix</code>.</p>
 <p>Additionally, this functions returns the the <code>logp</code> with the log-posterior of every neighbor.</p>
@@ -5030,10 +5122,10 @@ description: This training class defines a train_func which follows a training
     <span class="kw">return</span> <span class="kw">price_of_id</span>
   <span class="kw">end</span>
 <span class="ot">&gt;</span> <span class="kw">predicted</span> <span class="ot">=</span> <span class="kw">knn</span><span class="ot">.</span><span class="kw">kdtree</span><span class="ot">.</span>regressionKNN<span class="ot">(</span><span class="kw">result</span><span class="ot">,</span> <span class="kw">price</span><span class="ot">)</span></code></pre>
-<h1 id="hyperparameter-optimization-tool"><a href="#hyperparameter-optimization-tool"><span class="header-section-number">24</span> Hyperparameter Optimization tool</a></h1>
-<h2 id="introduction-22"><a href="#introduction-22"><span class="header-section-number">24.1</span> Introduction</a></h2>
+<h1 id="hyperparameter-optimization-tool"><a href="#hyperparameter-optimization-tool"><span class="header-section-number">25</span> Hyperparameter Optimization tool</a></h1>
+<h2 id="introduction-23"><a href="#introduction-23"><span class="header-section-number">25.1</span> Introduction</a></h2>
 <p>Currently, the most widely used hyperparameter optimization technique is grid search. Recently, random search is proposed as an easy method which could obtain interesting good results (competitive with grid search, even better in some tasks) <a href="http://jmlr.csail.mit.edu/papers/volume13/bergstra12a/bergstra12a.pdf">2012 Bergstra and Bengio</a>.</p>
-<h2 id="random-search-hyperparameter-optimization"><a href="#random-search-hyperparameter-optimization"><span class="header-section-number">24.2</span> Random search hyperparameter optimization</a></h2>
+<h2 id="random-search-hyperparameter-optimization"><a href="#random-search-hyperparameter-optimization"><span class="header-section-number">25.2</span> Random search hyperparameter optimization</a></h2>
 <p>In APRIL-ANN it is possible to do random search hyperparameter optimization using the script located at:</p>
 <p><code>tools/trainable/random-search-hyperparemeter-optimization.lua</code></p>
 <p>This scripts receives a configuration Lua file like this:</p>
@@ -5073,18 +5165,18 @@ description: This training class defines a train_func which follows a training
 <p>The random search executes a script which receives non positional command line options. The <code>option</code> field indicates the string which will be concatenated as prefix of the value. So, if the script needs an option like this: <code>--blah=NUMBER</code>, the field may be: <code>option=&quot;--blah=&quot;</code>.</p>
 <p>An <code>option</code> field could be <code>nil</code>, indicating that this hyperparameter is not used at the script, but it is needed in <code>filter</code> functions.</p>
 <p><strong>WARNING!!!</strong> variable params of each filter funtion always has string type, in order to ensure that the required number of precission digits is correct. So, you need to use <code>tonumber(hyperparam[TAG])</code> in order to compare two numbers, and also is recommended to modify hyperaparams using string type values.</p>
-<h3 id="command-line-execution"><a href="#command-line-execution"><span class="header-section-number">24.2.1</span> Command line execution</a></h3>
+<h3 id="command-line-execution"><a href="#command-line-execution"><span class="header-section-number">25.2.1</span> Command line execution</a></h3>
 <p>The execution of the procedure follows this syntax:</p>
 <p><code>april-ann tools/trainable/random-search-hyperparemeter-optimization.lua configuration-script.lua [ARGS]</code></p>
 <p>where <code>ARGS</code> follows this syntax:</p>
 <p><code>ARGS : ARGS [ &quot;all_hyperparams.TAG.value='blah'&quot; | &quot;global_vars.working_dir='blah'&quot; | &quot;global_vars.n=blah&quot; ... ]</code></p>
 <p>where <code>all_hyperparams</code> is a Lua table (associates tag names with hyperparmeter fields) which contains the fixed and randomized parameters of <code>configuration-script.lua</code>, so it is possible to modify any parameter field (option, value/s, sampling, prec, tag, values.min, values.max, ...) from the command line, and <code>global_vars</code> is a Lua table which contains the rest parameters of <code>configuration-script.lua</code> (seed, n, exec, script, working_dir, filter). All this command line arguments must be valid Lua code.</p>
-<h1 id="faq"><a href="#faq"><span class="header-section-number">25</span> FAQ</a></h1>
+<h1 id="faq"><a href="#faq"><span class="header-section-number">26</span> FAQ</a></h1>
 <ol style="list-style-type: decimal">
 <li><p><a href="99-FAQ#is-it-possible-to-use-a-larger-bunch_size-at-validation-step">Is it possible to use a larger bunch_size at validation step?</a></p></li>
 <li><p><a href="99-FAQ#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions">Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></p></li>
 </ol>
-<h5 id="is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><a href="#is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><span class="header-section-number">25.0.0.0.1</span> Is it possible to use a larger <code>bunch_size</code> at validation step?</a></h5>
+<h5 id="is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><a href="#is-it-possible-to-use-a-larger-bunch_size-at-validation-step"><span class="header-section-number">26.0.0.0.1</span> Is it possible to use a larger <code>bunch_size</code> at validation step?</a></h5>
 <p>Yes, it is. A field <code>bunch_size</code> could be defined at the table received by <code>train_dataset</code> and <code>validate_dataset</code> methods of <code>trainable.supervised_trainer</code> objects:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">trainer</span>:train_dataset<span class="ot">{</span>
   <span class="kw">input_dataset</span>  <span class="ot">=</span> <span class="kw">in_ds</span><span class="ot">,</span>
@@ -5097,7 +5189,7 @@ description: This training class defines a train_func which follows a training
   <span class="kw">output_dataset</span> <span class="ot">=</span> <span class="kw">out_ds</span><span class="ot">,</span>
   <span class="kw">bunch_size</span>     <span class="ot">=</span> <span class="dv">1024</span><span class="ot">,</span> <span class="co">-- VALIDATION BUNCH SIZE</span>
 <span class="ot">}</span></code></pre>
-<h5 id="why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><a href="#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><span class="header-section-number">25.0.0.0.2</span> Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></h5>
+<h5 id="why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><a href="#why-is-sdae-training-stopping-after-the-first-layer-showing-an-error-output-of-incorrect-matrix-dimensions"><span class="header-section-number">26.0.0.0.2</span> Why is SDAE training stopping after the first layer showing an error output of incorrect matrix dimensions?</a></h5>
 <p>It is a common mistake, probably you forget to use the parameter which is received by <code>noise_pipeline</code> functions. See this example:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">INPUT_DATASET</span> <span class="ot">=</span> <span class="kw">whatever</span><span class="ot">...</span>
  <span class="ot">...</span>
@@ -5115,13 +5207,13 @@ description: This training class defines a train_func which follows a training
                                 <span class="ot">}</span>
                        <span class="kw">end</span> <span class="ot">}</span>
  <span class="ot">...</span></code></pre>
-<h1 id="license"><a href="#license"><span class="header-section-number">26</span> LICENSE</a></h1>
+<h1 id="license"><a href="#license"><span class="header-section-number">27</span> LICENSE</a></h1>
 <ul>
 <li><p>APRIL-ANN, Copyright (c) 2012-2014, ESET, Universidad CEU-Cardenal Herrera, (F. Zamora)</p></li>
 <li><p>APRIL-ANN, Copyright (c) 2012-2014, DSIC, Universitat Politècncia de València (S. España, J. Pastor, A. Palacios)</p></li>
 <li><p>April, Copyright (c) 2006-2012, DSIC, Universitat Politècnica de València (S. España, J. Gorbe, F. Zamora)</p></li>
 </ul>
-<h2 id="gnu-general-public-license"><a href="#gnu-general-public-license"><span class="header-section-number">26.1</span> GNU GENERAL PUBLIC LICENSE</a></h2>
+<h2 id="gnu-general-public-license"><a href="#gnu-general-public-license"><span class="header-section-number">27.1</span> GNU GENERAL PUBLIC LICENSE</a></h2>
 <pre><code>                GNU GENERAL PUBLIC LICENSE
                    Version 3, 29 June 2007</code></pre>
 <p>Copyright (C) 2007 Free Software Foundation, Inc. <a href="http://fsf.org/">http://fsf.org/</a> Everyone is permitted to copy and distribute verbatim copies of this license document, but changing it is not allowed.</p>
@@ -5363,9 +5455,9 @@ under certain conditions; type `show c' for details.</code></pre>
 <p>The hypothetical commands <code>show w' and</code>show c' should show the appropriate parts of the General Public License. Of course, your program's commands might be different; for a GUI interface, you would use an &quot;about box&quot;.</p>
 <p>You should also get your employer (if you work as a programmer) or school, if any, to sign a &quot;copyright disclaimer&quot; for the program, if necessary. For more information on this, and how to apply and follow the GNU GPL, see <a href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>.</p>
 <p>The GNU General Public License does not permit incorporating your program into proprietary programs. If your program is a subroutine library, you may consider it more useful to permit linking proprietary applications with the library. If this is what you want to do, use the GNU Lesser General Public License instead of this License. But first, please read <a href="http://www.gnu.org/philosophy/why-not-lgpl.html">http://www.gnu.org/philosophy/why-not-lgpl.html</a>.</p>
-<h2 id="lua-license"><a href="#lua-license"><span class="header-section-number">26.2</span> Lua license</a></h2>
+<h2 id="lua-license"><a href="#lua-license"><span class="header-section-number">27.2</span> Lua license</a></h2>
 <p>Lua originaly is under the terms of MIT license. However the version used here has minimal modifications and is sublicensed as GPL v3.</p>
-<h3 id="lua-original-license"><a href="#lua-original-license"><span class="header-section-number">26.2.1</span> Lua original License</a></h3>
+<h3 id="lua-original-license"><a href="#lua-original-license"><span class="header-section-number">27.2.1</span> Lua original License</a></h3>
 <p>Lua is licensed under the terms of the MIT license reproduced below. This means that Lua is free software and can be used for both academic and commercial purposes at absolutely no cost.</p>
 <p>For details and rationale, see http://www.lua.org/license.html .</p>
 <p>Copyright © 1994–2013 Lua.org, PUC-Rio.</p>
