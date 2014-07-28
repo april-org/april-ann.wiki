@@ -4869,11 +4869,15 @@ description: This training class defines a train_func which follows a training
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="ot">(</span> <span class="kw">class</span><span class="ot">.</span>super<span class="ot">(</span><span class="kw">cls2</span><span class="ot">)</span> <span class="ot">==</span> <span class="kw">cls1</span> <span class="ot">)</span>
 <span class="kw">true</span></code></pre>
 <h3 id="class_table-class.ofobject"><a href="#class_table-class.ofobject"><span class="header-section-number">23.3.4</span> class_table = class.of(object)</a></h3>
-<p>Returns the class table of the given object instance.</p>
+<p>Returns the class table of the given object instance. In case the given parameter is a Lua value but not an object, it returns <code>nil</code>. So, this method can be used also to ask if a Lua value is or not an object.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">o</span> <span class="ot">=</span> cls1<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="ot">(</span> <span class="kw">class</span><span class="ot">.</span>of<span class="ot">(</span><span class="kw">o</span><span class="ot">)</span> <span class="ot">==</span> <span class="kw">cls1</span> <span class="ot">)</span>
-<span class="kw">true</span></code></pre>
+<span class="kw">true</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">class</span><span class="ot">.</span>of<span class="ot">(</span> <span class="ot">{}</span> <span class="ot">)</span>
+<span class="kw">nil</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">class</span><span class="ot">.</span>of<span class="ot">(</span> <span class="dv">5</span> <span class="ot">)</span>
+<span class="kw">nil</span></code></pre>
 <h3 id="class.extendclass_table-key-value"><a href="#class.extendclass_table-key-value"><span class="header-section-number">23.3.5</span> class.extend(class_table, key, value)</a></h3>
 <p>Extends the given class table with the addition of a new key=value pair into the object instance table. It throws an error if the 1st parameter is not a class table.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">cls1</span><span class="ot">,</span><span class="kw">cls1_methods</span> <span class="ot">=</span> class<span class="ot">(</span><span class="st">&quot;cls1&quot;</span><span class="ot">)</span>
