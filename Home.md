@@ -5,6 +5,9 @@ incomplete. Please, don't hesitate to contact with us if you have any
 question. You can write an *issue* or an email:
 `francisco ( dot ) zamora ( at ) uch ( dot ) ceu (dot) es`
 
+Note that this documentation is for users, developers must review also
+the Doxygen documentation as explained in the [README](https://github.com/pakozm/april-ann/blob/master/README.md).
+
 This documentation is also available in the following formats:
 
 - [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/WIKI.pdf),
