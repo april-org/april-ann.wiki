@@ -1,4 +1,4 @@
-## APRIL-ANN v0.3.1
+## APRIL-ANN v0.4.0
 
 Welcome to the APRIL-ANN wiki! The following sections are eternally
 incomplete. Please, don't hesitate to contact with us if you have any
