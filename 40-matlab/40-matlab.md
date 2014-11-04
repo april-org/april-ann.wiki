@@ -53,7 +53,7 @@ the name of the variables. All the Matlab variables will be allocated at a Lua
 table, indexed by the name of the variable.
 
 ```Lua
-> a_table = matlab.read("test1.mat", false) -- the false is optional
+> a_table = matlab.read("test1.mat")
 # Loading matrix float element: 	x
 > print(a_table.x)
  1.34187    -1.77726    -1.73478    ...
@@ -61,10 +61,6 @@ table, indexed by the name of the variable.
 -0.254006   -2.86238     0.877438   ...
  ...         ...         ...        ...
 ```
-
-It is possible to add an **optional boolean second argument** to `matlab.read`
-indicating that the matrices (only float matrices) must be loaded in `col_major`
-order. If not given, it is taken as `false`.
 
 It is also possible to print all the info contained at the table using
 the `print` or `tostring` functions. The following example shows

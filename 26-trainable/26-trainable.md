@@ -107,7 +107,7 @@ with the following **optional** fields:
   but with ANN component output.
   
 - `weights`: a dictionary (table, or a `matrix.dict` instance) with strings as
-  keys and instances of `matrix` (col_major) as values. If given, the connection
+  keys and instances of `matrix` as values. If given, the connection
   objects used by the components will be taken from this dictionary, so, the
   sizes must be equals.  It could be used to initialize certain components with
   a given initial parameters.
@@ -360,7 +360,7 @@ The following code shows at screen all the weight matrices:
  0         
  0         
  0         
-# Matrix of size [10,1] in col_major [0x10aca60 data= 0x10acb20]
+# Matrix of size [10,1] [0x10aca60 data= 0x10acb20]
  0.0575503   0.0516265  -0.0306808   0.035404    0.0118243  ...
  0.0281929   0.0877731   0.0842627  -0.0379949  -0.091877   ...
 -0.0332023   0.0576623  -0.0335078   0.0251189  -0.0578111  ...
@@ -371,7 +371,7 @@ The following code shows at screen all the weight matrices:
 -0.00439932  0.0975324   0.00736945  0.013484   -0.079681   ...
 -0.0859327   0.0332012   0.0374489  -0.0555631  -0.0308727  ...
  0.0375495  -0.0474079   0.0450424  -0.0822513  -0.00803252 ...
-# Matrix of size [10,10] in col_major [0x10fe150 data= 0x10fe210]
+# Matrix of size [10,10] [0x10fe150 data= 0x10fe210]
 ```
 
 ### Component methods

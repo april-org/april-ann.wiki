@@ -149,7 +149,7 @@ features by columns. The function returns the same `matrix` as given.
 
 This function implements standard PCA algorithm, based on covariance matrix
 computation, and Singular Values Decomposition (SVD). The function receives a
-`matrix` (recommended in `col_major`), where features are columns, and data
+`matrix`, where features are columns, and data
 samples are by rows, that is, for `M` patterns and `N` features, the `matrix`
 will be of `MxN` size. The function needs that input `matrix` was normalized,
 normally by centering the mean of each pattern (for example, using
@@ -170,7 +170,7 @@ The function return three `matrix` objects, where:
 
 ```Lua
 > -- 10000 patterns, 100 features
-> m = matrix.col_major(10000,100):uniformf(1, 2, random(1234))
+> m = matrix(10000,100):uniformf(1, 2, random(1234))
 > m = stats.mean_centered_by_pattern(m)
 > U,S,VT = stats.pca(m)
 ```
@@ -212,7 +212,7 @@ returns a **new allocated** `matrix`, result of applying the whitening process.
 > m = img:to_grayscale():matrix()
 > ds = dataset.matrix(m, { patternSize={16,16}, stepSize={16,16},
                            numSteps={100,10} })
-> data_matrix = ds:toMatrix():clone("col_major")
+> data_matrix = ds:toMatrix():clone()
 > data_matrix = stats.mean_centered_by_pattern(data_matrix)
 > -- PCA computation
 > U,S,VT = stats.pca(data_matrix)
@@ -220,7 +220,7 @@ returns a **new allocated** `matrix`, result of applying the whitening process.
 > data_whitened = stats.pca_whitening(data_matrix, U, S, 0.02)
 > = data_whitened
 Large matrix, not printed to display
-# Matrix of size [1000,256] in col_major [0x1be71b0 data= 0x1b23540]
+# Matrix of size [1000,256] [0x1be71b0 data= 0x1b23540]
 ```
 
 If you want, it is possible to do dimension reduction by given `U` and `S`
@@ -231,7 +231,7 @@ matrix slices, instead of the whole matrices.
 > out = stats.pca_whitening(data_matrix, U(':','1:100'), S('1:100'), 0.02)
 > = out
 Large matrix, not printed to display
-# Matrix of size [1000,100] in col_major [0xe5c070 data= 0xe5c140]
+# Matrix of size [1000,100] [0xe5c070 data= 0xe5c140]
 ```
 
 See also documentation of `ann.components.pca_whitening` (when available).

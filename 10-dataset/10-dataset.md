@@ -399,7 +399,7 @@ function ds_join_methods:patternSize() return self.pattern_size end
  
 function ds_join_methods:getPattern(idx)
   -- use the given matrix or construct a new one
-  local m = matrix.col_major(1,self:patternSize())
+  local m = matrix(1,self:patternSize())
   local col_pos = 1
   for _,ds in ipairs(self.data) do
     local psize  = ds:patternSize()
@@ -412,7 +412,7 @@ end
 
 function ds_join_methods:getPatternBunch(idxs)
   -- use the given matrix or construct a new one
-  local m = matrix.col_major(#idxs,self:patternSize())
+  local m = matrix(#idxs,self:patternSize())
   assert(m:dim(1)==#idxs and m:dim(2)==self:patternSize())
   local col_pos = 1
   for _,ds in ipairs(self.data) do

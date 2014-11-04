@@ -352,22 +352,22 @@ for ANNs:
 The `tokens.matrix` abstraction could be constructed as follows:
 
 ```Lua
-> m = matrix.col_major(2,2,{1,2,3,4})
+> m = matrix(2,2,{1,2,3,4})
 > t = tokens.matrix(m)
 > = t
 instance 0xc218b0 of tokens.matrix
 > = t:get_matrix()
 1 2
 3 4
-# Matrix of size [2,2] in col_major [0x1450440 data= 0x13ebdb0]
+# Matrix of size [2,2] [0x1450440 data= 0x13ebdb0]
 ```
 
 For simplicity, any token instance has the method `get_matrix()` defined, which
 returns the underlying matrix or `nil` in case of a the given token is not a
 `tokens.matrix` instance.
 
-**NOTE** that ANN components work with `col_major` matrices, and with `csr`
-sparse matrices.
+**NOTE** that ANN components work with dense matrix or with `csr` sparse
+matrices.
 
 ### Components basis
 
@@ -414,24 +414,24 @@ initialized, so they contains memory trash.
 > c:reset() -- set to zero all the things
 > o:execute(function()
               -- the true indicates training
-              output_token=c:forward(matrix.col_major(1,2,{0,1}), true)
+              output_token=c:forward(matrix(1,2,{0,1}), true)
               -- gradient with desired output 1
               output_error=c:backprop(l:gradient(output_token,
-                                                 matrix.col_major(1,1,{1})))
+                                                 matrix(1,1,{1})))
               grad = c:compute_gradients(grad)
               return l:compute_loss(output_token,
-			                        matrix.col_major(1,1,{1}),
+			                        matrix(1,1,{1}),
                      grad
             end, c:copy_weights())
-> output_token=c:forward(matrix.col_major(1,2,{0,1}))
+> output_token=c:forward(matrix(1,2,{0,1}))
 > print(output_token:get_matrix()) -- the output is closer to 1
 0.2
-# Matrix of size [1,1] in col_major [0xb01ce0 data= 0xad97d0]
+# Matrix of size [1,1] [0xb01ce0 data= 0xad97d0]
 ```
 
 ### Methods common to all the components
 
-**Note** that all matrices must be in `col_major` and with at least two dimensions.
+**Note** that all matrices must had at least two dimensions.
 All computations are done in bunch mode (using mini-batches) and the first dimension size
 is the number of patterns contained by the bunch.
 The rest of dimensions must complain the input constrains of the component. A lot of components
@@ -520,11 +520,10 @@ tokens:
 
 ### Weights matrices and bias vectors
 
-Components which require weights has internally a `matrix` instance in
-`col_major` format. This object is allocated calling the build method of the
-components (or using the build method of a trainer), and is identified by the
-weigths_name property, so components with the **same** weigths_name **share**
-the same connections object.
+Components which require weights has internally a `matrix` instance. This object
+is allocated calling the build method of the components (or using the build
+method of a trainer), and is identified by the weigths_name property, so
+components with the **same** weigths_name **share** the same connections object.
 
 This matrices are defined with OUTPUTxINPUT size (output rows, input columns),
 so:
@@ -534,8 +533,7 @@ so:
 
 - Weight matrices: contain OUTPUTSxINPUTS weights.
 
-Connections are stored internally at column major, but externally they are
-viewed as row major. Therefore, the weights matrices has this format:
+The weights matrices has this format:
 
 ```
 w(i1,o1)  w(i2,o1)  w(i3,o1)  ...
@@ -585,7 +583,7 @@ size, and the `name` of the component.
 ```Lua
 > c1 = ann.components.base{ name="base1" }
 > c2 = ann.components.base()
-> input = matrix.col_major(10,10):uniformf(0,1,random(237))
+> input = matrix(10,10):uniformf(0,1,random(237))
 > output = c2:forward(input):get_matrix()
 > = output:equals(input)
 true
@@ -616,21 +614,21 @@ the input patterns (first dimension of the bunch).
  3
  4
  5
-# Matrix of size [5,1] in col_major [0x162eb00 data= 0x16b0260]
-> input = matrix.col_major(4,5):linspace()
+# Matrix of size [5,1] [0x162eb00 data= 0x16b0260]
+> input = matrix(4,5):linspace()
 > = input
  1           2           3           4           5
  6           7           8           9           10
  11          12          13          14          15
  16          17          18          19          20
-# Matrix of size [4,5] in col_major [0x185a3d0 data= 0x17e18d0]
+# Matrix of size [4,5] [0x185a3d0 data= 0x17e18d0]
 > output = b1:forward(input):get_matrix()
 > = output
  2           4           6           8           10
  7           9           11          13          15
  12          14          16          18          20
  17          19          21          23          25
-# Matrix of size [4,5] in col_major [0x185b370 data= 0x1718450]
+# Matrix of size [4,5] [0x185b370 data= 0x1718450]
 > -- the bias component executes the following operation
 > for i=1,input:dim(1) do input(i,':'):axpy(1.0, weights('b1'):transpose()) end
 > = input
@@ -638,7 +636,7 @@ the input patterns (first dimension of the bunch).
  7           9           11          13          15
  12          14          16          18          20
  17          19          21          23          25
-# Matrix of size [4,5] in col_major [0x185a3d0 data= 0x17e18d0]
+# Matrix of size [4,5] [0x185a3d0 data= 0x17e18d0]
 ```
 
 #### `ann.components.dot_product{ ... }`
@@ -671,25 +669,25 @@ and `I` is the number of inputs (input size). The constructor receives:
  9           10          11          12
  13          14          15          16
  17          18          19          20
-# Matrix of size [5,4] in col_major [0x186e620 data= 0x182b050]
-> input = matrix.col_major(3,4):linspace()
+# Matrix of size [5,4] [0x186e620 data= 0x182b050]
+> input = matrix(3,4):linspace()
 > = input
  1           2           3           4
  5           6           7           8
  9           10          11          12
-# Matrix of size [3,4] in col_major [0x168f420 data= 0x1835190]
+# Matrix of size [3,4] [0x168f420 data= 0x1835190]
 > output = c:forward(input):get_matrix()
 > = output
  30          70          110         150         190
  70          174         278         382         486
  110         278         446         614         782
-# Matrix of size [3,5] in col_major [0x185ee70 data= 0x18655c0]
+# Matrix of size [3,5] [0x185ee70 data= 0x18655c0]
 > -- the performed operation is
 > = input * weights('w1'):transpose()
  30          70          110         150         190
  70          174         278         382         486
  110         278         446         614         782
-# Matrix of size [3,5] in col_major [0x1869f50 data= 0x1645e60]
+# Matrix of size [3,5] [0x1869f50 data= 0x1645e60]
 ```
 
 In case of very sparse inputs, it is possible to replace the input `matrix` by
@@ -701,7 +699,7 @@ from tokens to matrices.
 > -- a matrix with two rows:
 > -- first row: active components are the 3 with 1, and the 2 with 0.5
 > -- second row: active components are the 1 with 0.3
-> dense_input = matrix.col_major(2,4):zeros():set(1,3,1):set(1,2,0.5):set(2,1,0.3)
+> dense_input = matrix(2,4):zeros():set(1,3,1):set(1,2,0.5):set(2,1,0.3)
 > sparse_input = matrix.sparse( dense_input )
 > = sparse_input
  0           0.5         1           0
@@ -711,13 +709,13 @@ from tokens to matrices.
 > = output
  4           10          16          22          28
  0.3         1.5         2.7         3.9         5.1
-# Matrix of size [2,5] in col_major [0x18612d0 data= 0x17fb8a0]
+# Matrix of size [2,5] [0x18612d0 data= 0x17fb8a0]
 > -- which is equivalent to the following
 > output = c:forward(dense_input):get_matrix()
 > = output
  4           10          16          22          28
  0.3         1.5         2.7         3.9         5.1
-# Matrix of size [2,5] in col_major [0x185ee70 data= 0x1636e60]
+# Matrix of size [2,5] [0x185ee70 data= 0x1636e60]
 ```
 
 #### `ann.components.hyperplane{ ... }`
@@ -752,10 +750,10 @@ receives:
 > for name,w in pairs(weights) do print(name) print(w) end
 w1
 Large matrix, not printed to display
-# Matrix of size [256,128] in col_major [0x185ee70 data= 0x16ae840]
+# Matrix of size [256,128] [0x185ee70 data= 0x16ae840]
 b1
 Large matrix, not printed to display
-# Matrix of size [256,1] in col_major [0x1869120 data= 0x165d540]
+# Matrix of size [256,1] [0x1869120 data= 0x165d540]
 ```
 ### Activation function components
 
@@ -792,16 +790,16 @@ Large matrix, not printed to display
 > for name,w in pairs(weights) do print(name) print(w) end
 w0
 Large matrix, not printed to display
-# Matrix of size [200,100] in col_major [0x1863df0 data= 0x1668030]
+# Matrix of size [200,100] [0x1863df0 data= 0x1668030]
 w2
 Large matrix, not printed to display
-# Matrix of size [40,200] in col_major [0x186bfd0 data= 0x17c71b0]
+# Matrix of size [40,200] [0x186bfd0 data= 0x17c71b0]
 b1
 Large matrix, not printed to display
-# Matrix of size [200,1] in col_major [0x186aee0 data= 0x18159f0]
+# Matrix of size [200,1] [0x186aee0 data= 0x18159f0]
 b3
 Large matrix, not printed to display
-# Matrix of size [40,1] in col_major [0x186d6d0 data= 0x175c910]
+# Matrix of size [40,1] [0x186d6d0 data= 0x175c910]
 ```
 
 #### `ann.components.join()`
@@ -824,16 +822,11 @@ Large matrix, not printed to display
 
 ### Convolutional components
 
-This components are used to build Convolutional Neural Networks. This components
-work with input matrices at `col_major` order. If you use `dataset.matrix`, your
-patterns will be flattened at converted into a one dimensional matrix. This
-forces to add a `rewrap` components at the beginning of your ANN. Besides, the
-dimensions ordering is backwards, so if your `dataset.matrix` is working with
-images of 20x30 pixels, your need to rewrap the images to 1x30x20 pixels (the
-first dimension is the number of planes). If you have a RGB color image, be sure
-that your `row_major` matrix is of 20x30x3, so your ANN rewraps it to 3x30x20
-(having 3 input planes). Follows an example of a FULL CNN for MNIST task (28x28
-pixels, images of digits):
+This components are used to build Convolutional Neural Networks. If you use
+`dataset.matrix`, your patterns will be flattened at converted into a one
+dimensional matrix. This forces to add a `rewrap` components at the beginning of
+your ANN. Follows an example of a FULL CNN for MNIST task (28x28 pixels, images
+of digits):
 
 ```Lua
 -- tables for the CNN configuration

@@ -80,15 +80,15 @@ the `<tab>` key.
 
 ```Lua
 > matrix.<tab><tab>
-_NAME               dict                fromString          meta_instance
-_VERSION            fromFilename        fromTabFilename     row_major
-__sliding_window__  fromHEX             join                saveImage
-as                  fromMMap            loadImage           saveRAW
-col_major           fromPNM             loadfile            savefile
-> matrix.col<tab>
-> matrix.col_major<tab><tab>
-col_major
-> matrix.col_major
+_NAME               dict                fromString          ...
+_VERSION            fromFilename        fromTabFilename     ...
+__sliding_window__  fromHEX             join                ...
+as                  fromMMap            loadImage           ...
+...                 ...                 ...
+> matrix.fromTab<tab>
+> matrix.fromTabFilename<tab><tab>
+fromTabFilename
+> matrix.fromTabFilename
 ```
 
 ## XOR problem
