@@ -8,7 +8,7 @@ The interface of loss functions is the following:
 
 - `loss,loss_matrix = loss:compute_loss(input,target)`: this method computes the
   loss between two `tokens`, the `input` and the `target`. Normally they are
-  `tokens.matrix` containing a bi-dimensional `matrix` with size NxM, where N is
+  bi-dimensional `matrix` instances with size NxM, where N is
   the number of patterns in the bunch (mini-batch), and M is the number of
   outputs in the ANN component. The method returns two values, the `loss`, which
   is a number with the mean loss in the given bunch of patterns. The
@@ -17,11 +17,10 @@ The interface of loss functions is the following:
   functions, this loss `matrix` is of size 1, because the loss function is
   computed over the bunch of patterns, and is not separable.
   
-- `gradient = loss:gradient(input,target)`: this method computes the
-  gradient of the loss between the two `input` and the `target`. It returns
-  a `tokens.matrix` containing a bi-dimensional matrix with size NxM. Each
-  component of this `matrix` is the partial derivative ANN outputs respect to
-  the loss function.
+- `gradient = loss:gradient(input,target)`: this method computes the gradient of
+  the loss between the two `input` and the `target`. It returns a bi-dimensional
+  matrix with size NxM. Each component of this `matrix` is the partial
+  derivative ANN outputs respect to the loss function.
 
 - `loss,loss_matrix = loss:accum_loss(loss,loss_matrix)`: this method receives
   the output of `compute_loss` method, and accumulates the given loss in its

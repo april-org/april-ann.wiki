@@ -14,6 +14,8 @@ this token contains a `matrix`, but it is also possible to wrap `matrix.sparse`
 objects and token vectors. Every ANN component checks the token type, and
 specialized computations could be done depending in the token type.
 
+From Lua side, `matrix` instances can be given and taken as tokens.
+
 ## Abstract class: `tokens.base`
 
 This class defines the basic interface shared for all token types. It is an

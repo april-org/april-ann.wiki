@@ -497,9 +497,11 @@ to do specific things.
 
 This method executes one training step, using the given data:
 
-- `input` is a `token` with a bunch (mini-batch) of data.
+- `input` is a `token` with a bunch (mini-batch) of data, usually it is a
+  `matrix` instance, where rows are patterns and columns features.
 
-- `target` is a `token` with a bunch (mini-batch) of data.
+- `target` is a `token` with a bunch (mini-batch) of data. Usually it is a
+  `matrix` instance.
 
 - `loss` is a `ann.loss` function object. It is **optional**, if not given it
   uses the loss function object instantiated at the `trainer` object.
@@ -521,9 +523,11 @@ The method returns two values:
 
 This method executes one validate step, using the given data:
 
-- `input` is a `token` with a bunch (mini-batch) of data.
+- `input` is a `token` with a bunch (mini-batch) of data. It can be a `matrix`
+  instance.
 
-- `target` is a `token` with a bunch (mini-batch) of data.
+- `target` is a `token` with a bunch (mini-batch) of data. It can be a `matrix`
+  instance.
 
 - `loss` is a `ann.loss` function object. It is **optional**, if not given it
   uses the loss function object instantiated at the `trainer` object.
@@ -549,9 +553,11 @@ or gradient checking.
 
 The arguments are:
 
-- `input` is a `token` with a bunch (mini-batch) of data.
+- `input` is a `token` with a bunch (mini-batch) of data. It is usually a
+  `matrix` instance.
 
-- `target` is a `token` with a bunch (mini-batch) of data.
+- `target` is a `token` with a bunch (mini-batch) of data. It is usually a
+  `matrix` instance.
 
 - `loss` is a `ann.loss` function object. It is **optional**, if not given it
   uses the loss function object instantiated at the `trainer` object.
@@ -578,9 +584,11 @@ This method compute the gradients of the given data, and executes a gradient
 checking algorithm using numerical differentiation.
 The arguments are:
 
-- `input` is a `token` with a bunch (mini-batch) of data.
+- `input` is a `token` with a bunch (mini-batch) of data. It is usually a
+  `matrix` instance.
 
-- `target` is a `token` with a bunch (mini-batch) of data.
+- `target` is a `token` with a bunch (mini-batch) of data. It is usually a
+  `matrix` instance.
 
 - `boolean`, if `true`, it indicates high verbosity. It is **optional**, by
   default is `false`.
@@ -1087,11 +1095,11 @@ different traverse methods, depending in the given parameters.
 
 ### Lua iterator = `trainable.dataset_pair_iterator{ ... }`
 
-This iterator performs a synchronized traversal of two given datasets
-(normally it is a pair input/output). The function returns a Lua iterator
-which returns three values every time it is called: `input` pattern (a `token`),
-`output` pattern (a `token`), and a Lua table with the indexes of the patterns
-taken in the bunch.
+This iterator performs a synchronized traversal of two given datasets (normally
+it is a pair input/output). The function returns a Lua iterator which returns
+three values every time it is called: `input` pattern (a `token`, usually a
+`matrix` instance), `output` pattern (a `token`, usually a `matrix` instance),
+and a Lua table with the indexes of the patterns taken in the bunch.
 
 The available traversal modes are:
 
@@ -1142,7 +1150,7 @@ The available traversal modes are:
 This iterator performs a synchronized traversal of any number given datasets
 (normally it is a pair input/output). The function returns a Lua iterator
 which returns as many values as the number of given datasets plus one:
-one pattern (a `token`) for each dataset, plus a Lua table with the indexes of the patterns
+one pattern for each dataset, plus a Lua table with the indexes of the patterns
 taken in the bunch.
 
 The available traversal modes are:

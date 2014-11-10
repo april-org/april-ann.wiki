@@ -368,8 +368,8 @@ The unique restriction is that your Lua `dataset` couldn't be used as input to o
 However, the Lua `dataset` can use C++ objects or Lua objects without making any distinction.
 
 The following is a piece of a pure Lua `dataset.token` which replicates the
-behavior of `dataset.join`, but using tokens. `token_matrix` type is needed for instances which you
-want to join.
+behavior of `dataset.join`, but using tokens. `matrix` type is needed for
+instances which you want to join.
 
 ```Lua
 ds_join,ds_join_methods = class("utilities.ds_join", nil, )
@@ -404,10 +404,10 @@ function ds_join_methods:getPattern(idx)
   for _,ds in ipairs(self.data) do
     local psize  = ds:patternSize()
     local dest_m = m:slice({1,col_pos}, {1,psize})
-    dest_m:copy(ds:getPattern(idx):get_matrix())
+    dest_m:copy(ds:getPattern(idx))
     col_pos = col_pos + psize
   end
-  return tokens.matrix(m)
+  return m
 end
 
 function ds_join_methods:getPatternBunch(idxs)
@@ -418,9 +418,9 @@ function ds_join_methods:getPatternBunch(idxs)
   for _,ds in ipairs(self.data) do
     local psize  = ds:patternSize()
     local dest_m = m:slice({1,col_pos}, {#idxs,psize})
-    dest_m:copy(ds:getPatternBunch(idxs):get_matrix())
+    dest_m:copy(ds:getPatternBunch(idxs))
     col_pos = col_pos + psize
   end
-  return tokens.matrix(m)
+  return m
 end
 ```

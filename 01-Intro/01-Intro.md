@@ -36,7 +36,7 @@ method  Computes forward step with the given token
 description: Computes forward step with the given token
 
 parameters:
-	                1 An input token
+	                1 An input token (usually a matrix)
 	                2 A boolean indicating if the forward is
                           during_training or not. This information is used by
                           ann.components.actf objects to apply dropout
@@ -45,7 +45,7 @@ parameters:
                           is false.
 
 outputs:
-	                1 An output token
+	                1 An output token (usually a matrix)
 ```
 
 - Declare an instance of the class and execute `april_help(obj)`:
@@ -58,7 +58,7 @@ method  Computes forward step with the given token
 description: Computes forward step with the given token
 
 parameters:
-	                1 An input token
+	                1 An input token (usually a matrix)
 	                2 A boolean indicating if the forward is
                           during_training or not. This information is used by
                           ann.components.actf objects to apply dropout
@@ -67,7 +67,7 @@ parameters:
                           is false.
 
 outputs:
-	                1 An output token
+	                1 An output token (usually a matrix)
 ```
 
 ## Auto-completion
@@ -371,12 +371,13 @@ documentation:
   operations in Lua.
   
 - Abstract token definition. A token represents *anything*, and is used in
-  several parts of the toolkit for information interchange.
+  several parts of the toolkit for information interchange: `matrix` instances
+  can be wrapperd into a `tokens.matrix` instance, and they are interchangable
+  in ANN components.
   
-- Dataset abstraction. It has the ability to build powerful sliding windows
-  over matrices. At the same time, it is possible to filter datasets producing
-  new datasets on-the-fly. Two abstraction exists: standard `dataset`, and
-  `dataset.token`.
+- Dataset abstraction. It has the ability to build powerful sliding windows over
+  matrices. At the same time, it is possible to filter datasets producing new
+  datasets on-the-fly. Two abstraction exists: `dataset`, and `dataset.token`.
 
 - Artificial neural networks. Different packages are implemented to perform
   efficient training of ANNs. Three main concepts: ANN component, loss function

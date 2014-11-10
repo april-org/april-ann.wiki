@@ -342,29 +342,16 @@ that they **share** the same connections object.
 
 ### Tokens and matrices
 
-The components are integrated in Lua via the abstract class `token`, which has two specializations
-for ANNs:
+The components are integrated in Lua via the abstract class `token`, which has
+two specializations for ANNs:
 
 - `tokens.matrix` is a token which contains a `matrix` instance.
 
 - `tokens.sparse_matrix` is a token which contains a `matrix.sparse` instance.
 
-The `tokens.matrix` abstraction could be constructed as follows:
-
-```Lua
-> m = matrix(2,2,{1,2,3,4})
-> t = tokens.matrix(m)
-> = t
-instance 0xc218b0 of tokens.matrix
-> = t:get_matrix()
-1 2
-3 4
-# Matrix of size [2,2] [0x1450440 data= 0x13ebdb0]
-```
-
-For simplicity, any token instance has the method `get_matrix()` defined, which
-returns the underlying matrix or `nil` in case of a the given token is not a
-`tokens.matrix` instance.
+In any case, ANN components wrap the given `matrix` objects into a `token`,
+and unwrap `matrix` objects when returning a `token`. So, in practice, you can
+ignore the token/matrix association.
 
 **NOTE** that ANN components work with dense matrix or with `csr` sparse
 matrices.
@@ -374,7 +361,8 @@ matrices.
 All components has defined the following basic properties, which are tokens: input, output,
 error_input, and error_output. Four are the basic methods to train the components:
 
-- `table,table,component = build()`: this method reserves memory for weights and prepares the component to work with.
+- `table,table,component = build()`: this method reserves memory for weights and
+  prepares the component to work with.
 
 - `reset(iteration)`: it releases all the tokens internally allocated (or given
   by Lua), and receives the current iteration number. This iteration is not
@@ -424,7 +412,7 @@ initialized, so they contains memory trash.
                      grad
             end, c:copy_weights())
 > output_token=c:forward(matrix(1,2,{0,1}))
-> print(output_token:get_matrix()) -- the output is closer to 1
+> print(output_token) -- the output is closer to 1
 0.2
 # Matrix of size [1,1] [0xb01ce0 data= 0xad97d0]
 ```
@@ -584,7 +572,7 @@ size, and the `name` of the component.
 > c1 = ann.components.base{ name="base1" }
 > c2 = ann.components.base()
 > input = matrix(10,10):uniformf(0,1,random(237))
-> output = c2:forward(input):get_matrix()
+> output = c2:forward(input)
 > = output:equals(input)
 true
 ```
@@ -622,7 +610,7 @@ the input patterns (first dimension of the bunch).
  11          12          13          14          15
  16          17          18          19          20
 # Matrix of size [4,5] [0x185a3d0 data= 0x17e18d0]
-> output = b1:forward(input):get_matrix()
+> output = b1:forward(input)
 > = output
  2           4           6           8           10
  7           9           11          13          15
@@ -676,7 +664,7 @@ and `I` is the number of inputs (input size). The constructor receives:
  5           6           7           8
  9           10          11          12
 # Matrix of size [3,4] [0x168f420 data= 0x1835190]
-> output = c:forward(input):get_matrix()
+> output = c:forward(input)
 > = output
  30          70          110         150         190
  70          174         278         382         486
@@ -690,10 +678,10 @@ and `I` is the number of inputs (input size). The constructor receives:
 # Matrix of size [3,5] [0x1869f50 data= 0x1645e60]
 ```
 
-In case of very sparse inputs, it is possible to replace the input `matrix` by
-a `tokens.sparse_matrix`, allowing to improve the efficiency of the operation.
-**Transformation of matrices into tokens is automatically performed** but not
-from tokens to matrices.
+In case of very sparse inputs, it is possible to replace the input `matrix` by a
+`tokens.sparse_matrix`, allowing to improve the efficiency of the operation.
+**Transformation of matrices into tokens and tokens into matrix is automatically
+performed**.
 
 ```Lua
 > -- a matrix with two rows:
@@ -705,13 +693,13 @@ from tokens to matrices.
  0           0.5         1           0
  0.3         0           0           0
 # SparseMatrix of size [2,4] in csr [0x17deaa0 data= 0x17864b0 0x17c9540 0x167cdb0], 3 non-zeros
-> output = c:forward(input):get_matrix()
+> output = c:forward(input)
 > = output
  4           10          16          22          28
  0.3         1.5         2.7         3.9         5.1
 # Matrix of size [2,5] [0x18612d0 data= 0x17fb8a0]
 > -- which is equivalent to the following
-> output = c:forward(dense_input):get_matrix()
+> output = c:forward(dense_input)
 > = output
  4           10          16          22          28
  0.3         1.5         2.7         3.9         5.1
