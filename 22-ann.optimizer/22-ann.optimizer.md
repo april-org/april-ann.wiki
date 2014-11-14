@@ -49,13 +49,12 @@ return the same values as returned by `eval` function. The parameters are:
     1. The loss of a bunch of data (a mini-batch).
   
     2. A gradients matrix dictionary (as returned by ANN components method
-    `compute_gradients()`). It could be a `matrix`, a table of names=>`matrix`,
-    or a `matrix.dict` instance.
+    `compute_gradients()`). It must be a table of names=>`matrix`.
 
 - `cnn` a dictionary of matrices with the connection weight objects, as the
-  dictionary returned by ANN components method `copy_weights()`. It could be a
-  `matrix`, a table of names=>`matrix`, or a `matrix.dict` instance. The `execute`
-  method modifies the matrices contained at `cnn`, by following the given gradients.
+  dictionary returned by ANN components method `copy_weights()`. It must be a
+  table of names=>`matrix`. The `execute` method modifies the matrices contained
+  at `cnn`, by following the given gradients.
   
 ## Coupling ANNs with optimizer
 
@@ -128,7 +127,7 @@ on-the-fly:
 
 ```Lua
 local M = matrix.col_major -- ANNs need col_major matrices
-local weight_grads = matrix.dict() -- upvalue for eval function
+local weight_grads = {} -- upvalue for eval function
 for i=1,1000 do
   local input  = M(1,256):uniformf(0,1,rnd)
   local target = M(1,10):zeros():set(1, rnd:randInt(1,10), 1.0)

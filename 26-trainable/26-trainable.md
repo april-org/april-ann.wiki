@@ -106,7 +106,7 @@ with the following **optional** fields:
 - `output`: a number with the output size of the model. Idem as previous field,
   but with ANN component output.
   
-- `weights`: a dictionary (table, or a `matrix.dict` instance) with strings as
+- `weights`: a dictionary (table) with strings as
   keys and instances of `matrix` as values. If given, the connection
   objects used by the components will be taken from this dictionary, so, the
   sizes must be equals.  It could be used to initialize certain components with
@@ -121,10 +121,10 @@ with the following **optional** fields:
                    b1 = ann.connections{ input=1,  output=10 },
                  }
                }
-> -- giving a matrix.dict instance, initialized using its constructor
+> -- giving a table, initialized using its constructor
 > trainer:build{
                  input = 10, output = 10,
-                 weights = matrix.dict{
+                 weights = {
                    w1 = ann.connections{ input=10, output=10 },
                    b1 = ann.connections{ input=1,  output=10 },
                  }
@@ -294,7 +294,7 @@ method.
 ```Lua
 > weights_table = trainer:get_weights_table()
 > print(weights_table)
-instance 0x1310a00 of matrix.dict
+table: 0x1310a00
 ```
 
 #### `... = trainer:iterate_weights( [pattern=.*] )`

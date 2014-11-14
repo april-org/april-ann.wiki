@@ -382,9 +382,9 @@ error_input, and error_output. Four are the basic methods to train the component
 - `gradients=compute_gradients( [gradients] )`: compute the weight gradients, by
 using the data stored at the components (input/output tokens, input/output error
 tokens), given and produced during `forward` and `backprop`
-methods. Additionally, it receives a `matrix.dict` with previously computed
+methods. Additionally, it receives a table of `matrix` with previously computed
 gradients, which will be used to store the data avoiding the allocation of new
-memory. The method returns a `matrix.dict` with the gradients computed for
+memory. The method returns a table of `matrix` with the gradients computed for
 each connection weights object.
 
 Combining this methods with loss functions a component could be trained
@@ -444,7 +444,7 @@ This method returns two tables:
 
 The `caller_component` is the component `c` in this case.
 
-The `weights_dict` is a `matrix.dict` instance, which indexes name (weight
+The `weights_dict` is a table of matrices, which indexes name (weight
 name) strings with weight matrices.
 
 The `components_table` is a Lua table indexed by each name (component name) and
