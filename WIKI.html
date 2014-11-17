@@ -2430,12 +2430,19 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <h4 id="lossgradients...-optexecuteevalcnn"><a href="#lossgradients...-optexecuteevalcnn"><span class="header-section-number">8.1.1.7</span> <code>loss,gradients,... = opt:execute(eval,cnn)</code></a></h4>
 <p>This is the core function of optimizer objects. It receives two parameters, and return the same values as returned by <code>eval</code> function. The parameters are:</p>
 <ul>
-<li><p><code>eval</code> is a Lua function which returns at least the first two parameters of the list below. This function could return more values, all of them will be returned by the call to execute:</p>
+<li><p><code>eval</code> is a Lua function which returns at least the first two parameters of the list below. The function receives two inputs:</p>
 <ol style="list-style-type: decimal">
-<li><p>The loss of a bunch of data (a mini-batch).</p></li>
-<li><p>A gradients matrix dictionary (as returned by ANN components method <code>compute_gradients()</code>). It must be a table of names=&gt;<code>matrix</code>.</p></li>
+<li><p>A table of candidate weigths to compute the loss.</p></li>
+<li><p>The iteration number of the algorithm.</p></li>
 </ol></li>
-<li><p><code>cnn</code> a dictionary of matrices with the connection weight objects, as the dictionary returned by ANN components method <code>copy_weights()</code>. It must be a table of names=&gt;<code>matrix</code>. The <code>execute</code> method modifies the matrices contained at <code>cnn</code>, by following the given gradients.</p></li>
+</ul>
+<p>This function could return more values, all of them will be returned by the call to execute:</p>
+<pre><code>1. The loss of a bunch of data (a mini-batch).
+
+2. A gradients matrix dictionary (as returned by ANN components method
+`compute_gradients()`). It must be a table of names=&gt;`matrix`.</code></pre>
+<ul>
+<li><code>cnn</code> a dictionary of matrices with the connection weight objects, as the dictionary returned by ANN components method <code>copy_weights()</code>. It must be a table of names=&gt;<code>matrix</code>. The <code>execute</code> method can modify the matrices contained at <code>cnn</code>, by following the given gradients, can use a bunch of weight candidates and call <code>eval</code> function to test the loss.</li>
 </ul>
 <h2 id="coupling-anns-with-optimizer"><a href="#coupling-anns-with-optimizer"><span class="header-section-number">8.2</span> Coupling ANNs with optimizer</a></h2>
 <h3 id="using-a-trainer-object"><a href="#using-a-trainer-object"><span class="header-section-number">8.2.1</span> Using a <code>trainer</code> object</a></h3>
@@ -2478,7 +2485,8 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1000</span> <span class="kw">do</span>
   <span class="kw">local</span> <span class="kw">input</span>  <span class="ot">=</span> M<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">256</span><span class="ot">)</span>:uniformf<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="kw">rnd</span><span class="ot">)</span>
   <span class="kw">local</span> <span class="kw">target</span> <span class="ot">=</span> M<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">10</span><span class="ot">)</span>:zeros<span class="ot">()</span>:set<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span> <span class="kw">rnd</span>:randInt<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">10</span><span class="ot">),</span> <span class="dv">1.0</span><span class="ot">)</span>
-  <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">it</span><span class="ot">)</span>
+  <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">weights</span><span class="ot">,</span><span class="kw">it</span><span class="ot">)</span>
+                    <span class="kw">if</span> <span class="kw">cnns</span> <span class="ot">~=</span> <span class="kw">weights</span> <span class="kw">then</span> <span class="kw">thenet</span>:build<span class="ot">(</span><span class="kw">weights</span><span class="ot">)</span> <span class="kw">cnns</span><span class="ot">=</span><span class="kw">weights</span> <span class="kw">end</span>
                     <span class="kw">thenet</span>:reset<span class="ot">(</span><span class="kw">it</span><span class="ot">)</span>
                     <span class="kw">local</span> <span class="kw">out</span> <span class="ot">=</span> <span class="kw">thenet</span>:forward<span class="ot">(</span><span class="kw">input</span><span class="ot">)</span>
                     <span class="kw">local</span> <span class="kw">tr_loss</span><span class="ot">,</span><span class="kw">tr_matrix</span> <span class="ot">=</span> <span class="kw">loss</span>:compute_loss<span class="ot">(</span><span class="kw">out</span><span class="ot">,</span><span class="kw">target</span><span class="ot">)</span>
@@ -2494,7 +2502,7 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <h2 id="stochastic-gradient-descent"><a href="#stochastic-gradient-descent"><span class="header-section-number">8.3</span> Stochastic Gradient Descent</a></h2>
 <p>The <code>ann.optimizer.sgd</code> class trains the neural network following the <em>Stochastic Grandient Descent</em> algorithm. It incorporates regularization and momentum hyperparameters.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">weights</span><span class="ot">,</span><span class="kw">it</span><span class="ot">)</span>
                                  <span class="co">-- HERE YOUR CODE</span>
                                  <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
                                <span class="kw">end</span><span class="ot">,</span>
@@ -2503,19 +2511,20 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <p>Its options are (default values are indicated with <code>=</code> symbol):</p>
 <ul>
 <li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights.</p></li>
+<li><p><code>decay=1e-05</code>: controls the decay of learning rate.</p></li>
 <li><p><code>momentum=0</code>: is a inertial hyperparameter which applies a portion of the weight update in the previous iteration.</p></li>
 <li><p><code>weight_decay=0</code>: a L2 regularization term.</p></li>
 <li><p><code>L1_norm=0</code>: a L1 regularization term, a naive implementation with ZERO truncation to avoid ZERO cross.</p></li>
 <li><p><code>max_norm_penalty=0</code>: a constrain penalty based on the two-norm of the weights.</p></li>
 </ul>
 <p>The algorithm uses the following learning rule:</p>
-<p><code>w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')</code></p>
-<p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code>, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
+<p><code>w = w - lr'*( grad(L)/grad(w') + weight_decay*w' + L1_norm*sign(w') ) + momentum*(w' - w'')</code></p>
+<p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code>, and <code>grad(L)/grad(w')</code> is the gradient of the loss function at the given weight. The L1 regularization is performed following truncate gradient algorithm. After this learning rule, the constraint <code>max_norm_penalty</code> is applied, forcing the 2-norm of the input weights of every neuron to be less than the given parameter.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>sgd<span class="ot">()</span> <span class="co">-- an instance</span></code></pre>
 <h2 id="averaged-stochastic-gradient-descent"><a href="#averaged-stochastic-gradient-descent"><span class="header-section-number">8.4</span> Averaged Stochastic Gradient Descent</a></h2>
 <p>The <code>ann.optimizer.asgd</code> class trains the neural network following the <em>Averaged Stochastic Grandient Descent</em> algorithm, taken from <a href="http://research.microsoft.com/pubs/192769/tricks-2012.pdf">Leon Bottou, <em>Stochastic Gradient Descent Tricks</em>, Microsoft Research, 2012</a>. It incorporates regularization and learning rate decay hyperparameters.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>asgd<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">weights</span><span class="ot">,</span><span class="kw">it</span><span class="ot">)</span>
                                  <span class="co">-- HERE YOUR CODE</span>
                                  <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
                                <span class="kw">end</span><span class="ot">,</span>
@@ -2532,7 +2541,7 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <h2 id="resilient-backpropagation-rprop"><a href="#resilient-backpropagation-rprop"><span class="header-section-number">8.5</span> Resilient backpropagation (RProp)</a></h2>
 <p>The <code>ann.optimizer.rprop</code> class trains the neural network following the <a href="https://en.wikipedia.org/wiki/Rprop"><em>RProp</em></a> algorithm. It incorporates an option to set the number of iterations done with every mini-batch of patterns. This optimizer has a step size hyperparameter for each weight parameter in the model. All options are global, layer-wise options doesn't make sense here.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>rprop<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">weights</span><span class="ot">,</span><span class="kw">it</span><span class="ot">)</span>
                                  <span class="co">-- HERE YOUR CODE</span>
                                  <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
                                <span class="kw">end</span><span class="ot">,</span>
@@ -2557,7 +2566,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h2 id="conjugate-gradient-cg"><a href="#conjugate-gradient-cg"><span class="header-section-number">8.6</span> Conjugate Gradient (CG)</a></h2>
 <p>The <code>ann.optimizer.cg</code> class trains the neural network following the <a href="https://en.wikipedia.org/wiki/Conjugate_gradient"><em>CG</em></a> algorithm. It is a second order Hessian Free optimizer. Its convergence is usually faster than SGD algorithm.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>cg<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">weights</span><span class="ot">,</span><span class="kw">it</span><span class="ot">)</span>
                                  <span class="co">-- HERE YOUR CODE</span>
                                  <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
                                <span class="kw">end</span><span class="ot">,</span>
@@ -2581,7 +2590,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h2 id="quickprop"><a href="#quickprop"><span class="header-section-number">8.7</span> Quickprop</a></h2>
 <p>The <code>ann.optimizer.quickprop</code> class trains the neural network following the <a href="https://en.wikipedia.org/wiki/Quickprop"><em>Quickprop</em></a> algorithm. It is a second order optimizer which uses a quadratic approximation to speed-up the learning convergence. It is usually faster than SGD, but can suffer of chaotic oscillations.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">opt</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">optimizer</span><span class="ot">.</span>quickprop<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span> <span class="ot">=</span> <span class="kw">opt</span>:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">(</span><span class="kw">weights</span><span class="ot">,</span><span class="kw">it</span><span class="ot">)</span>
                                  <span class="co">-- HERE YOUR CODE</span>
                                  <span class="kw">return</span> <span class="kw">loss</span><span class="ot">,</span><span class="kw">gradients</span>
                                <span class="kw">end</span><span class="ot">,</span>

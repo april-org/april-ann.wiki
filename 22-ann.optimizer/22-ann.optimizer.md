@@ -43,18 +43,24 @@ This is the core function of optimizer objects. It receives two parameters, and
 return the same values as returned by `eval` function. The parameters are:
   
 - `eval` is a Lua function which returns at least the first two
-  parameters of the list below. This function could return more values, all of
-  them will be returned by the call to execute:
-          
-    1. The loss of a bunch of data (a mini-batch).
+  parameters of the list below. The function receives two inputs:
   
+    1. A table of candidate weigths to compute the loss.
+    
+    2. The iteration number of the algorithm.
+    
+  This function could return more values, all of them will be returned by the call to execute:
+
+    1. The loss of a bunch of data (a mini-batch).
+    
     2. A gradients matrix dictionary (as returned by ANN components method
     `compute_gradients()`). It must be a table of names=>`matrix`.
 
 - `cnn` a dictionary of matrices with the connection weight objects, as the
   dictionary returned by ANN components method `copy_weights()`. It must be a
-  table of names=>`matrix`. The `execute` method modifies the matrices contained
-  at `cnn`, by following the given gradients.
+  table of names=>`matrix`. The `execute` method can modify the matrices
+  contained at `cnn`, by following the given gradients, can use a bunch of
+  weight candidates and call `eval` function to test the loss.
   
 ## Coupling ANNs with optimizer
 
@@ -131,7 +137,8 @@ local weight_grads = {} -- upvalue for eval function
 for i=1,1000 do
   local input  = M(1,256):uniformf(0,1,rnd)
   local target = M(1,10):zeros():set(1, rnd:randInt(1,10), 1.0)
-  opt:execute(function(it)
+  opt:execute(function(weights,it)
+                    if cnns ~= weights then thenet:build(weights) cnns=weights end
                     thenet:reset(it)
                     local out = thenet:forward(input)
                     local tr_loss,tr_matrix = loss:compute_loss(out,target)
@@ -157,7 +164,7 @@ momentum hyperparameters.
 
 ```Lua
 > opt = ann.optimizer.sgd()
-> loss,gradients = opt:execute(function()
+> loss,gradients = opt:execute(function(weights,it)
                                  -- HERE YOUR CODE
                                  return loss,gradients
                                end,
@@ -169,6 +176,8 @@ Its options are (default values are indicated with `=` symbol):
 
 - `learning_rate`: the learning rate controls the portion of the gradient used
   to update the weights.
+  
+- `decay=1e-05`: controls the decay of learning rate.
 
 - `momentum=0`: is a inertial hyperparameter which applies a portion of the
   weight update in the previous iteration.
@@ -183,13 +192,14 @@ Its options are (default values are indicated with `=` symbol):
 
 The algorithm uses the following learning rule:
 
-`w = lr'*grad(L)/grad(w') + momentum*(w' - w'') + (1 - weight_decay)*w' + L1_norm*sign(w')`
+`w = w - lr'*( grad(L)/grad(w') + weight_decay*w' + L1_norm*sign(w') ) + momentum*(w' - w'')`
 
 where `w`, `w'` and `w''` are the weight values at next, current, and previous
 iterations; `lr'` is the `learning_rate`, and `grad(L)/grad(w')` is the gradient
-of the loss function at the given weight.  After this learning rule, the
-constraint `max_norm_penalty` is applied, forcing the 2-norm of the input
-weights of every neuron to be less than the given parameter.
+of the loss function at the given weight. The L1 regularization is performed
+following truncate gradient algorithm. After this learning rule, the constraint
+`max_norm_penalty` is applied, forcing the 2-norm of the input weights of every
+neuron to be less than the given parameter.
 
 ```Lua
 > opt = ann.optimizer.sgd() -- an instance
@@ -204,7 +214,7 @@ It incorporates regularization and learning rate decay hyperparameters.
 
 ```Lua
 > opt = ann.optimizer.asgd()
-> loss,gradients = opt:execute(function()
+> loss,gradients = opt:execute(function(weights,it)
                                  -- HERE YOUR CODE
                                  return loss,gradients
                                end,
@@ -243,7 +253,7 @@ doesn't make sense here.
 
 ```Lua
 > opt = ann.optimizer.rprop()
-> loss,gradients = opt:execute(function()
+> loss,gradients = opt:execute(function(weights,it)
                                  -- HERE YOUR CODE
                                  return loss,gradients
                                end,
@@ -297,7 +307,7 @@ usually faster than SGD algorithm.
 
 ```Lua
 > opt = ann.optimizer.cg()
-> loss,gradients = opt:execute(function()
+> loss,gradients = opt:execute(function(weights,it)
                                  -- HERE YOUR CODE
                                  return loss,gradients
                                end,
@@ -337,7 +347,7 @@ SGD, but can suffer of chaotic oscillations.
 
 ```Lua
 > opt = ann.optimizer.quickprop()
-> loss,gradients = opt:execute(function()
+> loss,gradients = opt:execute(function(weights,it)
                                  -- HERE YOUR CODE
                                  return loss,gradients
                                end,
