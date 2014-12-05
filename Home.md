@@ -48,6 +48,11 @@ repository.
 
 ## Previous releases documentation
 
+- v0.4.0 WIKI
+  [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.4.0.pdf),
+  and in
+  [HTML one-page](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.4.0.html).
+
 - v0.3.1 WIKI
   [PDF format](https://rawgithub.com/wiki/pakozm/april-ann/releases/WIKI-v0.3.1.pdf),
   and in

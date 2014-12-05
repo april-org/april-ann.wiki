@@ -5,13 +5,13 @@ Package `stats` could be loaded via the standalone binary, or in Lua with
 
 This package contains utilities for statistical purposes.
 
-## Mean and variance class: `stats.mean_var`
+## Mean and variance class: `stats.running.mean_var`
 
 This class is useful to compute mean and variance over a large number of elements in an efficient way,
 following (this method)[http://www.johndcook.com/standard_deviation.html] to avoid instability.
 This class has the following methods:
 
-- `obj=stats.mean_var()` it is a constructor which builds an instance.
+- `obj=stats.running.mean_var()` it is a constructor which builds an instance.
 
 - `obj = obj:add(number)` a method for adds a number to the set. It returns the
   caller object.
@@ -31,7 +31,7 @@ variance from all the calls to `add` method.
 - `obj = obj:clear()` re-initializes the object.
 
 ```Lua
-> obj = stats.mean_var()
+> obj = stats.running.mean_var()
 > obj:add(4)
 > obj:add(10)
 > print(obj:compute())
@@ -88,14 +88,14 @@ map(function()return rnd:randNorm(0.0,1.0)end):table()
 local resampled_data = stats.boot{
   data = errors, R = 1000, seed = 1234,
   statistic = function(it)
-    local mv = stats.mean_var()
+    local mv = stats.running.mean_var()
     for k,v in it do mv:add(v) end
     -- this function returns a table with the mean and the variance (k=2)
     return { mv:compute() }
   end,
 }
 -- the 95% confidence interval is computed, being the range [a,b]
-local a,b = stats.confidence_interval(resampled_data, 0.95, 1)
+local a,b = stats.boot.ci(resampled_data, 0.95, 1)
 ```
 
 ### `a,b = stats.boot.ci(data [, confidence=0.95 [, pos=1 ]])`
@@ -108,14 +108,14 @@ interval `[a,b]`.
 
 ```Lua
 -- the 95% confidence interval [a,b] of sample mean
-local a,b = stats.confidence_interval(resampled_data, 0.95, 1)
+local a,b = stats.boot.ci(resampled_data, 0.95, 1)
 -- the 95% confidence interval [a,b] of sample variance
-local a,b = stats.confidence_interval(resampled_data, 0.95, 2)
+local a,b = stats.boot.ci(resampled_data, 0.95, 2)
 ```
 
 ## Principal Components Analysis
 
-### `matrix = stats.mean_centered_by_pattern(matrix)`
+### `matrix = stats.pca.center_by_pattern(matrix)`
 
 This function modifies **in-place** the given `matrix`, centering all the
 patterns to have zero-mean. The patterns must be ordered by rows, and the
@@ -130,7 +130,7 @@ features by columns. The function returns the same `matrix` as given.
  1.94076     1.33665     1.28377     1.72529     1.26619     1.60847   
  1.64965     1.65704     1.55421     1.80517     1.68546     1.92166   
 # Matrix of size [4,6] in row_major [0x2575340 data= 0x249c490]
-> stats.mean_centered_by_pattern(m)
+> stats.pca.center_by_pattern(m)
 > = m
 -0.299245    0.151974   -0.0534089  -0.177485   -0.0266466   0.404811  
 -0.201669    0.194743   -0.00450444  0.15831    -0.378713    0.231833  
@@ -153,7 +153,7 @@ computation, and Singular Values Decomposition (SVD). The function receives a
 samples are by rows, that is, for `M` patterns and `N` features, the `matrix`
 will be of `MxN` size. The function needs that input `matrix` was normalized,
 normally by centering the mean of each pattern (for example, using
-`stats.mean_centered_by_pattern(...)` function, or other normalization depending
+`stats.pca.center_by_pattern(...)` function, or other normalization depending
 in the task, see
 [UFLDL Tutorial](http://ufldl.stanford.edu/wiki/index.php/Data_Preprocessing)
 for more information about data normalization).
@@ -171,11 +171,11 @@ The function return three `matrix` objects, where:
 ```Lua
 > -- 10000 patterns, 100 features
 > m = matrix(10000,100):uniformf(1, 2, random(1234))
-> m = stats.mean_centered_by_pattern(m)
+> m = stats.pca.center_by_pattern(m)
 > U,S,VT = stats.pca(m)
 ```
 
-### `i,s_i,s_mass = stats.pca_threshold(S [,mass=0.99] )`
+### `i,s_i,s_mass = stats.pca.threshold(S [,mass=0.99] )`
 
 This function computes the cutting threshold for a given `S` vector with the
 singular values sorted in decreasing order. It receives the matrix, and an
@@ -189,15 +189,15 @@ default it is `mass=0.99`.  The function computes three values:
 - `s_mass` is the mass accumulated until this index.
 
 ```Lua
-> = stats.pca_threshold(S, 0.5)
+> = stats.pca.threshold(S, 0.5)
 45	0.084392011165619	0.49575713463855
-> = stats.pca_threshold(S, 0.7)
+> = stats.pca.threshold(S, 0.7)
 65	0.079482264816761	0.69391569135546
-> = stats.pca_threshold(S)
+> = stats.pca.threshold(S)
 97	0.06935129314661	0.98337004707581
 ```
 
-### `matrix = stats.pca_whitening(X, U, S [, epsilon=0.0] )`
+### `matrix = stats.pca.whitening(X, U, S [, epsilon=0.0] )`
 
 This function implments
 [PCA whitening](http://ufldl.stanford.edu/wiki/index.php/Implementing_PCA/Whitening),
@@ -213,11 +213,11 @@ returns a **new allocated** `matrix`, result of applying the whitening process.
 > ds = dataset.matrix(m, { patternSize={16,16}, stepSize={16,16},
                            numSteps={100,10} })
 > data_matrix = ds:toMatrix():clone()
-> data_matrix = stats.mean_centered_by_pattern(data_matrix)
+> data_matrix = stats.pca.center_by_pattern(data_matrix)
 > -- PCA computation
 > U,S,VT = stats.pca(data_matrix)
 > -- PCA whitening
-> data_whitened = stats.pca_whitening(data_matrix, U, S, 0.02)
+> data_whitened = stats.pca.whitening(data_matrix, U, S, 0.02)
 > = data_whitened
 Large matrix, not printed to display
 # Matrix of size [1000,256] [0x1be71b0 data= 0x1b23540]
@@ -228,7 +228,7 @@ matrix slices, instead of the whole matrices.
 
 ```Lua
 > -- PCA whitening and dimensionality reduction (256 => 100)
-> out = stats.pca_whitening(data_matrix, U(':','1:100'), S('1:100'), 0.02)
+> out = stats.pca.whitening(data_matrix, U(':','1:100'), S('1:100'), 0.02)
 > = out
 Large matrix, not printed to display
 # Matrix of size [1000,100] [0xe5c070 data= 0xe5c140]
@@ -236,22 +236,22 @@ Large matrix, not printed to display
 
 See also documentation of `ann.components.pca_whitening` (when available).
 
-### `X = stats.zca_whitening(X,U,S,epsilon)`
+### `X = stats.zca.whitening(X,U,S,epsilon)`
 
-This function receives the same arguments as `stats.pca_whitening`, but instead
+This function receives the same arguments as `stats.pca.whitening`, but instead
 of do a PCA whitening, it computes a ZCA whitening. In this case, the output is
 the given `matrix` `X`, so, the computation is done **in-place**.
 
 ```Lua
 > -- ZCA whitening
-> data_whitened = stats.zca_whitening(data_matrix:clone(), U, S, 0.02)
+> data_whitened = stats.zca.whitening(data_matrix:clone(), U, S, 0.02)
 > -- write to disk
 > aux = data_whitened:clone("row_major")
 > for sw in aux:sliding_window():iterate() do sw:adjust_range(0,1) end
 > ImageIO.write(Image(aux), "digits-whitened.png")
 ```
 
-### `T,P,R = stats.iterative_pca{ ... }`
+### `T,P,R = stats.pca.gs_pca{ ... }`
 
 **WARNING** this implementation is in experimental stage.
 
