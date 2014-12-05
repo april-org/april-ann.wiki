@@ -476,15 +476,14 @@ Returns a list of filenames which match all the wildcard arguments received by t
 > for i,filename in ipairs(glob("*.lua", "*.h")) do print(filename) end
 ```
 
-#### `parallel_foreach(num_processes, array or number, func [, serializer ] )`
+#### `results = parallel_foreach(num_processes, iterator or array or number, func )`
 
-Executes a function over the given array table or the given number of
-repetitions, but forking the calling process in `num_processes`, improving the
-performance of the operation. **NOTE** that the parallelization is performed
-forking the caller process, so all child processes could access to the memory
-variables assigned and allocated before the fork, but they **don't share** the
-memory. This function is useful to execute works which produces its results to a
-external storage (not in memory).
+Executes a function over the given iterator (instance of class `iterator`),
+array table or the given number of repetitions, but forking the calling process
+in `num_processes`, improving the performance of the operation. **NOTE** that
+the parallelization is performed forking the caller process, so all child
+processes could access to the memory variables assigned and allocated before the
+fork, but they **don't share** the memory, it will be copied on write.
 
 ```Lua
 > t = map(function(v)return v end, 10)
@@ -501,15 +500,14 @@ external storage (not in memory).
 900
 ```
 
-Additionally, if the last argument is given, this function can serialize the output of each process
-to a temporal file, and at the end, deserialize the content to the original process. This is
-useful when the overhead of serialization-deserialization procedure is less than the computing
-power needed by the processes. In this case, `serializer` will receive the output of
-`func`, and must produce as result a string which represents in Lua the given output value.
+Additionally, if the function returns any value, this function would serialize
+the output of each process to a temporal file, and at the end, deserialize the
+content to the original process. This is useful when the overhead of
+serialization-deserialization procedure is less than the computing power needed
+by the processes.
 
 ```Lua
-> ret = parallel_foreach(2, 10, function(value) return value*100 end,
->>		         function(v) return string.format("%d",v) end)
+> ret = parallel_foreach(2, 10, function(value) return value*100 end)
 > print(table.concat(ret, "\n"))
 100
 200
@@ -521,6 +519,23 @@ power needed by the processes. In this case, `serializer` will receive the outpu
 800
 900
 1000
+```
+
+You can use iterators to control which data receives the called function:
+
+```Lua
+> ret = parallel_foreach(2, iterator(ipairs{4,3,2,1}),
+                         function(key,value) return key+value*100 end)
+> print(table.concat(ret, "\n"))
+401
+302
+203
+104
+>
+> ret = parallel_foreach(2, iterator(ipairs{4,3,2,1}),
+                         function(key,value) return key,key+value*100 end)
+> print(table.tostring(ret))
+{{1,401,["n"]=2},{2,302,["n"]=2},{3,203,["n"]=2},{4,104,["n"]=2}}
 ```
 
 #### `clrscr()`
