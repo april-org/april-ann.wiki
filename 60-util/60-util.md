@@ -476,7 +476,7 @@ Returns a list of filenames which match all the wildcard arguments received by t
 > for i,filename in ipairs(glob("*.lua", "*.h")) do print(filename) end
 ```
 
-#### `results = parallel_foreach(num_processes, iterator or array or number, func )`
+#### `results = parallel_foreach(num_processes, iterator or array or number, func)`
 
 Executes a function over the given iterator (instance of class `iterator`),
 array table or the given number of repetitions, but forking the calling process
