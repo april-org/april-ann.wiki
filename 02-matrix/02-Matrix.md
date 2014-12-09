@@ -1522,6 +1522,38 @@ It returns a number.
 14.282856941223
 ```
 
+## Other Matrix operations (extensions)
+
+The table `matrix.ext` contains new function extensions which work over
+matrices. This functions are here because the extensions are pretty new, still
+in testing, and to not polute too much the `matrix` class with new methods.
+
+### `matrix = matrix.ext.real_fftwh(m, wsize=m:size(), wadvance=wsize, dest=nil)`
+
+This functions computes real FFT with Hamming window to the given matrix `m`.
+The FFT is computed for all the possible positions of a sliding window of size
+`wisize`. The sliding window advances `wadvance` samples every iteration. By
+default, the function configures `wsize` and `wadvance` just to compute FFT over
+the whole given matrix `m`. The matrix `m` should have only one dimension (rank
+1). The result is new allocated matrix with size `NxF` where `N=(m:size() -
+wsize)/wadvance + 1` and `F` is the size of the FFT output. In case the argument
+`dest` is given, it should be a `matrix` instance of size `NxF`, and it would
+be the result `matrix`, avoiding the allocation of a new `matrix`.
+
+```Lua
+> a = matrix(200):linear():map(function(x) return sin(x) + sin(2*x) + sin(4*x) end)
+> f = matrix.ext.real_fftwh(a, 20, 10)
+> print(f)
+ 5.78204       17.9694       2.60205       1.93296      ...  0.210018
+ 4.80782       11.8858       0.97495       1.46241      ...  2.67692
+ 4.15355       9.48432       1.71497       0.480176     ...  0.498562
+ 5.12262       16.0089       3.65927       0.276271     ...  1.00497
+ 5.57981       16.7664       2.00985       0.0188873    ...  0.336096
+...
+ 4.96313       15.267        3.44396       0.307427     ...  0.539195
+# Matrix of size [19,16] stride [16,1] ref [0x1efbe50 data= 0x1f46330]
+```
+
 ## Matrix dictionary tools: `matrix.dict`
 
 The table `matrix.dict` contains several functions which allow to execute
