@@ -1808,7 +1808,7 @@ In all cases, you could use `april_help` to ask which methods are available.
 Complex, Double and Int32 matrices implements a method `to_float()` which converts the given object to
 a standard `matrix` with float numeric precission. The matrixChar type implements a method `to_string_table`.
 
-### `matrixComplex`
+### matrixComplex
 
 The constructor of a `matrixComplex` receives a table with complex numbers (see utils section).
 A complex number uses float single precission resolution for real and imaginary part:
@@ -1845,7 +1845,7 @@ will be the last.
 same memory pointer.
 
 
-### `matrixDouble`
+### matrixDouble
 
 `matrixDouble` is the type of matrices for double data.
 This kind of matrices don't accept mathematical operations, but yes structural
@@ -1863,7 +1863,7 @@ data to float.
 # MatrixDouble of size [2,3] [0x2512c70 data= 0x251ad70]
 ```
 
-### `matrixInt32`
+### matrixInt32
 
 `matrixInt32` is the type of matrices for integer data.
 This kind of matrices don't accept mathematical operations, but yes structural
@@ -1880,7 +1880,7 @@ the method `to_float()`.
 # MatrixInt32 of size [2,3] [0x2512c70 data= 0x251ad70]
 ```
 
-### `matrixChar`
+### matrixChar
 
 `matrixChar` is the type of matrices for char data.
 This kind of matrices don't accept mathematical operations, but yes structural
