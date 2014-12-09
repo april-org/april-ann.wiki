@@ -1702,7 +1702,7 @@ wsize)/wadvance + 1` and `F` is the size of the FFT output. In case the argument
 be the result `matrix`, avoiding the allocation of a new `matrix`.
 
 ```Lua
-> a = matrix(200):linear():map(function(x) return sin(x) + sin(2*x) + sin(4*x) end)
+> a = matrix(200):uniformf(0,1,random(1234))
 > f = matrix.ext.real_fftwh(a, 20, 10)
 > print(f)
  5.78204       17.9694       2.60205       1.93296      ...  0.210018
