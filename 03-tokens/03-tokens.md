@@ -35,82 +35,25 @@ Usually, C++ method calls return an instance to the class `tokens.base`, but in
 some cases it is possible to transform the generic reference to any of the child
 classes, or in other cases, it is possible to retrieve the contained data.
 
+The transformation between tokens and matrix instances is performed
+automatically by the glue code between C++ and Lua.
+
 ### Interface methods
 
 The following methods are in the generic interface of `tokens.base` class.
 
-#### `token = t:clone()`
+#### clone
+
+`token = t:clone()`
 
 The method clone is implemented in all the tokens, and returns a **deep copy**
 of the caller.
 
-#### `token = t:get_matrix()`
-
-If the caller token is a token matrix, it will be transformed and the underlying
-`matrix` or `matrix.sparse` will be retrieved and returned. Otherwise, this
-method returns a `nil`.
-
-#### `token = t:convert_to_bunch_vector()`
-
-Converts the caller token in a vector of tokens (bunch of tokens), if it is
-possible, and returns a reference to the specialized class. If the caller
-couldn't be converted, the method returns `nil`.
-
 ## Token types
 
-### Token matrix: `tokens.matrix`
+### Token bunch vector
 
-This is the most important token in ANNs. Basically it is a wrapper over a
-`matrix`. It is possible to retrieve the underlying `matrix` by calling the
-method `t:get_matrix()`.
-
-```Lua
-> m = matrix(3,4):linear()
-> = m
- 0           1           2           3
- 4           5           6           7
- 8           9           10          11
-# Matrix of size [3,4] in row_major [0x10485b0 data= 0xf097c0]
-> t = tokens.matrix(m)
-> = t
-instance 0xee2490 of tokens.matrix
-> m2 = t:get_matrix()
-> = m2
- 0           1           2           3
- 4           5           6           7
- 8           9           10          11
-# Matrix of size [3,4] in row_major [0x10485b0 data= 0xf097c0]
-```
-
-### Token sparse matrix: `tokens.sparse_matrix`
-
-This is token contains a `matrix.sparse` instance, which is very useful for ANN
-tasks where its input patterns are sparse matrices, like in [Natural Language
-Processing](http://www.scholarpedia.org/article/Neural_net_language_models).
-It is possible to retrieve the underlying `matrix` by calling the method
-`t:get_matrix()`.
-
-```Lua
-> m = matrix.sparse.diag{1,2,3,4}
-> = m
- 1           0           0           0
- 0           2           0           0
- 0           0           3           0
- 0           0           0           4
-# SparseMatrix of size [4,4] in csr [0x169c480 data= 0x1746890 0x174ee30 0x174fa10], 4 non-zeros
-> t = tokens.sparse_matrix(m)
-> = t
-instance 0x1637960 of tokens.sparse_matrix
-> m2 = t:get_matrix()
-> = m2
- 1           0           0           0
- 0           2           0           0
- 0           0           3           0
- 0           0           0           4
-# SparseMatrix of size [4,4] in csr [0x169c480 data= 0x1746890 0x174ee30 0x174fa10], 4 non-zeros
-```
-
-### Token bunch vector: `tokens.vector.bunch`
+`tokens.vector.bunch`
 
 The token bunch vector is an array of tokens. Some ANN components allow to
 receive a vector of tokens which could contain sparse vectors.
@@ -121,30 +64,42 @@ receive a vector of tokens which could contain sparse vectors.
 > t = tokens.vector.bunch{ t1, t2, ... }
 ```
 
-#### `t = t:clear()`
+#### clear
 
-#### `number = t:size()`
+`t = t:clear()`
 
-#### `t = t:set(position, token)`
+#### size
+
+`number = t:size()`
+
+#### set
+
+`t = t:set(position, token)`
 
 ```Lua
-> = t:set(1, tokens.matrix(matrix(2,3):linear()))
+> = t:set(1, matrix(2,3):linear())
 ```
 
-#### `t = t:push_back(token)`
+#### push_back
+
+`t = t:push_back(token)`
 
 ```Lua
-> = t:push_back(tokens.matrix(matrix(1,2):linear()))
+> = t:push_back(matrix(1,2):linear())
 ```
 
-#### `token = t:at(position)`
+#### at
+
+`token = t:at(position)`
 
 ```Lua
 > = t:at(1)
 > = t:at(2)
 ```
 
-#### `lua iterator = t:iterate()`
+#### iterate
+
+`lua iterator = t:iterate()`
 
 ```Lua
 > for i,v in t:iterate() do print(i) print(v) end

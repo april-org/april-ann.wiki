@@ -18,7 +18,9 @@ Lua ha been extended by the addition of new functions which works
 on the top of Lua iterators. Basic concepts as *map*, *reduce*, and
 *filter* has been implemented.
 
-#### `whatever = reduce(function, initial_value, iterator)`
+#### reduce
+
+`whatever = reduce(function, initial_value, iterator)`
 
 The `reduce` function applies a `function` operator by pairs of
 values, the first argument is the accumulated value of the reduction
@@ -35,7 +37,9 @@ is called, the second will be taken.
 13
 ```
 
-#### `apply(func, iterator)`
+#### apply
+
+`apply(func, iterator)`
 
 Applies a function to all the elements produced by the iterator. The function
 is called passing all the elements returned by one iterator call.
@@ -49,7 +53,9 @@ is called passing all the elements returned by one iterator call.
 4	2       2
 ```
 
-#### `table = map(func, iterator)`
+#### map
+
+`table = map(func, iterator)`
 
 Returns a table which is the result of apply the given function over
 all the items of the given iterator function.
@@ -60,7 +66,9 @@ all the items of the given iterator function.
 2 4 6 8
 ```
 
-#### `table = map2(func, iterator)`
+#### map2
+
+`table = map2(func, iterator)`
 
 The same as the previous, but given the function the pair key,value.
 
@@ -70,7 +78,9 @@ The same as the previous, but given the function the pair key,value.
 3 6 9 12
 ```
 
-#### `table = mapn(func, iterator)`
+#### mapn
+
+`table = mapn(func, iterator)`
 
 The same as the previous, but given the function all the elements returned by
 the iterator at each iteration.
@@ -85,7 +95,9 @@ the iterator at each iteration.
 4	4 8
 ```
 
-#### `table = filter(func, iterator)`
+#### filter
+
+`table = filter(func, iterator)`
 
 Returns a table which contains only the elements produced by the iterator
 which were evaluated with true by the given `func` function. The function
@@ -97,7 +109,9 @@ receives only one value.
 2 4 6
 ```
 
-#### `another_iterator = iterable_map(func, iterator)`
+#### iterable_map
+
+`another_iterator = iterable_map(func, iterator)`
 
 Returns an iterator which every time is called maps the given function `func` using the
 given `iterator`. It allows multiple returned values from the given `iterator` (`map` and `map2`
@@ -171,7 +185,9 @@ Martínez
 
 **This function is taken from [http://www.corsix.org/content/mapping-and-lua-iterators](http://www.corsix.org/content/mapping-and-lua-iterators)**.
 
-#### `another_iterator = iterable_filter(func, iterator)`
+#### iterable_filter
+
+`another_iterator = iterable_filter(func, iterator)`
 
 Returns an iterator which every time is called filters using the given function `func` the
 elements produced by the given `iterator`.
@@ -187,7 +203,7 @@ It allows multiple returned values from the given `iterator`.
 6
 ```
 
-#### `iterator` class
+#### iterator class
 
 The `iterator` class is developed to provide an easy and natural interface with
 previous and newer functions. The most important advantage is that `iterator`
@@ -385,11 +401,15 @@ Using objects of this class, it is possible to produce code like this:
 
 ### Basic functions
 
-#### `april_list(table)`
+#### april_list
+
+`april_list(table)`
 
 This function is this piece of code: `for i,v in pairs(table) do print(i,v) end`
 
-#### `april_help(obj)`
+#### april_help
+
+`april_help(obj)`
 
 Shows the documentation of the object given as argument. If the object is a
 class, you can access to instance methods by using `..` operator:
@@ -425,23 +445,31 @@ description: This training class defines a train_func which follows a training
 ...
 ```
 
-#### `april_dir(string)`
+#### april_dir
+
+`april_dir(string)`
 
 This is a the same has `april_help`, but less verbose.
 
-#### `luatype(whatever)`
+#### luatype
+
+`luatype(whatever)`
 
 The original `type` function is replaced by APRIL-ANN with a new function which returns the
 object id if it is a class instance. If you need to know the *exact* type given by Lua, this
 function is what you need.
 
-#### `boolean = check_version(major,minor,commit)`
+#### check_version
+
+`boolean = check_version(major,minor,commit)`
 
 Checks if the version of the software is major.minor with the given commit,
 returning true if success, and returning false and showing a message in stderr
 otherwise.
 
-#### `april_print_script_header(arg, file=stdout)`
+#### april_print_script_header
+
+`april_print_script_header(arg, file=stdout)`
 
 This function writes at the given file (or stdout if not given) the given arg table (normally the arg received by the script), besides information about the HOST where the script is executed and the
 current DATETIME:
@@ -453,7 +481,9 @@ current DATETIME:
 # CMD: 	 hello 
 ```
 
-#### `iterator,s,v = multiple_ipairs(...)`
+#### multiple_ipairs
+
+`iterator,s,v = multiple_ipairs(...)`
 
 Returns an iterator which traverses a several number of tables. If they don't have the
 same size, the remaining elements will be `nil`, ensuring that in all the iterations
@@ -467,7 +497,9 @@ the number of returned elements is equals to the maximum size of given tables.
 4	4	nil	nil
 ```
 
-#### `table = glob(...)`
+#### glob
+
+`table = glob(...)`
 
 Returns a list of filenames which match all the wildcard arguments received by the function.
 
@@ -476,7 +508,9 @@ Returns a list of filenames which match all the wildcard arguments received by t
 > for i,filename in ipairs(glob("*.lua", "*.h")) do print(filename) end
 ```
 
-#### `results = parallel_foreach(num_processes, iterator or array or number, func)`
+#### parallel_foreach
+
+`results = parallel_foreach(num_processes, iterator or array or number, func)`
 
 Executes a function over the given iterator (instance of class `iterator`),
 array table or the given number of repetitions, but forking the calling process
@@ -538,19 +572,27 @@ You can use iterators to control which data receives the called function:
 {{1,401,["n"]=2},{2,302,["n"]=2},{3,203,["n"]=2},{4,104,["n"]=2}}
 ```
 
-#### `clrscr()`
+#### clrscr
+
+`clrscr()`
 
 Clears the screen.
 
-#### `printf(...)`
+#### printf
+
+`printf(...)`
 
 Equivalent to C `printf` function.
 
-#### `fprintf(file,...)`
+#### fprintf
+
+`fprintf(file,...)`
 
 Idem, but for the C `fprintf` function.
 
-#### `range(inf,sup, step=1 )`
+#### range
+
+`range(inf,sup, step=1 )`
 
 This function returns an iterator which starts at `inf`, ends at `sup`, and performs steps
 of the given `step` size.
@@ -565,11 +607,15 @@ of the given `step` size.
 20
 ```
 
-#### `major,minor,commit = util.version()`
+#### util.version
+
+`major,minor,commit = util.version()`
 
 Returns the version numbers.
 
-#### `util.omp_set_num_threads(number)`
+#### util.omp_set_num_threads
+
+`util.omp_set_num_threads(number)`
 
 Modifies the number of threads for OMP.
 
@@ -577,7 +623,9 @@ Modifies the number of threads for OMP.
 > util.omp_set_num_threads(8)
 ```
 
-#### `number = util.omp_get_num_threads()`
+#### util.omp_get_num_threads
+
+`number = util.omp_get_num_threads()`
 
 Returns the number of threads used by OMP.
 
@@ -588,7 +636,9 @@ Returns the number of threads used by OMP.
 
 ### Math table extensions
 
-#### `number or function = math.add( [ a [,b ] ] )`
+#### math.add
+
+`number or function = math.add( [ a [,b ] ] )`
 
 The returning value depends in the number of arguments:
 
@@ -613,7 +663,9 @@ The returning value depends in the number of arguments:
 5
 ```
 
-#### `number or function = math.sub( a | nil , b | nil )`
+#### math.sub
+
+`number or function = math.sub( a | nil , b | nil )`
 
 The returning value depends in the number of arguments:
 
@@ -642,7 +694,9 @@ The returning value depends in the number of arguments:
 -1
 ```
 
-#### `number or function = math.mul( [ a [,b ] ] )`
+#### math.mul
+
+`number or function = math.mul( [ a [,b ] ] )`
 
 The returning value depends in the number of arguments:
 
@@ -667,7 +721,9 @@ The returning value depends in the number of arguments:
 6
 ```
 
-#### `number or function = math.div( a | nil, b | nil )`
+#### math.div
+
+`number or function = math.div( a | nil, b | nil )`
 
 The returning value depends in the number of arguments:
 
@@ -696,7 +752,9 @@ The returning value depends in the number of arguments:
 0.66666666666667
 ```
 
-#### `number or function = math.eq( [ a [,b ] ] )`
+#### math.eq
+
+`number or function = math.eq( [ a [,b ] ] )`
 
 The returning value depends in the number of arguments:
 
@@ -710,7 +768,9 @@ The returning value depends in the number of arguments:
   
 - `math.eq(a,b)`: returns the result of `a==b`.
 
-#### `number or function = math.lt( a | nil, b | nil )`
+#### math.lt
+
+`number or function = math.lt( a | nil, b | nil )`
 
 The returning value depends in the number of arguments:
 
@@ -725,7 +785,9 @@ The returning value depends in the number of arguments:
   
 - `math.lt(a,b)`: returns the result of `a<b`.
 
-#### `number or function = math.le( a | nil, b | nil )`
+#### math.le
+
+`number or function = math.le( a | nil, b | nil )`
 
 The returning value depends in the number of arguments:
 
@@ -740,7 +802,9 @@ The returning value depends in the number of arguments:
   
 - `math.le(a,b)`: returns the result of `a<=b`.
 
-#### `number or function = math.gt( a | nil, b | nil )`
+#### math.gt
+
+`number or function = math.gt( a | nil, b | nil )`
 
 The returning value depends in the number of arguments:
 
@@ -755,7 +819,9 @@ The returning value depends in the number of arguments:
   
 - `math.gt(a,b)`: returns the result of `a>b`.
 
-#### `number or function = math.le( a | nil, b | nil )`
+#### math.le
+
+`number or function = math.le( a | nil, b | nil )`
 
 The returning value depends in the number of arguments:
 
@@ -770,7 +836,9 @@ The returning value depends in the number of arguments:
   
 - `math.ge(a,b)`: returns the result of `a>=b`.
 
-#### `number or function = math.land( [ a [,b ] ] )`
+#### math.land
+
+`number or function = math.land( [ a [,b ] ] )`
 
 The returning value depends in the number of arguments:
 
@@ -784,7 +852,9 @@ The returning value depends in the number of arguments:
   
 - `math.land(a,b)`: returns the result of `a and b`.
 
-#### `number or function = math.lor( [ a [,b ] ] )`
+#### math.lor
+
+`number or function = math.lor( [ a [,b ] ] )`
 
 The returning value depends in the number of arguments:
 
@@ -798,7 +868,9 @@ The returning value depends in the number of arguments:
   
 - `math.lor(a,b)`: returns the result of `a or b`.
 
-#### `number or function = math.lnot( [ a ] )`
+#### math.lnot
+
+`number or function = math.lnot( [ a ] )`
 
 The returning value depends in the number of arguments:
 
@@ -807,7 +879,9 @@ The returning value depends in the number of arguments:
   
 - `math.lnot(a)`: returns the result of `not a`.
 
-#### `number = math.round(number)`
+#### math.round
+
+`number = math.round(number)`
 
 Returns the rounding integer number for the given real number.
 
@@ -816,7 +890,9 @@ Returns the rounding integer number for the given real number.
 1
 ```
 
-#### `number = math.clamp(value,lower,upper)`
+#### math.clamp
+
+`number = math.clamp(value,lower,upper)`
 
 Clamp the given value to be between [lower,upper], if it is out of the range, it is forced to
 be at the limit.
@@ -826,17 +902,23 @@ be at the limit.
 6        3        4
 ```
 
-#### `mean,total = math.mean(t, ini=1, fin=#t)`
+#### math.mean
+
+`mean,total = math.mean(t, ini=1, fin=#t)`
 
 Computes the mean, and returns the mean and the sum of all the elements of the
 given table `t` (an array).
 
-#### `stddev,total = math.std(t, ini=1, fin=#t)`
+#### math.std
+
+`stddev,total = math.std(t, ini=1, fin=#t)`
 
 Computes the stddev, and returns the stddev and the sum of all the elements of
 the given table `t` (an array).
 
-#### `median = math.median(t, ini=1, fin=#t)`
+#### math.median
+
+`median = math.median(t, ini=1, fin=#t)`
 
 Computes and returns the median of the given table `t` (an array). The table
 needs to be sorted.
@@ -854,9 +936,13 @@ cat = 20.4000
 dog = 12.3600
 ```
 
-#### `string = str:truncate(columns, prefix)`
+#### truncate
 
-#### `string = path:basename()`
+`string = str:truncate(columns, prefix)`
+
+#### basename
+
+`string = path:basename()`
 
 Returns the basename (the last filename) of a given path.
 
@@ -865,7 +951,9 @@ Returns the basename (the last filename) of a given path.
 file.txt
 ```
 
-#### `string,string = path:remove_extension()`
+#### remove_extension
+
+`string,string = path:remove_extension()`
 
 Removes the extension of the filename in the given path, and returns the path without the extension
 and the extension string.
@@ -875,7 +963,9 @@ and the extension string.
 /a/path/to/my/file	txt
 ```
 
-#### `string = path:get_extension()`
+#### get_extension
+
+`string = path:get_extension()`
 
 Returns only the extension of the given path string.
 
@@ -884,7 +974,9 @@ Returns only the extension of the given path string.
 txt
 ```
 
-#### `string = path_with_filename:get_path(sep)`
+#### get_path
+
+`string = path_with_filename:get_path(sep)`
 
 Returns the path, removing the basename.
 
@@ -893,7 +985,9 @@ Returns the path, removing the basename.
 /a/path/to/my/
 ```
 
-#### `string = str:lines_of()`
+#### lines_of
+
+`string = str:lines_of()`
 
 Returns an iterator function which traverses the given string splited by newline character.
 
@@ -903,7 +997,9 @@ one
 two
 ```
 
-#### `iterator = str:chars_of()`
+#### chars_of
+
+`iterator = str:chars_of()`
 
 Returns an iterator function which traverses the given string splited by chars.
 
@@ -918,7 +1014,9 @@ Returns an iterator function which traverses the given string splited by chars.
 7	o
 ```
 
-#### `table = str:tokenize(sep=' \t\n\r')`
+#### tokenize
+
+`table = str:tokenize(sep=' \t\n\r')`
 
 Returns a table with the string tokenized using the given `sep` set of characters.
 
@@ -934,24 +1032,34 @@ Returns a table with the string tokenized using the given `sep` set of character
 3	four
 ```
 
-#### `table = str:tokenize_width(width=1)`
+#### tokenize_width
 
-#### `string.join = table.concat`
+`table = str:tokenize_width(width=1)`
+
+#### table.concat
+
+`string.join = table.concat`
 
 The `string.join` function is equivalent to Lua `table.concat` function.
 
 ### Table table extensions
 
-#### `table = table.insert(table,value)`
+#### table.insert
+
+`table = table.insert(table,value)`
 
 The original `table.insert` function was replaced with a new one which returns
 the table given as first argument. It is combinable with `reduce` function.
 
-#### `table.luainsert(table,value)`
+#### table.luainsert
+
+`table.luainsert(table,value)`
 
 The original Lua `table.insert` function.
 
-#### `table.clear(table)`
+#### table.clear
+
+`table.clear(table)`
 
 Removes all the elements of a table, but it doesn't forces Lua to deallocate the memory. This
 function is useful if you want to reuse a table variable several times inside a loop, it is better
@@ -962,7 +1070,9 @@ to clear the table than to allocate a new one table.
 > for i=1,1000 do table.clear(t) STUFF USING t end
 ```
 
-#### `table.unpack_on(table, dest_table)`
+#### table.unpack_on
+
+`table.unpack_on(table, dest_table)`
 
 This function puts the fields of the given table at the table `dest_table`. It is useful to put
 table fields on the global scope of Lua.
@@ -989,7 +1099,9 @@ c	3
 b	2
 ```
 
-#### `table = table.slice(t, ini, fin)`
+#### table.slice
+
+`table = table.slice(t, ini, fin)`
 
 Returns from the given table the slice of elements starting at `ini` and finishing at `fin`.
 
@@ -999,7 +1111,9 @@ Returns from the given table the slice of elements starting at `ini` and finishi
 2	3	4
 ```
 
-#### `key = table.search_key_from_value(table,value)`
+#### table.search_key_from_value
+
+`key = table.search_key_from_value(table,value)`
 
 This function searchs a value at the given table and returns its key. If the value is repeated
 (obviously using different keys), any of the possible keys will be returned, but it is not
@@ -1010,37 +1124,53 @@ possible to determine which one.
 b
 ```
 
-#### `whatever = table.reduce(table,function,initial_value)`
+#### table.reduce
+
+`whatever = table.reduce(table,function,initial_value)`
 
 Equivalent to `reduce(function, initial_value, pairs(table))`.
 
-#### `table = table.imap(table,function)`
+#### table.imap
+
+`table = table.imap(table,function)`
 
 Equivalent to `map(function, ipairs(table))`.
 
-#### `table = table.map(table,function)`
+#### table.map
+
+`table = table.map(table,function)`
 
 Equivalent to `map(function, pairs(table))`.
 
-#### `table = table.imap2(table,function)`
+#### table.imap2
+
+`table = table.imap2(table,function)`
 
 Equivalent to `map2(function, ipairs(table))`.
 
-#### `table = function table.map2(table,function)`
+#### table.map2
+
+`table = function table.map2(table,function)`
 
 Equivalent to `map2(function, pairs(table))`.
 
-#### `table = table.ifilter(table,function)`
+#### table.ifilter
+
+`table = table.ifilter(table,function)`
 
 This functions traverses the given table as an array (using ipairs function), and returns
 a new table which contains only the elements where the given function returns true. The function
 is called passing the pair key,value as two arguments.
 
-#### `table = table.filter(table,function)`
+#### table.filter
+
+`table = table.filter(table,function)`
 
 Idem as the previous one but for general tables (using pairs functions).
 
-#### `table = table.join(t1,t2)`
+#### table.join
+
+`table = table.join(t1,t2)`
 
 Returns a table which is the concatenation of the two given tables.
 
@@ -1050,17 +1180,23 @@ Returns a table which is the concatenation of the two given tables.
 1 2 3 10 11 12
 ```
 
-#### `table = table.deep_copy(table)`
+#### table.deep_copy
+
+`table = table.deep_copy(table)`
 
 Returns a table which is a deep copy of the Lua data-values contained at the given table, and a
 shallow copy (copied by reference) of its C++ references.
 
-#### `table = table.linearize(table)`
+#### table.linearize
+
+`table = table.linearize(table)`
 
 Converts an unsorted dictionary in an array, throwing away the keys. The
 order of the array is not determined.
 
-#### `string = table.tostring(table)`
+#### table.tostring
+
+`string = table.tostring(table)`
 
 This function converts the given table to a string which contains the table values, and which
 could be loaded as a Lua chunk. It only works with tables which doesn't contain C++ references.
@@ -1076,27 +1212,37 @@ could be loaded as a Lua chunk. It only works with tables which doesn't contain 
 }
 ```
 
-#### `number,index = table.max(table)`
+#### table.max
+
+`number,index = table.max(table)`
 
 This function returns the maximum value and the index of the key which contains it. The table
 is traversed using pairs function.
 
-#### `number,index = table.min(table)`
+#### table.min
+
+`number,index = table.min(table)`
 
 This function returns the minimum value and the index of the key which contains it. The table
 is traversed using pairs function.
 
-#### `index = table.argmax(table)`
+#### table.argmax
+
+`index = table.argmax(table)`
 
 This function is equivalent to `table.max` returning only the index.
 
-#### `index = table.argmin(table)`
+#### table.argmin
+
+`index = table.argmin(table)`
 
 This function is equivalent to `table.min` returning only the index.
 
 ### Io table extensions
 
-#### `iterator = io.uncommented_lines( [filename] )`
+#### io.uncommented_lines
+
+`iterator = io.uncommented_lines( [filename] )`
 
 Returns a function iterator which traverses the given filename (if not given, it uses `io.stdin`),
 removing the lines which begins with `#` symbol.
@@ -1107,8 +1253,14 @@ removing the lines which begins with `#` symbol.
 
 ## Miscellaneous classes
 
-### `util.stopwatch`
+### util.stopwatch
 
-### `util.vector_uint`
+`util.stopwatch`
 
-### `util.vector_float`
+### util.vector_uint
+
+`util.vector_uint`
+
+### util.vector_float
+
+`util.vector_float`

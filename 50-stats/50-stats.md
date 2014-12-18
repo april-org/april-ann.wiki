@@ -5,7 +5,9 @@ Package `stats` could be loaded via the standalone binary, or in Lua with
 
 This package contains utilities for statistical purposes.
 
-## Mean and variance class: `stats.running.mean_var`
+## Mean and variance class
+
+stats.running.mean_var`
 
 This class is useful to compute mean and variance over a large number of elements in an efficient way,
 following (this method)[http://www.johndcook.com/standard_deviation.html] to avoid instability.
@@ -48,7 +50,9 @@ variance from all the calls to `add` method.
 
 ## Bootstrapping and confidence intervals
 
-### `table = stats.boot{ ... }`
+### boot
+
+`table = stats.boot{ ... }`
 
 This function receives a data sample, performs a random resampling of
 the data and gives it to a statistic function. The procedure is repeated
@@ -98,7 +102,9 @@ local resampled_data = stats.boot{
 local a,b = stats.boot.ci(resampled_data, 0.95, 1)
 ```
 
-### `a,b = stats.boot.ci(data [, confidence=0.95 [, pos=1 ]])`
+### boot.ci
+
+`a,b = stats.boot.ci(data [, confidence=0.95 [, pos=1 ]])`
 
 This function receives a table with data computed by `stats.boot`
 and returns the confidence interval for the given `confidence` value and
@@ -115,7 +121,9 @@ local a,b = stats.boot.ci(resampled_data, 0.95, 2)
 
 ## Principal Components Analysis
 
-### `matrix = stats.pca.center_by_pattern(matrix)`
+### pca.center_by_pattern
+
+`matrix = stats.pca.center_by_pattern(matrix)`
 
 This function modifies **in-place** the given `matrix`, centering all the
 patterns to have zero-mean. The patterns must be ordered by rows, and the
@@ -145,7 +153,9 @@ features by columns. The function returns the same `matrix` as given.
 # Matrix of size [4,1] in row_major [0x2519460 data= 0x2491bd0]
 ```
 
-### `U,S,VT = stats.pca(matrix)`
+### pca
+
+`U,S,VT = stats.pca(matrix)`
 
 This function implements standard PCA algorithm, based on covariance matrix
 computation, and Singular Values Decomposition (SVD). The function receives a
@@ -175,7 +185,9 @@ The function return three `matrix` objects, where:
 > U,S,VT = stats.pca(m)
 ```
 
-### `i,s_i,s_mass = stats.pca.threshold(S [,mass=0.99] )`
+### pca.threshold
+
+`i,s_i,s_mass = stats.pca.threshold(S [,mass=0.99] )`
 
 This function computes the cutting threshold for a given `S` vector with the
 singular values sorted in decreasing order. It receives the matrix, and an
@@ -197,7 +209,9 @@ default it is `mass=0.99`.  The function computes three values:
 97	0.06935129314661	0.98337004707581
 ```
 
-### `matrix = stats.pca.whitening(X, U, S [, epsilon=0.0] )`
+### pca.whitening
+
+`matrix = stats.pca.whitening(X, U, S [, epsilon=0.0] )`
 
 This function implments
 [PCA whitening](http://ufldl.stanford.edu/wiki/index.php/Implementing_PCA/Whitening),
@@ -236,7 +250,9 @@ Large matrix, not printed to display
 
 See also documentation of `ann.components.pca_whitening` (when available).
 
-### `X = stats.zca.whitening(X,U,S,epsilon)`
+### zca.whitening
+
+`X = stats.zca.whitening(X,U,S,epsilon)`
 
 This function receives the same arguments as `stats.pca.whitening`, but instead
 of do a PCA whitening, it computes a ZCA whitening. In this case, the output is
@@ -251,7 +267,9 @@ the given `matrix` `X`, so, the computation is done **in-place**.
 > ImageIO.write(Image(aux), "digits-whitened.png")
 ```
 
-### `T,P,R = stats.pca.gs_pca{ ... }`
+### pca.gs_pca
+
+`T,P,R = stats.pca.gs_pca{ ... }`
 
 **WARNING** this implementation is in experimental stage.
 
@@ -278,4 +296,6 @@ The function returns three matrices:
 
 - The `R` residuals matrix, with size MxN.
 
-## `stats.confusion_matrix`
+## confusion_matrix
+
+`stats.confusion_matrix`

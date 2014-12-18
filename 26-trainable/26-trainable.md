@@ -78,13 +78,21 @@ The arguments of the constructor are positional, described here:
 
 ### Get and set of loss function and optimizer
 
-#### `trainer:set_loss_function(loss)`
+#### set_loss_function
 
-#### `loss = trainer:get_loss_function()`
+`trainer:set_loss_function(loss)`
 
-#### `trainer:set_optimizer(optimizer)`
+#### get_loss_function
 
-#### `optimizer = trainer:get_optimizer()`
+`loss = trainer:get_loss_function()`
+
+#### set_optimizer
+
+`trainer:set_optimizer(optimizer)`
+
+#### get_optimizer
+
+`optimizer = trainer:get_optimizer()`
 
 ### Building the ANN
 
@@ -141,7 +149,9 @@ possibility is to deserialize a previously serialized `trainer`.
 
 It is possible to save a `trainer` object, always in `built` state.
 
-#### `trainer:save(filename [, format="binary"] )`
+#### save
+
+`trainer:save(filename [, format="binary"] )`
 
 Saves the current trainer state, which includes:
 
@@ -164,7 +174,9 @@ save matrices, and it could be `"ascii"` or `"binary"`. By default is
 > trainer:save("mytrainer-ascii.net", "ascii")
 ```
 
-#### `trainer = trainable.supervised_trainer.load(filename, [...] )
+#### load
+
+`trainer = trainable.supervised_trainer.load(filename, [...] )
 
 This function loads a previously saved trainer. It loads all the saved info,
 including bunch-size, loss function, weights, ANN components structure, and
@@ -183,7 +195,9 @@ A loaded trainer is always in `built` state.
 
 ### Connection weight methods
 
-#### `trainer:randomize_weights{ ... }`
+#### randomize_weights
+
+`trainer:randomize_weights{ ... }`
 
 The connection weights could be initialized randomly by using the method
 `trainer:randomize_weights`. This method receives a table with the following
@@ -248,7 +262,9 @@ a factor which depends on `use_fanin` and `use_fanout` arguments:
 Once the `trainer` is built, it is possible to do some introspection in order
 to modify or execute methods of connection weights.
 
-#### `number = trainer:count_weights( [pattern=.*] )`
+#### count_weights
+
+`number = trainer:count_weights( [pattern=.*] )`
 
 This method returns the number of connection weights in the current `trainer`.
 **Optionally** the method receives a Lua pattern filtering the counting process
@@ -259,7 +275,9 @@ to only the weights whom name matches the pattern.
 2
 ```
 
-#### `number = trainer:weights(name)`
+#### weights
+
+`number = trainer:weights(name)`
 
 This method returns the `matrix` object with the given `name`.
 
@@ -272,7 +290,9 @@ matrix
 matrix
 ```
 
-#### `table = trainer:get_components_of(weights_name)`
+#### get_components_of
+
+`table = trainer:get_components_of(weights_name)`
 
 This method returns a table with `ann.components` objects which share the given
 `weights_name` connection weights. It returns a table because a connection
@@ -285,7 +305,9 @@ weights object could be shared by more than one ANN components.
 1   instance 0xff3c90 of ann.components.base
 ```
 
-#### `table = trainer:get_weights_table()`
+#### get_weights_table
+
+`table = trainer:get_weights_table()`
 
 This method returns a dictionary (table) with all the connection weights. This
 dictionary has the same structure as the `weights` field of `trainer:build(...)`
@@ -310,7 +332,9 @@ w1
 w1
 ```
 
-#### `number = trainer:norm2([pattern=.*])`
+#### norm2
+
+`number = trainer:norm2([pattern=.*])`
 
 This method computes the 2-norm of the connection weight objects whom name
 matches the given pattern.
@@ -324,7 +348,9 @@ matches the given pattern.
 0.24416591227055
 ```
 
-#### `number = trainer:size()`
+#### size
+
+`number = trainer:size()`
 
 This methods returns the number of parameters (weights) in the current ANN
 component.
@@ -379,7 +405,9 @@ The following code shows at screen all the weight matrices:
 Once the `trainer` is built, it is also possible to do introspection for getting
 or modify ANN components.
 
-#### `number = trainer:count_components( [pattern=.*] )`
+#### count_components
+
+`number = trainer:count_components( [pattern=.*] )`
 
 This method returns the number of ANN components in the current `trainer`.
 **Optionally** the method receives a Lua pattern filtering the counting process
@@ -390,7 +418,9 @@ to only the components whom name matches the pattern.
 3
 ```
 
-#### `object = trainer:get_component()`
+#### get_components_of
+
+`object = trainer:get_component()`
 
 This method returns the *root* ANN component, which was given to the
 constructor.
@@ -400,7 +430,9 @@ constructor.
 instance 0x1175430 of ann.components.hyperplane
 ```
 
-#### `number = trainer:component(name)`
+#### component
+
+`number = trainer:component(name)`
 
 This method returns an ANN component object given its `name`.
 
@@ -409,7 +441,9 @@ This method returns an ANN component object given its `name`.
 instance 0x1175430 of ann.components.base
 ```
 
-#### `object = trainer:get_weights_of(component_name)`
+#### get_weights_of
+
+`object = trainer:get_weights_of(component_name)`
 
 This method returns the `matrix` object which belongs to the given
 `component_name`.
@@ -423,7 +457,9 @@ matrix
 matrix
 ```
 
-#### `... = trainer:iterate_components( [pattern=.*] )`
+#### iterate_components
+
+`... = trainer:iterate_components( [pattern=.*] )`
 
 This method returns a Lua iterator function which iterates over all the
 ANN components which name matches the given `pattern`.
@@ -437,52 +473,43 @@ c-b1    instance 0xff3c90 of ann.components.base
 c-w1    instance 0xfcf5b0 of ann.components.base
 ```
 
-#### `trainer:set_component_option(pattern, option, value)`
-
-This method sets the given `option` name (a string) to the given `value` (a
-number), only to the components which name matches the given `pattern`.
-
-```Lua
-> trainer:set_component_option("actf.*", "dropout_factor", 0.5)
-> trainer:set_component_option("actf.*", "dropout_seed",   1234)
-```
-
-#### `value = trainer:get_component_option(name, option)`
-
-This method returns the `option` value for the given ANN component `name`.
-
-```Lua
-> = trainer:get_component_option("actf1", "dropout_factor")
-0.5
-```
-
 ### Optimizer methods
 
 The following methods are shortcuts to modify hyperparameters of the `optimizer`
 object.
 
-#### `desc = trainer:has_option(option)`
+#### has_option
+
+`desc = trainer:has_option(option)`
 
 Returns the description of the given `option` if it exists at the `optimizer`.
 Otherwise it returns `nil`.
 
-#### `trainer:set_option(option, value)`
+#### set_option
+
+`trainer:set_option(option, value)`
 
 Sets the given `option` name to the given `value`. Throws an error in case the
 option doesn't exists at the `optimizer`.
 
-#### `value = trainer:get_option(option)`
+#### get_option
+
+`value = trainer:get_option(option)`
 
 Returns the value of a given `option` name, or throws an error if the option
 doesn't exits at the `optimizer`.
 
-#### `trainer:set_layerwise_option(pattern, option, value)`
+#### set_layerwise_option
+
+`trainer:set_layerwise_option(pattern, option, value)`
 
 This method needs that the `trainer` was in **built** state. It traverses
 all the connection weight objects which name matches the given `pattern` string,
 and sets its layer-wise `option` name to the given `value`.
 
-#### `value = trainer:get_option_of(name, option)`
+#### get_option_of
+
+`value = trainer:get_option_of(name, option)`
 
 This method returns the `option` value which applies to the given connection
 weight object `name`.
@@ -493,7 +520,9 @@ The following methods are prepared to work with a bunch of patterns
 (mini-batch). They do one batch step of the algorithms, and could be rewritten
 to do specific things.
 
-#### `mu, matrix = trainer:train_step(input, target, loss, optimizer)`
+#### train_step
+
+`mu, matrix = trainer:train_step(input, target, loss, optimizer)`
 
 This method executes one training step, using the given data:
 
@@ -519,7 +548,9 @@ The method returns two values:
 > mean,loss_matrix = trainer:train_step(input, target)
 ```
 
-#### `mu, matrix = trainer:validate_step(input, target, loss)`
+#### validate_step
+
+`mu, matrix = trainer:validate_step(input, target, loss)`
 
 This method executes one validate step, using the given data:
 
@@ -545,7 +576,9 @@ given loss function, but it doesn't train the parameters.
 > mean,loss_matrix = trainer:validate_step(input, target)
 ```
 
-#### `g, mu, mat = trainer:compute_gradients_step(i, t, l [, g ])`
+#### compute_gradients_step
+
+`g, mu, mat = trainer:compute_gradients_step(i, t, l [, g ])`
 
 This method compute the gradients of the given data, but doesn't train
 the parameters. The given gradients could be used to perform a manual training
@@ -578,7 +611,9 @@ The method returns three values:
 > gradients,mean,loss_mat = trainer:compute_gradients_step(input, target)
 ```
 
-#### `boolean = trainer:grad_check_step(i, t [, boolean [, loss ] ] )`
+#### grad_check_step
+
+`boolean = trainer:grad_check_step(i, t [, boolean [, loss ] ] )`
 
 This method compute the gradients of the given data, and executes a gradient
 checking algorithm using numerical differentiation.
@@ -609,7 +644,9 @@ This methods perform a traversal over a dataset with a large number of patterns,
 training or evaluating the model. The dataset is divided into batches of
 `bunch_size` size.
 
-#### `loss_mu,loss_var = trainer:train_dataset{ ... }`
+#### train_dataset
+
+`loss_mu,loss_var = trainer:train_dataset{ ... }`
 
 This method is used to train by using a given dataset. Different training
 schedules are possible, depending on the parameters given to the method. In any
@@ -675,7 +712,9 @@ The following training schedules are available:
     - `optimizer` an optimizer object, **optional** parameter. If not given,
       the optimizer instantiated at the `trainer` will be used.
 
-#### `loss_mu,loss_var = trainer:validate_dataset{ ... }`
+#### validate_dataset
+
+`loss_mu,loss_var = trainer:validate_dataset{ ... }`
 
 This method is used to validate the model by using a given dataset. Different
 validation schedules are possible, depending on the parameters given to the
@@ -709,7 +748,9 @@ The following validation schedules are available:
       loss instantiated at the `trainer` will be used.
 
 
-#### `output_ds = trainer:use_dataset{ ... }`
+#### use_dataset
+
+`output_ds = trainer:use_dataset{ ... }`
 
 This method receives a table with a one or two datasets and computes the
 output of the ANN component for every pattern. **Note** that this method
@@ -726,26 +767,26 @@ It receives a table with fields:
 
 This method returns the `output_dataset` with the produced data.
 
-#### `boolean = trainer:grad_check_dataset{ ... }`
+#### grad_check_dataset
 
-### DEPRECATED Training loops
-
-#### DEPRECATED `result = trainer:train_wo_validation{ ... }`
-
-#### DEPRECATED `result = trainer:train_holdout_validation{ ... }`
+`boolean = trainer:grad_check_dataset{ ... }`
 
 ## Training function loop classes
 
 This two classes are useful to build a training loop with a default stopping
 criterion.
 
-### `trainable.train_wo_validation` class
+### train_wo_validation
+
+`trainable.train_wo_validation` class
 
 This class implements the training function without validation, using a stopping
 criterion based on percentage of improvement in training or in number of
 epochs. The following **methods** are defined.
 
-#### `train_func = trainable.train_wo_validation{ ... }`
+#### Constructor
+
+`train_func = trainable.train_wo_validation{ ... }`
 
 The constructor, which receives a table with the following fields:
 
@@ -767,7 +808,9 @@ The constructor, which receives a table with the following fields:
 > train_func = trainable.train_wo_validation{ max_epochs = 100 }
 ```
 
-#### `boolean = train_func:execute(epoch_function)`
+#### execute
+
+`boolean = train_func:execute(epoch_function)`
 
 This method executes one epoch step.  It
 is the most important method. It receives an *epoch function*, which is a
@@ -785,23 +828,31 @@ satisfied or not.
 end
 ```
 
-#### `train_func:set_param(name,value)`
+#### set_param
+
+`train_func:set_param(name,value)`
 
 This method modifies the value of a parameter
 previously given at the constructor (or used with its default value).
   
-#### `value = train_func:get_param(name)`
+#### get_param
+
+`value = train_func:get_param(name)`
 
 This method returns the value of a parameter
 previously given at the constructor (or used with its default value).
   
-#### `epoch,tr_loss,tr_improvement,last=train_func:get_state()`
+#### get_state
+
+`epoch,tr_loss,tr_improvement,last=train_func:get_state()`
 
 This method
 returns the internal state of the object. `last` is the trained model returned
 by the last call to *epoch function*.
   
-#### `state = train_func:get_state_table()`
+#### get_state_table
+
+`state = train_func:get_state_table()`
 
 This method returns a table with the following fields:
 
@@ -814,7 +865,9 @@ This method returns a table with the following fields:
 - `state.last`: the trained model returned by the last call to *epoch
   function*.
 
-#### `string = train_func:get_state_string()`
+#### get_state_string
+
+`string = train_func:get_state_string()`
 
 This method returns a string for printing
 purposes, with the following format:
@@ -826,12 +879,16 @@ purposes, with the following format:
                 state.train_improvement)
 ```
 
-#### `string = train_func:to_lua_string( [format='binary'] )`
+#### to_lua_string
+
+`string = train_func:to_lua_string( [format='binary'] )`
 
 This method returns a string
 with a serialization of the object.
   
-#### `train_func:save(filename [, format='binary' [, extra=nil ] ])`
+#### save
+
+`train_func:save(filename [, format='binary' [, extra=nil ] ])`
 
 This method saves the
 state of the object in the given filename, using the given
@@ -841,7 +898,9 @@ standard Lua data type, or objects which has implemented the
 `to_lua_string(format)` method. **Note** that this method saves the full state,
 including the last trained model returned in *epoch function*.
   
-#### `train_func,extra = trainable.train_wo_validation.load(filename)`
+#### load
+
+`train_func,extra = trainable.train_wo_validation.load(filename)`
 
 This function loads a
 previously saved object at the given filename. Additionally, a table with
@@ -881,7 +940,9 @@ The following is an example of loading previously saved object:
 end
 ```
 
-### `trainable.train_holdout_validation` class
+### train_holdout_validation
+
+`trainable.train_holdout_validation` class
 
 This class implements the training function with a holdout validation set, using
 a stopping criterion based on validation or error in number of epochs.  This
@@ -890,7 +951,9 @@ so, it keeps the model which has the best validation loss during the training.
 A tolerance in the relative error could be used to decided a minimum improvement
 to take the model as the best. The following **methods** are defined.
 
-#### `train_func = trainable.train_holdout_validation{ ... }`
+#### Constructor
+
+`train_func = trainable.train_holdout_validation{ ... }`
 
 The constructor, which receives a table with the following fields:
 
@@ -921,7 +984,9 @@ The constructor, which receives a table with the following fields:
                }
 ```
 
-#### `boolean = train_func:execute(epoch_function)`
+#### execute
+
+`boolean = train_func:execute(epoch_function)`
 
 This method executes one epoch step.  It
 is the most important method. It receives an *epoch function*, which is a
@@ -944,22 +1009,30 @@ stopping criterion is satisfied or not.
 end
 ```
 
-#### `train_func:set_param(name,value)`
+#### set_param
+
+`train_func:set_param(name,value)`
 
 This method modifies the value of a parameter
 previously given at the constructor (or used with its default value).
   
-#### `value = train_func:get_param(name)`
+#### get_param
+
+`value = train_func:get_param(name)`
 
 This method returns the value of a parameter
 previously given at the constructor (or used with its default value).
   
-#### `epoch,tr_loss,va_loss,...=train_func:get_state()`
+#### get_state
+
+`epoch,tr_loss,va_loss,...=train_func:get_state()`
 
 This method returns the internal state of the object: epoch, training loss, validation
 loss, best epoch, best validation loss, best model clone, last given model.
   
-#### `state = train_func:get_state_table()`
+#### get_state_table
+
+`state = train_func:get_state_table()`
 
 This method returns a table with the following fields:
 
@@ -978,7 +1051,9 @@ This method returns a table with the following fields:
 - `state.last`: the trained model returned by the last call to *epoch
   function*.
 
-#### `string = train_func:get_state_string()`
+#### get_state_string
+
+`string = train_func:get_state_string()`
 
 This method returns a string for printing
 purposes, with the following format:
@@ -992,12 +1067,16 @@ purposes, with the following format:
                 state.best_val_error)
 ```
 
-#### `string = train_func:to_lua_string( [format='binary'] )`
+#### to_lua_string
+
+`string = train_func:to_lua_string( [format='binary'] )`
 
 This method returns a string
 with a serialization of the object.
   
-#### `train_func:save(filename [, format='binary' [, extra=nil ] ])`
+#### save
+
+`train_func:save(filename [, format='binary' [, extra=nil ] ])`
 
 This method saves the
 state of the object in the given filename, using the given
@@ -1010,7 +1089,9 @@ best trained model. **Note** that the `stopping_criterion` field is
 serialized by `save` method storing the function bytecode plus its upvalues,
 in order to `load` it in the same state.
 
-#### `train_func,extra = trainable.train_holdout_validation.load(filename)`
+#### load
+
+`train_func,extra = trainable.train_holdout_validation.load(filename)`
 
 This function loads
 a previously saved object at the given filename. Additionally, a table with
@@ -1093,7 +1174,9 @@ functions, available for the user if needed. Two functions are available:
 first is a wrapper around the second one. This iterators could perform
 different traverse methods, depending in the given parameters.
 
-### Lua iterator = `trainable.dataset_pair_iterator{ ... }`
+### dataset_pair_iterator
+
+Lua iterator = `trainable.dataset_pair_iterator{ ... }`
 
 This iterator performs a synchronized traversal of two given datasets (normally
 it is a pair input/output). The function returns a Lua iterator which returns
@@ -1145,7 +1228,9 @@ The available traversal modes are:
   end
 ```
 
-### Lua iterator = `trainable.dataset_multiple_iterator{ ... }`
+### dataset_multiple_iterator
+
+Lua iterator = `trainable.dataset_multiple_iterator{ ... }`
 
 This iterator performs a synchronized traversal of any number given datasets
 (normally it is a pair input/output). The function returns a Lua iterator

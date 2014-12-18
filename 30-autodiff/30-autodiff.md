@@ -159,7 +159,9 @@ The type of computational graph symbols (operations) depends in the arguments of
 the operation. Inference rules are declared in order to decide when an operation
 is over matrices, scalar, constants, or any of the possible symbol types.
 
-### `value = s:eval( table [, cache] )`
+### eval
+
+`value = s:eval( table [, cache] )`
 
 Evaluates the caller symbol by using the given table of ground variables.
 All the ground variables need to be defined (except constants).
@@ -189,7 +191,9 @@ moemoized in the given cache table.
 # Matrix of size [3,3] in row_major [0x2b6cd60 data= 0x293e4a0]
 ```
 
-### `function = autodiff.func(symbols, args, shared [, optimize=true])`
+### func
+
+`function = autodiff.func(symbols, args, shared [, optimize=true])`
 
 This function compiles together the given set of symbols, producing as result a
 Lua function which receives as arguments the ground variables indicated in the
@@ -211,7 +215,9 @@ array, and will produce as many values as size of `symbols` list.
 # Matrix of size [3,3] in row_major [0x1cddcd0 data= 0x1c86b20]
 ```
 
-### `ds1,ds2,... = autodiff.diff(symbol, { s1, s2, ... } [, seed] )`
+### diff
+
+`ds1,ds2,... = autodiff.diff(symbol, { s1, s2, ... } [, seed] )`
 
 This function differentiates the given symbol w.r.t. all the given
 array of ground variables (second argument). It returns multiple outputs,
@@ -252,27 +258,39 @@ filled with 1s, but it could be a seed produced as derivative by other function.
 
 ## Symbol advanced methods
 
-### `table = s:diff(seed, table)`
+### diff
 
-### `s:compile(compiler)`
+`table = s:diff(seed, table)`
 
-### `Lua iterator = s:arg_ipairs()`
+### compile
+
+`s:compile(compiler)`
+
+### arg_ipairs
+
+`Lua iterator = s:arg_ipairs()`
 
 This method returns a Lua iterator which traverses using `ipairs` all the
 arguments received by the given symbol. If it is a ground variable, this
 method returns an empty iterator.
 
-### `symbol = s:replace(new_symbol)`
+### replace
+
+`symbol = s:replace(new_symbol)`
 
 This method is used in optimization procedures. It allows to replace the
 caller symbol by the given symbol. It returns the caller symbol.
 
-### `symbol = s:clear_var_name()`
+### clear_var_name
+
+`symbol = s:clear_var_name()`
 
 This method removes the variable name associated with compilation.  It returns
 the caller symbol.
 
-### `symbol = s:set_dims(d1, d2, ...)`
+### set_dims
+
+`symbol = s:set_dims(d1, d2, ...)`
 
 This method indicates the shape of the caller symbol. It is useful with
 `matrix` type, allowing to check if matrices fit the declared operations.
@@ -296,7 +314,9 @@ stack traceback:
     [C]: in ?
 ```
 
-### `symbol = s:set_broadcast(b1, b2, ...)`
+### set_broadcast
+
+`symbol = s:set_broadcast(b1, b2, ...)`
 
 The term broadcasting describes how matrices with different shapes are treated
 during operations. Some mathematical operators allow to work with matrices with

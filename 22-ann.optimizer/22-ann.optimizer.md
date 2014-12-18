@@ -9,35 +9,49 @@ depending in the selected optimizer. This learning hyperparameters are known as
 the ANN), or **layerwise** (to a concrete connection weights object, identified
 by its name). Optimizers implement the following API.
 
-### Interface of `ann.optimizer` classes
+### Interface of ann.optimizer classes
 
-#### `other = opt:clone()`
+#### clone
+
+`other = opt:clone()`
 
 Returns a deep copy of the caller object.
 
-#### `value = opt:get_option(option)`
+#### get_option
+
+`value = opt:get_option(option)`
 
 Return the *global* value of a given learning `option` name.
 
-#### `opt:set_option(option, value)`
+#### set_option
+
+`opt:set_option(option, value)`
 
 Sets the *global* value of a given learning `option` name.
   
-#### `opt:set_layerwise_option(layer, option, value)`
+#### set_layerwise_option
+
+`opt:set_layerwise_option(layer, option, value)`
 
 Sets a *layerwise* `option` for the given `layer` name.
   
-#### `value = opt:get_layerwise_option(layer, option)`
+#### get_layerwise_option
+
+`value = opt:get_layerwise_option(layer, option)`
 
 Returns the *layerwise* `option` of the given `layer` name.
   
-#### `value = opt:get_option_of(layer, option)`
+#### get_option_of
+
+`value = opt:get_option_of(layer, option)`
 
 Returns the option which is applicable to the given `layer` name. If a
 *layerwise* option was previously defined, the method returns its
 value. Otherwise, the value of the *global* option will be returned.
 
-#### `loss,gradients,... = opt:execute(eval,cnn)`
+#### execute
+
+`loss,gradients,... = opt:execute(eval,cnn)`
 
 This is the core function of optimizer objects. It receives two parameters, and
 return the same values as returned by `eval` function. The parameters are:
@@ -64,7 +78,7 @@ return the same values as returned by `eval` function. The parameters are:
   
 ## Coupling ANNs with optimizer
 
-### Using a `trainer` object
+### Using a trainer object
 
 The `trainable.supervised_trainer` class is the default coupling
 between the optimizer, the ANN component and the loss function. The optimizer
@@ -367,4 +381,32 @@ Its options are (default values are indicated with `=` symbol):
 
 ```Lua
 > opt = ann.optimizer.quickprop() -- an instance
+```
+
+## AdaDelta
+
+The `ann.optimizer.adadelta` class trains the neural network following the
+[*AdaDelta*](http://arxiv.org/abs/1212.5701) algorithm.  It is a method which
+dynamically adapts the learning rate just using first order information. It as
+simple as SGD, and appears to be more robust.
+
+```Lua
+> opt = ann.optimizer.adadelta()
+> loss,gradients = opt:execute(function(weights,it)
+                                 -- HERE YOUR CODE
+                                 return loss,gradients
+                               end,
+                               -- The connections
+                               cnns)
+```
+
+Its options are (default values are indicated with `=` symbol):
+
+- `decay=0.95`: Decay of the accumulated gradient and updates.
+- `epsilon=1e-06`: To avoid numerical issues.
+- `weight_decay=0.0`: Weights L2 regularization.
+- `max_norm_penalty=0.0`: Weight max norm upper bound.
+
+```Lua
+> opt = ann.optimizer.adadelta() -- an instance
 ```

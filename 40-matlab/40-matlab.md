@@ -54,7 +54,6 @@ table, indexed by the name of the variable.
 
 ```Lua
 > a_table = matlab.read("test1.mat")
-# Loading matrix float element: 	x
 > print(a_table.x)
  1.34187    -1.77726    -1.73478    ...
 -0.932328    0.59467     0.332692   ...
@@ -62,29 +61,21 @@ table, indexed by the name of the variable.
  ...         ...         ...        ...
 ```
 
-It is also possible to print all the info contained at the table using
-the `print` or `tostring` functions. The following example shows
-the `print` function for a *Cell Array*.
+It is also possible to print fields of the table using the `print` or `tostring`
+functions. The following example shows the `print` function for a *Cell Array*.
 
 ```Lua
 > a_table = matlab.read("test2.mat")
-# Loading cell array element:  	C   instance 0x2774c60 of matlab.cell_array
 > print(a_table)
-# Loading matrix float element: 	
-# Loading matrix float element: 	
-# name= 'C', type= table
-# C [1,1]={
-# name= nil, type= matrix
+C : matlab.cell_array dims [1,2]
+> print(a_table.C:get(1,1))
  1           2           3         
  4           5           6         
-# Matrix of size [2,3] in row_major [0x27a0340 data= 0x26cf9c0]
-# }
-# C [1,2]={
-# name= nil, type= matrix
+# MatrixDouble of size [2,3] stride [3,1] ref [0x22bebe0 data= 0x2206400]
+> print(a_table.C:get(1,2))
  7           8           9         
  10          11          12        
-# Matrix of size [2,3] in row_major [0x283c6a0 data= 0x26e4a40]
-# }
+# MatrixDouble of size [2,3] stride [3,1] ref [0x239f120 data= 0x2379ed0]
 ```
 
 ## Loading matrices
@@ -112,14 +103,11 @@ methamethods) which has the following methods:
 
 ```Lua
 > a_table = matlab.read("test2.mat")
-# Loading cell array element:  	C   instance 0x2774c60 of matlab.cell_array
 > print(a_table.C:get(1,1))
-# Loading matrix float element: 	
  1           2           3         
  4           5           6         
 # Matrix of size [2,3] in row_major [0x27a0340 data= 0x26cf9c0]
 > print(a_table.C:get(1,2))
-# Loading matrix float element: 	
  7           8           9         
  10          11          12        
 # Matrix of size [2,3] in row_major [0x283c6a0 data= 0x26e4a40]
@@ -138,15 +126,14 @@ As previous method, the number must be between `0` and `c:size()-1`.
 
 ```Lua
 > a_table = matlab.read("test2.mat")
-# Loading cell array element:  	C   instance 0x2774c60 of matlab.cell_array
+> print(a_table)
+C : matlab.cell_array dims [1,2]
 > C = a_table.C
 > for i=0,C:size()-1 do e=C:raw_get(i)print("COORDS",unpack(C:compute_coords(i)))print(e)end
-# Loading matrix float element: 	
 COORDS         1	1
  1           2           3         
  4           5           6         
 # Matrix of size [2,3] in row_major [0x1904b20 data= 0x18c90f0]
-# Loading matrix float element: 	
 COORDS         1	2
  7           8           9         
  10          11          12        
@@ -161,12 +148,12 @@ elements could be any kind of `matrix`, `cell_array`, or `structure`.
 
 ```Lua
 > a_table = matlab.read("test3.mat")
-# Loading structure element:  	X	y	instance 0xd99700 of matlab.tagged_element
-# Loading matrix float element: 	
-# Loading structure element:  	X	w	instance 0xd99660 of matlab.tagged_element
-# Loading matrix float element: 	
-# Loading structure element:  	X	z	instance 0xd99780 of matlab.tagged_element
-# Loading matrix float element: 	
+> print(a_table)
+X : table
+> print(a_table.X)
+y : matrixDouble
+z : matrixDouble
+w : matrixDouble
 > print(a_table.X.y)
  2         
 # Matrix of size [1,1] in row_major [0xd999c0 data= 0xd99690]

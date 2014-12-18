@@ -23,7 +23,7 @@ standard deviation.
 - `matrix = ds:toMatrix()`, it returns a new allocated bi-dimensional `matrix` object which contains all dataset
 patterns (numPatterns rows and patternSize columns).
 
-## `dataset.matrix`
+## dataset.matrix
 
 This is the most important kind of dataset, allowing to create patterns moving a multi-dimensional window through a `matrix` object. This `dataset` takes the `matrix` by **reference**, so any change in the
 `matrix` will be reflected in the patterns produced by the `dataset`:
@@ -140,7 +140,7 @@ end
 ds_input,ds_output = dataset_pair(m_xor,2,1)
 ```
 
-## `dataset.identity`
+## dataset.identity
 
 This `dataset` represents the traversing of an identity `matrix`. It receives as first argument
 the number of patterns (which is at the same time the patternSize), a second **optional** argument which is 
@@ -171,7 +171,7 @@ The `dataset.identity` is equivalent to following code, but is more efficient:
 # Matrix of size [5,5] in row_major [0x129f930 data= 0x12fb470]
 ```
 
-## `dataset.indexed`
+## dataset.indexed
 
 The `dataset.indexed` allows to map indexes with patterns. It is useful to specify the output of
 a classification task, in which case the underlying `dataset` will be the association of ANN output
@@ -207,7 +207,7 @@ The following is code for a random subset of patterns from a given `dataset`:
 > indexed_ds = dataset.indexed( ds_base, { dict })
 ```
 
-## `dataset.index_filter`
+## dataset.index_filter
 
 The `dataset.index_filter` is like `dataset.indexed` but only for the case of indexing a random
 subset of patterns from a given base `dataset`, which receives as first argument.
@@ -239,7 +239,7 @@ As second argument, a vector of unsigned integers (`util.vector_uint`) is expect
 # Matrix of size [10,5] in row_major [0x12a2710 data= 0x13eaa10]
 ```
 
-## `dataset.join`
+## dataset.join
 
 The `dataset.join` object *joins* the outputs from several `dataset` objects which has the same
 `numPatterns`. The `patternSize` of the resulting `dataset` is equals to the sum of every `patternSize`
@@ -250,7 +250,7 @@ of its components. It requieres as argument a table with the `datasets` which yo
 > join_ds = dataset.join{ ds1, ds2, ds3 }
 ```
 
-## `dataset.union`
+## dataset.union
 
 This `dataset` allows to convert several `dataset` objects with the same `patternSize` as they were
 one unique `dataset` which its `numPatterns` is equals to the sum of all the `numPatterns` of every
@@ -261,7 +261,7 @@ given dataset. It receives only one argument, a table with the `dataset` which w
 > union_ds = dataset.union{ ds1, ds2, ds3 }
 ```
 
-## `dataset.slice`
+## dataset.slice
 
 The `dataset.slice` is useful to extract a contiguous subset of patterns from a given `dataset` (for
 more general subsets use `dataset.indexed` or `dataset.index_filter`). It requieres 3 arguments.
@@ -274,7 +274,7 @@ base `dataset`).
 > slice_ds = dataset.slice(base_ds, 101, 200)
 ```
 
-## `dataset.deriv`
+## dataset.deriv
 
 The `dataset.deriv` receives a dataset and outputs the original data, the first derivative, or the second derivative, depending on the parameters received. It receives a table with a maximum of four fields:
 
@@ -291,7 +291,7 @@ dataset will contain the *second derivative*.
 > only_first_deriv_ds = dataset.deriv{ dataset=ds, deriv0=false, deriv1=true, deriv2=false }
 ```
 
-## `dataset.contextualizer`
+## dataset.contextualizer
 
 The `contextualizer` is a `dataset` which adds context from the adjacent patterns (left and right).
 If any of the adjacent patterns is out of the base `dataset` size, it fills it with the first
@@ -313,7 +313,7 @@ is `false`, and in almost all cases it is what you need ;)
 
 ```
 
-## `dataset.split`
+## dataset.split
 
 This `dataset` allows to select a subset of the components of patterns produced by another `dataset`.
 So, the resulting `dataset` will have the same number of patterns, but different pattern size.
@@ -334,11 +334,11 @@ The subset is an interval of the base `dataset`. It receives three positional ar
 # Matrix of size [5,3] in row_major [0xcb0f80 data= 0xcb1080]
 ```
 
-## `dataset.perturbation`
+## dataset.perturbation
 
-## `dataset.salt_noise`
+## dataset.salt_noise
 
-## `dataset.sub_and_div_normalization`
+## dataset.sub_and_div_normalization
 
 This `dataset` applies *on-the-fly* a subtraction and division normalization, as for example
 a zero-mean one-standard-deviation normalization. So, for a `dataset`
@@ -359,9 +359,9 @@ with `(v1-s1)/d1, (v2-s2)/d2, ..., (vN-sN)/dN`, being `vj` the `j` component of 
 # Matrix of size [5,5] in row_major [0xf47d70 data= 0xcfa060]
 ```
 
-# The token dataset: `dataset.token`
+# The token dataset: dataset.token
 
-## My own Lua `dataset.token`
+## My own Lua dataset.token
 
 It is possible to develop Lua `dataset` classes which has to complain interface of `dataset.token` class.
 The unique restriction is that your Lua `dataset` couldn't be used as input to other C++ `dataset` objects.
@@ -372,7 +372,7 @@ behavior of `dataset.join`, but using tokens. `matrix` type is needed for
 instances which you want to join.
 
 ```Lua
-ds_join,ds_join_methods = class("utilities.ds_join", nil, )
+ds_join,ds_join_methods = class("ds_join")
 
 function ds_join:constructor(t)
   assert(type(t)=="table" and #t>0,

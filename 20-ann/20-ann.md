@@ -47,7 +47,7 @@ april_help(ann.components.base.build)
 The simpliest kind of ANN is a Multilayer Perceptron (MLP) where each layer is
 fully connected with the next layer (feed-forward, all-all connections).
 
-### Building the MLP: `ann.mlp.all_all.generate` ###
+### Building the MLP: ann.mlp.all_all.generate
 
 The method `generate` returns an special component object, which cannot be
 modified. Actually, it is a Lua table formed by an `ann.components.stack`
@@ -137,7 +137,9 @@ the component all-all (generated throught function `ann.mlp.all_all.generate`).
 The second is related to the `trainable.supervised_trainer` object, and will
 be detailed in following sections.
 
-#### All-All component save and load: `ann.mlp.all_all.load` and `ann.mlp.all_all.save` ####
+#### All-All component save and load
+
+`ann.mlp.all_all.load` and `ann.mlp.all_all.save`
 
 This two functions can store and load from a file the component generated via
 `ann.mlp.all_all.generate` function. It only works with this kind of object.
@@ -162,7 +164,7 @@ trainer = trainable.supervised_trainer(thenet,
                        32)
 ```
 
-#### Save and load via `trainable.supervised_trainer` ####
+#### Save and load via trainable.supervised_trainer
 
 Save and load via `trainable` writes to disk the model, weights, loss function,
 and bunch size (note that this list could be larger in the future). The object
@@ -182,7 +184,7 @@ trainer:save("net_filename.net", "binary")
 trainer = trainable.supervised_trainer.load("net_filename.net")
 ```
 
-### Loss functions: `ann.loss` ###
+### Loss functions: ann.loss
 
 The loss function is used to train the ANNs via gradient descent
 algorithm. Trainer objects needs an instance of a loss function to perform
@@ -223,7 +225,7 @@ problems only one output unit with cross-entropy is needed. It only works with
 `log_logistic` or `log_softmax` output activation function (its better to use
 `log_softmax`). It is based on Kullback-Leibler divergence.
 
-### `ann.optimizer`
+### ann.optimizer
 
 The optimizer is an object which implements the learning algorithm. Every class
 in `ann.optimizer` is an optimizer. Several learning hyperparameters are available,
@@ -251,7 +253,7 @@ by its name). Optimizers implement the following API:
   previously defined, the method returns its value. Otherwise, the value of the
   *global* option will be returned.
 
-#### `ann.optimizer.sgd`
+#### ann.optimizer.sgd
 
 Different `optimizer` objects are implemented. They train the neural network
 following different algorithms which rely in the computation of gradients done
@@ -324,7 +326,7 @@ See the documentation for `trainable` package.
 
 See the documentation for `trainable` package.
 
-## `ann` package reference
+## ann package reference
 
 ANNs are implemented as a composition of components which implements define the
 three main operations of an ANN: forward step (compute outputs), backprop
@@ -560,7 +562,9 @@ produce different topologies.
 
 ### Basic components
 
-#### `ann.components.base{ size=0, [name=STRING] }`
+#### base
+
+`ann.components.base{ size=0, [name=STRING] }`
 
 The class `ann.components.base` is the base of all ANN components. It is
 possible to instance an object of this class, and it performs identity function.
@@ -577,7 +581,9 @@ size, and the `name` of the component.
 true
 ```
 
-#### `ann.components.bias{ size=NUMBER, [name=STRING], [weights=STRING] }`
+#### bias
+
+`ann.components.bias{ size=NUMBER, [name=STRING], [weights=STRING] }`
 
 The class `ann.components.bias` implements an additive bias of a given size. The
 bias is added iteratively to all the patterns in the bunch (mini-batch). The
@@ -627,7 +633,9 @@ the input patterns (first dimension of the bunch).
 # Matrix of size [4,5] [0x185a3d0 data= 0x17e18d0]
 ```
 
-#### `ann.components.dot_product{ ... }`
+#### dot_product
+
+`ann.components.dot_product{ ... }`
 
 The class `ann.components.dot_product` implements the dot product between a
 weights vector of every neuron and the given input vector, which is a
@@ -706,7 +714,9 @@ performed**.
 # Matrix of size [2,5] [0x185ee70 data= 0x1636e60]
 ```
 
-#### `ann.components.hyperplane{ ... }`
+#### hyperplane
+
+`ann.components.hyperplane{ ... }`
 
 The class `ann.components.hyperplane` is a wrapper around a `bias` and a
 `dot_product` components, implementing an hyperplane separator. The constructor
@@ -745,27 +755,47 @@ Large matrix, not printed to display
 ```
 ### Activation function components
 
-#### `ann.components.actf.logistic()`
+#### logistic
 
-#### `ann.components.actf.log_logistic()`
+`ann.components.actf.logistic()`
 
-#### `ann.components.actf.softmax()`
+#### log_logistic
 
-#### `ann.components.actf.log_softmax()`
+`ann.components.actf.log_logistic()`
 
-#### `ann.components.actf.tanh()`
+#### softmax
 
-#### `ann.components.actf.hardtanh()`
+`ann.components.actf.softmax()`
 
-#### `ann.components.actf.relu()`
+#### log_softmax
 
-#### `ann.components.actf.softplus()`
+`ann.components.actf.log_softmax()`
 
-#### `ann.components.actf.sin()`
+#### tanh
+
+`ann.components.actf.tanh()`
+
+#### hardtanh
+
+`ann.components.actf.hardtanh()`
+
+#### relu
+
+`ann.components.actf.relu()`
+
+#### softplus
+
+`ann.components.actf.softplus()`
+
+#### sin
+
+`ann.components.actf.sin()`
 
 ### Container components
 
-#### `ann.components.stack()`
+#### stack
+
+`ann.components.stack()`
 
 ```Lua
 > ann.components.reset_id_counters() -- reset ID name generator
@@ -790,23 +820,35 @@ Large matrix, not printed to display
 # Matrix of size [40,1] [0x186d6d0 data= 0x175c910]
 ```
 
-#### `ann.components.join()`
+#### join
+
+`ann.components.join()`
 
 ### Filter components
 
-#### `ann.components.dropout()`
+#### dropout
+
+`ann.components.dropout()`
 
 ```Lua
 > c = ann.components.dropout{ random=random(3284), prob=0.5, value=0.0 }
 ```
 
-#### `ann.components.select()`
+#### select
 
-#### `ann.components.slice()`
+`ann.components.select()`
 
-#### `ann.components.gaussian_noise{ random, prob, var, mean }`
+#### slice
 
-#### `ann.components.salt_and_pepper{ random, prob, zero, one }`
+`ann.components.slice()`
+
+#### gaussian_noise
+
+`ann.components.gaussian_noise{ random, prob, var, mean }`
+
+#### salt_and_pepper
+
+`ann.components.salt_and_pepper{ random, prob, zero, one }`
 
 ### Convolutional components
 
@@ -848,7 +890,9 @@ push( ann.components.hyperplane{ input=hidden, output= 10 } ):
 push( ann.components.actf.log_softmax() )
 ```
 
-#### `ann.components.convolution{ kernel, step, n, name, weights, ... }`
+#### convolution
+
+`ann.components.convolution{ kernel, step, n, name, weights, ... }`
 
 A convolutional component could be created as:
 
@@ -896,7 +940,9 @@ By default, `input_planes_dim=1`, so the output size will be simplified as:
 - output_size[i]=(input_size[i] - kernel[i])/step[i] + 1, FOR i=2,...,`#kernel`
 
 
-#### `ann.components.convolution_bias{ n, ndims, name, weights }`
+#### convolution_bias
+
+`ann.components.convolution_bias{ n, ndims, name, weights }`
 
 ```Lua
 > c = ann.components.convolution_bias{ n=10, ndims=3,
@@ -910,7 +956,9 @@ By default, `input_planes_dim=1`, so the output size will be simplified as:
 
 - `name` and `weights` as usual
 
-#### `ann.components.max_pooling{ kernel, name }`
+#### max_pooling
+
+`ann.components.max_pooling{ kernel, name }`
 
 ```Lua
 > c = ann.components.max_pooling{ kernel={1, 2, 2}, name="pool-2" }
@@ -927,7 +975,9 @@ PLANES size.
 
 - `name` as usual.
 
-#### `ann.components.flatten{ [name] }`
+#### flatten
+
+`ann.components.flatten{ [name] }`
 
 This components converts an input matrix formed by N patterns of any
 dimensionality to an output bidimensional matrix with N rows and M columns,
@@ -940,4 +990,6 @@ which is the number of patterns).
 
 ### Other components
 
-#### `ann.components.copy`
+#### copy
+
+`ann.components.copy`
