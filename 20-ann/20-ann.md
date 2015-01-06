@@ -363,7 +363,7 @@ matrices.
 All components has defined the following basic properties, which are tokens: input, output,
 error_input, and error_output. Four are the basic methods to train the components:
 
-- `table,table,component = build()`: this method reserves memory for weights and
+- `component,table,table = build()`: this method reserves memory for weights and
   prepares the component to work with.
 
 - `reset(iteration)`: it releases all the tokens internally allocated (or given

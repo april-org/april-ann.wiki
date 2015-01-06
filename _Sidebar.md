@@ -5,6 +5,7 @@
 20. [ann](https://github.com/pakozm/april-ann/wiki/20-ann)
     21. [ann.loss](https://github.com/pakozm/april-ann/wiki/21-ann.loss)
     22. [ann.optimizer](https://github.com/pakozm/april-ann/wiki/22-ann.optimizer)
+    23. [ann.graph](https://github.com/pakozm/april-ann/wiki/23-ann.graph)
     25. [ann.autoencoders](https://github.com/pakozm/april-ann/wiki/25-ann.autoencoders)
 26. [trainable](https://github.com/pakozm/april-ann/wiki/26-trainable)
 27. [random](https://github.com/pakozm/april-ann/wiki/27-random)
