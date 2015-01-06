@@ -26,6 +26,7 @@ repository.
 20. Package [ann](wiki/20-ann) description and reference
     21. Package [ann.loss](wiki/21-ann.loss) description and reference
     22. Package [ann.optimizer](wiki/22-ann.optimizer) description and reference
+    23. Package [ann.graph](wiki/23-ann.graph) description and reference
     25. Package [ann.autoencoders](wiki/25-ann.autoencoders) description and reference
 26. Package [trainable](wiki/26-trainable) description and reference
 27. Package [random](wiki/27-random) description and references
