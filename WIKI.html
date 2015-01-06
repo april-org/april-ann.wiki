@@ -2754,8 +2754,16 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 </ul>
 <p>For correction, a graph is valid only if the <code>input</code> node is a source and <code>output</code> node is a sink, and every node is reachable from the <code>input</code>.</p>
 <p>The following example shows how to declare a <a href="https://en.wikipedia.org/wiki/Recurrent_neural_network#Elman_networks_and_Jordan_networks">Jordan network</a>.</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> g <span class="ot">=</span> ann<span class="ot">.</span>graph<span class="ot">()</span>
-<span class="ot">&gt;</span> </code></pre>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> g        <span class="ot">=</span> ann<span class="ot">.</span>graph<span class="ot">()</span>
+<span class="ot">&gt;</span> bind     <span class="ot">=</span> ann<span class="ot">.</span>graph<span class="ot">.</span>bind<span class="ot">()</span>
+<span class="ot">&gt;</span> out_actf <span class="ot">=</span> ann<span class="ot">.</span>components<span class="ot">.</span>logistic<span class="ot">()</span>
+<span class="ot">&gt;</span> g:<span class="fu">connect</span><span class="ot">(</span><span class="st">'input'</span><span class="ot">,</span> bind<span class="ot">,</span>
+            ann<span class="ot">.</span>components<span class="ot">.</span>hyperplane<span class="ot">{</span> input<span class="ot">=</span><span class="dv">2</span><span class="ot">,</span> output<span class="ot">=</span><span class="dv">4</span> <span class="ot">},</span>
+            ann<span class="ot">.</span>components<span class="ot">.</span>actf<span class="ot">.</span>logistic<span class="ot">(),</span>
+            ann<span class="ot">.</span>components<span class="ot">.</span>hyperplane<span class="ot">{</span> input<span class="ot">=</span><span class="dv">4</span><span class="ot">,</span> output<span class="ot">=</span><span class="dv">1</span> <span class="ot">},</span>
+            out_actf<span class="ot">,</span> <span class="st">'output'</span><span class="ot">)</span>
+<span class="ot">&gt;</span> g:delayed<span class="ot">(</span>out_actf<span class="ot">,</span> bind<span class="ot">)</span> <span class="co">-- recurrent connection</span>
+<span class="ot">&gt;</span> g:build<span class="ot">()</span></code></pre>
 <h3 id="delayed"><span class="header-section-number">9.2.3</span> delayed</h3>
 <p><code>g:delayed( source, destination )</code></p>
 <p>This is equivalent to <code>g:connect(source, destination, 1)</code>.</p>

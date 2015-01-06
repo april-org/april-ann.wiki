@@ -68,8 +68,16 @@ The following example shows how to declare a
 [Jordan network](https://en.wikipedia.org/wiki/Recurrent_neural_network#Elman_networks_and_Jordan_networks).
 
 ```Lua
-> g = ann.graph()
-> 
+> g        = ann.graph()
+> bind     = ann.graph.bind()
+> out_actf = ann.components.logistic()
+> g:connect('input', bind,
+            ann.components.hyperplane{ input=2, output=4 },
+            ann.components.actf.logistic(),
+            ann.components.hyperplane{ input=4, output=1 },
+            out_actf, 'output')
+> g:delayed(out_actf, bind) -- recurrent connection
+> g:build()
 ```
 
 ### delayed
