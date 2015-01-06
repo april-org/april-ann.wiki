@@ -88,7 +88,7 @@ This is equivalent to `g:connect(source, destination, 1)`.
 
 ### show_nodes
 
-```g:show_nodes()```
+
 
 This method is used for *debug* purposes, and show all the nodes in the given
 graph. If the graph contains other graphs as nodes, their nodes would be
