@@ -2829,7 +2829,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>Changes the BPTT algorithm behavior, truncating the gradient computation every <code>backstep</code> number of iterations. This value can be <code>math.huge</code> to indicate an infinite limit. Besides this value, another usual one is <code>1</code>, which transforms allow to use the algorithm as a kind of on-line learning algorithm.</p>
 <h2 id="graph-junctions"><span class="header-section-number">9.3</span> Graph junctions</h2>
 <h3 id="bind"><span class="header-section-number">9.3.1</span> bind</h3>
-<p><code>ann.graph.bind{ [ name=string ], [ input=number ]                    [ output=number ], [ size=number ] }</code></p>
+<p><code>ann.graph.bind{ [ name=string ], [ input=number ], [ output=number ], [ size=number ] }</code></p>
 <h3 id="add"><span class="header-section-number">9.3.2</span> add</h3>
 <p><code>ann.graph.add{ [ name=string ], [ input=number ], [ output=number ] }</code></p>
 <h3 id="cmul-1"><span class="header-section-number">9.3.3</span> cmul</h3>
@@ -2838,9 +2838,13 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p><code>ann.graph.index(n, { [ name=string ], [ input=number ], [ output=number ] })</code></p>
 <h2 id="graph-blocks-constructors"><span class="header-section-number">9.4</span> Graph blocks constructors</h2>
 <h3 id="elman"><span class="header-section-number">9.4.1</span> Elman</h3>
-<p><code>ann.graph.blocks.elman{ [ name=string ], [ input=number ],                            [ output=number ], [ actf=string ] })</code></p>
+<pre><code>ann.graph.blocks.elman{ [ name=string ], [ input=number ],
+                        [ output=number ], [ actf=string ] })</code></pre>
 <h3 id="lstm"><span class="header-section-number">9.4.2</span> LSTM</h3>
-<p><code>ann.graph.blocks.lstm{ [ name=string ], [ input=number ],                           [ output=number ], [ actf=string ],                           [ peepholes=true ], [ input_gate=true ],                           [ forget_gate=true], [ output_gate=true ] })</code></p>
+<pre><code>ann.graph.blocks.lstm{ [ name=string ], [ input=number ],
+                       [ output=number ], [ actf=string ],
+                       [ peepholes=true ], [ input_gate=true ],
+                       [ forget_gate=true], [ output_gate=true ] })</code></pre>
 <h1 id="ann.autoencoders-package"><span class="header-section-number">10</span> <code>ann.autoencoders</code> package</h1>
 <h2 id="introduction-7"><span class="header-section-number">10.1</span> Introduction</h2>
 <p>Package <code>autoencoders</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.autoencoders)</code>.</p>

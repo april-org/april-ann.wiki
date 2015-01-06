@@ -39,13 +39,13 @@ all the space and time, and the weight gradients are computed.
 
 ### Constructor
 
-```g = ann.graph( [ name ] )```
+`g = ann.graph( [ name ] )`
 
 The constructor an optional `name` argument.
 
 ### connect
 
-```g:connect( source, dest1, ..., [ delay=0 ] )```
+`g:connect( source, dest1, ..., [ delay=0 ] )`
 
 This method connects a path of nodes in the graph. It receives as arguments:
 
@@ -82,13 +82,13 @@ The following example shows how to declare a
 
 ### delayed
 
-```g:delayed( source, destination )```
+`g:delayed( source, destination )`
 
 This is equivalent to `g:connect(source, destination, 1)`.
 
 ### show_nodes
 
-
+`g:show_nodes()`
 
 This method is used for *debug* purposes, and show all the nodes in the given
 graph. If the graph contains other graphs as nodes, their nodes would be
@@ -124,26 +124,26 @@ as in the following example (extracted from a LSTM test):
 
 ### dot_graph
 
-```g:dot_graph(filename)```
+`g:dot_graph(filename)`
 
 This method is for *debug*. It writes to the given `filename` a DOT graph which
 can be transformed in PDF using [graphviz](http://graphviz.org/).
 
 ### build
 
-```g,weights,components = g:build( [ table ] )```
+`g,weights,components = g:build( [ table ] )`
 
 See [ANN package doc](https://github.com/pakozm/april-ann/wiki/20-ann).
 
 ### forward
 
-```output = g:forward( input,  [ during_training=false ] )```
+`output = g:forward( input,  [ during_training=false ] )`
 
 See [ANN package doc](https://github.com/pakozm/april-ann/wiki/20-ann).
 
 ### backprop
 
-```output = g:backprop( input )```
+`output = g:backprop( input )`
 
 See [ANN package doc](https://github.com/pakozm/april-ann/wiki/20-ann).
 
@@ -153,30 +153,30 @@ be ignored.
 
 ### compute_gradients
 
-```table = g:compute_gradients( [table] )```
+`table = g:compute_gradients( [table] )`
 
 See [ANN package doc](https://github.com/pakozm/april-ann/wiki/20-ann).
 
 ### bptt_backprop
 
-```table = g:bptt_backprop()```
+`table = g:bptt_backprop()`
 
 Forces the BPTT algorithm execution, and returns a table (Lua array) with the
 delta gradients at the ANN input for every time instant.
 
 ### get_bptt_state
 
-```table = g:get_bptt_state()```
+`table = g:get_bptt_state()`
 
 Returns a table with the state of the whole ANN for every time instant.
 
-```table = g:get_bptt_state(time)```
+`table = g:get_bptt_state(time)`
 
 Returns a table with the state of the whole ANN for the given time instant.
 
 ### reset
 
-```g:reset( [ n ] )```
+`g:reset( [ n ] )`
 
 See [ANN package doc](https://github.com/pakozm/april-ann/wiki/20-ann).
 
@@ -185,13 +185,13 @@ tables, and must be called before starting a new sequence.
 
 ### get_is_recurrent
 
-```boolean = g:get_is_recurrent()```
+`boolean = g:get_is_recurrent()`
 
 Indicates if the caller graph is recurrent or not.
 
 ### set_bptt_truncation
 
-```g:set_bptt_truncation( backstep )```
+`g:set_bptt_truncation( backstep )`
 
 Changes the BPTT algorithm behavior, truncating the gradient computation every
 `backstep` number of iterations. This value can be `math.huge` to indicate an
@@ -202,32 +202,34 @@ allow to use the algorithm as a kind of on-line learning algorithm.
 
 ### bind
 
-```ann.graph.bind{ [ name=string ], [ input=number ]
-                   [ output=number ], [ size=number ] }```
+`ann.graph.bind{ [ name=string ], [ input=number ], [ output=number ], [ size=number ] }`
 
 ### add
 
-```ann.graph.add{ [ name=string ], [ input=number ], [ output=number ] }```
+`ann.graph.add{ [ name=string ], [ input=number ], [ output=number ] }`
 
 ### cmul
 
-```ann.graph.cmul{ [ name=string ], [ input=number ], [ output=number ] }```
+`ann.graph.cmul{ [ name=string ], [ input=number ], [ output=number ] }`
 
 ### index
 
-```ann.graph.index(n, { [ name=string ], [ input=number ], [ output=number ] })```
+`ann.graph.index(n, { [ name=string ], [ input=number ], [ output=number ] })`
 
 ## Graph blocks constructors
 
 ### Elman
 
-```ann.graph.blocks.elman{ [ name=string ], [ input=number ],
-                           [ output=number ], [ actf=string ] })```
+```
+ann.graph.blocks.elman{ [ name=string ], [ input=number ],
+                        [ output=number ], [ actf=string ] })
+```
 
 ### LSTM
 
-```ann.graph.blocks.lstm{ [ name=string ], [ input=number ],
-                          [ output=number ], [ actf=string ],
-                          [ peepholes=true ], [ input_gate=true ],
-                          [ forget_gate=true], [ output_gate=true ] })```
-
+```
+ann.graph.blocks.lstm{ [ name=string ], [ input=number ],
+                       [ output=number ], [ actf=string ],
+                       [ peepholes=true ], [ input_gate=true ],
+                       [ forget_gate=true], [ output_gate=true ] })
+```
