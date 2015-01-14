@@ -497,6 +497,18 @@ the number of returned elements is equals to the maximum size of given tables.
 4	4	nil	nil
 ```
 
+#### multiple_unpack
+
+`... = multiple_unpack( [table1, [table2, [...]]] )`
+
+Allow to unpack multiple tables together, one at a time, and in a sequential
+fashion.
+
+```Lua
+> print( multiple_unpack( {1,2,3}, {4,5}, {6,7,8,9} ) )
+1	2	3	4	5	6	7	8	9
+```
+
 #### glob
 
 `table = glob(...)`
