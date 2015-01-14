@@ -66,14 +66,16 @@ The function receives a table with this fields:
 - `R=number` the number of repetitions of the procedure.
 
 - `statistic=function` a function which receives an iterator to a resample of
-  data and computes k statistics (with k>=1). The function must return a number
-  if `k=1` or a table if `k>1`.
+  data and computes k statistics (with k>=1). The function can return multiple results.
 
 - `verbose=false` an **optional** boolean indicating if you want or not a
   verbose output. By default it is `false`.
 
 - `seed=1234` an **optional** number indicating the initial seed for random
   numbers, by default it is `1234`.
+
+- `random` an **optional** random number generator. Fields `seed`
+  and `random` are not forbidden together, only one can be indicated.
 
 - `ncores=1` an **optional** number indicating the number of CPU cores to use
   for the computation. It allows to speed-up large bootstraps. By default it
@@ -94,8 +96,8 @@ local resampled_data = stats.boot{
   statistic = function(it)
     local mv = stats.running.mean_var()
     for k,v in it do mv:add(v) end
-    -- this function returns a table with the mean and the variance (k=2)
-    return { mv:compute() }
+    -- this function returns two results, the mean and the variance (k=2)
+    return mv:compute()
   end,
 }
 -- the 95% confidence interval is computed, being the range [a,b]
