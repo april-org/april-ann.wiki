@@ -143,7 +143,7 @@ ds_input,ds_output = dataset_pair(m_xor,2,1)
 ## dataset.identity
 
 This `dataset` represents the traversing of an identity `matrix`. It receives as first argument
-the number of patterns (which is at the same time the patternSize), a second **optional** argument which is 
+the number of patterns (which is at the same time the patternSize), a second **optional** argument which is
 the value of zero (by default is `0.0`), and a third **optional** argument with the value of one (default
 is `1.0`).
 
@@ -163,11 +163,11 @@ The `dataset.identity` is equivalent to following code, but is more efficient:
 ```Lua
 > ds_eye = dataset.matrix(matrix(5,5):zeros():diag(1))
 > print(ds_eye:toMatrix())
- 1           0           0           0           0         
- 0           1           0           0           0         
- 0           0           1           0           0         
- 0           0           0           1           0         
- 0           0           0           0           1         
+ 1           0           0           0           0
+ 0           1           0           0           0
+ 0           0           1           0           0
+ 0           0           0           1           0
+ 0           0           0           0           1
 # Matrix of size [5,5] in row_major [0x129f930 data= 0x12fb470]
 ```
 
@@ -221,21 +221,21 @@ As second argument, a vector of unsigned integers (`util.vector_uint`) is expect
 > -- a subset of 10 patterns from indices at range [1,100]
 > for i=1,10 do uint_vector:push_back( rnd:randInt(1,100) ) end
 > print(uint_vector)
-      48       84       39       54       77       25       16       50 
-      24       27 
+      48       84       39       54       77       25       16       50
+      24       27
 # vector_uint of size 10
 > index_filter_ds = dataset.index_filter(base_ds, uint_vector)
 > print(index_filter_ds:toMatrix())
- 0.528819    0.915766    0.220549    0.828223    0.28173   
- 0.73919     0.424762    0.354582    0.368474    0.0355779 
- 0.512678    0.494687    0.731773    0.672073    0.411915  
- 0.575729    0.169612    0.346667    0.925921    0.332662  
- 0.298257    0.460495    0.179573    0.32725     0.610076  
- 0.219746    0.15807     0.581498    0.531874    0.200707  
- 0.00641197  0.86275     0.407079    0.279832    0.602674  
- 0.456097    0.463612    0.521626    0.951389    0.659111  
- 0.4136      0.734821    0.212726    0.314356    0.50499   
- 0.662668    0.584882    0.457253    0.325801    0.217475  
+ 0.528819    0.915766    0.220549    0.828223    0.28173
+ 0.73919     0.424762    0.354582    0.368474    0.0355779
+ 0.512678    0.494687    0.731773    0.672073    0.411915
+ 0.575729    0.169612    0.346667    0.925921    0.332662
+ 0.298257    0.460495    0.179573    0.32725     0.610076
+ 0.219746    0.15807     0.581498    0.531874    0.200707
+ 0.00641197  0.86275     0.407079    0.279832    0.602674
+ 0.456097    0.463612    0.521626    0.951389    0.659111
+ 0.4136      0.734821    0.212726    0.314356    0.50499
+ 0.662668    0.584882    0.457253    0.325801    0.217475
 # Matrix of size [10,5] in row_major [0x12a2710 data= 0x13eaa10]
 ```
 
@@ -305,10 +305,10 @@ is `false`, and in almost all cases it is what you need ;)
 
 ```Lua
 > ds = dataset.contextualizer(dataset.identity(2,0,1),1,1)
-> 
+>
 > print(ds:toMatrix())
- 1           0           1           0           0           1         
- 1           0           0           1           0           1         
+ 1           0           1           0           0           1
+ 1           0           0           1           0           1
 # Matrix of size [2,6] in row_major [0x18357b0 data= 0x18358b0]
 
 ```
@@ -326,11 +326,11 @@ The subset is an interval of the base `dataset`. It receives three positional ar
 ```Lua
 > ds = dataset.split(dataset.identity(5,0,1), 2, 4)
 > print(ds:toMatrix())
- 0           0           0         
- 1           0           0         
- 0           1           0         
- 0           0           1         
- 0           0           0         
+ 0           0           0
+ 1           0           0
+ 0           1           0
+ 0           0           1
+ 0           0           0
 # Matrix of size [5,3] in row_major [0xcb0f80 data= 0xcb1080]
 ```
 
@@ -351,15 +351,65 @@ with `(v1-s1)/d1, (v2-s2)/d2, ..., (vN-sN)/dN`, being `vj` the `j` component of 
 > sub,div = {1,2,-1,2,-1},{0.1,0.1,0.1,0.1,0.1}
 > ds = dataset.sub_and_div_normalization(eye_ds,sub,div)
 > print(ds:toMatrix())
- 0          -20          10         -20          10        
--10         -10          10         -20          10        
--10         -20          20         -20          10        
--10         -20          10         -10          10        
--10         -20          10         -20          20        
+ 0          -20          10         -20          10
+-10         -10          10         -20          10
+-10         -20          20         -20          10
+-10         -20          10         -10          10
+-10         -20          10         -20          20
 # Matrix of size [5,5] in row_major [0xf47d70 data= 0xcfa060]
 ```
 
 # The token dataset: dataset.token
+
+## Methods
+
+### numPatterns
+
+### patternSize
+
+### getPattern
+
+`token = ds:getPattern(number)`
+
+### getPatternBunch
+
+`token = ds:getPatternBunch(table)`
+
+### putPattern
+
+### putPatternBunch
+
+### patterns
+
+## dataset.token.sparse_matrix
+
+`ds = dataset.token.sparse_matrix(sparse matrix in CSR)`
+
+```Lua
+> m = matrix.sparse.diag{1,2,3,4,5,6}
+> ds = dataset.token.sparse_matrix(m)
+> print(ds:getPattern(1))
+ 1           0           0           0           0           0
+# SparseMatrix of size [1,6] in csr [0x2aea350 data= 0x2aea420 0x2aea4a0 0x2aea4e0], 1 non-zeros
+> print(ds:getPatternBunch{3,5})
+ 0           0           3           0           0           0
+ 0           0           0           0           5           0
+# SparseMatrix of size [2,6] in csr [0x2aeab70 data= 0x2aea4a0 0x2aea420 0x2aea7b0], 2 non-zeros
+```
+
+## dataset.token.union
+
+`ds = dataset.token.union(table)`
+
+## dataset.token.vector
+
+`ds = dataset.token.vector(psize)`
+
+`ds:push_back(token)`
+
+## dataset.token.filter
+
+`ds = dataset.token.filter(dataset, obj)`
 
 ## My own Lua dataset.token
 
@@ -396,7 +446,7 @@ end
 function ds_join_methods:numPatterns() return self.num_patterns end
 
 function ds_join_methods:patternSize() return self.pattern_size end
- 
+
 function ds_join_methods:getPattern(idx)
   -- use the given matrix or construct a new one
   local m = matrix(1,self:patternSize())

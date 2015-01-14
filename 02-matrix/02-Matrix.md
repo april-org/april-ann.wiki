@@ -1626,21 +1626,30 @@ and if given, the returned matrix will be this second argument.
  11        
 ```
 
+### eq
+
+`matrixBool = m:eq(number or matrix)`
+
+This method computes **in-place** a comparison between all the components with
+the given value, and converts the component in `true` or `false` if it is less
+than the given value or not. If the value is another `matrix`, both matrices
+will be compared component-by-component.
+
 ### lt
 
-`matrix = m:lt(value)`
+`matrixBool = m:lt(number or matrix)`
 
 This method computes **in-place** a comparison between all the components
-with the given value, and converts the component in 1 or 0 if it is
+with the given value, and converts the component in `true` or `false` if it is
 less than the given value or not. If the value is another `matrix`,
 both matrices will be compared component-by-component.
 
 ### gt
 
-`matrix = m:gt(value)`
+`matrixBool = m:gt(number or matrix)`
 
 This method computes **in-place** a comparison between all the components
-with the given value, and converts the component in 1 or 0 if it is
+with the given value, and converts the component in `true` or `false` if it is
 greater than the given value or not. If the value is another `matrix`,
 both matrices will be compared component-by-component.
 
@@ -1681,6 +1690,185 @@ It returns a number.
 14.282856941223
 ```
 
+## Indexing and sorting
+
+This operations allow to extract or sort matrices by indexing any of its
+dimensions.
+
+### index
+
+`matrix = m:index(dim, idx)`
+
+This method returns a new deep cloned `matrix` but taking only the indexes of
+dimension `dim` indicated at `idx` object. The `idx` object can be three
+different data types:
+
+- A one-dimensional `matrixInt32` with all the indices you want to take.
+- A Lua `table` with the indices you want to keep. This table will be converted
+  into a `matrixInt32` instance.
+- A one-dimensional `matrixBool` were `true` value in the indices you want to
+  keep.
+
+This method can be combined with `eq`, `lt`, `gt` methods to select a bunch of
+rows or columns depending in a simple condition. The following example uses
+`index` and `lt` to select all the rows where its first column is less than
+0.
+
+```Lua
+> m = matrix(10,2):uniform(-10,10,random(1234))
+> print(m)
+ 5             9
+-4             2
+ 10            5
+ 7            -1
+ 1             2
+...
+-5            -8
+# Matrix of size [10,2] stride [2,1] ref [0x204cce0 data= 0x1e3c310]
+> m_neg_idx = m:select(2,1):lt(0)
+> print(m_neg_idx)
+F T F F F F F F F T
+# MatrixBool of size [10] stride [1] ref [0x1f64820 data= 0x1e886a0]
+> m_neg = m:index(1, m_neg_idx)
+> print(m_neg)
+-4             2
+-5            -8
+# Matrix of size [2,2] stride [2,1] ref [0x1d72450 data= 0x1f499a0]
+```
+
+### indexed_fill
+
+`m = m:indexed_fill(dim, idx, number)`
+
+This method fills with `number` all the values at the given dimension `dim`
+whose indices are in `idx` object. The `idx` object can be three
+different data types:
+
+- A one-dimensional `matrixInt32` with all the indices you want to take.
+- A Lua `table` with the indices you want to keep. This table will be converted
+  into a `matrixInt32` instance.
+- A one-dimensional `matrixBool` were `true` value in the indices you want to
+  keep.
+
+The following example fills with 0 the values at column 1 which are negative.
+
+```Lua
+> m = matrix(10,2):uniform(-10,10,random(1234))
+> print(m)
+ 5             9
+-4             2
+ 10            5
+ 7            -1
+ 1             2
+...
+-5            -8
+# Matrix of size [10,2] stride [2,1] ref [0x204cce0 data= 0x1e3c310]
+> m_neg = m:index(1, m:select(2,1):lt(0))
+> m_neg_idx = m:select(2,1):lt(0)
+> print(m_neg_idx)
+F T F F F F F F F T
+# MatrixBool of size [10] stride [1] ref [0x1f64820 data= 0x1e886a0]
+> col1 = m(':',1)
+> col1:indexed_fill(1, m_neg_idx, 0)
+> print(m)
+ 5             9
+ 0             2
+ 10            5
+ 7            -1
+ 1             2
+...
+ 0            -8
+# Matrix of size [10,2] stride [2,1] ref [0x237cba0 data= 0x237cc70]
+```
+
+### indexed_copy
+
+`m = m:indexed_copy(dim, idx, matrix)`
+
+This method copies the values of `matrix` at the indices of dimension `dim`
+indicated by `idx` object. The `idx` object can be three
+different data types:
+
+- A one-dimensional `matrixInt32` with all the indices you want to take.
+- A Lua `table` with the indices you want to keep. This table will be converted
+  into a `matrixInt32` instance.
+- A one-dimensional `matrixBool` were `true` value in the indices you want to
+  keep.
+
+### order
+
+`matrixInt32 = m:order()`
+
+Returns a permutation of the caller `matrix` which sorts its data. The
+permutation is given as a `matrixInt32` with the indices of the caller `matrix`.
+The caller `matrix` shold be a one-dimensional matrix (rank 1 tensor).
+
+```Lua
+> m = matrix(10,2):uniform(-10,10,random(1234))
+> print(m)
+ 5             9
+-4             2
+ 10            5
+ 7            -1
+ 1             2
+...
+-5            -8
+# Matrix of size [10,2] stride [2,1] ref [0x10bf090 data= 0x10bf160]
+> ord = m:select(2,1):order()
+> print(ord)
+         10           2           5           1 ...           3
+# MatrixInt32 of size [10] stride [1] ref [0xe4eba0 data= 0xeb3230]
+> sorted = m:index(1, ord)
+> print(sorted)
+-5            -8
+-4             2
+ 1             2
+ 5             9
+ 5             8
+...
+ 10            5
+# Matrix of size [10,2] stride [2,1] ref [0x1c270c0 data= 0x1ef0080]
+```
+
+### order_rank
+
+`matrixInt32 = m:order_rank()`
+
+Returns the rank of the `matrix` elements in its sorted permutation. The
+caller `matrix` should be a one-dimensional matrix (rank 1 tensor).
+
+> m = matrix(10,2):uniform(-10,10,random(1234))
+> print(m)
+ 5             9
+-4             2
+ 10            5
+ 7            -1
+ 1             2
+...
+-5            -8
+# Matrix of size [10,2] stride [2,1] ref [0x10bf090 data= 0x10bf160]
+> rnk = m:select(2,1):order_rank()
+> print(rnk)
+          4           2          10           9 ...           1
+# MatrixInt32 of size [10] stride [1] ref [0x2cf0100 data= 0x2cf0020]
+```
+
+## Matrix class operations (no instance methods)
+
+More matrix operations are located at `matrix.op`, most of them are equivalent
+to methods in `matrix` objects, but implemented to be **allocate new memory**
+instead of being in-place, and receiving the caller `matrix` as first
+argument. New operations have been defined in this table to reduce the overhead
+of `matrix` instance table. Only the new operations are documented here.
+
+### matrix.op.repmat
+
+### matrix.op.diag
+
+### matrix.op.triu
+
+### matrix.op.tril
+
 ## Other Matrix operations (extensions)
 
 The table `matrix.ext` contains new function extensions which work over
@@ -1715,25 +1903,167 @@ be the result `matrix`, avoiding the allocation of a new `matrix`.
 # Matrix of size [19,16] stride [16,1] ref [0x1efbe50 data= 0x1f46330]
 ```
 
-## Matrix dictionary tools: `matrix.dict`
+### matrix.ext.iterate
+
+### matrix.ext.convolution
+
+# Sparse matrix
+
+`matrix.sparse`
+
+## Constructors
+
+`s = matrix.sparse(matrix)`
+
+### diag
+
+`s = matrix.sparse.diag(obj, [format="csr"])`
+
+- A `number`
+- A `matrix`
+- A `table`
+
+## Dictionary of keys builder
+
+`dok = matrix.sparse.builders.dok()`
+
+### set
+
+`dok = dok:set(row, col, value)`
+
+### build
+
+`sparse = dok:build([num_rows, [num_cols, [format="csr"]]])`
+
+## Sparse matrix methods
+
+# Other kind of matrices
+
+Currently is possible to use complex, double, int32 and char matrices, supporting load and save,
+matrix structural methods, and some of them also support mathematical operations:
+
+- `matrixBool`: a matrix of boolean values. Basic functionality.
+- `matrixComplex`: fully working matrix type, with almost all the methods described above.
+- `matrixDouble`: partial working matrix type, only allow structural methods (explained at MatFormat section).
+- `matrixInt32`: partial working matrix type, only allow structural methods (explained at MatFormat section).
+- `matrixChar`: partial working matrix type, only allow structural methods (explained at MatFormat section).
+
+In all cases, you could use `april_help` to ask which methods are available.
+Complex, Double and Int32 matrices implements a method `to_float()` which converts the given object to
+a standard `matrix` with float numeric precission. The matrixChar type implements a method `to_string_table`.
+
+## matrixComplex
+
+The constructor of a `matrixComplex` receives a table with complex numbers (see utils section).
+A complex number uses float single precission resolution for real and imaginary part:
+
+```Lua
+> -- using strings which are converted to complex numbers (slow performance)
+> m = matrixComplex(2,2, { "1+1i", "2+2i", "3+2i", "4+1i" })
+> = m
+        1+1i         2+2i
+        3+2i         4+1i
+# MatrixComplex of size [2,2] in row_major [0x24d52c0 data= 0x24d4a00]
+>
+> -- using directly complex numbers
+> m = matrixComplex(2,2, { complex(1,1), complex(2,2), complex(3,2), complex(4,1) })
+> = m
+        1+1i         2+2i
+        3+2i         4+1i
+# MatrixComplex of size [2,2] in row_major [0x24d6550 data= 0x24d6650]
+```
+
+Besides the standard `matrix` methods, the `matrixComplex` implements the following:
+
+- `caller = m:conj()` computes the conjugate **in-place**, modifying the caller matrix, and returning
+the caller matrix instance.
+- `matrix = m:real()`  returns the real part of the caller `matrixComplex`.
+- `matrix = m:img()` returns the imaginary part of the caller `matrixComplex`.
+- `matrix = m:abs()` returns the modulus of the polar form of `matrixComplex`.
+- `matrix = m:angle()` returns the angle of the polar form of `matrixComplex`.
+- `matrix = m:to_float()` converts the caller matrix in a `matrix` object which has one additional
+dimension. This additional dimension has always size 2, and keeps the real and imaginary parts of the
+caller `matrixComplex`. The additional dimension
+will be the last.
+**Note** that the returned `matrix` and the `matrixComplex` caller references the
+same memory pointer.
+
+
+## matrixDouble
+
+`matrixDouble` is the type of matrices for double data.
+This kind of matrices don't accept mathematical operations, but yes structural
+operations as `select`, `slice`, etc.
+
+It is also possible to convert this matrix in an standard float `matrix` using
+the method `to_float()`, which returns the same matrix but casting the
+data to float.
+
+```Lua
+> m = matrixDouble(2,3,{1,2,3,4,5,6})
+> = m
+          1           2           3
+          4           5           6
+# MatrixDouble of size [2,3] [0x2512c70 data= 0x251ad70]
+```
+
+### matrixInt32
+
+`matrixInt32` is the type of matrices for integer data.
+This kind of matrices don't accept mathematical operations, but yes structural
+operations as `select`, `slice`, etc.
+
+It is also possible to convert this matrix in an standard float `matrix` using
+the method `to_float()`.
+
+```Lua
+> m = matrixInt32(2,3,{1,2,3,4,5,6})
+> = m
+          1           2           3
+          4           5           6
+# MatrixInt32 of size [2,3] [0x2512c70 data= 0x251ad70]
+```
+
+## matrixChar
+
+`matrixChar` is the type of matrices for char data.
+This kind of matrices don't accept mathematical operations, but yes structural
+operations as `select`, `slice`, etc.
+
+Exists an special method, `to_string_table()`, which converts the matrix
+in a table of strings, concatenating the chars in `row_major` order.
+
+```Lua
+> m = matrixChar(2,2, { "h","ola" })
+> = m
+[1,1] = h
+[1,2] = o
+[2,1] = l
+[2,2] = a
+# MatrixChar of size [2,2] [0x12c3310 data= 0x12c3410]
+> = unpack(m:to_string_table())
+ho	la
+```
+
+# Matrix dictionary tools
 
 The table `matrix.dict` contains several functions which allow to execute
 `matrix` operations over tables of matrices.
 
-### clone
+## clone
 
 `another = matrix.dict.clone(tbl)`
 
 Returns a deep copy of the table.
 
-### clone_only_dims
+## clone_only_dims
 
 `another = matrix.dict.clone_only_dims(tbl)`
 
 Returns a deep copy of the table, **but** without copying the matrix
 data content, only cloning the matrix dimension sizes.
 
-### Implemented operations
+## Implemented operations
 
 The following list of operations are implemented to be executed over all the
 contained matrices:
@@ -1793,110 +2123,3 @@ contained matrices:
 - `tbl = matrix.dict.asin(tbl)`
 
 - `tbl = matrix.dict.asinh(tbl)`
-
-## Other kind of matrices
-
-Currently is possible to use complex, double, int32 and char matrices, supporting load and save,
-matrix structural methods, and some of them also support mathematical operations:
-
-- `matrixComplex`: fully working matrix type, with almost all the methods described above.
-- `matrixDouble`: partial working matrix type, only allow structural methods (explained at MatFormat section).
-- `matrixInt32`: partial working matrix type, only allow structural methods (explained at MatFormat section).
-- `matrixChar`: partial working matrix type, only allow structural methods (explained at MatFormat section).
-
-In all cases, you could use `april_help` to ask which methods are available.
-Complex, Double and Int32 matrices implements a method `to_float()` which converts the given object to
-a standard `matrix` with float numeric precission. The matrixChar type implements a method `to_string_table`.
-
-### matrixComplex
-
-The constructor of a `matrixComplex` receives a table with complex numbers (see utils section).
-A complex number uses float single precission resolution for real and imaginary part:
-
-```Lua
-> -- using strings which are converted to complex numbers (slow performance)
-> m = matrixComplex(2,2, { "1+1i", "2+2i", "3+2i", "4+1i" })
-> = m
-        1+1i         2+2i
-        3+2i         4+1i
-# MatrixComplex of size [2,2] in row_major [0x24d52c0 data= 0x24d4a00]
->
-> -- using directly complex numbers
-> m = matrixComplex(2,2, { complex(1,1), complex(2,2), complex(3,2), complex(4,1) })
-> = m
-        1+1i         2+2i
-        3+2i         4+1i
-# MatrixComplex of size [2,2] in row_major [0x24d6550 data= 0x24d6650]
-```
-
-Besides the standard `matrix` methods, the `matrixComplex` implements the following:
-
-- `caller = m:conj()` computes the conjugate **in-place**, modifying the caller matrix, and returning
-the caller matrix instance.
-- `matrix = m:real()`  returns the real part of the caller `matrixComplex`.
-- `matrix = m:img()` returns the imaginary part of the caller `matrixComplex`.
-- `matrix = m:abs()` returns the modulus of the polar form of `matrixComplex`.
-- `matrix = m:angle()` returns the angle of the polar form of `matrixComplex`.
-- `matrix = m:to_float()` converts the caller matrix in a `matrix` object which has one additional
-dimension. This additional dimension has always size 2, and keeps the real and imaginary parts of the
-caller `matrixComplex`. The additional dimension
-will be the last.
-**Note** that the returned `matrix` and the `matrixComplex` caller references the
-same memory pointer.
-
-
-### matrixDouble
-
-`matrixDouble` is the type of matrices for double data.
-This kind of matrices don't accept mathematical operations, but yes structural
-operations as `select`, `slice`, etc.
-
-It is also possible to convert this matrix in an standard float `matrix` using
-the method `to_float()`, which returns the same matrix but casting the
-data to float.
-
-```Lua
-> m = matrixDouble(2,3,{1,2,3,4,5,6})
-> = m
-          1           2           3
-          4           5           6
-# MatrixDouble of size [2,3] [0x2512c70 data= 0x251ad70]
-```
-
-### matrixInt32
-
-`matrixInt32` is the type of matrices for integer data.
-This kind of matrices don't accept mathematical operations, but yes structural
-operations as `select`, `slice`, etc.
-
-It is also possible to convert this matrix in an standard float `matrix` using
-the method `to_float()`.
-
-```Lua
-> m = matrixInt32(2,3,{1,2,3,4,5,6})
-> = m
-          1           2           3
-          4           5           6
-# MatrixInt32 of size [2,3] [0x2512c70 data= 0x251ad70]
-```
-
-### matrixChar
-
-`matrixChar` is the type of matrices for char data.
-This kind of matrices don't accept mathematical operations, but yes structural
-operations as `select`, `slice`, etc.
-
-Exists an special method, `to_string_table()`, which converts the matrix
-in a table of strings, concatenating the chars in `row_major` order.
-
-```Lua
-> m = matrixChar(2,2, { "h","ola" })
-> = m
-[1,1] = h
-[1,2] = o
-[2,1] = l
-[2,2] = a
-# MatrixChar of size [2,2] [0x12c3310 data= 0x12c3410]
-> = unpack(m:to_string_table())
-ho	la
-```
