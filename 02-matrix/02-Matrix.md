@@ -1837,6 +1837,7 @@ The caller `matrix` shold be a one-dimensional matrix (rank 1 tensor).
 Returns the rank of the `matrix` elements in its sorted permutation. The
 caller `matrix` should be a one-dimensional matrix (rank 1 tensor).
 
+```Lua
 > m = matrix(10,2):uniform(-10,10,random(1234))
 > print(m)
  5             9

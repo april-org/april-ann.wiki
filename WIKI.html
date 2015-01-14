@@ -1551,9 +1551,20 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <h3 id="order_rank"><a href="#order_rank"><span class="header-section-number">2.14.5</span> order_rank</a></h3>
 <p><code>matrixInt32 = m:order_rank()</code></p>
 <p>Returns the rank of the <code>matrix</code> elements in its sorted permutation. The caller <code>matrix</code> should be a one-dimensional matrix (rank 1 tensor).</p>
-<blockquote>
-<p>m = matrix(10,2):uniform(-10,10,random(1234)) print(m) 5 9 -4 2 10 5 7 -1 1 2 ... -5 -8 # Matrix of size [10,2] stride [2,1] ref [0x10bf090 data= 0x10bf160] rnk = m:select(2,1):order_rank() print(rnk) 4 2 10 9 ... 1 # MatrixInt32 of size [10] stride [1] ref [0x2cf0100 data= 0x2cf0020] ```</p>
-</blockquote>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:uniform<span class="ot">(-</span><span class="dv">10</span><span class="ot">,</span><span class="dv">10</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+ <span class="dv">5</span>             <span class="dv">9</span>
+<span class="ot">-</span><span class="dv">4</span>             <span class="dv">2</span>
+ <span class="dv">10</span>            <span class="dv">5</span>
+ <span class="dv">7</span>            <span class="ot">-</span><span class="dv">1</span>
+ <span class="dv">1</span>             <span class="dv">2</span>
+<span class="ot">...</span>
+<span class="ot">-</span><span class="dv">5</span>            <span class="ot">-</span><span class="dv">8</span>
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x10bf090</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x10bf160</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="kw">rnk</span> <span class="ot">=</span> <span class="kw">m</span>:select<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">)</span>:order_rank<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">rnk</span><span class="ot">)</span>
+          <span class="dv">4</span>           <span class="dv">2</span>          <span class="dv">10</span>           <span class="dv">9</span> <span class="ot">...</span>           <span class="dv">1</span>
+<span class="ot">#</span> <span class="kw">MatrixInt32</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x2cf0100</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x2cf0020</span><span class="ot">]</span></code></pre>
 <h2 id="matrix-class-operations-no-instance-methods"><a href="#matrix-class-operations-no-instance-methods"><span class="header-section-number">2.15</span> Matrix class operations (no instance methods)</a></h2>
 <p>More matrix operations are located at <code>matrix.op</code>, most of them are equivalent to methods in <code>matrix</code> objects, but implemented to be <strong>allocate new memory</strong> instead of being in-place, and receiving the caller <code>matrix</code> as first argument. New operations have been defined in this table to reduce the overhead of <code>matrix</code> instance table. Only the new operations are documented here.</p>
 <h3 id="matrix.op.repmat"><a href="#matrix.op.repmat"><span class="header-section-number">2.15.1</span> matrix.op.repmat</a></h3>
