@@ -44,26 +44,29 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#matrix-package"><span class="toc-section-number">2</span> <code>matrix</code> package</a><ul>
 <li><a href="#introduction-1"><span class="toc-section-number">2.1</span> Introduction</a></li>
-<li><a href="#hints"><span class="toc-section-number">2.2</span> Hints</a></li>
-<li><a href="#mmapped-matrix"><span class="toc-section-number">2.3</span> MMapped matrix</a></li>
-<li><a href="#basic-matrix-methods"><span class="toc-section-number">2.4</span> Basic <code>matrix</code> methods</a></li>
-<li><a href="#data-initialization-methods"><span class="toc-section-number">2.5</span> Data initialization methods</a></li>
-<li><a href="#matrix-serialization"><span class="toc-section-number">2.6</span> Matrix serialization</a></li>
-<li><a href="#low-level-matrix-access"><span class="toc-section-number">2.7</span> Low-level matrix access</a></li>
-<li><a href="#sliding-window-iterator"><span class="toc-section-number">2.8</span> Sliding window iterator</a></li>
-<li><a href="#fast-mathematical-operations"><span class="toc-section-number">2.9</span> Fast mathematical operations</a></li>
-<li><a href="#blas-interface"><span class="toc-section-number">2.10</span> BLAS interface</a></li>
-<li><a href="#lapack-interface"><span class="toc-section-number">2.11</span> LAPACK interface</a></li>
-<li><a href="#component-wise-operations"><span class="toc-section-number">2.12</span> Component-wise operations</a></li>
-<li><a href="#matrix-level-operations"><span class="toc-section-number">2.13</span> Matrix level operations</a></li>
-<li><a href="#indexing-and-sorting"><span class="toc-section-number">2.14</span> Indexing and sorting</a></li>
-<li><a href="#matrix-class-operations-no-instance-methods"><span class="toc-section-number">2.15</span> Matrix class operations (no instance methods)</a></li>
-<li><a href="#other-matrix-operations-extensions"><span class="toc-section-number">2.16</span> Other Matrix operations (extensions)</a></li>
+<li><a href="#memory-block"><span class="toc-section-number">2.2</span> Memory block</a></li>
+<li><a href="#hints"><span class="toc-section-number">2.3</span> Hints</a></li>
+<li><a href="#mmapped-matrix"><span class="toc-section-number">2.4</span> MMapped matrix</a></li>
+<li><a href="#constructor"><span class="toc-section-number">2.5</span> Constructor</a></li>
+<li><a href="#basic-matrix-methods"><span class="toc-section-number">2.6</span> Basic <code>matrix</code> methods</a></li>
+<li><a href="#data-initialization-methods"><span class="toc-section-number">2.7</span> Data initialization methods</a></li>
+<li><a href="#matrix-serialization"><span class="toc-section-number">2.8</span> Matrix serialization</a></li>
+<li><a href="#low-level-matrix-access"><span class="toc-section-number">2.9</span> Low-level matrix access</a></li>
+<li><a href="#sliding-window-iterator"><span class="toc-section-number">2.10</span> Sliding window iterator</a></li>
+<li><a href="#fast-mathematical-operations"><span class="toc-section-number">2.11</span> Fast mathematical operations</a></li>
+<li><a href="#blas-interface"><span class="toc-section-number">2.12</span> BLAS interface</a></li>
+<li><a href="#lapack-interface"><span class="toc-section-number">2.13</span> LAPACK interface</a></li>
+<li><a href="#component-wise-operations"><span class="toc-section-number">2.14</span> Component-wise operations</a></li>
+<li><a href="#matrix-level-operations"><span class="toc-section-number">2.15</span> Matrix level operations</a></li>
+<li><a href="#indexing-and-sorting"><span class="toc-section-number">2.16</span> Indexing and sorting</a></li>
+<li><a href="#matrix-class-operations-no-instance-methods"><span class="toc-section-number">2.17</span> Matrix class operations (no instance methods)</a></li>
+<li><a href="#other-matrix-operations-extensions"><span class="toc-section-number">2.18</span> Other Matrix operations (extensions)</a></li>
 </ul></li>
 <li><a href="#sparse-matrix"><span class="toc-section-number">3</span> Sparse matrix</a><ul>
 <li><a href="#constructors"><span class="toc-section-number">3.1</span> Constructors</a></li>
 <li><a href="#dictionary-of-keys-builder"><span class="toc-section-number">3.2</span> Dictionary of keys builder</a></li>
-<li><a href="#sparse-matrix-methods"><span class="toc-section-number">3.3</span> Sparse matrix methods</a></li>
+<li><a href="#sparse-matrix-basic-methods"><span class="toc-section-number">3.3</span> Sparse matrix Basic methods</a></li>
+<li><a href="#low-level-sparse-matrix-access"><span class="toc-section-number">3.4</span> Low-level sparse matrix access</a></li>
 </ul></li>
 <li><a href="#other-kind-of-matrices"><span class="toc-section-number">4</span> Other kind of matrices</a><ul>
 <li><a href="#matrixcomplex"><span class="toc-section-number">4.1</span> matrixComplex</a></li>
@@ -71,7 +74,7 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#matrixchar"><span class="toc-section-number">4.3</span> matrixChar</a></li>
 </ul></li>
 <li><a href="#matrix-dictionary-tools"><span class="toc-section-number">5</span> Matrix dictionary tools</a><ul>
-<li><a href="#clone-1"><span class="toc-section-number">5.1</span> clone</a></li>
+<li><a href="#clone-2"><span class="toc-section-number">5.1</span> clone</a></li>
 <li><a href="#clone_only_dims"><span class="toc-section-number">5.2</span> clone_only_dims</a></li>
 <li><a href="#implemented-operations"><span class="toc-section-number">5.3</span> Implemented operations</a></li>
 </ul></li>
@@ -515,15 +518,33 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">2</span>           <span class="dv">3</span>         
  <span class="dv">5</span>           <span class="dv">6</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xf04290</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xdeae90</span><span class="ot">]</span></code></pre>
-<p>A different shortcut exists for assignation operator, using <code>newindex</code> metamethod. In this case the matrix will be indexed using <code>[{}]</code> operator, and following the same sintax as indicated above:</p>
+<p>A different shortcut exists for assignation operator, using <code>newindex</code> metamethod. In this case the matrix will be indexed using <code>[{}]</code> operator, and following the same syntax as indicated above:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- assigns a 0 to all the row values at columns 2:3</span>
 <span class="ot">&gt;</span> <span class="kw">m2</span><span class="ot">[{</span> <span class="st">':'</span><span class="ot">,</span> <span class="st">'2:3'</span> <span class="ot">}]</span> <span class="ot">=</span> <span class="dv">0</span>
 <span class="ot">&gt;</span> <span class="co">-- assigns another matrix all the row values at columns 2:3</span>
 <span class="ot">&gt;</span> <span class="kw">m2</span><span class="ot">[{</span> <span class="st">':'</span><span class="ot">,</span> <span class="st">'2:3'</span> <span class="ot">}]</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="kw">m2</span>:dim<span class="ot">(</span><span class="dv">1</span><span class="ot">),</span><span class="dv">2</span><span class="ot">)</span>:linspace<span class="ot">()</span></code></pre>
-<h2 id="hints"><a href="#hints"><span class="header-section-number">2.2</span> Hints</a></h2>
+<h2 id="memory-block"><a href="#memory-block"><span class="header-section-number">2.2</span> Memory block</a></h2>
+<p>Every <code>matrix</code> has an underlying block of memory which is reinterpreted with the <code>matrix</code> shape (dimension sizes, and offset). It is possible to build a memory block in Lua by using the <code>mathcore</code> table.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">b</span> <span class="ot">=</span> <span class="kw">mathcore</span><span class="ot">.</span><span class="kw">block</span><span class="ot">.</span>float<span class="ot">{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">}</span> <span class="co">-- initialized to a table</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">b</span><span class="ot">)</span>
+ <span class="dv">1</span>             <span class="dv">2</span>             <span class="dv">3</span>             <span class="dv">4</span>            <span class="ot">...</span>  <span class="dv">5</span>           
+<span class="ot">#</span> <span class="kw">Float</span> <span class="kw">block</span> <span class="kw">size</span> <span class="dv">5</span> <span class="ot">[</span><span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1ab98e0</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="kw">b</span> <span class="ot">=</span> <span class="kw">mathcore</span><span class="ot">.</span><span class="kw">block</span><span class="ot">.</span>float<span class="ot">(</span><span class="dv">20</span><span class="ot">)</span> <span class="co">-- not initialized</span></code></pre>
+<p>Every memory block has three basic methods:</p>
+<ul>
+<li><code>n = b:size()</code> returns the number of elements in the memory block.</li>
+<li><code>v = b:raw_get(p)</code> returns the value at the given <code>p</code> position. <strong>Note</strong> that the position is 0-indexed as in C, because this is a low-level C++ method.</li>
+<li><code>b:raw_set(p, v)</code> sets <code>v</code>as the value at the given <code>p</code> position. <strong>Note</strong> that the position is 0-indexed as in C.</li>
+</ul>
+<p>As for the <code>matrix</code> objects, it is possible to use <code>operator()</code> and <code>operator[]</code>, depending in the hand-side of the memory block object:</p>
+<ul>
+<li><code>v = b(p)</code> is equivalent to <code>v = b:raw_get(p)</code>.</li>
+<li><code>b[p] = v</code> is equivalent to <code>b:raw_set(p, v)</code>.</li>
+</ul>
+<h2 id="hints"><a href="#hints"><span class="header-section-number">2.3</span> Hints</a></h2>
 <p><strong>NOTICE</strong>: Almost all matrix methods returns the caller matrix (when it is possible), allowing to chain transformation sequences.</p>
 <p><strong>NOTICE</strong>: In Lua the arrays start at 1 instead of 0, so, in the <code>matrix</code> methods the dimensions start at 1.</p>
-<h2 id="mmapped-matrix"><a href="#mmapped-matrix"><span class="header-section-number">2.3</span> MMapped matrix</a></h2>
+<h2 id="mmapped-matrix"><a href="#mmapped-matrix"><span class="header-section-number">2.4</span> MMapped matrix</a></h2>
 <p>It is possible to force the declaration of <code>matrix</code> memory as a mmapped anonymous file. First you need the package <code>require(&quot;aprilann.mathcore&quot;)</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">mathcore</span><span class="ot">.</span>set_mmap_allocation<span class="ot">(</span><span class="kw">true</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="co">-- the following matrix will be allocated as mmapped memory</span>
@@ -531,8 +552,17 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">mathcore</span><span class="ot">.</span>set_mmap_allocation<span class="ot">(</span><span class="kw">false</span><span class="ot">)</span></code></pre>
 <p>Another way is to serialize a matrix in MMap format (see serialization section).</p>
-<h2 id="basic-matrix-methods"><a href="#basic-matrix-methods"><span class="header-section-number">2.4</span> Basic <code>matrix</code> methods</a></h2>
-<h3 id="dim"><a href="#dim"><span class="header-section-number">2.4.1</span> dim</a></h3>
+<h2 id="constructor"><a href="#constructor"><span class="header-section-number">2.5</span> Constructor</a></h2>
+<p>There are different valid <code>matrix</code> constructors.</p>
+<ul>
+<li><code>m = matrix(d1, d2, ..., dn)</code> a list of dimension sizes.</li>
+<li><code>m = matrix(d1, d2, ..., dn, table)</code> a list of dimension sizes besides an array table with all the <code>matrix</code> elements in row-major order.</li>
+<li><code>m = matrix(d1, d2, ..., dn, block)</code> a list of dimension sizes plus a float memory block (<code>mathcore.block.float</code>).</li>
+<li><code>m = matrix{ e1, e2, ..., en }</code> creates a one-dimensional <code>matrix</code> with the given data elements.</li>
+<li><code>m = matrix(block)</code> creates a one-dimensional <code>matrix</code> with the given float memory block as data.</li>
+</ul>
+<h2 id="basic-matrix-methods"><a href="#basic-matrix-methods"><span class="header-section-number">2.6</span> Basic <code>matrix</code> methods</a></h2>
+<h3 id="dim"><a href="#dim"><span class="header-section-number">2.6.1</span> dim</a></h3>
 <p><code>[table | number] = m:dim([number])</code></p>
 <p>It returns the size of matrix dimensions. Without arguments, it returns a Lua table with the sizes. If an argument is given, it returns the size of the given dimension.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>
@@ -542,7 +572,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">4</span> <span class="dv">3</span> <span class="dv">2</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>:dim<span class="ot">(</span><span class="dv">1</span><span class="ot">),</span> <span class="kw">a</span>:dim<span class="ot">(</span><span class="dv">2</span><span class="ot">),</span> <span class="kw">a</span>:dim<span class="ot">(</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">4</span>   <span class="dv">3</span>   <span class="dv">2</span></code></pre>
-<h3 id="get"><a href="#get"><span class="header-section-number">2.4.2</span> get</a></h3>
+<h3 id="get"><a href="#get"><span class="header-section-number">2.6.2</span> get</a></h3>
 <p><code>number = m:get(p1, p2, ...)</code></p>
 <p>This method returns the value of a given matrix position.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span> <span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span><span class="dv">11</span><span class="ot">,</span><span class="dv">12</span><span class="ot">,</span><span class="dv">13</span><span class="ot">})</span>
@@ -550,7 +580,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">1</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>:get<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">7</span></code></pre>
-<h3 id="set"><a href="#set"><span class="header-section-number">2.4.3</span> set</a></h3>
+<h3 id="set"><a href="#set"><span class="header-section-number">2.6.3</span> set</a></h3>
 <p><code>matrix = m:set(p1, p2, ..., value)</code></p>
 <p>This method sets the value of a matrix position, and returns the caller matrix, allowing a sequence of sets.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span> <span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span><span class="dv">11</span><span class="ot">,</span><span class="dv">12</span><span class="ot">,</span><span class="dv">13</span><span class="ot">})</span>
@@ -561,19 +591,19 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">5</span> <span class="dv">6</span> <span class="dv">10000</span> <span class="dv">500</span>
 <span class="dv">200</span> <span class="dv">11</span> <span class="dv">12</span> <span class="dv">13</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x27093d0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x2709960</span><span class="ot">]</span></code></pre>
-<h3 id="clone"><a href="#clone"><span class="header-section-number">2.4.4</span> clone</a></h3>
+<h3 id="clone"><a href="#clone"><span class="header-section-number">2.6.4</span> clone</a></h3>
 <p><code>matrix = m:clone()</code></p>
 <p>It allows to clone matrices (deep copy). If the caller <code>matrix</code> was transposed, the resulting clone will contain the data in a transposed shape, but with its stride in row major order.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span> <span class="co">-- row major matrix</span>
 <span class="ot">&gt;</span> <span class="kw">b</span> <span class="ot">=</span> <span class="kw">a</span>:clone<span class="ot">()</span>                  <span class="co">-- clone (or deep copy) of a</span>
 <span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">a</span>:transpose<span class="ot">()</span>              <span class="co">-- clone of a with different order</span>
 <span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">c</span>:clone<span class="ot">()</span>                  <span class="co">-- clone of a in row major order</span></code></pre>
-<h3 id="copy_from_table"><a href="#copy_from_table"><span class="header-section-number">2.4.5</span> copy_from_table</a></h3>
+<h3 id="copy_from_table"><a href="#copy_from_table"><span class="header-section-number">2.6.5</span> copy_from_table</a></h3>
 <p><code>matrix = m:copy_from_table(table)</code></p>
 <p>This method copies the data in the given table into the caller <code>matrix</code>, traversing the <code>matrix</code> in <code>row_major</code> order, as in <code>matrix</code> constructor. The table must fit in <code>matrix</code> size. The caller <code>matrix</code> is returned.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">a</span>:copy_from_table<span class="ot">({</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span></code></pre>
-<h3 id="map"><a href="#map"><span class="header-section-number">2.4.6</span> map</a></h3>
+<h3 id="map"><a href="#map"><span class="header-section-number">2.6.6</span> map</a></h3>
 <p><code>matrix = m:map(m1, m2, ..., function)</code></p>
 <p>Maps the matrix values by a given list of matrices and a Lua map function. The Lua function will be called for every possible matrix position. The Lua function receives the caller matrix value at the given position, the value of the second matrix, the value of the third matrix, and so on. The Lua function returns <code>nil</code>, or <strong>only</strong> one value which will be assigned to the caller matrix <strong>in-place</strong>. All the matrices must have the same dimension sizes. The number of given matrices could be &gt;= 0.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span>  <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
@@ -596,7 +626,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">110</span>         <span class="dv">113</span>       
  <span class="dv">116</span>         <span class="dv">119</span>       
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f12050</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f0f6a0</span><span class="ot">]</span></code></pre>
-<h3 id="rewrap"><a href="#rewrap"><span class="header-section-number">2.4.7</span> rewrap</a></h3>
+<h3 id="rewrap"><a href="#rewrap"><span class="header-section-number">2.6.7</span> rewrap</a></h3>
 <p><code>matrix = m:rewrap(size1, size2, ...)</code></p>
 <p>This method only works if the data is contiguous in memory. The caller matrix is reinterpreted as if it was of another number of dimensions and sizes. A different matrix instance is returned, but the data pointer is shared.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span>
@@ -610,7 +640,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">3</span> <span class="dv">4</span>
 <span class="dv">5</span> <span class="dv">6</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2701360</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x2700900</span><span class="ot">]</span></code></pre>
-<h3 id="select"><a href="#select"><span class="header-section-number">2.4.8</span> select</a></h3>
+<h3 id="select"><a href="#select"><span class="header-section-number">2.6.8</span> select</a></h3>
 <p><code>matrix = m:select(dimension, index [, matrix])</code></p>
 <p>This methods returns a matrix with one less dimension, resulting of select at the caller matrix the indicated dimension at the given index. The resulting matrix references the internal data of original matrix. If given, the <strong>third argument</strong> must be a <code>matrix</code> which will be used to store the result of the <code>select</code> call, and must fit the expected dimensions. In this last case, the computation effort is dismissed to constant.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:zeros<span class="ot">()</span>
@@ -637,7 +667,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">=</span><span class="dv">1</span><span class="ot">,</span><span class="kw">m</span>:dim<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span> <span class="kw">do</span>
     <span class="kw">result</span> <span class="ot">=</span> <span class="kw">m</span>:select<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="kw">i</span><span class="ot">,</span><span class="kw">result</span><span class="ot">)</span>
   <span class="kw">end</span></code></pre>
-<h3 id="transpose"><a href="#transpose"><span class="header-section-number">2.4.9</span> transpose</a></h3>
+<h3 id="transpose"><a href="#transpose"><span class="header-section-number">2.6.9</span> transpose</a></h3>
 <p><code>matrix = m:transpose()</code></p>
 <p>This method returns a <code>matrix</code> which is a transposition of the caller object. Note that both, the caller and the transposition, reference the same data.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">)</span>:linear<span class="ot">()</span>
@@ -652,7 +682,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">2</span>           <span class="dv">6</span>           <span class="dv">10</span>        
  <span class="dv">3</span>           <span class="dv">7</span>           <span class="dv">11</span>        
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">4</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x274e620</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x27799b0</span><span class="ot">]</span></code></pre>
-<h3 id="slice"><a href="#slice"><span class="header-section-number">2.4.10</span> slice</a></h3>
+<h3 id="slice"><a href="#slice"><span class="header-section-number">2.6.10</span> slice</a></h3>
 <p><code>matrix = m:slice(position, size [, clone])</code></p>
 <p>This methods produces a sub-matrix of the caller matrix. By default, the returned sub-matrix shares the data pointer with the caller, but it is also possible to do a deep copy sub-matrix. The syntax is:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">m</span>:slice<span class="ot">(</span><span class="kw">pos_table</span><span class="ot">,</span> <span class="kw">size_table</span><span class="ot">,</span> <span class="kw">clone</span><span class="ot">=</span><span class="kw">false</span><span class="ot">)</span></code></pre>
@@ -674,7 +704,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">5</span> <span class="dv">6</span>
 <span class="dv">10</span> <span class="dv">11</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2708a20</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x2708ad0</span><span class="ot">]</span></code></pre>
-<h3 id="operator"><a href="#operator"><span class="header-section-number">2.4.11</span> operator()</a></h3>
+<h3 id="operator"><a href="#operator"><span class="header-section-number">2.6.11</span> operator()</a></h3>
 <p><code>matrix = m(s1, s2, ...)</code></p>
 <p>A shortcut for <em>slicing</em>, using the <code>__call</code> metamethod. It is similar to Matlab or Octave slice operators. The call is parsed and converted into a <code>slice</code> method call, so, it is <strong>slower</strong> than using directly the <code>slice</code> method, but it is easier to understand. This operator receives a variable number of arguments, as many as dimensions has the caller <code>matrix</code> object. In every dimension position, three possible values could be given:</p>
 <ul>
@@ -706,7 +736,14 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">2</span>           <span class="dv">3</span>         
  <span class="dv">5</span>           <span class="dv">6</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xf04290</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xdeae90</span><span class="ot">]</span></code></pre>
-<h3 id="join"><a href="#join"><span class="header-section-number">2.4.12</span> join</a></h3>
+<h3 id="operator-1"><a href="#operator-1"><span class="header-section-number">2.6.12</span> operator[{}]</a></h3>
+<p><code>m[{ key }] = number or matrix</code></p>
+<p>The <code>operator[{}]</code> is used valid when the matrix object is the left-hand in an assignment operation. This operator receives as <code>key</code> a variadic list of arguments as the given to <code>operator()</code>. Depending in the right-hand value, this operation is equivalent to:</p>
+<ul>
+<li><p><code>m(key):fill( number )</code> in case the right-hand is a number.</p></li>
+<li><p><code>m(key):copy( matrix )</code> in case the right-hand is a <code>matrix</code>.</p></li>
+</ul>
+<h3 id="join"><a href="#join"><span class="header-section-number">2.6.13</span> join</a></h3>
 <p><code>matrix = matrix.join(dimension, m1, m2, ...)</code></p>
 <p>This function joins the given matrices by the given dimension. All the dimensions of the matrices must be the same, except the given dimension, which could differ. <strong>Warning</strong>, this method duplicates the memory needed, because all the matrices are copied to the destination matrix.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m1</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
@@ -724,7 +761,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">16</span>          <span class="dv">17</span>          <span class="dv">24</span>          <span class="dv">25</span>          <span class="dv">26</span>        
  <span class="dv">18</span>          <span class="dv">19</span>          <span class="dv">27</span>          <span class="dv">28</span>          <span class="dv">29</span>        
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f9c100</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f9c1c0</span><span class="ot">]</span></code></pre>
-<h3 id="clamp"><a href="#clamp"><span class="header-section-number">2.4.13</span> clamp</a></h3>
+<h3 id="clamp"><a href="#clamp"><span class="header-section-number">2.6.14</span> clamp</a></h3>
 <p><code>matrix = m:clamp(lower, upper)</code></p>
 <p>This method clamps the matrix components to a given range [min,max], modifying the matrix <strong>in-place</strong>. The caller matrix instance is returned.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span><span class="dv">9</span><span class="ot">})</span>
@@ -739,7 +776,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">4</span> <span class="dv">5</span> <span class="dv">6</span>
 <span class="dv">6</span> <span class="dv">6</span> <span class="dv">6</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xe56a30</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xe56f40</span><span class="ot">]</span></code></pre>
-<h3 id="adjust_range"><a href="#adjust_range"><span class="header-section-number">2.4.14</span> adjust_range</a></h3>
+<h3 id="adjust_range"><a href="#adjust_range"><span class="header-section-number">2.6.15</span> adjust_range</a></h3>
 <p><code>matrix = m:adjust_range(min, max)</code></p>
 <p>This method modifies <strong>in-place</strong> the matrix components, interpolating the values to be in the given range [min,max]. The caller matrix is returned.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span><span class="dv">9</span><span class="ot">})</span>
@@ -759,14 +796,14 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">4</span> <span class="dv">5</span> <span class="dv">6</span>
 <span class="dv">7</span> <span class="dv">8</span> <span class="dv">9</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x25cca30</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x25ccf40</span><span class="ot">]</span></code></pre>
-<h3 id="is_contiguous"><a href="#is_contiguous"><span class="header-section-number">2.4.15</span> is_contiguous</a></h3>
+<h3 id="is_contiguous"><a href="#is_contiguous"><span class="header-section-number">2.6.16</span> is_contiguous</a></h3>
 <p><code>boolean = m:is_contiguous()</code></p>
 <p>Indicates if the matrix internal data is contiguous at memory (in row major order).</p>
-<h3 id="contiguous"><a href="#contiguous"><span class="header-section-number">2.4.16</span> contiguous</a></h3>
+<h3 id="contiguous"><a href="#contiguous"><span class="header-section-number">2.6.17</span> contiguous</a></h3>
 <p><code>matrix = m:contiguous()</code></p>
 <p>Returns a contiguous version of the caller matrix. If the matrix is contiguous, returns itself. Otherwise, returns a copy of the caller. <strong>Note</strong> that, if the matrix is a slice or a transposition of another matrix, therefore it could be non-contiguous.</p>
-<h2 id="data-initialization-methods"><a href="#data-initialization-methods"><span class="header-section-number">2.5</span> Data initialization methods</a></h2>
-<h3 id="fill"><a href="#fill"><span class="header-section-number">2.5.1</span> fill</a></h3>
+<h2 id="data-initialization-methods"><a href="#data-initialization-methods"><span class="header-section-number">2.7</span> Data initialization methods</a></h2>
+<h3 id="fill"><a href="#fill"><span class="header-section-number">2.7.1</span> fill</a></h3>
 <p><code>matrix = m:fill(number)</code></p>
 <p>This is an <strong>in-place</strong> method which sets all components to a given value.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:fill<span class="ot">(</span><span class="dv">4</span><span class="ot">)</span> <span class="co">-- a 2x3 matrix filled with 4</span>
@@ -774,13 +811,13 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">4</span> <span class="dv">4</span> <span class="dv">4</span>
 <span class="dv">4</span> <span class="dv">4</span> <span class="dv">4</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x26ff9b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x26ffa20</span><span class="ot">]</span></code></pre>
-<h3 id="zeros"><a href="#zeros"><span class="header-section-number">2.5.2</span> zeros</a></h3>
+<h3 id="zeros"><a href="#zeros"><span class="header-section-number">2.7.2</span> zeros</a></h3>
 <p><code>matrix = m:zeros()</code></p>
 <p>This is equivalent to <code>m:fill(0)</code></p>
-<h3 id="ones"><a href="#ones"><span class="header-section-number">2.5.3</span> ones</a></h3>
+<h3 id="ones"><a href="#ones"><span class="header-section-number">2.7.3</span> ones</a></h3>
 <p><code>matrix = m:ones()</code></p>
 <p>This is equivalent to <code>m:fill(1)</code></p>
-<h3 id="linear"><a href="#linear"><span class="header-section-number">2.5.4</span> linear</a></h3>
+<h3 id="linear"><a href="#linear"><span class="header-section-number">2.7.4</span> linear</a></h3>
 <p><code>matrix = m:linear(start=0, step=1)</code></p>
 <p>Initializes the matrix starting at the given index and using the given step. The index and the step is optional.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>
@@ -803,21 +840,21 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">0</span> <span class="dv">1</span>
 <span class="dv">2</span> <span class="dv">3</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x149f110</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x149f1e0</span><span class="ot">]</span></code></pre>
-<h3 id="linspace"><a href="#linspace"><span class="header-section-number">2.5.5</span> linspace</a></h3>
+<h3 id="linspace"><a href="#linspace"><span class="header-section-number">2.7.5</span> linspace</a></h3>
 <p><code>matrix = m:linspace(a=1, b=m:size())</code></p>
 <p>Initializes the <code>matrix</code> with a linear space distribution. It receives two <strong>optional</strong> arguments, why default <code>a=1</code> and <code>b=m:size()</code>. It returns the caller <code>matrix</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">5</span><span class="ot">)</span>:linspace<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">20</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m</span>
  <span class="dv">1</span>           <span class="dv">5.75</span>        <span class="dv">10.5</span>        <span class="dv">15.25</span>       <span class="dv">20</span>        
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x291f200</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x291ecd0</span><span class="ot">]</span></code></pre>
-<h3 id="logspace"><a href="#logspace"><span class="header-section-number">2.5.6</span> logspace</a></h3>
+<h3 id="logspace"><a href="#logspace"><span class="header-section-number">2.7.6</span> logspace</a></h3>
 <p><code>matrix = m:logspace(a=1, b=m:size(), base=10)</code></p>
 <p>Initializes the <code>matrix</code> with a logarithmic distribution between <code>a</code> and <code>b</code> with the given logarithm <code>base</code>. It receives three <strong>optional</strong> arguments, why default <code>a=1</code>, <code>b=m:size()</code> and <code>base=10</code>. It returns the caller <code>matrix</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">5</span><span class="ot">)</span>:logspace<span class="ot">(</span><span class="dv">0.001</span><span class="ot">,</span><span class="dv">0.1</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m</span>
  <span class="dv">0.001</span>       <span class="dv">0.00316228</span>  <span class="dv">0.01</span>        <span class="dv">0.0316228</span>   <span class="dv">0.1</span>       
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x291fed0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x291fd50</span><span class="ot">]</span></code></pre>
-<h3 id="uniform"><a href="#uniform"><span class="header-section-number">2.5.7</span> uniform</a></h3>
+<h3 id="uniform"><a href="#uniform"><span class="header-section-number">2.7.7</span> uniform</a></h3>
 <p><code>matrix = m:uniform(lower, upper [, random] )</code></p>
 <p>This method initializes the matrix with random <em>integers</em> taken uniformly from the given range of values:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">)</span>:uniform<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">10</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
@@ -825,7 +862,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">3</span> <span class="dv">6</span> <span class="dv">5</span> <span class="dv">4</span> <span class="dv">8</span> <span class="dv">9</span> <span class="dv">1</span> <span class="dv">7</span> <span class="dv">9</span> <span class="dv">10</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2716b10</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x2716490</span><span class="ot">]</span></code></pre>
 <p>The random object is optional, but to ensure reproducibility it is recommended.</p>
-<h3 id="uniformf"><a href="#uniformf"><span class="header-section-number">2.5.8</span> uniformf</a></h3>
+<h3 id="uniformf"><a href="#uniformf"><span class="header-section-number">2.7.8</span> uniformf</a></h3>
 <p><code>matrix = m:uniformf(lower=0, upper=1 [, random] )</code></p>
 <p>This method initializes the matrix with random <em>floats</em> taken uniformly from the given range of values:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">10</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
@@ -834,7 +871,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">2.44218</span> <span class="dv">6.35677</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1000e90</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xe47410</span><span class="ot">]</span></code></pre>
 <p>The random object is optional, but to ensure reproducibility it is recommended.</p>
-<h3 id="diag"><a href="#diag"><span class="header-section-number">2.5.9</span> diag</a></h3>
+<h3 id="diag"><a href="#diag"><span class="header-section-number">2.7.9</span> diag</a></h3>
 <p><code>matrix = m:diag(number)</code></p>
 <p>This method sets the matrix diagonal components to a given value, modifying <strong>in-place</strong> the caller matrix. For any number of dimensions, the diagonal are whose components which positions are equals at all dimensions.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:ones<span class="ot">()</span>:diag<span class="ot">(</span><span class="dv">5</span><span class="ot">)</span>
@@ -855,8 +892,8 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span>
 <span class="dv">1</span> <span class="dv">1</span> <span class="dv">5</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1718f10</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1718d50</span><span class="ot">]</span></code></pre>
-<h2 id="matrix-serialization"><a href="#matrix-serialization"><span class="header-section-number">2.6</span> Matrix serialization</a></h2>
-<h3 id="tostring"><a href="#tostring"><span class="header-section-number">2.6.1</span> toString</a></h3>
+<h2 id="matrix-serialization"><a href="#matrix-serialization"><span class="header-section-number">2.8</span> Matrix serialization</a></h2>
+<h3 id="tostring"><a href="#tostring"><span class="header-section-number">2.8.1</span> toString</a></h3>
 <p><code>string = m:toString( mode='ascii' )</code></p>
 <p>This method returns a Lua string which represents the caller matrix. It receives an optional argument indicating if the matrix data will be stored in <code>ascii</code> or <code>binary</code> format (by default <code>ascii</code>).</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">5</span><span class="ot">)</span>:ones<span class="ot">()</span>
@@ -881,7 +918,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">3</span> <span class="dv">5</span>
 <span class="kw">binary</span>
 8Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe98Ffe9</code></pre>
-<h3 id="fromstring"><a href="#fromstring"><span class="header-section-number">2.6.2</span> fromString</a></h3>
+<h3 id="fromstring"><a href="#fromstring"><span class="header-section-number">2.8.2</span> fromString</a></h3>
 <p><code>matrix = matrix.fromString(filename)</code></p>
 <p>This method loads a matrix from a Lua string generated by method <code>matrix.toString</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromString<span class="st">[[3 5</span>
@@ -894,7 +931,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span>
 <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xd983b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xdfe5c0</span><span class="ot">]</span></code></pre>
-<h3 id="to_lua_string"><a href="#to_lua_string"><span class="header-section-number">2.6.3</span> to_lua_string</a></h3>
+<h3 id="to_lua_string"><a href="#to_lua_string"><span class="header-section-number">2.8.3</span> to_lua_string</a></h3>
 <p><code>string = m:to_lua_string(mode='binary')</code></p>
 <p>This method is similar to <code>toString()</code>, but instead of returning a string with matrix data, it also includes Lua code which makes the string loadable. It is useful to serialize the matrix into a file.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m1</span>  <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:uniformf<span class="ot">()</span>
@@ -902,29 +939,29 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="kw">m2</span>  <span class="ot">=</span> <span class="fu">loadstring</span><span class="ot">(</span><span class="kw">str</span><span class="ot">)()</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m1</span> <span class="ot">==</span> <span class="kw">m2</span><span class="ot">)</span>
 <span class="kw">true</span></code></pre>
-<h3 id="tofilename"><a href="#tofilename"><span class="header-section-number">2.6.4</span> toFilename</a></h3>
+<h3 id="tofilename"><a href="#tofilename"><span class="header-section-number">2.8.4</span> toFilename</a></h3>
 <p><code>m:toFilename(filename, mode='ascii')</code></p>
 <p>This method stores a matrix in a given filename. It also receives an optional argument with <code>ascii</code> or <code>binary</code> (by default <code>ascii</code>). It allows to compress the output file using GZIP, if the filename has '.gz' extension.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">a</span>:toFilename<span class="ot">(</span><span class="st">&quot;a.mat&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">a</span>:toFilename<span class="ot">(</span><span class="st">&quot;a.mat.gz&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="fromfilename"><a href="#fromfilename"><span class="header-section-number">2.6.5</span> fromFilename</a></h3>
+<h3 id="fromfilename"><a href="#fromfilename"><span class="header-section-number">2.8.5</span> fromFilename</a></h3>
 <p><code>matrix = matrix.fromFilename(filename)</code></p>
 <p>This method loads a matrix from a given filename, expecting the format used by <code>matrix.toFilename</code> method. It allows to load compressed files using GZIP, if the filename has '.gz' extension.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromFilename<span class="ot">(</span><span class="st">&quot;a.mat&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromFilename<span class="ot">(</span><span class="st">&quot;a.mat.gz&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="totabfilename"><a href="#totabfilename"><span class="header-section-number">2.6.6</span> toTabFilename</a></h3>
+<h3 id="totabfilename"><a href="#totabfilename"><span class="header-section-number">2.8.6</span> toTabFilename</a></h3>
 <p><code>m:toTabFilename(filename)</code></p>
 <p>This method stores a matrix in a given filename, but without header, and formatting the data to be formatted by lines and spaces, one matrix row per line. It is limited to <strong>bi-dimensional matrices</strong>. It allows to compress the output file using GZIP, if the filename has '.gz' extension.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">a</span>:toTabFilename<span class="ot">(</span><span class="st">&quot;a.mat&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">a</span>:toTabFilename<span class="ot">(</span><span class="st">&quot;a.mat.gz&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="fromtabfilename"><a href="#fromtabfilename"><span class="header-section-number">2.6.7</span> fromTabFilename</a></h3>
+<h3 id="fromtabfilename"><a href="#fromtabfilename"><span class="header-section-number">2.8.7</span> fromTabFilename</a></h3>
 <p><code>matrix = matrix.fromTabFilename(filename)</code></p>
 <p>This method loads a matrix from a given filename, formatted as done by <code>matrix.toTabFilename</code>. The size of the <code>matrix</code> is computed in a first loop over all the data, so this method needs two passes to load the matrix. It allows to load compressed files using GZIP, if the filename has '.gz' extension.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromTabFilename<span class="ot">(</span><span class="st">&quot;a.mat&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromTabFilename<span class="ot">(</span><span class="st">&quot;a.mat.gz&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="totabstream"><a href="#totabstream"><span class="header-section-number">2.6.8</span> toTabStream</a></h3>
+<h3 id="totabstream"><a href="#totabstream"><span class="header-section-number">2.8.8</span> toTabStream</a></h3>
 <p><code>m:toTabStream(file)</code></p>
 <p>This method appends a matrix in a given file object, following the same format mas <code>m:toTabFilename(...)</code>. This method allows to append several matrices in the same file object (stream), which could be opened using <code>io.open</code>, and could be a standard text file or a gzipped file. The destination file must be opened for writing, otherwise the method will fail with error:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">stdin</span>:<span class="dv">1</span>: calling <span class="st">'toTabStream'</span> <span class="kw">on</span> <span class="kw">bad</span> self <span class="ot">(</span><span class="kw">FILE</span><span class="ot">*</span> <span class="kw">expected</span><span class="ot">,</span> <span class="kw">got</span> <span class="kw">nil</span><span class="ot">)</span></code></pre>
@@ -945,13 +982,13 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">7</span>           <span class="dv">8</span>           <span class="dv">9</span>         
  <span class="dv">10</span>          <span class="dv">11</span>          <span class="dv">12</span>        
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">7</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x29e0240</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x299e2a0</span><span class="ot">]</span></code></pre>
-<h3 id="tommap"><a href="#tommap"><span class="header-section-number">2.6.9</span> toMMap</a></h3>
+<h3 id="tommap"><a href="#tommap"><span class="header-section-number">2.8.9</span> toMMap</a></h3>
 <p><code>m:toMMap(filename)</code></p>
 <p>Stores the <code>matrix</code> in a file in a binary machine-dependent format, so it could be loaded using mmap function (<code>matrix.fromMMap</code>). The endianism must be the same between machines where matrix is stored/loaded.</p>
-<h3 id="matrix.frommmap"><a href="#matrix.frommmap"><span class="header-section-number">2.6.10</span> matrix.fromMMap</a></h3>
+<h3 id="matrix.frommmap"><a href="#matrix.frommmap"><span class="header-section-number">2.8.10</span> matrix.fromMMap</a></h3>
 <p><code>matrix = matrix.fromMMap(filename [,write [,shared]])</code></p>
 <p>Loads the <code>matrix</code> from a file in a binary machine-dependent format, by using the mmap function (<code>matrix.toMMap</code>). The endianism must be the same between machines where matrix is stored/loaded. <em>Two additional boolean</em> arguments are allowed. The <strong>second</strong> boolean argument indicates if <em>writing</em> is available, by default it is <code>true</code>. Be careful, if writing is set to <code>false</code>, any attempt of writing will throw a segmentation fault. The <strong>third</strong> boolean argument indicates if the data is <em>shared</em> between different processes, by default it is <code>true</code>. If both arguments are <code>true</code>, any writing will be available to any process which shares this map. Besides, writings will be synchronized in the hard disk (but not instantly). If writing is <code>true</code>, but shared is <code>false</code>, then the memory is mapped as <em>copy-on-write</em>. For more info, see the manual page of mmap function (PROTECT_WRITE, MAP_SHARED and MAP_PRIVATE).</p>
-<h3 id="totable"><a href="#totable"><span class="header-section-number">2.6.11</span> toTable</a></h3>
+<h3 id="totable"><a href="#totable"><span class="header-section-number">2.8.11</span> toTable</a></h3>
 <p><code>table = m:toTable()</code></p>
 <p>This method returns a plain Lua table (one-dimensional table) which contains the matrix data in <code>row_major</code> order, as expected by <code>matrix</code> constructors.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span>
@@ -963,15 +1000,17 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="kw">a</span>:toTable<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="fu">table.concat</span><span class="ot">(</span><span class="kw">t</span><span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">)</span>
 <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">4</span> <span class="dv">5</span> <span class="dv">6</span></code></pre>
-<h2 id="low-level-matrix-access"><a href="#low-level-matrix-access"><span class="header-section-number">2.7</span> Low-level matrix access</a></h2>
+<h3 id="read"><a href="#read"><span class="header-section-number">2.8.12</span> read</a></h3>
+<h3 id="write"><a href="#write"><span class="header-section-number">2.8.13</span> write</a></h3>
+<h2 id="low-level-matrix-access"><a href="#low-level-matrix-access"><span class="header-section-number">2.9</span> Low-level matrix access</a></h2>
 <p>These methods allows raw accessing of matrix components.</p>
-<h3 id="size"><a href="#size"><span class="header-section-number">2.7.1</span> size</a></h3>
+<h3 id="size"><a href="#size"><span class="header-section-number">2.9.1</span> size</a></h3>
 <p><code>number = m:size()</code></p>
 <p>This method returns the number of elements in the matrix.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span> <span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">,</span><span class="dv">11</span><span class="ot">,</span><span class="dv">12</span><span class="ot">,</span><span class="dv">13</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>:size<span class="ot">()</span>
 <span class="dv">12</span></code></pre>
-<h3 id="stride"><a href="#stride"><span class="header-section-number">2.7.2</span> stride</a></h3>
+<h3 id="stride"><a href="#stride"><span class="header-section-number">2.9.2</span> stride</a></h3>
 <p><code>table = m:stride()</code></p>
 <p>This method is similar to <code>m:dim</code>, but returning the stride of the dimension (the offset between elements at each dimension)</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>
@@ -984,7 +1023,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> <span class="kw">a</span>:transpose<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>:stride<span class="ot">(</span><span class="dv">1</span><span class="ot">),</span> <span class="kw">a</span>:stride<span class="ot">(</span><span class="dv">2</span><span class="ot">),</span> <span class="kw">a</span>:stride<span class="ot">(</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">1</span>   <span class="dv">4</span>   <span class="dv">12</span></code></pre>
-<h3 id="offset"><a href="#offset"><span class="header-section-number">2.7.3</span> offset</a></h3>
+<h3 id="offset"><a href="#offset"><span class="header-section-number">2.9.3</span> offset</a></h3>
 <p><code>number = m:offset()</code></p>
 <p>It returns the offset from data first position. Only sub-matrices has an offset!=0.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
@@ -993,7 +1032,10 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="kw">b</span> <span class="ot">=</span> <span class="kw">a</span>:slice<span class="ot">({</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">},{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">b</span>:offset<span class="ot">()</span>
 <span class="dv">3</span></code></pre>
-<h3 id="raw_get"><a href="#raw_get"><span class="header-section-number">2.7.4</span> raw_get</a></h3>
+<h3 id="data"><a href="#data"><span class="header-section-number">2.9.4</span> data</a></h3>
+<p><code>block = m:data()</code></p>
+<p>Returns a float memory block (<code>mathcore.block.float</code>) with the underlying data pointer.</p>
+<h3 id="raw_get"><a href="#raw_get"><span class="header-section-number">2.9.5</span> raw_get</a></h3>
 <p><code>number = m:raw_get(pos)</code></p>
 <p>It receives a raw position at the underlying data pointer, and returns its value. It is useful to combine <code>stride</code> and <code>offset</code> methods in order to compute the raw position.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span> <span class="ot">{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span>
@@ -1005,7 +1047,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>:raw_get<span class="ot">(</span><span class="kw">a</span>:offset<span class="ot">()</span> <span class="ot">+</span> <span class="kw">a</span>:stride<span class="ot">(</span><span class="dv">1</span><span class="ot">)*</span><span class="dv">1</span> <span class="ot">+</span> <span class="kw">a</span>:stride<span class="ot">(</span><span class="dv">2</span><span class="ot">)*</span><span class="dv">0</span><span class="ot">),</span> <span class="kw">a</span>:get<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">)</span>
 <span class="dv">3</span>   <span class="dv">3</span></code></pre>
 <p><strong>NOTE!</strong> that the strides are multiplied by matrix position minus 1.</p>
-<h3 id="raw_set"><a href="#raw_set"><span class="header-section-number">2.7.5</span> raw_set</a></h3>
+<h3 id="raw_set"><a href="#raw_set"><span class="header-section-number">2.9.6</span> raw_set</a></h3>
 <p><code>m:raw_set(pos, value)</code></p>
 <p>It receives a raw position at the underlying data pointer and a number. The given position is set to given number value. It is useful to combine <code>stride</code> and <code>offset</code> methods in order to compute the raw position.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span> <span class="ot">{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span>
@@ -1022,7 +1064,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">5</span> <span class="dv">6</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x144fce0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x144fd90</span><span class="ot">]</span></code></pre>
 <p><strong>NOTE!</strong> that the strides are multiplied by matrix position minus 1.</p>
-<h2 id="sliding-window-iterator"><a href="#sliding-window-iterator"><span class="header-section-number">2.8</span> Sliding window iterator</a></h2>
+<h2 id="sliding-window-iterator"><a href="#sliding-window-iterator"><span class="header-section-number">2.10</span> Sliding window iterator</a></h2>
 <p>For fast and easy matrix traversal, a C++ sliding window object is binded to Lua. It works similarly to <code>dataset.matrix</code>, but circularity and out-of-matrix default values are not supported. The object is constructed using the method <code>sliding_window</code> of <code>matrix</code>, and could be iterated using its method <code>iterate()</code>:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">10</span><span class="ot">,</span><span class="dv">10</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span> <span class="co">-- randomly initialized matrix</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">submat</span> <span class="kw">in</span> <span class="kw">m</span>:sliding_window<span class="ot">()</span>:iterate<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">submat</span><span class="ot">)</span> <span class="kw">end</span>
@@ -1072,7 +1114,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">10</span><span class="ot">,</span><span class="dv">10</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="kw">wo</span> <span class="ot">=</span> <span class="kw">m</span>:sliding_window<span class="ot">{</span> <span class="kw">step</span><span class="ot">={</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">},</span> <span class="kw">size</span><span class="ot">={</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">}</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> <span class="kw">while</span> <span class="kw">not</span> <span class="kw">wo</span>:is_end<span class="ot">()</span> <span class="kw">do</span> <span class="kw">m</span><span class="ot">=</span><span class="kw">wo</span>:get_matrix<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span> <span class="kw">wo</span>:<span class="fu">next</span><span class="ot">()</span> <span class="kw">end</span></code></pre>
-<h2 id="fast-mathematical-operations"><a href="#fast-mathematical-operations"><span class="header-section-number">2.9</span> Fast mathematical operations</a></h2>
+<h2 id="fast-mathematical-operations"><a href="#fast-mathematical-operations"><span class="header-section-number">2.11</span> Fast mathematical operations</a></h2>
 <p>This operations uses standard Lua math operators for friendly user interaction, but they work with BLAS API for best performance. However, all this operations return a new instantiated matrix, for best performance it is recommended to use directly the BLAS interface.</p>
 <p>The operators binary +, -, *, /, and unary operators -, ^, are implemented as algebraic operations. The + and - operators only work when the matrices has the same sizes:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span><span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span><span class="dv">9</span><span class="ot">,</span>
@@ -1169,10 +1211,10 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <p>The component-wise operator / is allowed for division between <strong>matrix</strong> and a <strong>scalar</strong>, or between a <strong>scalar</strong> and a <strong>matrix</strong>.</p>
 <p>The operator ^ is also allowed only with <strong>scalars</strong>.</p>
 <p>The unary operator - is equivalent to multiply by -1.</p>
-<h3 id="scalar_add"><a href="#scalar_add"><span class="header-section-number">2.9.1</span> scalar_add</a></h3>
+<h3 id="scalar_add"><a href="#scalar_add"><span class="header-section-number">2.11.1</span> scalar_add</a></h3>
 <p><code>matrix = m:scalar_add(number)</code></p>
 <p>Adds to all the components, <strong>in-place</strong>, the given scalar number. Returns the caller matrix object.</p>
-<h3 id="div"><a href="#div"><span class="header-section-number">2.9.2</span> div</a></h3>
+<h3 id="div"><a href="#div"><span class="header-section-number">2.11.2</span> div</a></h3>
 <p><code>matrix = m:div(scalar)</code></p>
 <p>Produces the computation between the component-wise inversion of the <code>matrix</code> and the given scalar. This operation is done <strong>in-place</strong>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">})</span>
@@ -1181,10 +1223,10 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">1</span>      <span class="dv">0.5</span>
 <span class="dv">0.3333</span> <span class="dv">0.25</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1cf2160</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x10d15e0</span><span class="ot">]</span></code></pre>
-<h2 id="blas-interface"><a href="#blas-interface"><span class="header-section-number">2.10</span> BLAS interface</a></h2>
+<h2 id="blas-interface"><a href="#blas-interface"><span class="header-section-number">2.12</span> BLAS interface</a></h2>
 <p>The most efficient way to do operations if using the BLAS interface directly. All the methods are prepared to adjust the BLAS operations to the given matrices, so you don't need to be worried about strides and sizes.</p>
 <p>All of this methods are <strong>in-place</strong>, so they modify the caller object, and returns it to allow operation sequences.</p>
-<h3 id="axpy"><a href="#axpy"><span class="header-section-number">2.10.1</span> axpy</a></h3>
+<h3 id="axpy"><a href="#axpy"><span class="header-section-number">2.12.1</span> axpy</a></h3>
 <p><code>matrix = m:axpy(alpha, X)</code></p>
 <p>The AXPY operation computes addition of vectors:</p>
 <p><code>Y = alpha * X + Y</code></p>
@@ -1208,7 +1250,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">18</span> <span class="dv">20</span>
 <span class="dv">22</span> <span class="dv">24</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xfb1f40</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1056f00</span><span class="ot">]</span></code></pre>
-<h3 id="gemv"><a href="#gemv"><span class="header-section-number">2.10.2</span> gemv</a></h3>
+<h3 id="gemv"><a href="#gemv"><span class="header-section-number">2.12.2</span> gemv</a></h3>
 <p><code>matrix = m:gemv{ beta, alpha, Y, X, trans_A}</code></p>
 <p>The GEMV operation computes matrix-vector multiplication:</p>
 <p><code>Y = beta * Y + alpha * op(A) * X</code></p>
@@ -1228,7 +1270,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">c</span>
 <span class="dv">46</span> <span class="dv">106</span> <span class="dv">166</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0xfbeff0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xfaf640</span><span class="ot">]</span></code></pre>
-<h3 id="gemm"><a href="#gemm"><span class="header-section-number">2.10.3</span> gemm</a></h3>
+<h3 id="gemm"><a href="#gemm"><span class="header-section-number">2.12.3</span> gemm</a></h3>
 <p><code>matrix = m:gemm{ beta, alpha, A, B, ... }</code></p>
 <p>The GEMM operation computes matrix-matrix multiplication:</p>
 <p><code>Y = beta * Y + alpha * op(A) * op(B)</code></p>
@@ -1251,7 +1293,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">54</span> <span class="dv">68</span> <span class="dv">82</span> <span class="dv">96</span>
 <span class="dv">84</span> <span class="dv">106</span> <span class="dv">128</span> <span class="dv">150</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1452a20</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x144cbf0</span><span class="ot">]</span></code></pre>
-<h3 id="ger"><a href="#ger"><span class="header-section-number">2.10.4</span> ger</a></h3>
+<h3 id="ger"><a href="#ger"><span class="header-section-number">2.12.4</span> ger</a></h3>
 <p><code>matrix = m:ger{ X, Y, alpha }</code></p>
 <p>The GER operation computes outter product of vectors:</p>
 <p><code>Z = Z + alpha * X * Y'</code></p>
@@ -1265,7 +1307,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">16</span> <span class="dv">20</span> <span class="dv">24</span>
 <span class="dv">24</span> <span class="dv">30</span> <span class="dv">36</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f06b20</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f18080</span><span class="ot">]</span></code></pre>
-<h3 id="dot"><a href="#dot"><span class="header-section-number">2.10.5</span> dot</a></h3>
+<h3 id="dot"><a href="#dot"><span class="header-section-number">2.12.5</span> dot</a></h3>
 <p><code>number = m:dot(matrix)</code></p>
 <p>The DOT operation computes the dot-product of two vectors, the caller matrix and a given matrix. It returns a number.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">})</span>
@@ -1273,7 +1315,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>:dot<span class="ot">(</span><span class="kw">b</span><span class="ot">)</span>
 <span class="dv">32</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f4ffe0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x2076e20</span><span class="ot">]</span></code></pre>
-<h3 id="scal"><a href="#scal"><span class="header-section-number">2.10.6</span> scal</a></h3>
+<h3 id="scal"><a href="#scal"><span class="header-section-number">2.12.6</span> scal</a></h3>
 <p><code>matrix = m:scal(number)</code></p>
 <p>The SCAL operation computes the multiplication of a matrix by a scalar.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">})</span>
@@ -1281,7 +1323,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>
 <span class="dv">4</span> <span class="dv">8</span> <span class="dv">12</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f3b230</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x201e9a0</span><span class="ot">]</span></code></pre>
-<h3 id="copy"><a href="#copy"><span class="header-section-number">2.10.7</span> copy</a></h3>
+<h3 id="copy"><a href="#copy"><span class="header-section-number">2.12.7</span> copy</a></h3>
 <p><code>matrix = m:copy(matrix)</code></p>
 <p>The COPY operation copies the content of a given matrix in the caller matrix object.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span><span class="dv">9</span><span class="ot">})</span>
@@ -1301,8 +1343,8 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="dv">1</span> <span class="dv">2</span> <span class="dv">6</span>
 <span class="dv">3</span> <span class="dv">4</span> <span class="dv">9</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1fb64e0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1fbd600</span><span class="ot">]</span></code></pre>
-<h2 id="lapack-interface"><a href="#lapack-interface"><span class="header-section-number">2.11</span> LAPACK interface</a></h2>
-<h3 id="svd"><a href="#svd"><span class="header-section-number">2.11.1</span> svd</a></h3>
+<h2 id="lapack-interface"><a href="#lapack-interface"><span class="header-section-number">2.13</span> LAPACK interface</a></h2>
+<h3 id="svd"><a href="#svd"><span class="header-section-number">2.13.1</span> svd</a></h3>
 <p><code>U,S,VT = m:svd()</code></p>
 <p>This method computes the Singular Values Decomposition of the caller <code>matrix</code>. It returns three matrices:</p>
 <ul>
@@ -1310,80 +1352,80 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <li><code>S</code> a sparse diagonal matrix with singular values.</li>
 <li><code>VT</code> a matrix with the transposed right singular vectors.</li>
 </ul>
-<h3 id="inv"><a href="#inv"><span class="header-section-number">2.11.2</span> inv</a></h3>
+<h3 id="inv"><a href="#inv"><span class="header-section-number">2.13.2</span> inv</a></h3>
 <p><code>matrix = m:inv()</code></p>
 <p>Computes the inverse of the caller matrix. Check that your matrix is not singular, otherwise the returned matrix won't be correct.</p>
-<h3 id="pinv"><a href="#pinv"><span class="header-section-number">2.11.3</span> pinv</a></h3>
+<h3 id="pinv"><a href="#pinv"><span class="header-section-number">2.13.3</span> pinv</a></h3>
 <p><code>matrix = m:pinv()</code></p>
 <p>Computes the pseudo-inverse of the caller matrix, using the <a href="https://en.wikipedia.org/wiki/Moore%E2%80%93Penrose_pseudoinverse#Singular_value_decomposition_.28SVD.29">SVD method</a>.</p>
-<h2 id="component-wise-operations"><a href="#component-wise-operations"><span class="header-section-number">2.12</span> Component-wise operations</a></h2>
+<h2 id="component-wise-operations"><a href="#component-wise-operations"><span class="header-section-number">2.14</span> Component-wise operations</a></h2>
 <p>This operations are applied <strong>in-place</strong> and over all the components of the caller matrix. If it is possible, the caller matrix is returned.</p>
-<h3 id="tan"><a href="#tan"><span class="header-section-number">2.12.1</span> tan</a></h3>
+<h3 id="tan"><a href="#tan"><span class="header-section-number">2.14.1</span> tan</a></h3>
 <p><code>matrix = m:tan()</code></p>
 <p>Computes the TAN function of all the components.</p>
-<h3 id="tanh"><a href="#tanh"><span class="header-section-number">2.12.2</span> tanh</a></h3>
+<h3 id="tanh"><a href="#tanh"><span class="header-section-number">2.14.2</span> tanh</a></h3>
 <p><code>matrix = m:tanh()</code></p>
 <p>Computes <strong>in-place</strong> the TANH function of all the components.</p>
-<h3 id="atan"><a href="#atan"><span class="header-section-number">2.12.3</span> atan</a></h3>
+<h3 id="atan"><a href="#atan"><span class="header-section-number">2.14.3</span> atan</a></h3>
 <p><code>matrix = m:atan()</code></p>
 <p>Computes <strong>in-place</strong> the ATAN function of all the components.</p>
-<h3 id="atanh"><a href="#atanh"><span class="header-section-number">2.12.4</span> atanh</a></h3>
+<h3 id="atanh"><a href="#atanh"><span class="header-section-number">2.14.4</span> atanh</a></h3>
 <p><code>matrix = m:atanh()</code></p>
 <p>Computes <strong>in-place</strong> the ATANH function of all the components.</p>
-<h3 id="sin"><a href="#sin"><span class="header-section-number">2.12.5</span> sin</a></h3>
+<h3 id="sin"><a href="#sin"><span class="header-section-number">2.14.5</span> sin</a></h3>
 <p><code>matrix = m:sin()</code></p>
 <p>Computes <strong>in-place</strong> the SIN function of all the components.</p>
-<h3 id="sinh"><a href="#sinh"><span class="header-section-number">2.12.6</span> sinh</a></h3>
+<h3 id="sinh"><a href="#sinh"><span class="header-section-number">2.14.6</span> sinh</a></h3>
 <p><code>matrix = m:sinh()</code></p>
 <p>Computes <strong>in-place</strong> the SINH function of all the components.</p>
-<h3 id="asin"><a href="#asin"><span class="header-section-number">2.12.7</span> asin</a></h3>
+<h3 id="asin"><a href="#asin"><span class="header-section-number">2.14.7</span> asin</a></h3>
 <p><code>matrix = m:asin()</code></p>
 <p>Computes <strong>in-place</strong> the ASIN function of all the components.</p>
-<h3 id="asinh"><a href="#asinh"><span class="header-section-number">2.12.8</span> asinh</a></h3>
+<h3 id="asinh"><a href="#asinh"><span class="header-section-number">2.14.8</span> asinh</a></h3>
 <p><code>matrix = m:asinh()</code></p>
 <p>Computes <strong>in-place</strong> the ASINH function of all the components.</p>
-<h3 id="cos"><a href="#cos"><span class="header-section-number">2.12.9</span> cos</a></h3>
+<h3 id="cos"><a href="#cos"><span class="header-section-number">2.14.9</span> cos</a></h3>
 <p><code>matrix = m:cos()</code></p>
 <p>Computes <strong>in-place</strong> the COS function of all the components.</p>
-<h3 id="cosh"><a href="#cosh"><span class="header-section-number">2.12.10</span> cosh</a></h3>
+<h3 id="cosh"><a href="#cosh"><span class="header-section-number">2.14.10</span> cosh</a></h3>
 <p><code>matrix = m:cosh()</code></p>
 <p>Computes <strong>in-place</strong> the COSH function of all the components.</p>
-<h3 id="acos"><a href="#acos"><span class="header-section-number">2.12.11</span> acos</a></h3>
+<h3 id="acos"><a href="#acos"><span class="header-section-number">2.14.11</span> acos</a></h3>
 <p><code>matrix = m:acos()</code></p>
 <p>Computes <strong>in-place</strong> the ACOS function of all the components.</p>
-<h3 id="acosh"><a href="#acosh"><span class="header-section-number">2.12.12</span> acosh</a></h3>
+<h3 id="acosh"><a href="#acosh"><span class="header-section-number">2.14.12</span> acosh</a></h3>
 <p><code>matrix = m:acosh()</code></p>
 <p>Computes <strong>in-place</strong> the ACOSH function of all the components.</p>
-<h3 id="abs"><a href="#abs"><span class="header-section-number">2.12.13</span> abs</a></h3>
+<h3 id="abs"><a href="#abs"><span class="header-section-number">2.14.13</span> abs</a></h3>
 <p><code>matrix = m:abs()</code></p>
 <p>Computes <strong>in-place</strong> the ABS function of all the components.</p>
-<h3 id="complement"><a href="#complement"><span class="header-section-number">2.12.14</span> complement</a></h3>
+<h3 id="complement"><a href="#complement"><span class="header-section-number">2.14.14</span> complement</a></h3>
 <p><code>matrix = m:complement()</code></p>
 <p>Computes <strong>in-place</strong> the complement function of all the components: X = 1 - X</p>
-<h3 id="log"><a href="#log"><span class="header-section-number">2.12.15</span> log</a></h3>
+<h3 id="log"><a href="#log"><span class="header-section-number">2.14.15</span> log</a></h3>
 <p><code>matrix = m:log()</code></p>
 <p>Computes <strong>in-place</strong> the LOG function of all the components.</p>
-<h3 id="log1p"><a href="#log1p"><span class="header-section-number">2.12.16</span> log1p</a></h3>
+<h3 id="log1p"><a href="#log1p"><span class="header-section-number">2.14.16</span> log1p</a></h3>
 <p><code>matrix = m:log1p()</code></p>
 <p>Computes <strong>in-place</strong> the LOG1P function of all the components.</p>
-<h3 id="plogp"><a href="#plogp"><span class="header-section-number">2.12.17</span> plogp</a></h3>
+<h3 id="plogp"><a href="#plogp"><span class="header-section-number">2.14.17</span> plogp</a></h3>
 <p><code>matrix = m:plogp()</code></p>
 <p>Computes <strong>in-place</strong> the p*log(p) operation over all components. It is useful to compute entropy related measures.</p>
-<h3 id="exp"><a href="#exp"><span class="header-section-number">2.12.18</span> exp</a></h3>
+<h3 id="exp"><a href="#exp"><span class="header-section-number">2.14.18</span> exp</a></h3>
 <p><code>matrix = m:exp()</code></p>
 <p>Computes <strong>in-place</strong> the EXP function of all the components.</p>
-<h3 id="pow"><a href="#pow"><span class="header-section-number">2.12.19</span> pow</a></h3>
+<h3 id="pow"><a href="#pow"><span class="header-section-number">2.14.19</span> pow</a></h3>
 <p><code>matrix = m:pow(number)</code></p>
 <p>Computes <strong>in-place</strong> the POWER of all the components by a given scalar.</p>
-<h3 id="sqrt"><a href="#sqrt"><span class="header-section-number">2.12.20</span> sqrt</a></h3>
+<h3 id="sqrt"><a href="#sqrt"><span class="header-section-number">2.14.20</span> sqrt</a></h3>
 <p><code>matrix = m:sqrt()</code></p>
 <p>Computes the SQRT function of all the components.</p>
-<h3 id="cmul"><a href="#cmul"><span class="header-section-number">2.12.21</span> cmul</a></h3>
+<h3 id="cmul"><a href="#cmul"><span class="header-section-number">2.14.21</span> cmul</a></h3>
 <p><code>matrix = m:cmul(matrix)</code></p>
 <p>Computes <strong>in-place</strong> a component-wise multiplication between the caller and a given matrix.</p>
-<h2 id="matrix-level-operations"><a href="#matrix-level-operations"><span class="header-section-number">2.13</span> Matrix level operations</a></h2>
+<h2 id="matrix-level-operations"><a href="#matrix-level-operations"><span class="header-section-number">2.15</span> Matrix level operations</a></h2>
 <p>This operations are applied taking into account all the data at the matrix.</p>
-<h3 id="min"><a href="#min"><span class="header-section-number">2.13.1</span> min</a></h3>
+<h3 id="min"><a href="#min"><span class="header-section-number">2.15.1</span> min</a></h3>
 <p><code>min,argmin = m:min()</code></p>
 <p>Returns the minimum and its position in the matrix.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">12</span><span class="ot">,</span><span class="dv">9</span><span class="ot">,</span><span class="dv">10</span><span class="ot">,</span><span class="dv">11</span><span class="ot">,</span><span class="dv">8</span><span class="ot">})</span>
@@ -1402,7 +1444,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">5</span>         
  <span class="dv">8</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f07560</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f06d90</span><span class="ot">]</span></code></pre>
-<h3 id="max"><a href="#max"><span class="header-section-number">2.13.2</span> max</a></h3>
+<h3 id="max"><a href="#max"><span class="header-section-number">2.15.2</span> max</a></h3>
 <p><code>max,argmax = m:max()</code></p>
 <p>Returns the maximum and its position in the matrix.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">12</span><span class="ot">,</span><span class="dv">9</span><span class="ot">,</span><span class="dv">10</span><span class="ot">,</span><span class="dv">11</span><span class="ot">,</span><span class="dv">8</span><span class="ot">})</span>
@@ -1420,16 +1462,16 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">4</span>         
  <span class="dv">12</span>        
  <span class="dv">11</span>        </code></pre>
-<h3 id="eq"><a href="#eq"><span class="header-section-number">2.13.3</span> eq</a></h3>
+<h3 id="eq"><a href="#eq"><span class="header-section-number">2.15.3</span> eq</a></h3>
 <p><code>matrixBool = m:eq(number or matrix)</code></p>
 <p>This method computes <strong>in-place</strong> a comparison between all the components with the given value, and converts the component in <code>true</code> or <code>false</code> if it is less than the given value or not. If the value is another <code>matrix</code>, both matrices will be compared component-by-component.</p>
-<h3 id="lt"><a href="#lt"><span class="header-section-number">2.13.4</span> lt</a></h3>
+<h3 id="lt"><a href="#lt"><span class="header-section-number">2.15.4</span> lt</a></h3>
 <p><code>matrixBool = m:lt(number or matrix)</code></p>
 <p>This method computes <strong>in-place</strong> a comparison between all the components with the given value, and converts the component in <code>true</code> or <code>false</code> if it is less than the given value or not. If the value is another <code>matrix</code>, both matrices will be compared component-by-component.</p>
-<h3 id="gt"><a href="#gt"><span class="header-section-number">2.13.5</span> gt</a></h3>
+<h3 id="gt"><a href="#gt"><span class="header-section-number">2.15.5</span> gt</a></h3>
 <p><code>matrixBool = m:gt(number or matrix)</code></p>
 <p>This method computes <strong>in-place</strong> a comparison between all the components with the given value, and converts the component in <code>true</code> or <code>false</code> if it is greater than the given value or not. If the value is another <code>matrix</code>, both matrices will be compared component-by-component.</p>
-<h3 id="sum"><a href="#sum"><span class="header-section-number">2.13.6</span> sum</a></h3>
+<h3 id="sum"><a href="#sum"><span class="header-section-number">2.15.6</span> sum</a></h3>
 <p><code>number = m:sum( )</code></p>
 <p>Computes the sum of all the components of the caller matrix, and returns its value.</p>
 <p><code>matrix = m:sum( number [, matrix] )</code></p>
@@ -1442,15 +1484,15 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">3</span>         
  <span class="dv">7</span>         
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x19e0a40</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x19d3b90</span><span class="ot">]</span></code></pre>
-<h3 id="norm2"><a href="#norm2"><span class="header-section-number">2.13.7</span> norm2</a></h3>
+<h3 id="norm2"><a href="#norm2"><span class="header-section-number">2.15.7</span> norm2</a></h3>
 <p><code>number = m:norm2()</code></p>
 <p>The NORM2 operation computes the euclidean norm of the caller matrix. It returns a number.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">a</span>:norm2<span class="ot">()</span>
 <span class="dv">14.282856941223</span></code></pre>
-<h2 id="indexing-and-sorting"><a href="#indexing-and-sorting"><span class="header-section-number">2.14</span> Indexing and sorting</a></h2>
+<h2 id="indexing-and-sorting"><a href="#indexing-and-sorting"><span class="header-section-number">2.16</span> Indexing and sorting</a></h2>
 <p>This operations allow to extract or sort matrices by indexing any of its dimensions.</p>
-<h3 id="index"><a href="#index"><span class="header-section-number">2.14.1</span> index</a></h3>
+<h3 id="index"><a href="#index"><span class="header-section-number">2.16.1</span> index</a></h3>
 <p><code>matrix = m:index(dim, idx)</code></p>
 <p>This method returns a new deep cloned <code>matrix</code> but taking only the indexes of dimension <code>dim</code> indicated at <code>idx</code> object. The <code>idx</code> object can be three different data types:</p>
 <ul>
@@ -1478,7 +1520,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">-</span><span class="dv">4</span>             <span class="dv">2</span>
 <span class="ot">-</span><span class="dv">5</span>            <span class="ot">-</span><span class="dv">8</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x1d72450</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f499a0</span><span class="ot">]</span></code></pre>
-<h3 id="indexed_fill"><a href="#indexed_fill"><span class="header-section-number">2.14.2</span> indexed_fill</a></h3>
+<h3 id="indexed_fill"><a href="#indexed_fill"><span class="header-section-number">2.16.2</span> indexed_fill</a></h3>
 <p><code>m = m:indexed_fill(dim, idx, number)</code></p>
 <p>This method fills with <code>number</code> all the values at the given dimension <code>dim</code> whose indices are in <code>idx</code> object. The <code>idx</code> object can be three different data types:</p>
 <ul>
@@ -1513,7 +1555,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">...</span>
  <span class="dv">0</span>            <span class="ot">-</span><span class="dv">8</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x237cba0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x237cc70</span><span class="ot">]</span></code></pre>
-<h3 id="indexed_copy"><a href="#indexed_copy"><span class="header-section-number">2.14.3</span> indexed_copy</a></h3>
+<h3 id="indexed_copy"><a href="#indexed_copy"><span class="header-section-number">2.16.3</span> indexed_copy</a></h3>
 <p><code>m = m:indexed_copy(dim, idx, matrix)</code></p>
 <p>This method copies the values of <code>matrix</code> at the indices of dimension <code>dim</code> indicated by <code>idx</code> object. The <code>idx</code> object can be three different data types:</p>
 <ul>
@@ -1521,7 +1563,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <li>A Lua <code>table</code> with the indices you want to keep. This table will be converted into a <code>matrixInt32</code> instance.</li>
 <li>A one-dimensional <code>matrixBool</code> were <code>true</code> value in the indices you want to keep.</li>
 </ul>
-<h3 id="order"><a href="#order"><span class="header-section-number">2.14.4</span> order</a></h3>
+<h3 id="order"><a href="#order"><span class="header-section-number">2.16.4</span> order</a></h3>
 <p><code>matrixInt32 = m:order()</code></p>
 <p>Returns a permutation of the caller <code>matrix</code> which sorts its data. The permutation is given as a <code>matrixInt32</code> with the indices of the caller <code>matrix</code>. The caller <code>matrix</code> shold be a one-dimensional matrix (rank 1 tensor).</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:uniform<span class="ot">(-</span><span class="dv">10</span><span class="ot">,</span><span class="dv">10</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
@@ -1548,7 +1590,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">...</span>
  <span class="dv">10</span>            <span class="dv">5</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x1c270c0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1ef0080</span><span class="ot">]</span></code></pre>
-<h3 id="order_rank"><a href="#order_rank"><span class="header-section-number">2.14.5</span> order_rank</a></h3>
+<h3 id="order_rank"><a href="#order_rank"><span class="header-section-number">2.16.5</span> order_rank</a></h3>
 <p><code>matrixInt32 = m:order_rank()</code></p>
 <p>Returns the rank of the <code>matrix</code> elements in its sorted permutation. The caller <code>matrix</code> should be a one-dimensional matrix (rank 1 tensor).</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:uniform<span class="ot">(-</span><span class="dv">10</span><span class="ot">,</span><span class="dv">10</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
@@ -1565,15 +1607,15 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">rnk</span><span class="ot">)</span>
           <span class="dv">4</span>           <span class="dv">2</span>          <span class="dv">10</span>           <span class="dv">9</span> <span class="ot">...</span>           <span class="dv">1</span>
 <span class="ot">#</span> <span class="kw">MatrixInt32</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x2cf0100</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x2cf0020</span><span class="ot">]</span></code></pre>
-<h2 id="matrix-class-operations-no-instance-methods"><a href="#matrix-class-operations-no-instance-methods"><span class="header-section-number">2.15</span> Matrix class operations (no instance methods)</a></h2>
+<h2 id="matrix-class-operations-no-instance-methods"><a href="#matrix-class-operations-no-instance-methods"><span class="header-section-number">2.17</span> Matrix class operations (no instance methods)</a></h2>
 <p>More matrix operations are located at <code>matrix.op</code>, most of them are equivalent to methods in <code>matrix</code> objects, but implemented to be <strong>allocate new memory</strong> instead of being in-place, and receiving the caller <code>matrix</code> as first argument. New operations have been defined in this table to reduce the overhead of <code>matrix</code> instance table. Only the new operations are documented here.</p>
-<h3 id="matrix.op.repmat"><a href="#matrix.op.repmat"><span class="header-section-number">2.15.1</span> matrix.op.repmat</a></h3>
-<h3 id="matrix.op.diag"><a href="#matrix.op.diag"><span class="header-section-number">2.15.2</span> matrix.op.diag</a></h3>
-<h3 id="matrix.op.triu"><a href="#matrix.op.triu"><span class="header-section-number">2.15.3</span> matrix.op.triu</a></h3>
-<h3 id="matrix.op.tril"><a href="#matrix.op.tril"><span class="header-section-number">2.15.4</span> matrix.op.tril</a></h3>
-<h2 id="other-matrix-operations-extensions"><a href="#other-matrix-operations-extensions"><span class="header-section-number">2.16</span> Other Matrix operations (extensions)</a></h2>
+<h3 id="matrix.op.repmat"><a href="#matrix.op.repmat"><span class="header-section-number">2.17.1</span> matrix.op.repmat</a></h3>
+<h3 id="matrix.op.diag"><a href="#matrix.op.diag"><span class="header-section-number">2.17.2</span> matrix.op.diag</a></h3>
+<h3 id="matrix.op.triu"><a href="#matrix.op.triu"><span class="header-section-number">2.17.3</span> matrix.op.triu</a></h3>
+<h3 id="matrix.op.tril"><a href="#matrix.op.tril"><span class="header-section-number">2.17.4</span> matrix.op.tril</a></h3>
+<h2 id="other-matrix-operations-extensions"><a href="#other-matrix-operations-extensions"><span class="header-section-number">2.18</span> Other Matrix operations (extensions)</a></h2>
 <p>The table <code>matrix.ext</code> contains new function extensions which work over matrices. This functions are here because the extensions are pretty new, still in testing, and to not polute too much the <code>matrix</code> class with new methods.</p>
-<h3 id="matrix.ext.real_fftwh"><a href="#matrix.ext.real_fftwh"><span class="header-section-number">2.16.1</span> matrix.ext.real_fftwh</a></h3>
+<h3 id="matrix.ext.real_fftwh"><a href="#matrix.ext.real_fftwh"><span class="header-section-number">2.18.1</span> matrix.ext.real_fftwh</a></h3>
 <p><code>matrix = matrix.ext.real_fftwh(m, wsize=m:size(), wadvance=wsize, dest=nil)</code></p>
 <p>This functions computes real FFT with Hamming window to the given matrix <code>m</code>. The FFT is computed for all the possible positions of a sliding window of size <code>wisize</code>. The sliding window advances <code>wadvance</code> samples every iteration. By default, the function configures <code>wsize</code> and <code>wadvance</code> just to compute FFT over the whole given matrix <code>m</code>. The matrix <code>m</code> should have only one dimension (rank 1). The result is new allocated matrix with size <code>NxF</code> where <code>N=(m:size() - wsize)/wadvance + 1</code> and <code>F</code> is the size of the FFT output. In case the argument <code>dest</code> is given, it should be a <code>matrix</code> instance of size <code>NxF</code>, and it would be the result <code>matrix</code>, avoiding the allocation of a new <code>matrix</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">a</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">200</span><span class="ot">)</span>:uniformf<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
@@ -1587,12 +1629,15 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">...</span>
  <span class="dv">4.96313</span>       <span class="dv">15.267</span>        <span class="dv">3.44396</span>       <span class="dv">0.307427</span>     <span class="ot">...</span>  <span class="dv">0.539195</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">19</span><span class="ot">,</span><span class="dv">16</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">16</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x1efbe50</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f46330</span><span class="ot">]</span></code></pre>
-<h3 id="matrix.ext.iterate"><a href="#matrix.ext.iterate"><span class="header-section-number">2.16.2</span> matrix.ext.iterate</a></h3>
-<h3 id="matrix.ext.convolution"><a href="#matrix.ext.convolution"><span class="header-section-number">2.16.3</span> matrix.ext.convolution</a></h3>
+<h3 id="matrix.ext.iterate"><a href="#matrix.ext.iterate"><span class="header-section-number">2.18.2</span> matrix.ext.iterate</a></h3>
+<h3 id="matrix.ext.convolution"><a href="#matrix.ext.convolution"><span class="header-section-number">2.18.3</span> matrix.ext.convolution</a></h3>
 <h1 id="sparse-matrix"><a href="#sparse-matrix"><span class="header-section-number">3</span> Sparse matrix</a></h1>
 <p><code>matrix.sparse</code></p>
 <h2 id="constructors"><a href="#constructors"><span class="header-section-number">3.1</span> Constructors</a></h2>
 <p><code>s = matrix.sparse(matrix)</code></p>
+<p><code>s = matrix.sparse(d1, d2, values, indices, first_index)</code></p>
+<p><code>s = matrix.sparse.csc(matrix)</code></p>
+<p><code>s = matrix.sparse.csr(matrix)</code></p>
 <h3 id="diag-1"><a href="#diag-1"><span class="header-section-number">3.1.1</span> diag</a></h3>
 <p><code>s = matrix.sparse.diag(obj, [format=&quot;csr&quot;])</code></p>
 <ul>
@@ -1606,7 +1651,51 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <p><code>dok = dok:set(row, col, value)</code></p>
 <h3 id="build"><a href="#build"><span class="header-section-number">3.2.2</span> build</a></h3>
 <p><code>sparse = dok:build([num_rows, [num_cols, [format=&quot;csr&quot;]]])</code></p>
-<h2 id="sparse-matrix-methods"><a href="#sparse-matrix-methods"><span class="header-section-number">3.3</span> Sparse matrix methods</a></h2>
+<h2 id="sparse-matrix-basic-methods"><a href="#sparse-matrix-basic-methods"><span class="header-section-number">3.3</span> Sparse matrix Basic methods</a></h2>
+<h3 id="size-1"><a href="#size-1"><span class="header-section-number">3.3.1</span> size</a></h3>
+<h3 id="non_zero_size"><a href="#non_zero_size"><span class="header-section-number">3.3.2</span> non_zero_size</a></h3>
+<h3 id="get-1"><a href="#get-1"><span class="header-section-number">3.3.3</span> get</a></h3>
+<h3 id="iterate"><a href="#iterate"><span class="header-section-number">3.3.4</span> iterate</a></h3>
+<h3 id="fill-1"><a href="#fill-1"><span class="header-section-number">3.3.5</span> fill</a></h3>
+<h3 id="zeros-1"><a href="#zeros-1"><span class="header-section-number">3.3.6</span> zeros</a></h3>
+<h3 id="ones-1"><a href="#ones-1"><span class="header-section-number">3.3.7</span> ones</a></h3>
+<h3 id="to_dense"><a href="#to_dense"><span class="header-section-number">3.3.8</span> to_dense</a></h3>
+<h3 id="get_sparse_format"><a href="#get_sparse_format"><span class="header-section-number">3.3.9</span> get_sparse_format</a></h3>
+<h3 id="dim-1"><a href="#dim-1"><span class="header-section-number">3.3.10</span> dim</a></h3>
+<h3 id="slice-1"><a href="#slice-1"><span class="header-section-number">3.3.11</span> slice</a></h3>
+<h3 id="clone-1"><a href="#clone-1"><span class="header-section-number">3.3.12</span> clone</a></h3>
+<h3 id="transpose-1"><a href="#transpose-1"><span class="header-section-number">3.3.13</span> transpose</a></h3>
+<h3 id="isfinite"><a href="#isfinite"><span class="header-section-number">3.3.14</span> isfinite</a></h3>
+<h3 id="min-1"><a href="#min-1"><span class="header-section-number">3.3.15</span> min</a></h3>
+<h3 id="max-1"><a href="#max-1"><span class="header-section-number">3.3.16</span> max</a></h3>
+<h3 id="equals"><a href="#equals"><span class="header-section-number">3.3.17</span> equals</a></h3>
+<h3 id="sqrt-1"><a href="#sqrt-1"><span class="header-section-number">3.3.18</span> sqrt</a></h3>
+<h3 id="pow-1"><a href="#pow-1"><span class="header-section-number">3.3.19</span> pow</a></h3>
+<h3 id="tan-1"><a href="#tan-1"><span class="header-section-number">3.3.20</span> tan</a></h3>
+<h3 id="tanh-1"><a href="#tanh-1"><span class="header-section-number">3.3.21</span> tanh</a></h3>
+<h3 id="atan-1"><a href="#atan-1"><span class="header-section-number">3.3.22</span> atan</a></h3>
+<h3 id="atanh-1"><a href="#atanh-1"><span class="header-section-number">3.3.23</span> atanh</a></h3>
+<h3 id="sin-1"><a href="#sin-1"><span class="header-section-number">3.3.24</span> sin</a></h3>
+<h3 id="sinh-1"><a href="#sinh-1"><span class="header-section-number">3.3.25</span> sinh</a></h3>
+<h3 id="asin-1"><a href="#asin-1"><span class="header-section-number">3.3.26</span> asin</a></h3>
+<h3 id="asinh-1"><a href="#asinh-1"><span class="header-section-number">3.3.27</span> asinh</a></h3>
+<h3 id="abs-1"><a href="#abs-1"><span class="header-section-number">3.3.28</span> abs</a></h3>
+<h3 id="sign"><a href="#sign"><span class="header-section-number">3.3.29</span> sign</a></h3>
+<h3 id="sum-1"><a href="#sum-1"><span class="header-section-number">3.3.30</span> sum</a></h3>
+<h3 id="copy-1"><a href="#copy-1"><span class="header-section-number">3.3.31</span> copy</a></h3>
+<h3 id="scal-1"><a href="#scal-1"><span class="header-section-number">3.3.32</span> scal</a></h3>
+<h3 id="div-1"><a href="#div-1"><span class="header-section-number">3.3.33</span> div</a></h3>
+<h3 id="norm2-1"><a href="#norm2-1"><span class="header-section-number">3.3.34</span> norm2</a></h3>
+<h3 id="as_vector"><a href="#as_vector"><span class="header-section-number">3.3.35</span> as_vector</a></h3>
+<h3 id="is_diagonal"><a href="#is_diagonal"><span class="header-section-number">3.3.36</span> is_diagonal</a></h3>
+<h3 id="read-1"><a href="#read-1"><span class="header-section-number">3.3.37</span> read</a></h3>
+<h3 id="write-1"><a href="#write-1"><span class="header-section-number">3.3.38</span> write</a></h3>
+<h2 id="low-level-sparse-matrix-access"><a href="#low-level-sparse-matrix-access"><span class="header-section-number">3.4</span> Low-level sparse matrix access</a></h2>
+<h3 id="values"><a href="#values"><span class="header-section-number">3.4.1</span> values</a></h3>
+<h3 id="indices"><a href="#indices"><span class="header-section-number">3.4.2</span> indices</a></h3>
+<h3 id="first_index"><a href="#first_index"><span class="header-section-number">3.4.3</span> first_index</a></h3>
+<h3 id="raw_get-1"><a href="#raw_get-1"><span class="header-section-number">3.4.4</span> raw_get</a></h3>
+<h3 id="raw_set-1"><a href="#raw_set-1"><span class="header-section-number">3.4.5</span> raw_set</a></h3>
 <h1 id="other-kind-of-matrices"><a href="#other-kind-of-matrices"><span class="header-section-number">4</span> Other kind of matrices</a></h1>
 <p>Currently is possible to use complex, double, int32 and char matrices, supporting load and save, matrix structural methods, and some of them also support mathematical operations:</p>
 <ul>
@@ -1671,7 +1760,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="kw">ho</span>  <span class="kw">la</span></code></pre>
 <h1 id="matrix-dictionary-tools"><a href="#matrix-dictionary-tools"><span class="header-section-number">5</span> Matrix dictionary tools</a></h1>
 <p>The table <code>matrix.dict</code> contains several functions which allow to execute <code>matrix</code> operations over tables of matrices.</p>
-<h2 id="clone-1"><a href="#clone-1"><span class="header-section-number">5.1</span> clone</a></h2>
+<h2 id="clone-2"><a href="#clone-2"><span class="header-section-number">5.1</span> clone</a></h2>
 <p><code>another = matrix.dict.clone(tbl)</code></p>
 <p>Returns a deep copy of the table.</p>
 <h2 id="clone_only_dims"><a href="#clone_only_dims"><span class="header-section-number">5.2</span> clone_only_dims</a></h2>
@@ -1727,7 +1816,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <p>The transformation between tokens and matrix instances is performed automatically by the glue code between C++ and Lua.</p>
 <h3 id="interface-methods"><a href="#interface-methods"><span class="header-section-number">6.2.1</span> Interface methods</a></h3>
 <p>The following methods are in the generic interface of <code>tokens.base</code> class.</p>
-<h4 id="clone-2"><a href="#clone-2"><span class="header-section-number">6.2.1.1</span> clone</a></h4>
+<h4 id="clone-3"><a href="#clone-3"><span class="header-section-number">6.2.1.1</span> clone</a></h4>
 <p><code>token = t:clone()</code></p>
 <p>The method clone is implemented in all the tokens, and returns a <strong>deep copy</strong> of the caller.</p>
 <h2 id="token-types"><a href="#token-types"><span class="header-section-number">6.3</span> Token types</a></h2>
@@ -1739,7 +1828,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="kw">tokens</span><span class="ot">.</span><span class="kw">vector</span><span class="ot">.</span>bunch<span class="ot">{</span> <span class="kw">t1</span><span class="ot">,</span> <span class="kw">t2</span><span class="ot">,</span> <span class="ot">...</span> <span class="ot">}</span></code></pre>
 <h4 id="clear"><a href="#clear"><span class="header-section-number">6.3.1.1</span> clear</a></h4>
 <p><code>t = t:clear()</code></p>
-<h4 id="size-1"><a href="#size-1"><span class="header-section-number">6.3.1.2</span> size</a></h4>
+<h4 id="size-2"><a href="#size-2"><span class="header-section-number">6.3.1.2</span> size</a></h4>
 <p><code>number = t:size()</code></p>
 <h4 id="set-2"><a href="#set-2"><span class="header-section-number">6.3.1.3</span> set</a></h4>
 <p><code>t = t:set(position, token)</code></p>
@@ -1751,7 +1840,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <p><code>token = t:at(position)</code></p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>:at<span class="ot">(</span><span class="dv">1</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">t</span>:at<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span></code></pre>
-<h4 id="iterate"><a href="#iterate"><span class="header-section-number">6.3.1.6</span> iterate</a></h4>
+<h4 id="iterate-1"><a href="#iterate-1"><span class="header-section-number">6.3.1.6</span> iterate</a></h4>
 <p><code>lua iterator = t:iterate()</code></p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">i</span><span class="ot">,</span><span class="kw">v</span> <span class="kw">in</span> <span class="kw">t</span>:iterate<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">i</span><span class="ot">)</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">v</span><span class="ot">)</span> <span class="kw">end</span></code></pre>
 <h1 id="dataset-package"><a href="#dataset-package"><span class="header-section-number">7</span> <code>dataset</code> package</a></h1>
@@ -2446,7 +2535,7 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 <p><code>ann.components.actf.softmax()</code></p>
 <h4 id="log_softmax"><a href="#log_softmax"><span class="header-section-number">9.6.2.4</span> log_softmax</a></h4>
 <p><code>ann.components.actf.log_softmax()</code></p>
-<h4 id="tanh-1"><a href="#tanh-1"><span class="header-section-number">9.6.2.5</span> tanh</a></h4>
+<h4 id="tanh-2"><a href="#tanh-2"><span class="header-section-number">9.6.2.5</span> tanh</a></h4>
 <p><code>ann.components.actf.tanh()</code></p>
 <h4 id="hardtanh"><a href="#hardtanh"><span class="header-section-number">9.6.2.6</span> hardtanh</a></h4>
 <p><code>ann.components.actf.hardtanh()</code></p>
@@ -2454,7 +2543,7 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 <p><code>ann.components.actf.relu()</code></p>
 <h4 id="softplus"><a href="#softplus"><span class="header-section-number">9.6.2.8</span> softplus</a></h4>
 <p><code>ann.components.actf.softplus()</code></p>
-<h4 id="sin-1"><a href="#sin-1"><span class="header-section-number">9.6.2.9</span> sin</a></h4>
+<h4 id="sin-2"><a href="#sin-2"><span class="header-section-number">9.6.2.9</span> sin</a></h4>
 <p><code>ann.components.actf.sin()</code></p>
 <h3 id="container-components"><a href="#container-components"><span class="header-section-number">9.6.3</span> Container components</a></h3>
 <h4 id="stack"><a href="#stack"><span class="header-section-number">9.6.3.1</span> stack</a></h4>
@@ -2487,7 +2576,7 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>dropout<span class="ot">{</span> <span class="fu">random</span><span class="ot">=</span><span class="fu">random</span><span class="ot">(</span><span class="dv">3284</span><span class="ot">),</span> <span class="kw">prob</span><span class="ot">=</span><span class="dv">0.5</span><span class="ot">,</span> <span class="kw">value</span><span class="ot">=</span><span class="dv">0.0</span> <span class="ot">}</span></code></pre>
 <h4 id="select-1"><a href="#select-1"><span class="header-section-number">9.6.4.2</span> select</a></h4>
 <p><code>ann.components.select()</code></p>
-<h4 id="slice-1"><a href="#slice-1"><span class="header-section-number">9.6.4.3</span> slice</a></h4>
+<h4 id="slice-2"><a href="#slice-2"><span class="header-section-number">9.6.4.3</span> slice</a></h4>
 <p><code>ann.components.slice()</code></p>
 <h4 id="gaussian_noise"><a href="#gaussian_noise"><span class="header-section-number">9.6.4.4</span> gaussian_noise</a></h4>
 <p><code>ann.components.gaussian_noise{ random, prob, var, mean }</code></p>
@@ -2570,7 +2659,7 @@ push<span class="ot">(</span> <span class="kw">ann</span><span class="ot">.</spa
 <p>This components converts an input matrix formed by N patterns of any dimensionality to an output bidimensional matrix with N rows and M columns, where M is the product of all input matrix dimensions (except the first one which is the number of patterns).</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>flatten<span class="ot">{</span> <span class="kw">name</span><span class="ot">=</span><span class="st">&quot;flatten&quot;</span> <span class="ot">}</span></code></pre>
 <h3 id="other-components"><a href="#other-components"><span class="header-section-number">9.6.6</span> Other components</a></h3>
-<h4 id="copy-1"><a href="#copy-1"><span class="header-section-number">9.6.6.1</span> copy</a></h4>
+<h4 id="copy-2"><a href="#copy-2"><span class="header-section-number">9.6.6.1</span> copy</a></h4>
 <p><code>ann.components.copy</code></p>
 <h1 id="ann.loss-package"><a href="#ann.loss-package"><span class="header-section-number">10</span> <code>ann.loss</code> package</a></h1>
 <p>Related with module <code>require(&quot;aprilann.ann.loss&quot;)</code>.</p>
@@ -2711,7 +2800,7 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <p>Related with the module <code>require(&quot;aprilann.ann.optimizer&quot;)</code>.</p>
 <p>The optimizer is an object which implements the learning algorithm. Every class in <code>ann.optimizer</code> is an optimizer. Several learning hyperparameters are available, depending in the selected optimizer. This learning hyperparameters are known as <em>options</em>, and could be set <strong>globally</strong> (to all the connection weight layers of the ANN), or <strong>layerwise</strong> (to a concrete connection weights object, identified by its name). Optimizers implement the following API.</p>
 <h3 id="interface-of-ann.optimizer-classes"><a href="#interface-of-ann.optimizer-classes"><span class="header-section-number">11.1.1</span> Interface of ann.optimizer classes</a></h3>
-<h4 id="clone-3"><a href="#clone-3"><span class="header-section-number">11.1.1.1</span> clone</a></h4>
+<h4 id="clone-4"><a href="#clone-4"><span class="header-section-number">11.1.1.1</span> clone</a></h4>
 <p><code>other = opt:clone()</code></p>
 <p>Returns a deep copy of the caller object.</p>
 <h4 id="get_option"><a href="#get_option"><span class="header-section-number">11.1.1.2</span> get_option</a></h4>
@@ -2935,7 +3024,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>The graph object is considered itself as an ANN component, allowing to declare graphs where nodes are other graphs. Every graph has two special nodes, 'input' and 'output', which are used to connect the visible parts of the ANN.</p>
 <p>In ANN graphs loops are allowed, but they cannot be made of normal connections, and the concept of <em>delayed</em> connections is introduced (indeed, normal connections are whose with <code>delay=0</code>). An ANN graph with delayed connections is equivalent to the concept of Recurrent Neural Network (RNN in the following).</p>
 <p>The training of RNNs is done following the Back-Propagation Trough Time (BPTT) algorithm. RNNs have an special behavior in <code>forward</code> method, the graph takes note of the state (input, output, gradient deltas, ...) for every node, allowing to take as input the activation in any past instant. The <code>backprop</code> method returns a <code>tokens.null</code> instance, that is, its output is none, this method just annotates the given input error deltas for a future use. Calling the method <code>compute_gradients</code> the error deltas given at <code>backprop</code> are propagated through all the space and time, and the weight gradients are computed.</p>
-<h3 id="constructor"><a href="#constructor"><span class="header-section-number">12.2.1</span> Constructor</a></h3>
+<h3 id="constructor-1"><a href="#constructor-1"><span class="header-section-number">12.2.1</span> Constructor</a></h3>
 <p><code>g = ann.graph( [ name ] )</code></p>
 <p>The constructor an optional <code>name</code> argument.</p>
 <h3 id="connect"><a href="#connect"><span class="header-section-number">12.2.2</span> connect</a></h3>
@@ -3156,7 +3245,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>If you want to do some specific tricks, it is possible to modify in your script the methods described here, or to re-implement the functionality that you need.</p>
 <h2 id="the-supervised-trainer-class"><a href="#the-supervised-trainer-class"><span class="header-section-number">14.2</span> The supervised trainer class</a></h2>
 <p>The class <code>trainable.supervised_trainer</code> is the most important piece in this package. This class knows the standard API of ANN components, loss functions, optimizers, datasets, and matrix objects, so, this class use them in the correct way to train ANNs following standard algorithms.</p>
-<h3 id="constructor-1"><a href="#constructor-1"><span class="header-section-number">14.2.1</span> Constructor</a></h3>
+<h3 id="constructor-2"><a href="#constructor-2"><span class="header-section-number">14.2.1</span> Constructor</a></h3>
 <p>The construction of a trainer needs at least an ANN component object, but optionally, it is possible to indicate loss function, bunch size (mini-batch) and optimizer object:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- a linear component (w1 and b1 are the weight names)</span>
 <span class="ot">&gt;</span> <span class="kw">c</span> <span class="ot">=</span> <span class="kw">ann</span><span class="ot">.</span><span class="kw">components</span><span class="ot">.</span>hyperplane<span class="ot">{</span> <span class="kw">input</span><span class="ot">=</span><span class="dv">10</span><span class="ot">,</span> <span class="kw">output</span><span class="ot">=</span><span class="dv">10</span><span class="ot">,</span>
@@ -3320,7 +3409,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="kw">w1</span>
 <span class="ot">&gt;</span> iterator<span class="ot">(</span> <span class="kw">trainer</span>:iterate_weights<span class="ot">(</span><span class="st">&quot;w.*&quot;</span><span class="ot">)</span> <span class="ot">)</span>:select<span class="ot">(</span><span class="dv">1</span><span class="ot">)</span>:apply<span class="ot">(</span><span class="fu">print</span><span class="ot">)</span>
 <span class="kw">w1</span></code></pre>
-<h4 id="norm2-1"><a href="#norm2-1"><span class="header-section-number">14.2.5.7</span> norm2</a></h4>
+<h4 id="norm2-2"><a href="#norm2-2"><span class="header-section-number">14.2.5.7</span> norm2</a></h4>
 <p><code>number = trainer:norm2([pattern=.*])</code></p>
 <p>This method computes the 2-norm of the connection weight objects whom name matches the given pattern.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:norm2<span class="ot">()</span>
@@ -3329,7 +3418,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="dv">0</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:norm2<span class="ot">(</span><span class="st">&quot;w.&quot;</span><span class="ot">)</span>
 <span class="dv">0.24416591227055</span></code></pre>
-<h4 id="size-2"><a href="#size-2"><span class="header-section-number">14.2.5.8</span> size</a></h4>
+<h4 id="size-3"><a href="#size-3"><span class="header-section-number">14.2.5.8</span> size</a></h4>
 <p><code>number = trainer:size()</code></p>
 <p>This methods returns the number of parameters (weights) in the current ANN component.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">trainer</span>:size<span class="ot">()</span>
@@ -3569,7 +3658,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h3 id="train_wo_validation"><a href="#train_wo_validation"><span class="header-section-number">14.3.1</span> train_wo_validation</a></h3>
 <p><code>trainable.train_wo_validation</code> class</p>
 <p>This class implements the training function without validation, using a stopping criterion based on percentage of improvement in training or in number of epochs. The following <strong>methods</strong> are defined.</p>
-<h4 id="constructor-2"><a href="#constructor-2"><span class="header-section-number">14.3.1.1</span> Constructor</a></h4>
+<h4 id="constructor-3"><a href="#constructor-3"><span class="header-section-number">14.3.1.1</span> Constructor</a></h4>
 <p><code>train_func = trainable.train_wo_validation{ ... }</code></p>
 <p>The constructor, which receives a table with the following fields:</p>
 <ul>
@@ -3649,7 +3738,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h3 id="train_holdout_validation"><a href="#train_holdout_validation"><span class="header-section-number">14.3.2</span> train_holdout_validation</a></h3>
 <p><code>trainable.train_holdout_validation</code> class</p>
 <p>This class implements the training function with a holdout validation set, using a stopping criterion based on validation or error in number of epochs. This object follows the <a href="http://en.wikipedia.org/wiki/Perceptron">Pocket Algorithm</a>, so, it keeps the model which has the best validation loss during the training. A tolerance in the relative error could be used to decided a minimum improvement to take the model as the best. The following <strong>methods</strong> are defined.</p>
-<h4 id="constructor-3"><a href="#constructor-3"><span class="header-section-number">14.3.2.1</span> Constructor</a></h4>
+<h4 id="constructor-4"><a href="#constructor-4"><span class="header-section-number">14.3.2.1</span> Constructor</a></h4>
 <p><code>train_func = trainable.train_holdout_validation{ ... }</code></p>
 <p>The constructor, which receives a table with the following fields:</p>
 <ul>
@@ -3855,7 +3944,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p>The <code>random</code> class is useful to generate pseudo-random numbers, and is widely used by ANN components and other classes of APRIL-ANN. It is based on <a href="http://en.wikipedia.org/wiki/Mersenne_twister">Mersenne Twister</a>, basically it is a binding of the original C++ code of Mersenne Twister.</p>
 <h2 id="methods-of-random-class"><a href="#methods-of-random-class"><span class="header-section-number">15.2</span> Methods of random class</a></h2>
 <p><code>random</code> contains the following methods:</p>
-<h3 id="constructor-4"><a href="#constructor-4"><span class="header-section-number">15.2.1</span> Constructor</a></h3>
+<h3 id="constructor-5"><a href="#constructor-5"><span class="header-section-number">15.2.1</span> Constructor</a></h3>
 <p><code>obj = random( [seed] )</code></p>
 <p>A constructor of the object. The parameter is optional, if not given, it is taken from the current time of the machine. If given, it could be:</p>
 <ul>
@@ -3899,7 +3988,7 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <h3 id="to_lua_string-3"><a href="#to_lua_string-3"><span class="header-section-number">15.2.12</span> to_lua_string</a></h3>
 <p><code>string = obj:to_lua_string()</code></p>
 <p>Returns a Lua string which when loaded is an instance of the current random object.</p>
-<h3 id="clone-4"><a href="#clone-4"><span class="header-section-number">15.2.13</span> clone</a></h3>
+<h3 id="clone-5"><a href="#clone-5"><span class="header-section-number">15.2.13</span> clone</a></h3>
 <p><code>another = obj:clone()</code></p>
 <p>Returns a <em>deep copy</em> of the caller object.</p>
 <h1 id="autodiff-package"><a href="#autodiff-package"><span class="header-section-number">16</span> <code>autodiff</code> package</a></h1>
@@ -4904,7 +4993,7 @@ description: This training class defines a train_func which follows a training
 <p><code>median = math.median(t, ini=1, fin=#t)</code></p>
 <p>Computes and returns the median of the given table <code>t</code> (an array). The table needs to be sorted.</p>
 <h3 id="string-table-extensions"><a href="#string-table-extensions"><span class="header-section-number">22.2.4</span> String table extensions</a></h3>
-<h4 id="operator-1"><a href="#operator-1"><span class="header-section-number">22.2.4.1</span> Operator <code>%</code></a></h4>
+<h4 id="operator-2"><a href="#operator-2"><span class="header-section-number">22.2.4.1</span> Operator <code>%</code></a></h4>
 <p>Inspired in penlight library, a Python-like operator <code>%</code> has been defined. It allows to produce formatted strings, and implements map-like substitutions:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="st">&quot;$obj1 = %.4f</span><span class="ot">\n</span><span class="st">$obj2 = %.4f&quot;</span> % <span class="ot">{</span><span class="dv">20.4</span><span class="ot">,</span> <span class="dv">12.36</span><span class="ot">,</span> <span class="kw">obj1</span><span class="ot">=</span><span class="st">&quot;cat&quot;</span><span class="ot">,</span> <span class="kw">obj2</span><span class="ot">=</span><span class="st">&quot;dog&quot;</span><span class="ot">}</span>
 <span class="kw">cat</span> <span class="ot">=</span> <span class="dv">20.4000</span>
@@ -5237,7 +5326,7 @@ description: This training class defines a train_func which follows a training
 <h2 id="introduction-20"><a href="#introduction-20"><span class="header-section-number">26.1</span> Introduction</a></h2>
 <p>This package is avaialable as <code>require(&quot;aprilann.AffineTransform2D&quot;)</code>.</p>
 <h2 id="affinetransform2d-class"><a href="#affinetransform2d-class"><span class="header-section-number">26.2</span> <code>AffineTransform2D</code> class</a></h2>
-<h3 id="constructor-5"><a href="#constructor-5"><span class="header-section-number">26.2.1</span> Constructor</a></h3>
+<h3 id="constructor-6"><a href="#constructor-6"><span class="header-section-number">26.2.1</span> Constructor</a></h3>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> AffineTransform2D<span class="ot">()</span>
 <span class="ot">&gt;</span> AffineTransform2D<span class="ot">(</span><span class="kw">matrix</span><span class="ot">)</span></code></pre>
 <h3 id="obj-objaccumulateother"><a href="#obj-objaccumulateother"><span class="header-section-number">26.2.2</span> <code>obj = obj:accumulate(other)</code></a></h3>

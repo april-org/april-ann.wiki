@@ -105,7 +105,7 @@ start/end positions:
 
 A different shortcut exists for assignation operator, using `newindex`
 metamethod. In this case the matrix will be indexed using `[{}]` operator,
-and following the same sintax as indicated above:
+and following the same syntax as indicated above:
 
 ```Lua
 > -- assigns a 0 to all the row values at columns 2:3
@@ -113,6 +113,34 @@ and following the same sintax as indicated above:
 > -- assigns another matrix all the row values at columns 2:3
 > m2[{ ':', '2:3' }] = matrix(m2:dim(1),2):linspace()
 ```
+
+## Memory block
+
+Every `matrix` has an underlying block of memory which is reinterpreted with
+the `matrix` shape (dimension sizes, and offset). It is possible to build a
+memory block in Lua by using the `mathcore` table.
+
+```Lua
+> b = mathcore.block.float{1,2,3,4,5} -- initialized to a table
+> print(b)
+ 1             2             3             4            ...  5           
+# Float block size 5 [data= 0x1ab98e0]
+> b = mathcore.block.float(20) -- not initialized
+```
+
+Every memory block has three basic methods:
+
+- `n = b:size()` returns the number of elements in the memory block.
+- `v = b:raw_get(p)` returns the value at the given `p` position. **Note** that
+  the position is 0-indexed as in C, because this is a low-level C++ method.
+- `b:raw_set(p, v)` sets `v`as the value at the given `p` position. **Note**
+  that the position is 0-indexed as in C.
+
+As for the `matrix` objects, it is possible to use `operator()` and `operator[]`,
+depending in the hand-side of the memory block object:
+
+- `v = b(p)` is equivalent to `v = b:raw_get(p)`.
+- `b[p] = v` is equivalent to `b:raw_set(p, v)`.
 
 ## Hints
 
@@ -136,6 +164,20 @@ anonymous file. First you need the package `require("aprilann.mathcore")`.
 ```
 
 Another way is to serialize a matrix in MMap format (see serialization section).
+
+## Constructor
+
+There are different valid `matrix` constructors.
+
+- `m = matrix(d1, d2, ..., dn)` a list of dimension sizes.
+- `m = matrix(d1, d2, ..., dn, table)` a list of dimension sizes besides an
+  array table with all the `matrix` elements in row-major order.
+- `m = matrix(d1, d2, ..., dn, block)` a list of dimension sizes plus a float
+  memory block (`mathcore.block.float`).
+- `m = matrix{ e1, e2, ..., en }` creates a one-dimensional `matrix` with the
+  given data elements.
+- `m = matrix(block)` creates a one-dimensional `matrix` with the
+  given float memory block as data.
 
 ## Basic `matrix` methods
 
@@ -427,6 +469,19 @@ start/end positions:
  5           6         
 # Matrix of size [2,2] in row_major [0xf04290 data= 0xdeae90]
 ```
+
+### operator[{}]
+
+`m[{ key }] = number or matrix`
+
+The `operator[{}]` is used valid when the matrix object is the left-hand in an
+assignment operation. This operator receives as `key` a variadic list of
+arguments as the given to `operator()`. Depending in the right-hand value, this
+operation is equivalent to:
+
+- `m(key):fill( number )` in case the right-hand is a number.
+
+- `m(key):copy( matrix )` in case the right-hand is a `matrix`.
 
 ### join
 
@@ -876,6 +931,10 @@ data in `row_major` order, as expected by `matrix` constructors.
 1 2 3 4 5 6
 ```
 
+### read
+
+### write
+
 ## Low-level matrix access
 
 These methods allows raw accessing of matrix components.
@@ -926,6 +985,13 @@ It returns the offset from data first position. Only sub-matrices has an offset!
 > = b:offset()
 3
 ```
+
+### data
+
+`block = m:data()`
+
+Returns a float memory block (`mathcore.block.float`) with the underlying data
+pointer.
 
 ### raw_get
 
@@ -1916,6 +1982,12 @@ be the result `matrix`, avoiding the allocation of a new `matrix`.
 
 `s = matrix.sparse(matrix)`
 
+`s = matrix.sparse(d1, d2, values, indices, first_index)`
+
+`s = matrix.sparse.csc(matrix)`
+
+`s = matrix.sparse.csr(matrix)`
+
 ### diag
 
 `s = matrix.sparse.diag(obj, [format="csr"])`
@@ -1936,7 +2008,95 @@ be the result `matrix`, avoiding the allocation of a new `matrix`.
 
 `sparse = dok:build([num_rows, [num_cols, [format="csr"]]])`
 
-## Sparse matrix methods
+## Sparse matrix Basic methods
+
+### size
+
+### non_zero_size
+
+### get
+
+### iterate
+
+### fill
+
+### zeros
+
+### ones
+
+### to_dense
+
+### get_sparse_format
+
+### dim
+
+### slice
+
+### clone
+
+### transpose
+
+### isfinite
+
+### min
+
+### max
+
+### equals
+
+### sqrt
+
+### pow
+
+### tan
+
+### tanh
+
+### atan
+
+### atanh
+
+### sin
+
+### sinh
+
+### asin
+
+### asinh
+
+### abs
+
+### sign
+
+### sum
+
+### copy
+
+### scal
+
+### div
+
+### norm2
+
+### as_vector
+
+### is_diagonal
+
+### read
+
+### write
+
+## Low-level sparse matrix access
+
+### values
+
+### indices
+
+### first_index
+
+### raw_get
+
+### raw_set
 
 # Other kind of matrices
 
