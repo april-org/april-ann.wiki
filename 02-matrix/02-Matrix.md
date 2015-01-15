@@ -31,7 +31,8 @@ Observe that `print` function shows the same for `m2` and `m3`, but internally
 the data is in different order. The pretty print of a matrix shows the data and
 a commented line with the size of the matrix and two memory pointers values, the
 first is the pointer to the C++ object related with the given matrix, and the
-second is a pointer to the C++ data object where values are stored.
+second is a pointer to the C++ data object where values are stored (memory
+block).
 
 The matrix and its data is separated to allow the declaration of sub-matrices:
 
