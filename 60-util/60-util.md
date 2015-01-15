@@ -18,6 +18,23 @@ Lua ha been extended by the addition of new functions which works
 on the top of Lua iterators. Basic concepts as *map*, *reduce*, and
 *filter* has been implemented.
 
+#### bind
+
+`func = bind(function, ...)`
+
+Allow to freeze any of the positional arguments of any function. The arguments
+of `bind` can be `nil`, and the returned function would merge its arguments
+with the list given to `bind` filling `nil` gaps adequately.
+
+```Lua
+> f = bind(math.add, 2)
+> = f(4)
+6
+> f = bind(math.div, nil, 3)
+> = f(6)
+2
+```
+
 #### reduce
 
 `whatever = reduce(function, initial_value, iterator)`
@@ -61,7 +78,7 @@ Returns a table which is the result of apply the given function over
 all the items of the given iterator function.
 
 ```Lua
-> tmapped = map(math.mul(2), ipairs({1, 2, 3, 4}))
+> tmapped = map(bind(math.mul, 2), ipairs({1, 2, 3, 4}))
 > print(table.concat(tmapped, " "))
 2 4 6 8
 ```
@@ -340,7 +357,7 @@ a value, not an iterator:
 ```Lua
 > = iterator(range(1,50)):reduce(function(acc,a) return acc+a end, 0)
 1275
-> = iterator(range(1,50)):reduce(math.add(), 0)
+> = iterator(range(1,50)):reduce(math.add, 0)
 1275
 ```
 
@@ -386,8 +403,8 @@ Using objects of this class, it is possible to produce code like this:
 -- This example computes the dot product of two array tables. math.mul and math.sum are
 -- auxiliary functions implemented in APRIL-ANN for the fast development of reductions.
 > v = iterator(multiple_ipairs({1,2,3},{4,5,6})):select(2,3):
->>    map(math.mul()):
->>    reduce(math.add(), 0)
+>>    map(math.mul):
+>>    reduce(math.add, 0)
 > print(v)
 32
 >
@@ -650,246 +667,95 @@ Returns the number of threads used by OMP.
 
 #### math.add
 
-`number or function = math.add( [ a [,b ] ] )`
+`number = math.add( a ,b )`
 
-The returning value depends in the number of arguments:
-
-- `math.add()`: returns a function which receives two arguments and computes its
-  addition.
-  
-- `math.add(a)`: returns a function which receives one argument and computes its
-  addition with `a`
-
-- `math.add(nil,b)`: forbidden.
-  
-- `math.add(a,b)`: returns the result of `a+b`.
+Returns the result of `a+b`.
 
 ```Lua
 > = math.add(2,3)
-5
-> f = math.add()
-> = f(2,3)
-5
-> f = math.add(2)
-> f(3)
 5
 ```
 
 #### math.sub
 
-`number or function = math.sub( a | nil , b | nil )`
+`number = math.sub( a, b )`
 
-The returning value depends in the number of arguments:
-
-- `math.sub()`: returns a function which receives two arguments and computes its
-  substraction.
-  
-- `math.sub(a)`: returns a function which receives the number `n` and computes 
- `a-n`.
-
-- `math.sub(nil,b)`: returns a function which receives the number `n` and computes 
- `n-b`.
-  
-- `math.sub(a,b)`: returns the result of `a-b`.
+Returns the result of `a-b`.
 
 ```Lua
 > = math.sub(2,3)
--1
-> f = math.sub()
-> = f(2,3)
--1
-> f = math.sub(2)
-> f(3)
--1
-> f = math.sub(nil, 3)
-> f(2)
 -1
 ```
 
 #### math.mul
 
-`number or function = math.mul( [ a [,b ] ] )`
+`number = math.mul( a, b )`
 
-The returning value depends in the number of arguments:
-
-- `math.mul()`: returns a function which receives two arguments and computes its
-  multiplication.
-  
-- `math.mul(a)`: returns a function which receives one argument and computes its
-  multiplication with `a`
-
-- `math.mul(nil,b)`: forbidden.
-  
-- `math.mul(a,b)`: returns the result of `a*b`.
+Returns the result of `a*b`.
 
 ```Lua
 > = math.mul(2,3)
-6
-> f = math.mul()
-> = f(2,3)
-6
-> f = math.mul(2)
-> f(3)
 6
 ```
 
 #### math.div
 
-`number or function = math.div( a | nil, b | nil )`
+`number = math.div( a, b )`
 
-The returning value depends in the number of arguments:
-
-- `math.div()`: returns a function which receives two arguments and computes its
-  division.
-  
-- `math.div(a)`: returns a function which receives the number `n` and computes 
- `a/n`.
-
-- `math.div(nil,b)`: returns a function which receives the number `n` and computes 
- `n/b`.
-  
-- `math.div(a,b)`: returns the result of `a/b`.
+Returns the result of `a/b`.
 
 ```Lua
 > = math.div(2,3)
-0.66666666666667
-> f = math.div()
-> = f(2,3)
-0.66666666666667
-> f = math.div(2)
-> f(3)
-0.66666666666667
-> f = math.div(nil, 3)
-> f(2)
 0.66666666666667
 ```
 
 #### math.eq
 
-`number or function = math.eq( [ a [,b ] ] )`
+`number = math.eq( a, b )`
 
-The returning value depends in the number of arguments:
-
-- `math.eq()`: returns a function which receives two arguments and computes its
-  equality function.
-  
-- `math.eq(a)`: returns a function which receives one argument and computes its
-  equality with `a`
-
-- `math.eq(nil,b)`: forbidden.
-  
-- `math.eq(a,b)`: returns the result of `a==b`.
+Returns the result of `a==b`.
 
 #### math.lt
 
-`number or function = math.lt( a | nil, b | nil )`
+`number = math.lt( a, b )`
 
-The returning value depends in the number of arguments:
-
-- `math.lt()`: returns a function which receives two arguments and computes its
-  less than inequality.
-  
-- `math.lt(a)`: returns a function which receives the number `n` and computes 
- `a<n`.
-
-- `math.lt(nil,b)`: returns a function which receives the number `n` and computes 
- `n<b`.
-  
-- `math.lt(a,b)`: returns the result of `a<b`.
+Returns the result of `a<b`.
 
 #### math.le
 
-`number or function = math.le( a | nil, b | nil )`
+`number = math.le( a, b )`
 
-The returning value depends in the number of arguments:
-
-- `math.le()`: returns a function which receives two arguments and computes its
-  less than or equal inequality.
-  
-- `math.le(a)`: returns a function which receives the number `n` and computes 
- `a<=n`.
-
-- `math.le(nil,b)`: returns a function which receives the number `n` and computes 
- `n<=b`.
-  
-- `math.le(a,b)`: returns the result of `a<=b`.
+Returns the result of `a<=b`.
 
 #### math.gt
 
-`number or function = math.gt( a | nil, b | nil )`
+`number = math.gt( a, b )`
 
-The returning value depends in the number of arguments:
+Returns the result of `a>b`.
 
-- `math.gt()`: returns a function which receives two arguments and computes its
-  greater than inequality.
-  
-- `math.gt(a)`: returns a function which receives the number `n` and computes 
- `a>n`.
+#### math.ge
 
-- `math.gt(nil,b)`: returns a function which receives the number `n` and computes 
- `n>b`.
-  
-- `math.gt(a,b)`: returns the result of `a>b`.
+`number = math.ge( a, b )`
 
-#### math.le
-
-`number or function = math.le( a | nil, b | nil )`
-
-The returning value depends in the number of arguments:
-
-- `math.ge()`: returns a function which receives two arguments and computes its
-  greater than or equal inequality.
-  
-- `math.ge(a)`: returns a function which receives the number `n` and computes 
- `a>=n`.
-
-- `math.ge(nil,b)`: returns a function which receives the number `n` and computes 
- `n>=b`.
-  
-- `math.ge(a,b)`: returns the result of `a>=b`.
+Returns the result of `a>=b`.
 
 #### math.land
 
-`number or function = math.land( [ a [,b ] ] )`
+`number = math.land( a, b )`
 
-The returning value depends in the number of arguments:
-
-- `math.land()`: returns a function which receives two arguments and computes its
-  and function.
-  
-- `math.land(a)`: returns a function which receives one argument and computes its
-  and with `a`
-
-- `math.land(nil,b)`: forbidden.
-  
-- `math.land(a,b)`: returns the result of `a and b`.
+Returns the result of `a and b`.
 
 #### math.lor
 
-`number or function = math.lor( [ a [,b ] ] )`
+`number = math.lor( a, b )`
 
-The returning value depends in the number of arguments:
-
-- `math.lor()`: returns a function which receives two arguments and computes its
-  or function.
-  
-- `math.lor(a)`: returns a function which receives one argument and computes its
-  or with `a`
-
-- `math.lor(nil,b)`: forbidden.
-  
-- `math.lor(a,b)`: returns the result of `a or b`.
+Returns the result of `a or b`.
 
 #### math.lnot
 
-`number or function = math.lnot( [ a ] )`
+`number = math.lnot( a )`
 
-The returning value depends in the number of arguments:
-
-- `math.lnot()`: returns a function which receives one argument and computes its
-  not function.
-  
-- `math.lnot(a)`: returns the result of `not a`.
+Returns the result of `not a`.
 
 #### math.round
 
@@ -963,6 +829,15 @@ Returns the basename (the last filename) of a given path.
 file.txt
 ```
 
+#### dirname
+
+Returns the path, removing the basename.
+
+```Lua
+> print(("/a/path/to/my/file.txt"):dirname())
+/a/path/to/my/
+```
+
 #### remove_extension
 
 `string,string = path:remove_extension()`
@@ -990,12 +865,7 @@ txt
 
 `string = path_with_filename:get_path(sep)`
 
-Returns the path, removing the basename.
-
-```Lua
-> print(("/a/path/to/my/file.txt"):get_path())
-/a/path/to/my/
-```
+Synonim of `dirname()`.
 
 #### lines_of
 
