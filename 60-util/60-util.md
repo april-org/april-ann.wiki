@@ -918,9 +918,7 @@ Returns a table with the string tokenized using the given `sep` set of character
 
 `table = str:tokenize_width(width=1)`
 
-#### table.concat
-
-`string.join = table.concat`
+#### join
 
 The `string.join` function is equivalent to Lua `table.concat` function.
 
@@ -968,7 +966,9 @@ nil	nil	nil
 1	2	3
 ```
 
-#### `table = table.invert(table)`
+#### table.invert
+
+`table = table.invert(table)`
 
 Returns the table resulting from the inversion of key,value pairs of the given table argument.
 

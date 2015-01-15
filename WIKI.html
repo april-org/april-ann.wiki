@@ -4964,8 +4964,7 @@ description: This training class defines a train_func which follows a training
 <span class="dv">3</span>   <span class="kw">four</span></code></pre>
 <h4 id="tokenize_width"><a href="#tokenize_width"><span class="header-section-number">22.2.4.11</span> tokenize_width</a></h4>
 <p><code>table = str:tokenize_width(width=1)</code></p>
-<h4 id="table.concat"><a href="#table.concat"><span class="header-section-number">22.2.4.12</span> table.concat</a></h4>
-<p><code>string.join = table.concat</code></p>
+<h4 id="join-2"><a href="#join-2"><span class="header-section-number">22.2.4.12</span> join</a></h4>
 <p>The <code>string.join</code> function is equivalent to Lua <code>table.concat</code> function.</p>
 <h3 id="table-table-extensions"><a href="#table-table-extensions"><span class="header-section-number">22.2.5</span> Table table extensions</a></h3>
 <h4 id="table.insert"><a href="#table.insert"><span class="header-section-number">22.2.5.1</span> table.insert</a></h4>
@@ -4988,7 +4987,8 @@ description: This training class defines a train_func which follows a training
 <span class="ot">&gt;</span> <span class="kw">table</span><span class="ot">.</span>unpack_on<span class="ot">(</span><span class="kw">t</span><span class="ot">,</span> <span class="kw">_G</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span><span class="ot">,</span> <span class="kw">b</span><span class="ot">,</span> <span class="kw">c</span><span class="ot">)</span>
 <span class="dv">1</span>   <span class="dv">2</span>   <span class="dv">3</span></code></pre>
-<h4 id="table-table.inverttable"><a href="#table-table.inverttable"><span class="header-section-number">22.2.5.5</span> <code>table = table.invert(table)</code></a></h4>
+<h4 id="table.invert"><a href="#table.invert"><span class="header-section-number">22.2.5.5</span> table.invert</a></h4>
+<p><code>table = table.invert(table)</code></p>
 <p>Returns the table resulting from the inversion of key,value pairs of the given table argument.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">t</span> <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;a&quot;</span><span class="ot">,</span> <span class="st">&quot;b&quot;</span><span class="ot">,</span> <span class="st">&quot;c&quot;</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> <span class="kw">t_inv</span> <span class="ot">=</span> <span class="kw">table</span><span class="ot">.</span>invert<span class="ot">(</span><span class="kw">t</span><span class="ot">)</span>
