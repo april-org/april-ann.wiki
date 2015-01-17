@@ -32,7 +32,7 @@ the data is in different order. The pretty print of a matrix shows the data and
 a commented line with the size of the matrix and two memory pointers values, the
 first is the pointer to the C++ object related with the given matrix, and the
 second is a pointer to the C++ data object where values are stored (memory
-block).
+block, explained below).
 
 The matrix and its data is separated to allow the declaration of sub-matrices:
 
@@ -117,9 +117,11 @@ and following the same syntax as indicated above:
 
 ## Memory block
 
-Every `matrix` has an underlying block of memory which is reinterpreted with
-the `matrix` shape (dimension sizes, and offset). It is possible to build a
-memory block in Lua by using the `mathcore` table.
+Every `matrix` has an underlying block of memory which is reinterpreted with the
+`matrix` shape (dimension sizes, and offset). It is possible to build a memory
+block in Lua by using any of the `mathcore.block` table constructors.
+Currently, `mathcore.block.float`, `mathcore.block.double` and
+`mathcore.block.int32` are available.
 
 ```Lua
 > b = mathcore.block.float{1,2,3,4,5} -- initialized to a table
@@ -137,7 +139,7 @@ Every memory block has three basic methods:
 - `b:raw_set(p, v)` sets `v`as the value at the given `p` position. **Note**
   that the position is 0-indexed as in C.
 
-As for the `matrix` objects, it is possible to use `operator()` and `operator[]`,
+Like in `matrix` objects, it is possible to use `operator()` and `operator[]`,
 depending in the hand-side of the memory block object:
 
 - `v = b(p)` is equivalent to `v = b:raw_get(p)`.
@@ -480,9 +482,18 @@ assignment operation. This operator receives as `key` a variadic list of
 arguments as the given to `operator()`. Depending in the right-hand value, this
 operation is equivalent to:
 
-- `m(key):fill( number )` in case the right-hand is a number.
+- `m[{key}] = number` is equivalent to `m(key):fill( number )` in case the
+  right-hand is a number.
 
-- `m(key):copy( matrix )` in case the right-hand is a `matrix`.
+- `m[{key}] = matrix` is equivalent to `m(key):copy( matrix )` in case the
+  right-hand is a `matrix`.
+
+```Lua
+> -- assigns a 0 to all the row values at columns 2:3
+> m2[{ ':', '2:3' }] = 0
+> -- assigns another matrix all the row values at columns 2:3
+> m2[{ ':', '2:3' }] = matrix(m2:dim(1),2):linspace()
+```
 
 ### join
 
