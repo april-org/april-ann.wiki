@@ -61,7 +61,8 @@ the statistics computed for all the repetitions.
 
 The function receives a table with this fields:
 
-- `data=table or matrix` the sample population.
+- `size=number or table` the sample population size, or a table with several
+  sample population sizes.
 
 - `R=number` the number of repetitions of the procedure.
 
@@ -87,17 +88,16 @@ resampling over them, computing the mean of the resampled population:
 ```Lua
 local rnd = random(567)
 -- the random population
-local errors = iterator(range(1,1000)):
-map(function()return rnd:randNorm(0.0,1.0)end):table()
-
+local errors = matrix(iterator(range(1,1000)):
+map(function()return rnd:randNorm(0.0,1.0)end):table())
 -- executes the bootstrap resampling function
 local resampled_data = stats.boot{
   data = errors, R = 1000, seed = 1234,
-  statistic = function(it)
-    local mv = stats.running.mean_var()
-    for k,v in it do mv:add(v) end
+  statistic = function(sample)
+    local s = errors:index(1, sample)
+    local var,mean = stats.var(s)
     -- this function returns two results, the mean and the variance (k=2)
-    return mv:compute()
+    return mean,var
   end,
 }
 -- the 95% confidence interval is computed, being the range [a,b]
