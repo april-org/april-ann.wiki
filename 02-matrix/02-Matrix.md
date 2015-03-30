@@ -58,18 +58,24 @@ add to `slice` method a new boolean argument with `true` value:
 # Matrix of size [1,3] in row_major [0x220c6f0 data= 0x2250d60]
 ```
 
-A shortcut for slicing is to use the operator `m(...)`, which has a meaning
-similar to Matlab or Octave. It is overloaded and it is parsed into a `slice`
-method call, so, it is **slower** than using directly the `slice` method, but it
-is easier to understand. This operator receives a variable number of arguments,
-as many as dimensions has the caller `matrix` object. In every dimension
-position, three possible values could be given:
+A shortcut for slicing is to use the operator `m[...]`, which has a meaning
+similar to Matlab or Octave. It is overloaded and it is parsed into a `slice` or
+`select` method call, so, it is **slower** than using directly the `slice` or
+`select` methods, but it is easier to understand and use. This operator receives
+as argument a number or a table.
 
-- A number, indicating an exact dimension position: `m = m2(2,3)`
+- `m[n]` In case of given a number, the operator is equivalent to a
+  `m:select(1,n)` in case the matrix has more than one dimension, and returns a
+  `matrix` object with one less dimension. In case of uni-dimensional matrix,
+  this call is equivalent to `m:get(n)` and returns a Lua number value.
 
-- A table, with start and end positions in the dimension: `m = m2(2, {1,3})`
+- `m[{s1,s2,...}]` In case of given a table, the should be the same length of
+  the matrix number of dimensions. In every dimension position, three possible
+  values could be given:
 
-- A string, with start and end positions in the dimension: `m = m2(2, '1:3')`
+      - A number, indicating an exact dimension position: `m = m2[{2,3}]`
+      - A table, with start and end positions in the dimension: `m = m2[{2, {1,3}}]`
+      - A string, with start and end positions in the dimension: `m = m2[{2, '1:3'}]`
 
 The following examples are equivalent:
 
@@ -77,10 +83,10 @@ The following examples are equivalent:
 > = m2:slice({2,1},{1,3})
  4           5           6         
 # Matrix of size [1,3] in row_major [0xf44470 data= 0xdeae90]
-> = m2(2, {1,3})
+> = m2[{2, {1,3}]}
  4           5           6         
 # Matrix of size [1,3] in row_major [0xf3c8d0 data= 0xdeae90]
-> = m2(2, '1:3')
+> = m2[{2, '1:3'}]
  4           5           6         
 # Matrix of size [1,3] in row_major [0xe32dc0 data= 0xdeae90]
 ```
@@ -89,24 +95,23 @@ It is possible to use the string shortcut to indicate a whole dimension, or only
 start/end positions:
 
 ```Lua
-> = m2(':', '2:3')
+> = m2[{':', '2:3'}]
  2           3         
  5           6         
  8           9         
 # Matrix of size [3,2] in row_major [0xef1260 data= 0xdeae90]
-> = m2('2:', '2:3')
+> = m2[{'2:', '2:3'}]
  5           6         
  8           9         
 # Matrix of size [2,2] in row_major [0xe08f50 data= 0xdeae90]
-> = m2(':2', '2:3')
+> = m2[{':2', '2:3'}]
  2           3         
  5           6         
 # Matrix of size [2,2] in row_major [0xf04290 data= 0xdeae90]
 ```
 
 A different shortcut exists for assignation operator, using `newindex`
-metamethod. In this case the matrix will be indexed using `[{}]` operator,
-and following the same syntax as indicated above:
+metamethod. The matrix will be indexed using `[]` operator or `[{}]` operator:
 
 ```Lua
 > -- assigns a 0 to all the row values at columns 2:3
@@ -135,15 +140,17 @@ Every memory block has three basic methods:
 
 - `n = b:size()` returns the number of elements in the memory block.
 - `v = b:raw_get(p)` returns the value at the given `p` position. **Note** that
-  the position is 0-indexed as in C, because this is a low-level C++ method.
+  the position is **0-indexed** as in C, because this is a low-level C++ method.
 - `b:raw_set(p, v)` sets `v`as the value at the given `p` position. **Note**
   that the position is 0-indexed as in C.
 
-Like in `matrix` objects, it is possible to use `operator()` and `operator[]`,
-depending in the hand-side of the memory block object:
+Like in `matrix` objects, it is possible to use `operator[]`:
 
-- `v = b(p)` is equivalent to `v = b:raw_get(p)`.
+- `v = b[p]` is equivalent to `v = b:raw_get(p)`.
 - `b[p] = v` is equivalent to `b:raw_set(p, v)`.
+
+**Remember** that memory blocks are indexed from 0, like in C, because they are
+a wrapper around a C pointer.
 
 ## Hints
 
@@ -422,23 +429,38 @@ resulting matrix will be a clone or not.
 10 11
 # Matrix of size [2,2] in row_major [0x2708a20 data= 0x2708ad0]
 ```
+### operator[number]
 
-### operator()
+A shortcut for *select* or *get* methods. The operator is equivalent to a
+`m:select(1,n)` in case the matrix has more than one dimension, and returns a
+`matrix` object with one less dimension. In case of uni-dimensional matrix, this
+call is equivalent to `m:get(n)` and returns a Lua number value.
 
-`matrix = m(s1, s2, ...)`
+This operator can be used in left and/or right hand of an assignment.
+In the right hand:
 
-A shortcut for *slicing*, using the `__call` metamethod. It is similar to Matlab
+- `m[key] = number` is equivalent to `m[key]:fill( number )` in case the
+  right-hand is a number.
+
+- `m[key] = matrix` is equivalent to `m[key]:copy( matrix )` in case the
+  right-hand is a `matrix`.
+
+### operator[{}]
+
+`matrix = m[{s1, s2, ...}]`
+
+A shortcut for *slicing*, using the `__index` metamethod. It is similar to Matlab
 or Octave slice operators. The call is parsed and converted into a `slice`
 method call, so, it is **slower** than using directly the `slice` method, but it
 is easier to understand. This operator receives a variable number of arguments,
 as many as dimensions has the caller `matrix` object. In every dimension
 position, three possible values could be given:
 
-- A number, indicating an exact dimension position: `m = m2(2,3)`
+- A number, indicating an exact dimension position: `m = m2[{2,3}]`
 
-- A table, with start and end positions in the dimension: `m = m2(2, {1,3})`
+- A table, with start and end positions in the dimension: `m = m2[{2, {1,3}}]`
 
-- A string, with start and end positions in the dimension: `m = m2(2, '1:3')`
+- A string, with start and end positions in the dimension: `m = m2[{2, '1:3'}]`
 
 The following examples are equivalent:
 
@@ -446,10 +468,10 @@ The following examples are equivalent:
 > = m2:slice({2,1},{1,3})
  4           5           6         
 # Matrix of size [1,3] in row_major [0xf44470 data= 0xdeae90]
-> = m2(2, {1,3})
+> = m2[{2, {1,3}}]
  4           5           6         
 # Matrix of size [1,3] in row_major [0xf3c8d0 data= 0xdeae90]
-> = m2(2, '1:3')
+> = m2[{2, '1:3'}]
  4           5           6         
 # Matrix of size [1,3] in row_major [0xe32dc0 data= 0xdeae90]
 ```
@@ -458,34 +480,28 @@ It is possible to use the string shortcut to indicate a whole dimension, or only
 start/end positions:
 
 ```Lua
-> = m2(':', '2:3')
+> = m2[{':', '2:3'}]
  2           3         
  5           6         
  8           9         
 # Matrix of size [3,2] in row_major [0xef1260 data= 0xdeae90]
-> = m2('2:', '2:3')
+> = m2[{'2:', '2:3'}]
  5           6         
  8           9         
 # Matrix of size [2,2] in row_major [0xe08f50 data= 0xdeae90]
-> = m2(':2', '2:3')
+> = m2[{':2', '2:3'}]
  2           3         
  5           6         
 # Matrix of size [2,2] in row_major [0xf04290 data= 0xdeae90]
 ```
 
-### operator[{}]
+This operator can be used in left and/or right hand of an assignment.
+In the right hand:
 
-`m[{ key }] = number or matrix`
-
-The `operator[{}]` is used valid when the matrix object is the left-hand in an
-assignment operation. This operator receives as `key` a variadic list of
-arguments as the given to `operator()`. Depending in the right-hand value, this
-operation is equivalent to:
-
-- `m[{key}] = number` is equivalent to `m(key):fill( number )` in case the
+- `m[{key}] = number` is equivalent to `m[{key}]:fill( number )` in case the
   right-hand is a number.
 
-- `m[{key}] = matrix` is equivalent to `m(key):copy( matrix )` in case the
+- `m[{key}] = matrix` is equivalent to `m[{key}]:copy( matrix )` in case the
   right-hand is a `matrix`.
 
 ```Lua
