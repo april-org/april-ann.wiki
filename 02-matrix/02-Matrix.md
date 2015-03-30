@@ -73,9 +73,9 @@ as argument a number or a table.
   the matrix number of dimensions. In every dimension position, three possible
   values could be given:
 
-      - A number, indicating an exact dimension position: `m = m2[{2,3}]`
-      - A table, with start and end positions in the dimension: `m = m2[{2, {1,3}}]`
-      - A string, with start and end positions in the dimension: `m = m2[{2, '1:3'}]`
+    - A number, indicating an exact dimension position: `m = m2[{2,3}]`
+    - A table, with start and end positions in the dimension: `m = m2[{2, {1,3}}]`
+    - A string, with start and end positions in the dimension: `m = m2[{2, '1:3'}]`
 
 The following examples are equivalent:
 
