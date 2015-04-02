@@ -118,6 +118,10 @@ metamethod. The matrix will be indexed using `[]` operator or `[{}]` operator:
 > m2[{ ':', '2:3' }] = 0
 > -- assigns another matrix all the row values at columns 2:3
 > m2[{ ':', '2:3' }] = matrix(m2:dim(1),2):linspace()
+> -- assigns 5 to all the values at position 2 in dimension 1
+> m2[2] = 5
+> -- assigns 10 to all values less than 3
+> m2[m2:lt(3)] = 10
 ```
 
 ## Memory block
@@ -267,6 +271,22 @@ table must fit in `matrix` size. The caller `matrix` is returned.
 > a = matrix(2,3)
 > a:copy_from_table({1,2,3, 4,5,6})
 ```
+
+### indexed_fill
+
+`m:indexed_fill(dim, idx, value)`
+
+### indexed_copy
+
+`m:indexed_copy(dim, idx, value)`
+
+### masked_fill
+
+`m:masked_fill(mask, value)`
+
+### masked_copy
+
+`m:masked_copy(mask, value)`
 
 ### map
 
@@ -429,7 +449,11 @@ resulting matrix will be a clone or not.
 10 11
 # Matrix of size [2,2] in row_major [0x2708a20 data= 0x2708ad0]
 ```
-### operator[number]
+### operator[]
+
+#### Right hand side operator (__index)
+
+`matrix = m[number]`
 
 A shortcut for *select* or *get* methods. The operator is equivalent to a
 `m:select(1,n)` in case the matrix has more than one dimension, and returns a
@@ -444,8 +468,6 @@ In the right hand:
 
 - `m[key] = matrix` is equivalent to `m[key]:copy( matrix )` in case the
   right-hand is a `matrix`.
-
-### operator[{}]
 
 `matrix = m[{s1, s2, ...}]`
 
@@ -495,14 +517,18 @@ start/end positions:
 # Matrix of size [2,2] in row_major [0xf04290 data= 0xdeae90]
 ```
 
-This operator can be used in left and/or right hand of an assignment.
-In the right hand:
+#### Left hand side operator (__newindex)
 
-- `m[{key}] = number` is equivalent to `m[{key}]:fill( number )` in case the
-  right-hand is a number.
+`m[key] = value`
 
-- `m[{key}] = matrix` is equivalent to `m[{key}]:copy( matrix )` in case the
-  right-hand is a `matrix`.
+Different cases depending in the type of `key` and the type of `value`.
+
+- key=number, value=number: it is equivalent to `m:select(1,key):fill(value)`
+- key=number, value=matrix: it is equivalent to `m:select(1,key):copy(value)`
+- key=table, value=number: it is equivalent to `m[key]:fill(value)`
+- key=table, value=matrix: it is equivalent to `m[key]:copy(value)`
+- key=matrixBool, value=number: it is equivalent to `m:masked_fill(key, value)`
+- key=matrixBool, value=matrix: it is equivalent to `m:masked_copy(key, value)`
 
 ```Lua
 > -- assigns a 0 to all the row values at columns 2:3

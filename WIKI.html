@@ -526,7 +526,11 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- assigns a 0 to all the row values at columns 2:3</span>
 <span class="ot">&gt;</span> m2<span class="ot">[{</span> <span class="st">':'</span><span class="ot">,</span> <span class="st">'2:3'</span> <span class="ot">}]</span> <span class="ot">=</span> <span class="dv">0</span>
 <span class="ot">&gt;</span> <span class="co">-- assigns another matrix all the row values at columns 2:3</span>
-<span class="ot">&gt;</span> m2<span class="ot">[{</span> <span class="st">':'</span><span class="ot">,</span> <span class="st">'2:3'</span> <span class="ot">}]</span> <span class="ot">=</span> matrix<span class="ot">(</span>m2:dim<span class="ot">(</span><span class="dv">1</span><span class="ot">),</span><span class="dv">2</span><span class="ot">)</span>:linspace<span class="ot">()</span></code></pre>
+<span class="ot">&gt;</span> m2<span class="ot">[{</span> <span class="st">':'</span><span class="ot">,</span> <span class="st">'2:3'</span> <span class="ot">}]</span> <span class="ot">=</span> matrix<span class="ot">(</span>m2:dim<span class="ot">(</span><span class="dv">1</span><span class="ot">),</span><span class="dv">2</span><span class="ot">)</span>:linspace<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="co">-- assigns 5 to all the values at position 2 in dimension 1</span>
+<span class="ot">&gt;</span> m2<span class="ot">[</span><span class="dv">2</span><span class="ot">]</span> <span class="ot">=</span> <span class="dv">5</span>
+<span class="ot">&gt;</span> <span class="co">-- assigns 10 to all values less than 3</span>
+<span class="ot">&gt;</span> m2<span class="ot">[</span>m2:lt<span class="ot">(</span><span class="dv">3</span><span class="ot">)]</span> <span class="ot">=</span> <span class="dv">10</span></code></pre>
 <h2 id="memory-block"><span class="header-section-number">2.2</span> Memory block</h2>
 <p>Every <code>matrix</code> has an underlying block of memory which is reinterpreted with the <code>matrix</code> shape (dimension sizes, and offset). It is possible to build a memory block in Lua by using any of the <code>mathcore.block</code> table constructors. Currently, <code>mathcore.block.float</code>, <code>mathcore.block.double</code> and <code>mathcore.block.int32</code> are available.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> b <span class="ot">=</span> mathcore<span class="ot">.</span>block<span class="ot">.</span>float<span class="ot">{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">}</span> <span class="co">-- initialized to a table</span>
@@ -608,7 +612,15 @@ table: <span class="dv">0x23a4780</span>
 <p>This method copies the data in the given table into the caller <code>matrix</code>, traversing the <code>matrix</code> in <code>row_major</code> order, as in <code>matrix</code> constructor. The table must fit in <code>matrix</code> size. The caller <code>matrix</code> is returned.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="ot">&gt;</span> a:copy_from_table<span class="ot">({</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span></code></pre>
-<h3 id="map"><span class="header-section-number">2.6.6</span> map</h3>
+<h3 id="indexed_fill"><span class="header-section-number">2.6.6</span> indexed_fill</h3>
+<p><code>m:indexed_fill(dim, idx, value)</code></p>
+<h3 id="indexed_copy"><span class="header-section-number">2.6.7</span> indexed_copy</h3>
+<p><code>m:indexed_copy(dim, idx, value)</code></p>
+<h3 id="masked_fill"><span class="header-section-number">2.6.8</span> masked_fill</h3>
+<p><code>m:masked_fill(mask, value)</code></p>
+<h3 id="masked_copy"><span class="header-section-number">2.6.9</span> masked_copy</h3>
+<p><code>m:masked_copy(mask, value)</code></p>
+<h3 id="map"><span class="header-section-number">2.6.10</span> map</h3>
 <p><code>matrix = m:map(m1, m2, ..., function)</code></p>
 <p>Maps the matrix values by a given list of matrices and a Lua map function. The Lua function will be called for every possible matrix position. The Lua function receives the caller matrix value at the given position, the value of the second matrix, the value of the third matrix, and so on. The Lua function returns <code>nil</code>, or <strong>only</strong> one value which will be assigned to the caller matrix <strong>in-place</strong>. All the matrices must have the same dimension sizes. The number of given matrices could be &gt;= 0.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> m  <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
@@ -631,7 +643,7 @@ table: <span class="dv">0x23a4780</span>
  <span class="dv">110</span>         <span class="dv">113</span>       
  <span class="dv">116</span>         <span class="dv">119</span>       
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0x1f12050</span> data<span class="ot">=</span> <span class="dv">0x1f0f6a0</span><span class="ot">]</span></code></pre>
-<h3 id="rewrap"><span class="header-section-number">2.6.7</span> rewrap</h3>
+<h3 id="rewrap"><span class="header-section-number">2.6.11</span> rewrap</h3>
 <p><code>matrix = m:rewrap(size1, size2, ...)</code></p>
 <p>This method only works if the data is contiguous in memory. The caller matrix is reinterpreted as if it was of another number of dimensions and sizes. A different matrix instance is returned, but the data pointer is shared.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span>
@@ -645,7 +657,7 @@ table: <span class="dv">0x23a4780</span>
 <span class="dv">3</span> <span class="dv">4</span>
 <span class="dv">5</span> <span class="dv">6</span>
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0x2701360</span> data<span class="ot">=</span> <span class="dv">0x2700900</span><span class="ot">]</span></code></pre>
-<h3 id="select"><span class="header-section-number">2.6.8</span> select</h3>
+<h3 id="select"><span class="header-section-number">2.6.12</span> select</h3>
 <p><code>matrix = m:select(dimension, index [, matrix])</code></p>
 <p>This methods returns a matrix with one less dimension, resulting of select at the caller matrix the indicated dimension at the given index. The resulting matrix references the internal data of original matrix. If given, the <strong>third argument</strong> must be a <code>matrix</code> which will be used to store the result of the <code>select</code> call, and must fit the expected dimensions. In this last case, the computation effort is dismissed to constant.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> m <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:zeros<span class="ot">()</span>
@@ -672,7 +684,7 @@ table: <span class="dv">0x23a4780</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> i<span class="ot">=</span><span class="dv">1</span><span class="ot">,</span>m:dim<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span> <span class="kw">do</span>
     result <span class="ot">=</span> m:select<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span>i<span class="ot">,</span>result<span class="ot">)</span>
   <span class="kw">end</span></code></pre>
-<h3 id="transpose"><span class="header-section-number">2.6.9</span> transpose</h3>
+<h3 id="transpose"><span class="header-section-number">2.6.13</span> transpose</h3>
 <p><code>matrix = m:transpose()</code></p>
 <p>This method returns a <code>matrix</code> which is a transposition of the caller object. Note that both, the caller and the transposition, reference the same data.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> m <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">)</span>:linear<span class="ot">()</span>
@@ -687,7 +699,7 @@ table: <span class="dv">0x23a4780</span>
  <span class="dv">2</span>           <span class="dv">6</span>           <span class="dv">10</span>        
  <span class="dv">3</span>           <span class="dv">7</span>           <span class="dv">11</span>        
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">4</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0x274e620</span> data<span class="ot">=</span> <span class="dv">0x27799b0</span><span class="ot">]</span></code></pre>
-<h3 id="slice"><span class="header-section-number">2.6.10</span> slice</h3>
+<h3 id="slice"><span class="header-section-number">2.6.14</span> slice</h3>
 <p><code>matrix = m:slice(position, size [, clone])</code></p>
 <p>This methods produces a sub-matrix of the caller matrix. By default, the returned sub-matrix shares the data pointer with the caller, but it is also possible to do a deep copy sub-matrix. The syntax is:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua">m:slice<span class="ot">(</span>pos_table<span class="ot">,</span> size_table<span class="ot">,</span> clone<span class="ot">=</span><span class="kw">false</span><span class="ot">)</span></code></pre>
@@ -709,14 +721,15 @@ table: <span class="dv">0x23a4780</span>
 <span class="dv">5</span> <span class="dv">6</span>
 <span class="dv">10</span> <span class="dv">11</span>
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0x2708a20</span> data<span class="ot">=</span> <span class="dv">0x2708ad0</span><span class="ot">]</span></code></pre>
-<h3 id="operatornumber"><span class="header-section-number">2.6.11</span> operator[number]</h3>
+<h3 id="operator"><span class="header-section-number">2.6.15</span> operator[]</h3>
+<h4 id="right-hand-side-operator-__index"><span class="header-section-number">2.6.15.1</span> Right hand side operator (__index)</h4>
+<p><code>matrix = m[number]</code></p>
 <p>A shortcut for <em>select</em> or <em>get</em> methods. The operator is equivalent to a <code>m:select(1,n)</code> in case the matrix has more than one dimension, and returns a <code>matrix</code> object with one less dimension. In case of uni-dimensional matrix, this call is equivalent to <code>m:get(n)</code> and returns a Lua number value.</p>
 <p>This operator can be used in left and/or right hand of an assignment. In the right hand:</p>
 <ul>
 <li><p><code>m[key] = number</code> is equivalent to <code>m[key]:fill( number )</code> in case the right-hand is a number.</p></li>
 <li><p><code>m[key] = matrix</code> is equivalent to <code>m[key]:copy( matrix )</code> in case the right-hand is a <code>matrix</code>.</p></li>
 </ul>
-<h3 id="operator"><span class="header-section-number">2.6.12</span> operator[{}]</h3>
 <p><code>matrix = m[{s1, s2, ...}]</code></p>
 <p>A shortcut for <em>slicing</em>, using the <code>__index</code> metamethod. It is similar to Matlab or Octave slice operators. The call is parsed and converted into a <code>slice</code> method call, so, it is <strong>slower</strong> than using directly the <code>slice</code> method, but it is easier to understand. This operator receives a variable number of arguments, as many as dimensions has the caller <code>matrix</code> object. In every dimension position, three possible values could be given:</p>
 <ul>
@@ -748,16 +761,22 @@ table: <span class="dv">0x23a4780</span>
  <span class="dv">2</span>           <span class="dv">3</span>         
  <span class="dv">5</span>           <span class="dv">6</span>         
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0xf04290</span> data<span class="ot">=</span> <span class="dv">0xdeae90</span><span class="ot">]</span></code></pre>
-<p>This operator can be used in left and/or right hand of an assignment. In the right hand:</p>
+<h4 id="left-hand-side-operator-__newindex"><span class="header-section-number">2.6.15.2</span> Left hand side operator (__newindex)</h4>
+<p><code>m[key] = value</code></p>
+<p>Different cases depending in the type of <code>key</code> and the type of <code>value</code>.</p>
 <ul>
-<li><p><code>m[{key}] = number</code> is equivalent to <code>m[{key}]:fill( number )</code> in case the right-hand is a number.</p></li>
-<li><p><code>m[{key}] = matrix</code> is equivalent to <code>m[{key}]:copy( matrix )</code> in case the right-hand is a <code>matrix</code>.</p></li>
+<li>key=number, value=number: it is equivalent to <code>m:select(1,key):fill(value)</code></li>
+<li>key=number, value=matrix: it is equivalent to <code>m:select(1,key):copy(value)</code></li>
+<li>key=table, value=number: it is equivalent to <code>m[key]:fill(value)</code></li>
+<li>key=table, value=matrix: it is equivalent to <code>m[key]:copy(value)</code></li>
+<li>key=matrixBool, value=number: it is equivalent to <code>m:masked_fill(key, value)</code></li>
+<li>key=matrixBool, value=matrix: it is equivalent to <code>m:masked_copy(key, value)</code></li>
 </ul>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- assigns a 0 to all the row values at columns 2:3</span>
 <span class="ot">&gt;</span> m2<span class="ot">[{</span> <span class="st">':'</span><span class="ot">,</span> <span class="st">'2:3'</span> <span class="ot">}]</span> <span class="ot">=</span> <span class="dv">0</span>
 <span class="ot">&gt;</span> <span class="co">-- assigns another matrix all the row values at columns 2:3</span>
 <span class="ot">&gt;</span> m2<span class="ot">[{</span> <span class="st">':'</span><span class="ot">,</span> <span class="st">'2:3'</span> <span class="ot">}]</span> <span class="ot">=</span> matrix<span class="ot">(</span>m2:dim<span class="ot">(</span><span class="dv">1</span><span class="ot">),</span><span class="dv">2</span><span class="ot">)</span>:linspace<span class="ot">()</span></code></pre>
-<h3 id="join"><span class="header-section-number">2.6.13</span> join</h3>
+<h3 id="join"><span class="header-section-number">2.6.16</span> join</h3>
 <p><code>matrix = matrix.join(dimension, m1, m2, ...)</code></p>
 <p>This function joins the given matrices by the given dimension. All the dimensions of the matrices must be the same, except the given dimension, which could differ. <strong>Warning</strong>, this method duplicates the memory needed, because all the matrices are copied to the destination matrix.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> m1 <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
@@ -775,7 +794,7 @@ table: <span class="dv">0x23a4780</span>
  <span class="dv">16</span>          <span class="dv">17</span>          <span class="dv">24</span>          <span class="dv">25</span>          <span class="dv">26</span>        
  <span class="dv">18</span>          <span class="dv">19</span>          <span class="dv">27</span>          <span class="dv">28</span>          <span class="dv">29</span>        
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0x1f9c100</span> data<span class="ot">=</span> <span class="dv">0x1f9c1c0</span><span class="ot">]</span></code></pre>
-<h3 id="clamp"><span class="header-section-number">2.6.14</span> clamp</h3>
+<h3 id="clamp"><span class="header-section-number">2.6.17</span> clamp</h3>
 <p><code>matrix = m:clamp(lower, upper)</code></p>
 <p>This method clamps the matrix components to a given range [min,max], modifying the matrix <strong>in-place</strong>. The caller matrix instance is returned.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span><span class="dv">9</span><span class="ot">})</span>
@@ -790,7 +809,7 @@ table: <span class="dv">0x23a4780</span>
 <span class="dv">4</span> <span class="dv">5</span> <span class="dv">6</span>
 <span class="dv">6</span> <span class="dv">6</span> <span class="dv">6</span>
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0xe56a30</span> data<span class="ot">=</span> <span class="dv">0xe56f40</span><span class="ot">]</span></code></pre>
-<h3 id="adjust_range"><span class="header-section-number">2.6.15</span> adjust_range</h3>
+<h3 id="adjust_range"><span class="header-section-number">2.6.18</span> adjust_range</h3>
 <p><code>matrix = m:adjust_range(min, max)</code></p>
 <p>This method modifies <strong>in-place</strong> the matrix components, interpolating the values to be in the given range [min,max]. The caller matrix is returned.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span><span class="dv">9</span><span class="ot">})</span>
@@ -810,10 +829,10 @@ table: <span class="dv">0x23a4780</span>
 <span class="dv">4</span> <span class="dv">5</span> <span class="dv">6</span>
 <span class="dv">7</span> <span class="dv">8</span> <span class="dv">9</span>
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0x25cca30</span> data<span class="ot">=</span> <span class="dv">0x25ccf40</span><span class="ot">]</span></code></pre>
-<h3 id="is_contiguous"><span class="header-section-number">2.6.16</span> is_contiguous</h3>
+<h3 id="is_contiguous"><span class="header-section-number">2.6.19</span> is_contiguous</h3>
 <p><code>boolean = m:is_contiguous()</code></p>
 <p>Indicates if the matrix internal data is contiguous at memory (in row major order).</p>
-<h3 id="contiguous"><span class="header-section-number">2.6.17</span> contiguous</h3>
+<h3 id="contiguous"><span class="header-section-number">2.6.20</span> contiguous</h3>
 <p><code>matrix = m:contiguous()</code></p>
 <p>Returns a contiguous version of the caller matrix. If the matrix is contiguous, returns itself. Otherwise, returns a copy of the caller. <strong>Note</strong> that, if the matrix is a slice or a transposition of another matrix, therefore it could be non-contiguous.</p>
 <h2 id="data-initialization-methods"><span class="header-section-number">2.7</span> Data initialization methods</h2>
@@ -1534,7 +1553,7 @@ F T F F F F F F F T
 <span class="ot">-</span><span class="dv">4</span>             <span class="dv">2</span>
 <span class="ot">-</span><span class="dv">5</span>            <span class="ot">-</span><span class="dv">8</span>
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> stride <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> ref <span class="ot">[</span><span class="dv">0x1d72450</span> data<span class="ot">=</span> <span class="dv">0x1f499a0</span><span class="ot">]</span></code></pre>
-<h3 id="indexed_fill"><span class="header-section-number">2.16.2</span> indexed_fill</h3>
+<h3 id="indexed_fill-1"><span class="header-section-number">2.16.2</span> indexed_fill</h3>
 <p><code>m = m:indexed_fill(dim, idx, number)</code></p>
 <p>This method fills with <code>number</code> all the values at the given dimension <code>dim</code> whose indices are in <code>idx</code> object. The <code>idx</code> object can be three different data types:</p>
 <ul>
@@ -1569,7 +1588,7 @@ F T F F F F F F F T
 <span class="ot">...</span>
  <span class="dv">0</span>            <span class="ot">-</span><span class="dv">8</span>
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> stride <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> ref <span class="ot">[</span><span class="dv">0x237cba0</span> data<span class="ot">=</span> <span class="dv">0x237cc70</span><span class="ot">]</span></code></pre>
-<h3 id="indexed_copy"><span class="header-section-number">2.16.3</span> indexed_copy</h3>
+<h3 id="indexed_copy-1"><span class="header-section-number">2.16.3</span> indexed_copy</h3>
 <p><code>m = m:indexed_copy(dim, idx, matrix)</code></p>
 <p>This method copies the values of <code>matrix</code> at the indices of dimension <code>dim</code> indicated by <code>idx</code> object. The <code>idx</code> object can be three different data types:</p>
 <ul>
