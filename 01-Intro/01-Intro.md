@@ -91,6 +91,12 @@ fromTabFilename
 > matrix.fromTabFilename
 ```
 
+## Serialization
+
+Almost any object can be serialized to a disk file, string or a stream using
+the function `util.serialize()`. Similarly, it can be deserialized using
+`util.deserialize()` function.
+
 ## XOR problem
 
 

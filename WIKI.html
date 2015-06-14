@@ -38,9 +38,10 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#introduction"><span class="toc-section-number">1</span> Introduction</a><ul>
 <li><a href="#inline-help"><span class="toc-section-number">1.1</span> Inline help</a></li>
 <li><a href="#auto-completion"><span class="toc-section-number">1.2</span> Auto-completion</a></li>
-<li><a href="#xor-problem"><span class="toc-section-number">1.3</span> XOR problem</a></li>
-<li><a href="#digits-task"><span class="toc-section-number">1.4</span> DIGITS task</a></li>
-<li><a href="#final-remarks"><span class="toc-section-number">1.5</span> Final remarks</a></li>
+<li><a href="#serialization"><span class="toc-section-number">1.3</span> Serialization</a></li>
+<li><a href="#xor-problem"><span class="toc-section-number">1.4</span> XOR problem</a></li>
+<li><a href="#digits-task"><span class="toc-section-number">1.5</span> DIGITS task</a></li>
+<li><a href="#final-remarks"><span class="toc-section-number">1.6</span> Final remarks</a></li>
 </ul></li>
 <li><a href="#matrix-package"><span class="toc-section-number">2</span> <code>matrix</code> package</a><ul>
 <li><a href="#introduction-1"><span class="toc-section-number">2.1</span> Introduction</a></li>
@@ -175,10 +176,12 @@ code > span.er { color: #ff0000; font-weight: bold; }
 </ul></li>
 <li><a href="#stats-package"><span class="toc-section-number">19</span> <code>stats</code> package</a><ul>
 <li><a href="#introduction-13"><span class="toc-section-number">19.1</span> Introduction</a></li>
-<li><a href="#mean-and-variance-class"><span class="toc-section-number">19.2</span> Mean and variance class</a></li>
-<li><a href="#bootstrapping-and-confidence-intervals"><span class="toc-section-number">19.3</span> Bootstrapping and confidence intervals</a></li>
-<li><a href="#principal-components-analysis"><span class="toc-section-number">19.4</span> Principal Components Analysis</a></li>
-<li><a href="#confusion_matrix"><span class="toc-section-number">19.5</span> confusion_matrix</a></li>
+<li><a href="#matrix-functions"><span class="toc-section-number">19.2</span> Matrix functions</a></li>
+<li><a href="#running-measures"><span class="toc-section-number">19.3</span> Running measures</a></li>
+<li><a href="#combinatorial"><span class="toc-section-number">19.4</span> Combinatorial</a></li>
+<li><a href="#bootstrapping-and-confidence-intervals"><span class="toc-section-number">19.5</span> Bootstrapping and confidence intervals</a></li>
+<li><a href="#principal-components-analysis"><span class="toc-section-number">19.6</span> Principal Components Analysis</a></li>
+<li><a href="#confusion_matrix"><span class="toc-section-number">19.7</span> confusion_matrix</a></li>
 </ul></li>
 <li><a href="#stats.mi-package"><span class="toc-section-number">20</span> <code>stats.MI</code> package</a><ul>
 <li><a href="#introduction-14"><span class="toc-section-number">20.1</span> Introduction</a></li>
@@ -303,7 +306,9 @@ as                  fromMMap            loadImage           <span class="ot">...
 <span class="ot">&gt;</span> matrix<span class="ot">.</span>fromTabFilename<span class="ot">&lt;</span>tab<span class="ot">&gt;&lt;</span>tab<span class="ot">&gt;</span>
 fromTabFilename
 <span class="ot">&gt;</span> matrix<span class="ot">.</span>fromTabFilename</code></pre>
-<h2 id="xor-problem"><span class="header-section-number">1.3</span> XOR problem</h2>
+<h2 id="serialization"><span class="header-section-number">1.3</span> Serialization</h2>
+<p>Almost any object can be serialized to a disk file, string or a stream using the function <code>util.serialize()</code>. Similarly, it can be deserialized using <code>util.deserialize()</code> function.</p>
+<h2 id="xor-problem"><span class="header-section-number">1.4</span> XOR problem</h2>
 <p>The code described here is at the repo path <code>EXAMPLES/xor.lua</code>. First, we need to create an ANN component object which will be trained:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua">thenet  <span class="ot">=</span> ann<span class="ot">.</span>mlp<span class="ot">.</span>all_all<span class="ot">.</span>generate<span class="ot">(</span><span class="st">&quot;2 inputs 2 logistic 1 logistic&quot;</span><span class="ot">)</span></code></pre>
 <p>The object <code>thenet</code> is a Multilayer Perceptron (MLP) with 2 inputs, a hidden layer with 2 neurons with logistic activation function, and 1 output neuron with logistic activation function. Some activation functions are available: logistic, tanh, linear, softmax, log_logistic, sin, softsign, softplus, .... (see <code>april_help(ann.components.actf)</code>).</p>
@@ -343,7 +348,7 @@ ds_output <span class="ot">=</span> dataset<span class="ot">.</span>matrix<span 
 <span class="kw">end</span></code></pre>
 <p>This code trains the ANN for 10,000 epochs, feeding the ANN with <code>input_dataset</code> and using as desired output the given <code>output_dataset</code>. Patterns are grouped at mini-batches of size 4 (bunch_size), and each training epoch is the training with the full dataset.</p>
 <p>This simple example gives you some insight about how to use APRIL-ANN toolkit, but it is not useful in a bit more complicated problems. Next section will explain DIGITS problem, which trains an ANN to classify handwritten digits.</p>
-<h2 id="digits-task"><span class="header-section-number">1.4</span> DIGITS task</h2>
+<h2 id="digits-task"><span class="header-section-number">1.5</span> DIGITS task</h2>
 <p>The task aborded at this section is classification of handwritten digits. The code is at <code>EXAMPLES/digits.lua</code> , and could be executed following this command: <code>april-ann digits.lua</code>. This task uses as data a large PNG image with handwritten digits ordered by columns and rows. Each columns corresponds to each digit class (from 0 to 9), and each row contains 10 examples (one for each class). There are 1000 patterns (100 for each clasS). So, first the image is loaded using this code, and converted to a matrix where 0 represents white color and 1 represents black color:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua">digits_image <span class="ot">=</span> ImageIO<span class="ot">.</span>read<span class="ot">(</span>string<span class="ot">.</span>get_path<span class="ot">(</span>arg<span class="ot">[</span><span class="dv">0</span><span class="ot">])..</span><span class="st">&quot;digits.png&quot;</span><span class="ot">)</span>
 m1           <span class="ot">=</span> digits_image:to_grayscale<span class="ot">()</span>:invert_colors<span class="ot">()</span>:matrix<span class="ot">()</span></code></pre>
@@ -443,7 +448,7 @@ num_epochs <span class="ot">=</span> result<span class="ot">.</span>last_epoch
 printf<span class="ot">(</span><span class="st">&quot;# Wall total time: %.3f    per epoch: %.3f</span><span class="ot">\n</span><span class="st">&quot;</span><span class="ot">,</span> wall<span class="ot">,</span> wall<span class="ot">/</span>num_epochs<span class="ot">)</span>
 printf<span class="ot">(</span><span class="st">&quot;# CPU  total time: %.3f    per epoch: %.3f</span><span class="ot">\n</span><span class="st">&quot;</span><span class="ot">,</span> cpu<span class="ot">,</span> cpu<span class="ot">/</span>num_epochs<span class="ot">)</span>
 printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quot;</span><span class="ot">,</span> result<span class="ot">.</span>best_val_error<span class="ot">)</span></code></pre>
-<h2 id="final-remarks"><span class="header-section-number">1.5</span> Final remarks</h2>
+<h2 id="final-remarks"><span class="header-section-number">1.6</span> Final remarks</h2>
 <p>This introduction explains you the basic steps to write and execute scripts for pattern recognition using ANNs and the toolkit APRIL-ANN. Please, feel free to use this scripts as initial template for yours ;)</p>
 <p>APRIL-ANN has a lot of interesting features. The following list show the most important features, which are detailed in the following sections of this documentation:</p>
 <ul>
@@ -964,37 +969,29 @@ binary
 <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span>
 <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span> <span class="dv">1</span>
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">3</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0xd983b0</span> data<span class="ot">=</span> <span class="dv">0xdfe5c0</span><span class="ot">]</span></code></pre>
-<h3 id="to_lua_string"><span class="header-section-number">2.8.3</span> to_lua_string</h3>
-<p><code>string = m:to_lua_string(mode='binary')</code></p>
-<p>This method is similar to <code>toString()</code>, but instead of returning a string with matrix data, it also includes Lua code which makes the string loadable. It is useful to serialize the matrix into a file.</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> m1  <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:uniformf<span class="ot">()</span>
-<span class="ot">&gt;</span> str <span class="ot">=</span> <span class="st">&quot;return &quot;</span> <span class="ot">..</span> m1:to_lua_string<span class="ot">()</span>
-<span class="ot">&gt;</span> m2  <span class="ot">=</span> <span class="fu">loadstring</span><span class="ot">(</span>str<span class="ot">)()</span>
-<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>m1 <span class="ot">==</span> m2<span class="ot">)</span>
-<span class="kw">true</span></code></pre>
-<h3 id="tofilename"><span class="header-section-number">2.8.4</span> toFilename</h3>
+<h3 id="tofilename"><span class="header-section-number">2.8.3</span> toFilename</h3>
 <p><code>m:toFilename(filename, mode='ascii')</code></p>
 <p>This method stores a matrix in a given filename. It also receives an optional argument with <code>ascii</code> or <code>binary</code> (by default <code>ascii</code>). It allows to compress the output file using GZIP, if the filename has '.gz' extension.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="ot">&gt;</span> a:toFilename<span class="ot">(</span><span class="st">&quot;a.mat&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> a:toFilename<span class="ot">(</span><span class="st">&quot;a.mat.gz&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="fromfilename"><span class="header-section-number">2.8.5</span> fromFilename</h3>
+<h3 id="fromfilename"><span class="header-section-number">2.8.4</span> fromFilename</h3>
 <p><code>matrix = matrix.fromFilename(filename)</code></p>
 <p>This method loads a matrix from a given filename, expecting the format used by <code>matrix.toFilename</code> method. It allows to load compressed files using GZIP, if the filename has '.gz' extension.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">.</span>fromFilename<span class="ot">(</span><span class="st">&quot;a.mat&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">.</span>fromFilename<span class="ot">(</span><span class="st">&quot;a.mat.gz&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="totabfilename"><span class="header-section-number">2.8.6</span> toTabFilename</h3>
+<h3 id="totabfilename"><span class="header-section-number">2.8.5</span> toTabFilename</h3>
 <p><code>m:toTabFilename(filename)</code></p>
 <p>This method stores a matrix in a given filename, but without header, and formatting the data to be formatted by lines and spaces, one matrix row per line. It is limited to <strong>bi-dimensional matrices</strong>. It allows to compress the output file using GZIP, if the filename has '.gz' extension.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="ot">&gt;</span> a:toTabFilename<span class="ot">(</span><span class="st">&quot;a.mat&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> a:toTabFilename<span class="ot">(</span><span class="st">&quot;a.mat.gz&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="fromtabfilename"><span class="header-section-number">2.8.7</span> fromTabFilename</h3>
+<h3 id="fromtabfilename"><span class="header-section-number">2.8.6</span> fromTabFilename</h3>
 <p><code>matrix = matrix.fromTabFilename(filename)</code></p>
 <p>This method loads a matrix from a given filename, formatted as done by <code>matrix.toTabFilename</code>. The size of the <code>matrix</code> is computed in a first loop over all the data, so this method needs two passes to load the matrix. It allows to load compressed files using GZIP, if the filename has '.gz' extension.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">.</span>fromTabFilename<span class="ot">(</span><span class="st">&quot;a.mat&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">.</span>fromTabFilename<span class="ot">(</span><span class="st">&quot;a.mat.gz&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="totabstream"><span class="header-section-number">2.8.8</span> toTabStream</h3>
+<h3 id="totabstream"><span class="header-section-number">2.8.7</span> toTabStream</h3>
 <p><code>m:toTabStream(file)</code></p>
 <p>This method appends a matrix in a given file object, following the same format mas <code>m:toTabFilename(...)</code>. This method allows to append several matrices in the same file object (stream), which could be opened using <code>io.open</code>, and could be a standard text file or a gzipped file. The destination file must be opened for writing, otherwise the method will fail with error:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua">stdin:<span class="dv">1</span>: calling <span class="st">'toTabStream'</span> on bad self <span class="ot">(</span>FILE<span class="ot">*</span> expected<span class="ot">,</span> got <span class="kw">nil</span><span class="ot">)</span></code></pre>
@@ -1015,13 +1012,13 @@ binary
  <span class="dv">7</span>           <span class="dv">8</span>           <span class="dv">9</span>         
  <span class="dv">10</span>          <span class="dv">11</span>          <span class="dv">12</span>        
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">7</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0x29e0240</span> data<span class="ot">=</span> <span class="dv">0x299e2a0</span><span class="ot">]</span></code></pre>
-<h3 id="tommap"><span class="header-section-number">2.8.9</span> toMMap</h3>
+<h3 id="tommap"><span class="header-section-number">2.8.8</span> toMMap</h3>
 <p><code>m:toMMap(filename)</code></p>
 <p>Stores the <code>matrix</code> in a file in a binary machine-dependent format, so it could be loaded using mmap function (<code>matrix.fromMMap</code>). The endianism must be the same between machines where matrix is stored/loaded.</p>
-<h3 id="matrix.frommmap"><span class="header-section-number">2.8.10</span> matrix.fromMMap</h3>
+<h3 id="matrix.frommmap"><span class="header-section-number">2.8.9</span> matrix.fromMMap</h3>
 <p><code>matrix = matrix.fromMMap(filename [,write [,shared]])</code></p>
 <p>Loads the <code>matrix</code> from a file in a binary machine-dependent format, by using the mmap function (<code>matrix.toMMap</code>). The endianism must be the same between machines where matrix is stored/loaded. <em>Two additional boolean</em> arguments are allowed. The <strong>second</strong> boolean argument indicates if <em>writing</em> is available, by default it is <code>true</code>. Be careful, if writing is set to <code>false</code>, any attempt of writing will throw a segmentation fault. The <strong>third</strong> boolean argument indicates if the data is <em>shared</em> between different processes, by default it is <code>true</code>. If both arguments are <code>true</code>, any writing will be available to any process which shares this map. Besides, writings will be synchronized in the hard disk (but not instantly). If writing is <code>true</code>, but shared is <code>false</code>, then the memory is mapped as <em>copy-on-write</em>. For more info, see the manual page of mmap function (PROTECT_WRITE, MAP_SHARED and MAP_PRIVATE).</p>
-<h3 id="totable"><span class="header-section-number">2.8.11</span> toTable</h3>
+<h3 id="totable"><span class="header-section-number">2.8.10</span> toTable</h3>
 <p><code>table = m:toTable()</code></p>
 <p>This method returns a plain Lua table (one-dimensional table) which contains the matrix data in <code>row_major</code> order, as expected by <code>matrix</code> constructors.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> a <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span>
@@ -1033,8 +1030,8 @@ binary
 <span class="ot">&gt;</span> t <span class="ot">=</span> a:toTable<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="fu">table.concat</span><span class="ot">(</span>t<span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">)</span>
 <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">4</span> <span class="dv">5</span> <span class="dv">6</span></code></pre>
-<h3 id="read"><span class="header-section-number">2.8.12</span> read</h3>
-<h3 id="write"><span class="header-section-number">2.8.13</span> write</h3>
+<h3 id="read"><span class="header-section-number">2.8.11</span> read</h3>
+<h3 id="write"><span class="header-section-number">2.8.12</span> write</h3>
 <h2 id="low-level-matrix-access"><span class="header-section-number">2.9</span> Low-level matrix access</h2>
 <p>These methods allows raw accessing of matrix components.</p>
 <h3 id="size"><span class="header-section-number">2.9.1</span> size</h3>
@@ -2230,40 +2227,7 @@ w2  matrix</code></pre>
 <p>One time the component is build by using a trainer instance, the trainer exposes two interesting methods <code>trainer:component(COMPONENT_NAME_STRING)</code> which returns the component given its name, and <code>trainer:weights(WEIGTHS_NAME_STRING)</code> which returns the connection weigths object given its weigths_name attribute.</p>
 <p>More info about <code>trainable.supervised_trainer</code> doing:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span>trainable<span class="ot">.</span>supervised_trainer<span class="ot">)</span></code></pre>
-<h3 id="load-and-save"><span class="header-section-number">9.3.2</span> Load and save</h3>
-<p>Two save/load schemes are implemented for all-all MLPs. The first is related to the component all-all (generated throught function <code>ann.mlp.all_all.generate</code>). The second is related to the <code>trainable.supervised_trainer</code> object, and will be detailed in following sections.</p>
-<h4 id="all-all-component-save-and-load"><span class="header-section-number">9.3.2.1</span> All-All component save and load</h4>
-<p><code>ann.mlp.all_all.load</code> and <code>ann.mlp.all_all.save</code></p>
-<p>This two functions can store and load from a file the component generated via <code>ann.mlp.all_all.generate</code> function. It only works with this kind of object. The save function has the precondition of a build component. The load function loads the weights and returns a built component.</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- saves weights using binary option and also keep weights</span>
-<span class="co">-- of previous iteration (for momentum term)</span>
-ann<span class="ot">.</span>mlp<span class="ot">.</span>all_all<span class="ot">.</span>save<span class="ot">(</span>thenet<span class="ot">,</span> <span class="st">&quot;net_filename.net&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">)</span>
-<span class="co">-- saves weights using ascii option</span>
-ann<span class="ot">.</span>mlp<span class="ot">.</span>all_all<span class="ot">.</span>save<span class="ot">(</span>thenet<span class="ot">,</span> <span class="st">&quot;net_filename.net&quot;</span><span class="ot">,</span> <span class="st">&quot;ascii&quot;</span><span class="ot">)</span>
-
-<span class="co">-- loads weights from a filename, and returns a built component</span>
-thenet <span class="ot">=</span> ann<span class="ot">.</span>mlp<span class="ot">.</span>all_all<span class="ot">.</span>load<span class="ot">(</span><span class="st">&quot;net_filename.net&quot;</span><span class="ot">)</span>
-
-<span class="co">-- in any case, it is possible to instantiate a trainer, with MSE loss function</span>
-<span class="co">-- asking the component for the number of output units, and with 32 bunch_size</span>
-<span class="co">-- parameter</span>
-trainer <span class="ot">=</span> trainable<span class="ot">.</span>supervised_trainer<span class="ot">(</span>thenet<span class="ot">,</span>
-                                       ann<span class="ot">.</span>loss<span class="ot">.</span>mse<span class="ot">(</span>thenet:get_output_size<span class="ot">()),</span>
-                       <span class="dv">32</span><span class="ot">)</span></code></pre>
-<h4 id="save-and-load-via-trainable.supervised_trainer"><span class="header-section-number">9.3.2.2</span> Save and load via trainable.supervised_trainer</h4>
-<p>Save and load via <code>trainable</code> writes to disk the model, weights, loss function, and bunch size (note that this list could be larger in the future). The object must be at build state before save, and load returns a built <code>trainable</code> object:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua">thenet  <span class="ot">=</span> any ann component <span class="ot">(</span>even an instance of ann<span class="ot">.</span>mlp<span class="ot">.</span>all_all<span class="ot">)</span>
-trainer <span class="ot">=</span> trainable<span class="ot">.</span>supervised_trainer<span class="ot">(</span>thenet<span class="ot">,</span> loss_function<span class="ot">,</span> bunch_size<span class="ot">)</span>
-trainer:build<span class="ot">()</span>
-
-<span class="co">-- save method</span>
-trainer:save<span class="ot">(</span><span class="st">&quot;net_filename.net&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">)</span>
-
-<span class="co">-- load method, loss function, bunch_size and optimizer could be overwritten</span>
-<span class="co">-- optionally. If not given the load method uses which objects saved at the</span>
-<span class="co">-- file.</span>
-trainer <span class="ot">=</span> trainable<span class="ot">.</span>supervised_trainer<span class="ot">.</span>load<span class="ot">(</span><span class="st">&quot;net_filename.net&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="loss-functions-ann.loss"><span class="header-section-number">9.3.3</span> Loss functions: ann.loss</h3>
+<h3 id="loss-functions-ann.loss"><span class="header-section-number">9.3.2</span> Loss functions: ann.loss</h3>
 <p>The loss function is used to train the ANNs via gradient descent algorithm. Trainer objects needs an instance of a loss function to perform training, being a very useful abstraction of standard training procedures.</p>
 <p>Detailed information about loss functions is in:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua">april_help<span class="ot">(</span>ann<span class="ot">.</span>loss<span class="ot">)</span></code></pre>
@@ -2276,7 +2240,7 @@ trainer <span class="ot">=</span> trainable<span class="ot">.</span>supervised_t
 <li><p><code>ann.loss.cross_entropy(SIZE)</code> returns an instance of the two-class cross-entropy. It only works with <code>log_logistic</code> output activation function. It is based on Kullback-Leibler divergence.</p></li>
 <li><p><code>ann.loss.multi_class_cross_entropy(SIZE)</code> returns an instance of the multi-class cross-entropy. The parameter must be <code>SIZE&gt;2</code>, so for two-class problems only one output unit with cross-entropy is needed. It only works with <code>log_logistic</code> or <code>log_softmax</code> output activation function (its better to use <code>log_softmax</code>). It is based on Kullback-Leibler divergence.</p></li>
 </ul>
-<h3 id="ann.optimizer"><span class="header-section-number">9.3.4</span> ann.optimizer</h3>
+<h3 id="ann.optimizer"><span class="header-section-number">9.3.3</span> ann.optimizer</h3>
 <p>The optimizer is an object which implements the learning algorithm. Every class in <code>ann.optimizer</code> is an optimizer. Several learning hyperparameters are available, depending in the selected optimizer. This learning hyperparameters are known as <em>options</em>, and could be set <strong>globally</strong> (to all the connection weight layers of the ANN), or <strong>layerwise</strong> (to a concrete connection weights object, identified by its name). Optimizers implement the following API:</p>
 <ul>
 <li><p><code>other = optimizer:clone()</code>: returns a deep copy of the caller object.</p></li>
@@ -2286,7 +2250,7 @@ trainer <span class="ot">=</span> trainable<span class="ot">.</span>supervised_t
 <li><p><code>value = optimizer:get_layerwise_option(layer_name, option_name)</code>: returns the <em>layerwise</em> option of the given.</p></li>
 <li><p><code>value = optimizer:get_option_of(layer_name, option_name)</code>: returns the option which is applicable to the given <code>layer_name</code>. If a <em>layerwise</em> option was previously defined, the method returns its value. Otherwise, the value of the <em>global</em> option will be returned.</p></li>
 </ul>
-<h4 id="ann.optimizer.sgd"><span class="header-section-number">9.3.4.1</span> ann.optimizer.sgd</h4>
+<h4 id="ann.optimizer.sgd"><span class="header-section-number">9.3.3.1</span> ann.optimizer.sgd</h4>
 <p>Different <code>optimizer</code> objects are implemented. They train the neural network following different algorithms which rely in the computation of gradients done by ANN components. Them incorporate regularization and momentum hyperparameters. They options are algorithm dependentendt. In case of <em>Stochastic Gradient Descent</em>, the options are:</p>
 <ul>
 <li><p><code>learning_rate</code>: the learning rate controls the portion of the gradient used to update the weights. This value is smoothed depending in the <code>bunch_size</code> and in the number <code>K</code> of times that a weight connections object is shared between different components. The smoothing value: <code>learning_rate/sqrt(bunch_size+K)</code></p></li>
@@ -2298,7 +2262,7 @@ trainer <span class="ot">=</span> trainable<span class="ot">.</span>supervised_t
 <p>The algorithm uses the following learning rule:</p>
 <p><code>w = (1 - weight_decay)*w' + momentum*(w' - w'') + lr'*grad(L)/grad(w')</code></p>
 <p>where <code>w</code>, <code>w'</code> and <code>w''</code> are the weight values at next, current, and previous iterations; <code>lr'</code> is the <code>learning_rate</code> smoothed by the <code>sqrt</code>, and <code>grad(L)/grad(w')</code> is the loss function gradient at the given weight.</p>
-<h3 id="trainer-set-and-get-of-hyperparameters"><span class="header-section-number">9.3.5</span> Trainer set and get of hyperparameters</h3>
+<h3 id="trainer-set-and-get-of-hyperparameters"><span class="header-section-number">9.3.4</span> Trainer set and get of hyperparameters</h3>
 <p>The hyperparemters of <code>optimizer</code> objects can be modified by the <code>trainer</code> object:</p>
 <ul>
 <li><p><code>trainer:set_option(name,value)</code>: sets a global learning option value.</p></li>
@@ -2414,16 +2378,6 @@ trainer:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&
 w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 ...       ...       ...</code></pre>
 <p>where <code>w(a,b)</code> is the weight which connects input <code>a</code> with output <code>b</code>. Be sure that your matrices has this format.</p>
-<h3 id="save-and-load-of-components"><span class="header-section-number">9.5.5</span> Save and load of components</h3>
-<p>The best way to save a component is by using an instance of <code>trainable.supervised_trained</code>:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> trainer <span class="ot">=</span> trainable<span class="ot">.</span>supervised_trainer<span class="ot">(</span>c<span class="ot">)</span>:save<span class="ot">(</span><span class="st">&quot;ann.net&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">)</span>
-<span class="ot">&gt;</span> c <span class="ot">=</span> trainable<span class="ot">.</span>supervised_trainer<span class="ot">.</span>load<span class="ot">(</span><span class="st">&quot;ann.net&quot;</span><span class="ot">)</span>:get_component<span class="ot">()</span></code></pre>
-<p>However, it is possible to save the components <em>in their own</em> using the methods <code>to_lua_string()</code>, which return a Lua string with the composition necessary to construct the objects, and the method <code>c:copy_weights()</code> which returns the same weights_table as the <code>build</code> method. The Lua string and the weights could be stored at a file, and loaded after.</p>
-<p>The following functions implement this functionality:</p>
-<ul>
-<li><p><code>ann.save(component, filename)</code></p></li>
-<li><p><code>component = ann.load(filename)</code></p></li>
-</ul>
 <h2 id="components-list"><span class="header-section-number">9.6</span> Components list</h2>
 <p>The ANN models are modular components which can be sorted in several ways to produce different topologies.</p>
 <h3 id="basic-components"><span class="header-section-number">9.6.1</span> Basic components</h3>
@@ -3346,26 +3300,9 @@ encoded_dataset <span class="ot">=</span> trainer:use_dataset<span class="ot">(<
                <span class="ot">}</span></code></pre>
 <p>Once the <code>build</code> method is called, it is recommended to not modify the structure of the ANN component, if you need so, after your modifications the <code>build</code> method must be called again. The connection weights <strong>must</strong> be modified after calling <code>build</code>, initializing them in some way. Another possibility is to deserialize a previously serialized <code>trainer</code>.</p>
 <h3 id="serializationdeserialization"><span class="header-section-number">14.2.4</span> Serialization/deserialization</h3>
-<p>It is possible to save a <code>trainer</code> object, always in <code>built</code> state.</p>
-<h4 id="save"><span class="header-section-number">14.2.4.1</span> save</h4>
-<p><code>trainer:save(filename [, format=&quot;binary&quot;] )</code></p>
-<p>Saves the current trainer state, which includes:</p>
-<ul>
-<li><p>The ANN components structure.</p></li>
-<li><p>The connection weight matrices.</p></li>
-<li><p>The given bunch-size (if any).</p></li>
-<li><p>The given loss function (if any).</p></li>
-<li><p>The optimizer state.</p></li>
-</ul>
-<p>The <code>format</code> argument is <strong>optional</strong> and indicates which format must be used to save matrices, and it could be <code>&quot;ascii&quot;</code> or <code>&quot;binary&quot;</code>. By default is <code>&quot;binary&quot;</code>, because saves the matrices without precision loss.</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> trainer:save<span class="ot">(</span><span class="st">&quot;mytrainer-binary.net&quot;</span><span class="ot">)</span>
-<span class="ot">&gt;</span> trainer:save<span class="ot">(</span><span class="st">&quot;mytrainer-ascii.net&quot;</span><span class="ot">,</span> <span class="st">&quot;ascii&quot;</span><span class="ot">)</span></code></pre>
-<h4 id="load"><span class="header-section-number">14.2.4.2</span> load</h4>
-<p>`trainer = trainable.supervised_trainer.load(filename, [...] )</p>
-<p>This function loads a previously saved trainer. It loads all the saved info, including bunch-size, loss function, weights, ANN components structure, and optimizer state. But it is possible to overwrite this info with the same additional arguments as the constructor:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua">load<span class="ot">(</span>filename<span class="ot">,</span> <span class="ot">[,</span> loss_function <span class="ot">[,</span> bunch_size <span class="ot">[,</span> optimizer <span class="ot">]</span> <span class="ot">]</span> <span class="ot">]</span> <span class="ot">)</span></code></pre>
-<p>A loaded trainer is always in <code>built</code> state.</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> trainer <span class="ot">=</span> trainable<span class="ot">.</span>supervised_trainer<span class="ot">(</span><span class="st">&quot;mytrainer-binary.net&quot;</span><span class="ot">)</span></code></pre>
+<p>It is possible to save a <code>trainer</code> object, always in <code>built</code> state, using <code>util.serialize()</code> and <code>util.deserialize()</code> functions.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> util<span class="ot">.</span>serialize<span class="ot">(</span>trainer<span class="ot">,</span> <span class="st">&quot;mytrainer-binary.net&quot;</span><span class="ot">)</span>
+<span class="ot">&gt;</span> trainer2 <span class="ot">=</span> util<span class="ot">.</span>deserialize<span class="ot">(</span><span class="st">&quot;mytrainer-binary.net&quot;</span><span class="ot">)</span></code></pre>
 <h3 id="connection-weight-methods"><span class="header-section-number">14.2.5</span> Connection weight methods</h3>
 <h4 id="randomize_weights"><span class="header-section-number">14.2.5.1</span> randomize_weights</h4>
 <p><code>trainer:randomize_weights{ ... }</code></p>
@@ -3736,16 +3673,7 @@ c<span class="ot">-</span>w1    instance <span class="dv">0xfcf5b0</span> of ann
                 state<span class="ot">.</span>current_epoch<span class="ot">,</span>
                 state<span class="ot">.</span>train_error<span class="ot">,</span>
                 state<span class="ot">.</span>train_improvement<span class="ot">)</span></code></pre>
-<h4 id="to_lua_string-1"><span class="header-section-number">14.3.1.8</span> to_lua_string</h4>
-<p><code>string = train_func:to_lua_string( [format='binary'] )</code></p>
-<p>This method returns a string with a serialization of the object.</p>
-<h4 id="save-1"><span class="header-section-number">14.3.1.9</span> save</h4>
-<p><code>train_func:save(filename [, format='binary' [, extra=nil ] ])</code></p>
-<p>This method saves the state of the object in the given filename, using the given format. Additionally, a table with extra data could be received, and it will be serialized together with the object. The <code>extra</code> table could contain any standard Lua data type, or objects which has implemented the <code>to_lua_string(format)</code> method. <strong>Note</strong> that this method saves the full state, including the last trained model returned in <em>epoch function</em>.</p>
-<h4 id="load-1"><span class="header-section-number">14.3.1.10</span> load</h4>
-<p><code>train_func,extra = trainable.train_wo_validation.load(filename)</code></p>
-<p>This function loads a previously saved object at the given filename. Additionally, a table with extra data will be returned if it was saved previously. <strong>Note</strong> that this method loads the full state, including the last trained model returned in <em>epoch function</em>.</p>
-<h4 id="code-example"><span class="header-section-number">14.3.1.11</span> Code example</h4>
+<h4 id="code-example"><span class="header-section-number">14.3.1.8</span> Code example</h4>
 <p>Finally, here is a code example showing how to use this class:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> trainer    <span class="ot">=</span> trainable<span class="ot">.</span>supervised_trainer<span class="ot">(</span>thenet<span class="ot">,</span> ann<span class="ot">.</span>loss<span class="ot">.</span>mse<span class="ot">(),</span> <span class="dv">64</span><span class="ot">)</span>
 <span class="ot">&gt;</span> train_func <span class="ot">=</span> trainable<span class="ot">.</span>train_wo_validation<span class="ot">{</span> max_epochs <span class="ot">=</span> <span class="dv">100</span> <span class="ot">}</span>
@@ -3754,19 +3682,19 @@ c<span class="ot">-</span>w1    instance <span class="dv">0xfcf5b0</span> of ann
                <span class="kw">return</span> trainer<span class="ot">,</span>tr
              <span class="kw">end</span><span class="ot">)</span> <span class="kw">do</span>
   <span class="fu">print</span><span class="ot">(</span>train_func:get_state_string<span class="ot">())</span>
-  train_func:save<span class="ot">(</span><span class="st">&quot;training.lua&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">,</span> <span class="ot">{</span> shuffle<span class="ot">=</span>training_data<span class="ot">.</span>shuffle <span class="ot">})</span>
+  util<span class="ot">.</span>serialize<span class="ot">({</span> train_func<span class="ot">,</span> training_data<span class="ot">.</span>shuffle <span class="ot">},</span> <span class="st">&quot;training.lua&quot;</span><span class="ot">)</span>
 <span class="kw">end</span></code></pre>
 <p>The following is an example of loading previously saved object:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> train_func<span class="ot">,</span>extra      <span class="ot">=</span> trainable<span class="ot">.</span>train_wo_validation<span class="ot">.</span>load<span class="ot">(</span><span class="st">&quot;training.lua&quot;</span><span class="ot">)</span>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> train_func<span class="ot">,</span>shuffle    <span class="ot">=</span> util<span class="ot">.</span>deserialize<span class="ot">(</span><span class="st">&quot;training.lua&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> trainer               <span class="ot">=</span> train_func:get_state_table<span class="ot">().</span>last
 <span class="ot">&gt;</span> thenet                <span class="ot">=</span> trainer:get_component<span class="ot">()</span>
-<span class="ot">&gt;</span> training_data<span class="ot">.</span>shuffle <span class="ot">=</span> extra<span class="ot">.</span>shuffle
+<span class="ot">&gt;</span> training_data<span class="ot">.</span>shuffle <span class="ot">=</span> shuffle
 <span class="ot">&gt;</span> <span class="kw">while</span> train_func:<span class="fu">execute</span><span class="ot">(</span><span class="kw">function</span><span class="ot">()</span>
                <span class="kw">local</span> tr <span class="ot">=</span> trainer:train_dataset<span class="ot">(</span>training_data<span class="ot">)</span>
                <span class="kw">return</span> trainer<span class="ot">,</span>tr
              <span class="kw">end</span><span class="ot">)</span> <span class="kw">do</span>
   <span class="fu">print</span><span class="ot">(</span>train_func:get_state_string<span class="ot">())</span>
-  train_func:save<span class="ot">(</span><span class="st">&quot;training.lua&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">,</span> <span class="ot">{</span> shuffle<span class="ot">=</span>training_data<span class="ot">.</span>shuffle <span class="ot">})</span>
+  util<span class="ot">.</span>serialize<span class="ot">({</span> train_func<span class="ot">,</span> training_data<span class="ot">.</span>shuffle <span class="ot">},</span> <span class="st">&quot;training.lua&quot;</span><span class="ot">)</span>
 <span class="kw">end</span></code></pre>
 <h3 id="train_holdout_validation"><span class="header-section-number">14.3.2</span> train_holdout_validation</h3>
 <p><code>trainable.train_holdout_validation</code> class</p>
@@ -3798,7 +3726,7 @@ c<span class="ot">-</span>w1    instance <span class="dv">0xfcf5b0</span> of ann
   <span class="fu">print</span><span class="ot">(</span>train_func:get_state_string<span class="ot">())</span>
   <span class="kw">local</span> state <span class="ot">=</span> train_func:get_state_table<span class="ot">()</span>
   <span class="kw">if</span> state<span class="ot">.</span>best_epoch <span class="ot">==</span> state<span class="ot">.</span>current_epoch <span class="kw">then</span>
-    train_func:save<span class="ot">(</span><span class="st">&quot;training.lua&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">,</span> <span class="ot">{</span>shuffle<span class="ot">=</span>training_data<span class="ot">.</span>shuffle<span class="ot">})</span>
+    util<span class="ot">.</span>serialize<span class="ot">({</span> train_func<span class="ot">,</span> training_data<span class="ot">.</span>shuffle <span class="ot">},</span> <span class="st">&quot;training.lua&quot;</span><span class="ot">)</span>
   <span class="kw">end</span>
 <span class="kw">end</span></code></pre>
 <h4 id="set_param-1"><span class="header-section-number">14.3.2.3</span> set_param</h4>
@@ -3831,16 +3759,7 @@ c<span class="ot">-</span>w1    instance <span class="dv">0xfcf5b0</span> of ann
                 state<span class="ot">.</span>validation_error<span class="ot">,</span>
                 state<span class="ot">.</span>best_epoch<span class="ot">,</span>
                 state<span class="ot">.</span>best_val_error<span class="ot">)</span></code></pre>
-<h4 id="to_lua_string-2"><span class="header-section-number">14.3.2.8</span> to_lua_string</h4>
-<p><code>string = train_func:to_lua_string( [format='binary'] )</code></p>
-<p>This method returns a string with a serialization of the object.</p>
-<h4 id="save-2"><span class="header-section-number">14.3.2.9</span> save</h4>
-<p><code>train_func:save(filename [, format='binary' [, extra=nil ] ])</code></p>
-<p>This method saves the state of the object in the given filename, using the given format. Additionally, a table with extra data could be received, and it will be serialized together with the object. The <code>extra</code> table could contain any standard Lua data type, or objects which has implemented the <code>to_lua_string(format)</code> method. <strong>Note</strong> that this method saves the full state, including the last trained model returned in <em>epoch function</em>, and the best trained model. <strong>Note</strong> that the <code>stopping_criterion</code> field is serialized by <code>save</code> method storing the function bytecode plus its upvalues, in order to <code>load</code> it in the same state.</p>
-<h4 id="load-2"><span class="header-section-number">14.3.2.10</span> load</h4>
-<p><code>train_func,extra = trainable.train_holdout_validation.load(filename)</code></p>
-<p>This function loads a previously saved object at the given filename. Additionally, a table with extra data will be returned if it was saved previously. <strong>Note</strong> that this method loads the full state, including the last trained model returned in <em>epoch function</em>, the best trained model, and the <code>stopping_criterion</code> function with its upvalues.</p>
-<h4 id="code-example-1"><span class="header-section-number">14.3.2.11</span> Code example</h4>
+<h4 id="code-example-1"><span class="header-section-number">14.3.2.8</span> Code example</h4>
 <p>Finally, here is a code example showing how to use this class:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> trainer    <span class="ot">=</span> trainable<span class="ot">.</span>supervised_trainer<span class="ot">(</span>thenet<span class="ot">,</span> ann<span class="ot">.</span>loss<span class="ot">.</span>mse<span class="ot">(),</span> <span class="dv">64</span><span class="ot">)</span>
 <span class="ot">&gt;</span> criterion  <span class="ot">=</span> trainable<span class="ot">.</span>stopping_criteria<span class="ot">.</span>make_max_epochs_wo_imp_relative<span class="ot">(</span><span class="dv">2</span><span class="ot">)</span>
@@ -3856,7 +3775,7 @@ c<span class="ot">-</span>w1    instance <span class="dv">0xfcf5b0</span> of ann
   <span class="fu">print</span><span class="ot">(</span>train_func:get_state_string<span class="ot">())</span>
   <span class="kw">local</span> state <span class="ot">=</span> train_func:get_state_table<span class="ot">()</span>
   <span class="kw">if</span> state<span class="ot">.</span>best_epoch <span class="ot">==</span> state<span class="ot">.</span>current_epoch <span class="kw">then</span>
-    train_func:save<span class="ot">(</span><span class="st">&quot;training.lua&quot;</span><span class="ot">,</span> <span class="st">&quot;binary&quot;</span><span class="ot">,</span> <span class="ot">{</span>shuffle<span class="ot">=</span>training_data<span class="ot">.</span>shuffle<span class="ot">})</span>
+    util<span class="ot">.</span>serialize<span class="ot">({</span> train_func<span class="ot">,</span> training_data<span class="ot">.</span>shuffle <span class="ot">},</span> <span class="st">&quot;training.lua&quot;</span><span class="ot">)</span>
   <span class="kw">end</span>
 <span class="kw">end</span></code></pre>
 <h2 id="stopping-criteria-1"><span class="header-section-number">14.4</span> Stopping criteria</h2>
@@ -4012,16 +3931,7 @@ c<span class="ot">-</span>w1    instance <span class="dv">0xfcf5b0</span> of ann
 <p>Modifies the seed, see the constructor.</p>
 <p><code>obj:seed(table)</code></p>
 <p>Modifies the seed, see the constructor.</p>
-<h3 id="totable-1"><span class="header-section-number">15.2.10</span> toTable</h3>
-<p><code>table = obj:toTable()</code></p>
-<p>Serializes the object state to a table.</p>
-<h3 id="fromtable"><span class="header-section-number">15.2.11</span> fromTable</h3>
-<p><code>obj:fromTable(table)</code></p>
-<p>Loads the object state from the given table.</p>
-<h3 id="to_lua_string-3"><span class="header-section-number">15.2.12</span> to_lua_string</h3>
-<p><code>string = obj:to_lua_string()</code></p>
-<p>Returns a Lua string which when loaded is an instance of the current random object.</p>
-<h3 id="clone-5"><span class="header-section-number">15.2.13</span> clone</h3>
+<h3 id="clone-5"><span class="header-section-number">15.2.10</span> clone</h3>
 <p><code>another = obj:clone()</code></p>
 <p>Returns a <em>deep copy</em> of the caller object.</p>
 <h1 id="autodiff-package"><span class="header-section-number">16</span> <code>autodiff</code> package</h1>
@@ -4319,7 +4229,33 @@ w : matrixDouble
 <h2 id="introduction-13"><span class="header-section-number">19.1</span> Introduction</h2>
 <p>Package <code>stats</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.stats)</code>.</p>
 <p>This package contains utilities for statistical purposes.</p>
-<h2 id="mean-and-variance-class"><span class="header-section-number">19.2</span> Mean and variance class</h2>
+<h2 id="matrix-functions"><span class="header-section-number">19.2</span> Matrix functions</h2>
+<h3 id="stats.amean"><span class="header-section-number">19.2.1</span> stats.amean</h3>
+<p><code>result = stats.amean(m[, dim])</code></p>
+<h3 id="stats.gmean"><span class="header-section-number">19.2.2</span> stats.gmean</h3>
+<p><code>result = stats.gmean(m[, dim])</code></p>
+<h3 id="stats.hmean"><span class="header-section-number">19.2.3</span> stats.hmean</h3>
+<p><code>result = stats.hmean(m[, dim])</code></p>
+<h3 id="stats.var"><span class="header-section-number">19.2.4</span> stats.var</h3>
+<p><code>result = stats.var(m[, dim])</code></p>
+<h3 id="stats.std"><span class="header-section-number">19.2.5</span> stats.std</h3>
+<p><code>result = stats.std(m[, dim])</code></p>
+<h3 id="stats.acf"><span class="header-section-number">19.2.6</span> stats.acf</h3>
+<p><code>result,lags = stats.acf(m[, { lag_max, lag_step, cor }])</code></p>
+<h3 id="stats.cov"><span class="header-section-number">19.2.7</span> stats.cov</h3>
+<p><code>result = stats.cov(x[, y[, { centered, true_mean }]])</code></p>
+<h3 id="stats.cor"><span class="header-section-number">19.2.8</span> stats.cor</h3>
+<p><code>result = stats.cor(x[, y[, { centered }]])</code></p>
+<h3 id="stats.percentile"><span class="header-section-number">19.2.9</span> stats.percentile</h3>
+<p><code>r1,r2,... = stats.percentile(m, p1, p2, ...)</code></p>
+<h3 id="stats.center"><span class="header-section-number">19.2.10</span> stats.center</h3>
+<p><code>result,center = stats.center(m[, center])</code></p>
+<h3 id="stats.standardize"><span class="header-section-number">19.2.11</span> stats.standardize</h3>
+<p><code>result,center,scale = stats.standardize(m[,{ center, scale }])</code></p>
+<h3 id="stats.summary"><span class="header-section-number">19.2.12</span> stats.summary</h3>
+<p><code>tbl = stats.summary(m)</code></p>
+<h2 id="running-measures"><span class="header-section-number">19.3</span> Running measures</h2>
+<h3 id="mean-and-variance-class"><span class="header-section-number">19.3.1</span> Mean and variance class</h3>
 <p>stats.running.mean_var`</p>
 <p>This class is useful to compute mean and variance over a large number of elements in an efficient way, following (this method)[http://www.johndcook.com/standard_deviation.html] to avoid instability. This class has the following methods:</p>
 <ul>
@@ -4344,8 +4280,13 @@ w : matrixDouble
 <span class="dv">8.25</span>    <span class="dv">50.785714285714</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>obj:size<span class="ot">())</span>
 <span class="dv">8</span></code></pre>
-<h2 id="bootstrapping-and-confidence-intervals"><span class="header-section-number">19.3</span> Bootstrapping and confidence intervals</h2>
-<h3 id="boot"><span class="header-section-number">19.3.1</span> boot</h3>
+<h2 id="combinatorial"><span class="header-section-number">19.4</span> Combinatorial</h2>
+<h3 id="stats.comb"><span class="header-section-number">19.4.1</span> stats.comb</h3>
+<p><code>result = stats.comb(n,k)</code></p>
+<h3 id="stats.log_comb"><span class="header-section-number">19.4.2</span> stats.log_comb</h3>
+<p><code>result = stats.log_comb(n,k)</code></p>
+<h2 id="bootstrapping-and-confidence-intervals"><span class="header-section-number">19.5</span> Bootstrapping and confidence intervals</h2>
+<h3 id="boot"><span class="header-section-number">19.5.1</span> boot</h3>
 <p><code>table = stats.boot{ ... }</code></p>
 <p>This function receives a data sample, performs a random resampling of the data and gives it to a statistic function. The procedure is repeated several times (bootstrapping technique), and the function returns a table with the statistics computed for all the repetitions.</p>
 <p>The function receives a table with this fields:</p>
@@ -4375,15 +4316,15 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="ot">}</span>
 <span class="co">-- the 95% confidence interval is computed, being the range [a,b]</span>
 <span class="kw">local</span> a<span class="ot">,</span>b <span class="ot">=</span> stats<span class="ot">.</span>boot<span class="ot">.</span>ci<span class="ot">(</span>resampled_data<span class="ot">,</span> <span class="dv">0.95</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">)</span></code></pre>
-<h3 id="boot.ci"><span class="header-section-number">19.3.2</span> boot.ci</h3>
+<h3 id="boot.ci"><span class="header-section-number">19.5.2</span> boot.ci</h3>
 <p><code>a,b = stats.boot.ci(data [, confidence=0.95 [, pos=1 ]])</code></p>
 <p>This function receives a table with data computed by <code>stats.boot</code> and returns the confidence interval for the given <code>confidence</code> value and the given statistic function position. It returns two numbers, the left limit, and the right limit, being the interval <code>[a,b]</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- the 95% confidence interval [a,b] of sample mean</span>
 <span class="kw">local</span> a<span class="ot">,</span>b <span class="ot">=</span> stats<span class="ot">.</span>boot<span class="ot">.</span>ci<span class="ot">(</span>resampled_data<span class="ot">,</span> <span class="dv">0.95</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">)</span>
 <span class="co">-- the 95% confidence interval [a,b] of sample variance</span>
 <span class="kw">local</span> a<span class="ot">,</span>b <span class="ot">=</span> stats<span class="ot">.</span>boot<span class="ot">.</span>ci<span class="ot">(</span>resampled_data<span class="ot">,</span> <span class="dv">0.95</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">)</span></code></pre>
-<h2 id="principal-components-analysis"><span class="header-section-number">19.4</span> Principal Components Analysis</h2>
-<h3 id="pca.center_by_pattern"><span class="header-section-number">19.4.1</span> pca.center_by_pattern</h3>
+<h2 id="principal-components-analysis"><span class="header-section-number">19.6</span> Principal Components Analysis</h2>
+<h3 id="pca.center_by_pattern"><span class="header-section-number">19.6.1</span> pca.center_by_pattern</h3>
 <p><code>matrix = stats.pca.center_by_pattern(matrix)</code></p>
 <p>This function modifies <strong>in-place</strong> the given <code>matrix</code>, centering all the patterns to have zero-mean. The patterns must be ordered by rows, and the features by columns. The function returns the same <code>matrix</code> as given.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- four patterns, 6 features</span>
@@ -4407,7 +4348,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="ot">-</span><span class="dv">1.19209e-07</span>
 <span class="ot">-</span><span class="dv">1.39078e-07</span>
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">4</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> row_major <span class="ot">[</span><span class="dv">0x2519460</span> data<span class="ot">=</span> <span class="dv">0x2491bd0</span><span class="ot">]</span></code></pre>
-<h3 id="pca"><span class="header-section-number">19.4.2</span> pca</h3>
+<h3 id="pca"><span class="header-section-number">19.6.2</span> pca</h3>
 <p><code>U,S,VT = stats.pca(matrix)</code></p>
 <p>This function implements standard PCA algorithm, based on covariance matrix computation, and Singular Values Decomposition (SVD). The function receives a <code>matrix</code>, where features are columns, and data samples are by rows, that is, for <code>M</code> patterns and <code>N</code> features, the <code>matrix</code> will be of <code>MxN</code> size. The function needs that input <code>matrix</code> was normalized, normally by centering the mean of each pattern (for example, using <code>stats.pca.center_by_pattern(...)</code> function, or other normalization depending in the task, see <a href="http://ufldl.stanford.edu/wiki/index.php/Data_Preprocessing">UFLDL Tutorial</a> for more information about data normalization).</p>
 <p>The function return three <code>matrix</code> objects, where:</p>
@@ -4420,7 +4361,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="ot">&gt;</span> m <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10000</span><span class="ot">,</span><span class="dv">100</span><span class="ot">)</span>:uniformf<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
 <span class="ot">&gt;</span> m <span class="ot">=</span> stats<span class="ot">.</span>pca<span class="ot">.</span>center_by_pattern<span class="ot">(</span>m<span class="ot">)</span>
 <span class="ot">&gt;</span> U<span class="ot">,</span>S<span class="ot">,</span>VT <span class="ot">=</span> stats<span class="ot">.</span>pca<span class="ot">(</span>m<span class="ot">)</span></code></pre>
-<h3 id="pca.threshold"><span class="header-section-number">19.4.3</span> pca.threshold</h3>
+<h3 id="pca.threshold"><span class="header-section-number">19.6.3</span> pca.threshold</h3>
 <p><code>i,s_i,s_mass = stats.pca.threshold(S [,mass=0.99] )</code></p>
 <p>This function computes the cutting threshold for a given <code>S</code> vector with the singular values sorted in decreasing order. It receives the matrix, and an <strong>optional</strong> number with the probability mass which you want to retain, by default it is <code>mass=0.99</code>. The function computes three values:</p>
 <ul>
@@ -4434,7 +4375,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="dv">65</span>  <span class="dv">0.079482264816761</span>   <span class="dv">0.69391569135546</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> stats<span class="ot">.</span>pca<span class="ot">.</span>threshold<span class="ot">(</span>S<span class="ot">)</span>
 <span class="dv">97</span>  <span class="dv">0.06935129314661</span>    <span class="dv">0.98337004707581</span></code></pre>
-<h3 id="pca.whitening"><span class="header-section-number">19.4.4</span> pca.whitening</h3>
+<h3 id="pca.whitening"><span class="header-section-number">19.6.4</span> pca.whitening</h3>
 <p><code>matrix = stats.pca.whitening(X, U, S [, epsilon=0.0] )</code></p>
 <p>This function implments <a href="http://ufldl.stanford.edu/wiki/index.php/Implementing_PCA/Whitening">PCA whitening</a>, given a data <code>matrix</code> <code>X</code> (patterns by rows, features by columns), the <code>U</code> and <code>S</code> <code>matrix</code> objects returned by <code>stats.pca(X)</code>, and an <strong>optional</strong> regularization value <code>epsilon</code> which by default is <code>epsilon=0.0</code>. The function returns a <strong>new allocated</strong> <code>matrix</code>, result of applying the whitening process.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- loading digits from TEST/digitos/digits.png</span>
@@ -4458,7 +4399,7 @@ Large matrix<span class="ot">,</span> <span class="kw">not</span> printed to dis
 Large matrix<span class="ot">,</span> <span class="kw">not</span> printed to display
 <span class="ot">#</span> Matrix of size <span class="ot">[</span><span class="dv">1000</span><span class="ot">,</span><span class="dv">100</span><span class="ot">]</span> <span class="ot">[</span><span class="dv">0xe5c070</span> data<span class="ot">=</span> <span class="dv">0xe5c140</span><span class="ot">]</span></code></pre>
 <p>See also documentation of <code>ann.components.pca_whitening</code> (when available).</p>
-<h3 id="zca.whitening"><span class="header-section-number">19.4.5</span> zca.whitening</h3>
+<h3 id="zca.whitening"><span class="header-section-number">19.6.5</span> zca.whitening</h3>
 <p><code>X = stats.zca.whitening(X,U,S,epsilon)</code></p>
 <p>This function receives the same arguments as <code>stats.pca.whitening</code>, but instead of do a PCA whitening, it computes a ZCA whitening. In this case, the output is the given <code>matrix</code> <code>X</code>, so, the computation is done <strong>in-place</strong>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- ZCA whitening</span>
@@ -4467,7 +4408,7 @@ Large matrix<span class="ot">,</span> <span class="kw">not</span> printed to dis
 <span class="ot">&gt;</span> aux <span class="ot">=</span> data_whitened:clone<span class="ot">(</span><span class="st">&quot;row_major&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> sw <span class="kw">in</span> aux:sliding_window<span class="ot">()</span>:iterate<span class="ot">()</span> <span class="kw">do</span> sw:adjust_range<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">1</span><span class="ot">)</span> <span class="kw">end</span>
 <span class="ot">&gt;</span> ImageIO<span class="ot">.</span>write<span class="ot">(</span>Image<span class="ot">(</span>aux<span class="ot">),</span> <span class="st">&quot;digits-whitened.png&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="pca.gs_pca"><span class="header-section-number">19.4.6</span> pca.gs_pca</h3>
+<h3 id="pca.gs_pca"><span class="header-section-number">19.6.6</span> pca.gs_pca</h3>
 <p><code>T,P,R = stats.pca.gs_pca{ ... }</code></p>
 <p><strong>WARNING</strong> this implementation is in experimental stage.</p>
 <p>Implementation of PCA-GS algorithm, an iterative efficient algorithm for PCA computation. This code is translated from GSL CBLAS implementation of the paper <em><a href="http://arxiv.org/pdf/0811.1081.pdf">Parallel GPU Implementation of Iterative PCA Algorithms, M. Andrecut</a></em>. The function receives a table with the following fields:</p>
@@ -4483,7 +4424,7 @@ Large matrix<span class="ot">,</span> <span class="kw">not</span> printed to dis
 <li><p>The <code>P</code> loads matrix, with size NxK.</p></li>
 <li><p>The <code>R</code> residuals matrix, with size MxN.</p></li>
 </ul>
-<h2 id="confusion_matrix"><span class="header-section-number">19.5</span> confusion_matrix</h2>
+<h2 id="confusion_matrix"><span class="header-section-number">19.7</span> confusion_matrix</h2>
 <p><code>stats.confusion_matrix</code></p>
 <h1 id="stats.mi-package"><span class="header-section-number">20</span> <code>stats.MI</code> package</h1>
 <h2 id="introduction-14"><span class="header-section-number">20.1</span> Introduction</h2>
@@ -4560,9 +4501,20 @@ Large matrix<span class="ot">,</span> <span class="kw">not</span> printed to dis
 <p>List of utilities added to Lua for scripting purposes.</p>
 <h2 id="functions"><span class="header-section-number">22.2</span> Functions</h2>
 <p>Package <code>util</code> could be loaded via the standalone binary, or in Lua with <code>require(&quot;aprilann.util)</code>.</p>
-<h3 id="functional-programming-extensions"><span class="header-section-number">22.2.1</span> Functional programming extensions</h3>
+<h3 id="serialization-and-deserialization-of-objects"><span class="header-section-number">22.2.1</span> Serialization and deserialization of objects</h3>
+<h4 id="util.serialize"><span class="header-section-number">22.2.1.1</span> util.serialize</h4>
+<p><code>str = util.serialize(obj)</code></p>
+<p><code>util.serialize(obj, filename)</code></p>
+<p><code>util.serialize(obj, stream)</code></p>
+<h4 id="util.deserialize"><span class="header-section-number">22.2.1.2</span> util.deserialize</h4>
+<p><code>obj = util.deserialize(str)</code></p>
+<p><code>obj = util.deserialize(filename)</code></p>
+<p><code>obj = util.deserialize(stream)</code></p>
+<h4 id="util.to_lua_string"><span class="header-section-number">22.2.1.3</span> util.to_lua_string</h4>
+<p><code>str = util.to_lua_string(obj, format)</code></p>
+<h3 id="functional-programming-extensions"><span class="header-section-number">22.2.2</span> Functional programming extensions</h3>
 <p>Lua ha been extended by the addition of new functions which works on the top of Lua iterators. Basic concepts as <em>map</em>, <em>reduce</em>, and <em>filter</em> has been implemented.</p>
-<h4 id="bind-1"><span class="header-section-number">22.2.1.1</span> bind</h4>
+<h4 id="bind-1"><span class="header-section-number">22.2.2.1</span> bind</h4>
 <p><code>func = bind(function, ...)</code></p>
 <p>Allow to freeze any of the positional arguments of any function. The arguments of <code>bind</code> can be <code>nil</code>, and the returned function would merge its arguments with the list given to <code>bind</code> filling <code>nil</code> gaps adequately.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> f <span class="ot">=</span> bind<span class="ot">(</span>math<span class="ot">.</span>add<span class="ot">,</span> <span class="dv">2</span><span class="ot">)</span>
@@ -4571,7 +4523,7 @@ Large matrix<span class="ot">,</span> <span class="kw">not</span> printed to dis
 <span class="ot">&gt;</span> f <span class="ot">=</span> bind<span class="ot">(</span>math<span class="ot">.</span>div<span class="ot">,</span> <span class="kw">nil</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> f<span class="ot">(</span><span class="dv">6</span><span class="ot">)</span>
 <span class="dv">2</span></code></pre>
-<h4 id="reduce"><span class="header-section-number">22.2.1.2</span> reduce</h4>
+<h4 id="reduce"><span class="header-section-number">22.2.2.2</span> reduce</h4>
 <p><code>whatever = reduce(function, initial_value, iterator)</code></p>
 <p>The <code>reduce</code> function applies a <code>function</code> operator by pairs of values, the first argument is the accumulated value of the reduction until current iteration, and the second argument is value at current iteration. If the iterator returns two or more elements every time it is called, the second will be taken.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> value <span class="ot">=</span> reduce<span class="ot">(</span><span class="fu">math.min</span><span class="ot">,</span> math<span class="ot">.</span>huge<span class="ot">,</span> <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">4</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">}))</span>
@@ -4580,7 +4532,7 @@ Large matrix<span class="ot">,</span> <span class="kw">not</span> printed to dis
 <span class="ot">&gt;</span> value <span class="ot">=</span> reduce<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span>acc<span class="ot">,</span>v<span class="ot">)</span> <span class="kw">return</span> acc<span class="ot">*</span><span class="dv">2</span><span class="ot">+</span>v <span class="kw">end</span><span class="ot">,</span> <span class="dv">0</span><span class="ot">,</span> string<span class="ot">.</span>gmatch<span class="ot">(</span><span class="st">&quot;01101&quot;</span><span class="ot">,</span> <span class="st">&quot;.&quot;</span> <span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>value<span class="ot">)</span>
 <span class="dv">13</span></code></pre>
-<h4 id="apply"><span class="header-section-number">22.2.1.3</span> apply</h4>
+<h4 id="apply"><span class="header-section-number">22.2.2.3</span> apply</h4>
 <p><code>apply(func, iterator)</code></p>
 <p>Applies a function to all the elements produced by the iterator. The function is called passing all the elements returned by one iterator call.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> t <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;a&quot;</span><span class="ot">,</span> <span class="st">&quot;c&quot;</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">2</span> <span class="ot">}</span>
@@ -4589,19 +4541,19 @@ Large matrix<span class="ot">,</span> <span class="kw">not</span> printed to dis
 <span class="dv">2</span>   c       c
 <span class="dv">3</span>   <span class="dv">3</span>       <span class="dv">3</span>
 <span class="dv">4</span>   <span class="dv">2</span>       <span class="dv">2</span></code></pre>
-<h4 id="map-1"><span class="header-section-number">22.2.1.4</span> map</h4>
+<h4 id="map-1"><span class="header-section-number">22.2.2.4</span> map</h4>
 <p><code>table = map(func, iterator)</code></p>
 <p>Returns a table which is the result of apply the given function over all the items of the given iterator function.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> tmapped <span class="ot">=</span> map<span class="ot">(</span>bind<span class="ot">(</span>math<span class="ot">.</span>mul<span class="ot">,</span> <span class="dv">2</span><span class="ot">),</span> <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">}))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span>tmapped<span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">2</span> <span class="dv">4</span> <span class="dv">6</span> <span class="dv">8</span></code></pre>
-<h4 id="map2"><span class="header-section-number">22.2.1.5</span> map2</h4>
+<h4 id="map2"><span class="header-section-number">22.2.2.5</span> map2</h4>
 <p><code>table = map2(func, iterator)</code></p>
 <p>The same as the previous, but given the function the pair key,value.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> tmapped <span class="ot">=</span> map2<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span>k<span class="ot">,</span>v<span class="ot">)</span> <span class="kw">return</span> k<span class="ot">+</span>v<span class="ot">*</span><span class="dv">2</span> <span class="kw">end</span><span class="ot">,</span> <span class="fu">ipairs</span><span class="ot">({</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">}))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span>tmapped<span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">3</span> <span class="dv">6</span> <span class="dv">9</span> <span class="dv">12</span></code></pre>
-<h4 id="mapn"><span class="header-section-number">22.2.1.6</span> mapn</h4>
+<h4 id="mapn"><span class="header-section-number">22.2.2.6</span> mapn</h4>
 <p><code>table = mapn(func, iterator)</code></p>
 <p>The same as the previous, but given the function all the elements returned by the iterator at each iteration.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> tmapped <span class="ot">=</span> mapn<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span>idx<span class="ot">,</span> <span class="ot">...)</span> <span class="kw">return</span> table<span class="ot">.</span>pack<span class="ot">(...)</span> <span class="kw">end</span><span class="ot">,</span>
@@ -4611,13 +4563,13 @@ Large matrix<span class="ot">,</span> <span class="kw">not</span> printed to dis
 <span class="dv">2</span>   <span class="dv">2</span> <span class="dv">6</span>
 <span class="dv">3</span>   <span class="dv">3</span> <span class="dv">7</span>
 <span class="dv">4</span>   <span class="dv">4</span> <span class="dv">8</span></code></pre>
-<h4 id="filter"><span class="header-section-number">22.2.1.7</span> filter</h4>
+<h4 id="filter"><span class="header-section-number">22.2.2.7</span> filter</h4>
 <p><code>table = filter(func, iterator)</code></p>
 <p>Returns a table which contains only the elements produced by the iterator which were evaluated with true by the given <code>func</code> function. The function receives only one value.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> t <span class="ot">=</span> filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span>v<span class="ot">)</span> <span class="kw">return</span> v%<span class="dv">2</span> <span class="ot">==</span> <span class="dv">0</span> <span class="kw">end</span><span class="ot">,</span> <span class="fu">ipairs</span><span class="ot">{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span>t<span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">2</span> <span class="dv">4</span> <span class="dv">6</span></code></pre>
-<h4 id="iterable_map"><span class="header-section-number">22.2.1.8</span> iterable_map</h4>
+<h4 id="iterable_map"><span class="header-section-number">22.2.2.8</span> iterable_map</h4>
 <p><code>another_iterator = iterable_map(func, iterator)</code></p>
 <p>Returns an iterator which every time is called maps the given function <code>func</code> using the given <code>iterator</code>. It allows multiple returned values from the given <code>iterator</code> (<code>map</code> and <code>map2</code> only allow pairs key,value).</p>
 <p>Additionally, using <code>coroutine.yield(...)</code>, the mapping function could return more than one set of values at each iteration, allowing the implementation of ConcatMap iterators.</p>
@@ -4678,7 +4630,7 @@ Francisco
 Zamora
 Martínez</code></pre>
 <p><strong>This function is taken from <a href="http://www.corsix.org/content/mapping-and-lua-iterators">http://www.corsix.org/content/mapping-and-lua-iterators</a></strong>.</p>
-<h4 id="iterable_filter"><span class="header-section-number">22.2.1.9</span> iterable_filter</h4>
+<h4 id="iterable_filter"><span class="header-section-number">22.2.2.9</span> iterable_filter</h4>
 <p><code>another_iterator = iterable_filter(func, iterator)</code></p>
 <p>Returns an iterator which every time is called filters using the given function <code>func</code> the elements produced by the given <code>iterator</code>. It allows multiple returned values from the given <code>iterator</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> v <span class="kw">in</span> iterable_filter<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span>key<span class="ot">,</span>value<span class="ot">)</span> <span class="kw">return</span> value%<span class="dv">2</span><span class="ot">==</span><span class="dv">0</span> <span class="kw">end</span><span class="ot">,</span>
@@ -4688,7 +4640,7 @@ Martínez</code></pre>
 <span class="dv">2</span>
 <span class="dv">4</span>
 <span class="dv">6</span></code></pre>
-<h4 id="iterator-class"><span class="header-section-number">22.2.1.10</span> iterator class</h4>
+<h4 id="iterator-class"><span class="header-section-number">22.2.2.10</span> iterator class</h4>
 <p>The <code>iterator</code> class is developed to provide an easy and natural interface with previous and newer functions. The most important advantage is that <code>iterator</code> class relies always in Lua iterators, so, it is <strong>lazy</strong> in the way that the code is not executed <em>until</em> the iterator is <em>traversed</em>. <code>iterator</code> class is a wrapper of Lua iterators.</p>
 <p>The following methods returns an iterator object or a Lua iterator:</p>
 <ul>
@@ -4819,11 +4771,11 @@ three   <span class="dv">3</span></code></pre>
 <span class="ot">&gt;&gt;</span>                        multiple_ipairs<span class="ot">({</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">},{</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})))</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>v<span class="ot">)</span>
 <span class="dv">32</span></code></pre>
-<h3 id="basic-functions"><span class="header-section-number">22.2.2</span> Basic functions</h3>
-<h4 id="april_list"><span class="header-section-number">22.2.2.1</span> april_list</h4>
+<h3 id="basic-functions"><span class="header-section-number">22.2.3</span> Basic functions</h3>
+<h4 id="april_list"><span class="header-section-number">22.2.3.1</span> april_list</h4>
 <p><code>april_list(table)</code></p>
 <p>This function is this piece of code: <code>for i,v in pairs(table) do print(i,v) end</code></p>
-<h4 id="april_help"><span class="header-section-number">22.2.2.2</span> april_help</h4>
+<h4 id="april_help"><span class="header-section-number">22.2.3.2</span> april_help</h4>
 <p><code>april_help(obj)</code></p>
 <p>Shows the documentation of the object given as argument. If the object is a class, you can access to instance methods by using <code>..</code> operator:</p>
 <pre><code>&gt; -- using .. operator to access instance method get_state_table
@@ -4854,23 +4806,23 @@ description: This training class defines a train_func which follows a training
              stop criterion is true.
 
 ...</code></pre>
-<h4 id="april_dir"><span class="header-section-number">22.2.2.3</span> april_dir</h4>
+<h4 id="april_dir"><span class="header-section-number">22.2.3.3</span> april_dir</h4>
 <p><code>april_dir(string)</code></p>
 <p>This is a the same has <code>april_help</code>, but less verbose.</p>
-<h4 id="luatype"><span class="header-section-number">22.2.2.4</span> luatype</h4>
+<h4 id="luatype"><span class="header-section-number">22.2.3.4</span> luatype</h4>
 <p><code>luatype(whatever)</code></p>
 <p>The original <code>type</code> function is replaced by APRIL-ANN with a new function which returns the object id if it is a class instance. If you need to know the <em>exact</em> type given by Lua, this function is what you need.</p>
-<h4 id="check_version"><span class="header-section-number">22.2.2.5</span> check_version</h4>
+<h4 id="check_version"><span class="header-section-number">22.2.3.5</span> check_version</h4>
 <p><code>boolean = check_version(major,minor,commit)</code></p>
 <p>Checks if the version of the software is major.minor with the given commit, returning true if success, and returning false and showing a message in stderr otherwise.</p>
-<h4 id="april_print_script_header"><span class="header-section-number">22.2.2.6</span> april_print_script_header</h4>
+<h4 id="april_print_script_header"><span class="header-section-number">22.2.3.6</span> april_print_script_header</h4>
 <p><code>april_print_script_header(arg, file=stdout)</code></p>
 <p>This function writes at the given file (or stdout if not given) the given arg table (normally the arg received by the script), besides information about the HOST where the script is executed and the current DATETIME:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> april_print_script_header<span class="ot">({</span> <span class="ot">[</span><span class="dv">0</span><span class="ot">]=</span><span class="st">&quot;hello&quot;</span> <span class="ot">})</span>
 <span class="ot">#</span> HOST:  django
 <span class="ot">#</span> DATE:  dv jul  <span class="dv">5</span> <span class="dv">14</span>:<span class="dv">16</span>:<span class="dv">53</span> CEST <span class="dv">2013</span>
 <span class="ot">#</span> CMD:   hello </code></pre>
-<h4 id="multiple_ipairs"><span class="header-section-number">22.2.2.7</span> multiple_ipairs</h4>
+<h4 id="multiple_ipairs"><span class="header-section-number">22.2.3.7</span> multiple_ipairs</h4>
 <p><code>iterator,s,v = multiple_ipairs(...)</code></p>
 <p>Returns an iterator which traverses a several number of tables. If they don't have the same size, the remaining elements will be <code>nil</code>, ensuring that in all the iterations the number of returned elements is equals to the maximum size of given tables.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> i<span class="ot">,</span>a<span class="ot">,</span>b<span class="ot">,</span>c <span class="kw">in</span> multiple_ipairs<span class="ot">({</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">},{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">},{</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">})</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span>i<span class="ot">,</span>a<span class="ot">,</span>b<span class="ot">,</span>c<span class="ot">)</span> <span class="kw">end</span>
@@ -4878,17 +4830,17 @@ description: This training class defines a train_func which follows a training
 <span class="dv">2</span>   <span class="dv">2</span>   <span class="dv">2</span>   <span class="dv">4</span>
 <span class="dv">3</span>   <span class="dv">3</span>   <span class="kw">nil</span> <span class="dv">5</span>
 <span class="dv">4</span>   <span class="dv">4</span>   <span class="kw">nil</span> <span class="kw">nil</span></code></pre>
-<h4 id="multiple_unpack"><span class="header-section-number">22.2.2.8</span> multiple_unpack</h4>
+<h4 id="multiple_unpack"><span class="header-section-number">22.2.3.8</span> multiple_unpack</h4>
 <p><code>... = multiple_unpack( [table1, [table2, [...]]] )</code></p>
 <p>Allow to unpack multiple tables together, one at a time, and in a sequential fashion.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span> multiple_unpack<span class="ot">(</span> <span class="ot">{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">},</span> <span class="ot">{</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">},</span> <span class="ot">{</span><span class="dv">6</span><span class="ot">,</span><span class="dv">7</span><span class="ot">,</span><span class="dv">8</span><span class="ot">,</span><span class="dv">9</span><span class="ot">}</span> <span class="ot">)</span> <span class="ot">)</span>
 <span class="dv">1</span>   <span class="dv">2</span>   <span class="dv">3</span>   <span class="dv">4</span>   <span class="dv">5</span>   <span class="dv">6</span>   <span class="dv">7</span>   <span class="dv">8</span>   <span class="dv">9</span></code></pre>
-<h4 id="glob"><span class="header-section-number">22.2.2.9</span> glob</h4>
+<h4 id="glob"><span class="header-section-number">22.2.3.9</span> glob</h4>
 <p><code>table = glob(...)</code></p>
 <p>Returns a list of filenames which match all the wildcard arguments received by the function.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- prints the name of all the files which have .lua or .h extensions</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> i<span class="ot">,</span>filename <span class="kw">in</span> <span class="fu">ipairs</span><span class="ot">(</span>glob<span class="ot">(</span><span class="st">&quot;*.lua&quot;</span><span class="ot">,</span> <span class="st">&quot;*.h&quot;</span><span class="ot">))</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span>filename<span class="ot">)</span> <span class="kw">end</span></code></pre>
-<h4 id="parallel_foreach"><span class="header-section-number">22.2.2.10</span> parallel_foreach</h4>
+<h4 id="parallel_foreach"><span class="header-section-number">22.2.3.10</span> parallel_foreach</h4>
 <p><code>results = parallel_foreach(num_processes, iterator or array or number, func)</code></p>
 <p>Executes a function over the given iterator (instance of class <code>iterator</code>), array table or the given number of repetitions, but forking the calling process in <code>num_processes</code>, improving the performance of the operation. <strong>NOTE</strong> that the parallelization is performed forking the caller process, so all child processes could access to the memory variables assigned and allocated before the fork, but they <strong>don't share</strong> the memory, it will be copied on write.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> t <span class="ot">=</span> map<span class="ot">(</span><span class="kw">function</span><span class="ot">(</span>v<span class="ot">)</span><span class="kw">return</span> v <span class="kw">end</span><span class="ot">,</span> <span class="dv">10</span><span class="ot">)</span>
@@ -4929,16 +4881,16 @@ description: This training class defines a train_func which follows a training
                          <span class="kw">function</span><span class="ot">(</span>key<span class="ot">,</span>value<span class="ot">)</span> <span class="kw">return</span> key<span class="ot">,</span>key<span class="ot">+</span>value<span class="ot">*</span><span class="dv">100</span> <span class="kw">end</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>table<span class="ot">.</span>tostring<span class="ot">(</span>ret<span class="ot">))</span>
 <span class="ot">{{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">401</span><span class="ot">,[</span><span class="st">&quot;n&quot;</span><span class="ot">]=</span><span class="dv">2</span><span class="ot">},{</span><span class="dv">2</span><span class="ot">,</span><span class="dv">302</span><span class="ot">,[</span><span class="st">&quot;n&quot;</span><span class="ot">]=</span><span class="dv">2</span><span class="ot">},{</span><span class="dv">3</span><span class="ot">,</span><span class="dv">203</span><span class="ot">,[</span><span class="st">&quot;n&quot;</span><span class="ot">]=</span><span class="dv">2</span><span class="ot">},{</span><span class="dv">4</span><span class="ot">,</span><span class="dv">104</span><span class="ot">,[</span><span class="st">&quot;n&quot;</span><span class="ot">]=</span><span class="dv">2</span><span class="ot">}}</span></code></pre>
-<h4 id="clrscr"><span class="header-section-number">22.2.2.11</span> clrscr</h4>
+<h4 id="clrscr"><span class="header-section-number">22.2.3.11</span> clrscr</h4>
 <p><code>clrscr()</code></p>
 <p>Clears the screen.</p>
-<h4 id="printf"><span class="header-section-number">22.2.2.12</span> printf</h4>
+<h4 id="printf"><span class="header-section-number">22.2.3.12</span> printf</h4>
 <p><code>printf(...)</code></p>
 <p>Equivalent to C <code>printf</code> function.</p>
-<h4 id="fprintf"><span class="header-section-number">22.2.2.13</span> fprintf</h4>
+<h4 id="fprintf"><span class="header-section-number">22.2.3.13</span> fprintf</h4>
 <p><code>fprintf(file,...)</code></p>
 <p>Idem, but for the C <code>fprintf</code> function.</p>
-<h4 id="range"><span class="header-section-number">22.2.2.14</span> range</h4>
+<h4 id="range"><span class="header-section-number">22.2.3.14</span> range</h4>
 <p><code>range(inf,sup, step=1 )</code></p>
 <p>This function returns an iterator which starts at <code>inf</code>, ends at <code>sup</code>, and performs steps of the given <code>step</code> size.</p>
 <pre><code>&gt; for i in range(10,20,2) do print(i) end
@@ -4948,119 +4900,110 @@ description: This training class defines a train_func which follows a training
 16
 18
 20</code></pre>
-<h4 id="util.version"><span class="header-section-number">22.2.2.15</span> util.version</h4>
+<h4 id="util.version"><span class="header-section-number">22.2.3.15</span> util.version</h4>
 <p><code>major,minor,commit = util.version()</code></p>
 <p>Returns the version numbers.</p>
-<h4 id="util.omp_set_num_threads"><span class="header-section-number">22.2.2.16</span> util.omp_set_num_threads</h4>
+<h4 id="util.omp_set_num_threads"><span class="header-section-number">22.2.3.16</span> util.omp_set_num_threads</h4>
 <p><code>util.omp_set_num_threads(number)</code></p>
 <p>Modifies the number of threads for OMP.</p>
 <pre><code>&gt; util.omp_set_num_threads(8)</code></pre>
-<h4 id="util.omp_get_num_threads"><span class="header-section-number">22.2.2.17</span> util.omp_get_num_threads</h4>
+<h4 id="util.omp_get_num_threads"><span class="header-section-number">22.2.3.17</span> util.omp_get_num_threads</h4>
 <p><code>number = util.omp_get_num_threads()</code></p>
 <p>Returns the number of threads used by OMP.</p>
 <pre><code>&gt; print(util.omp_get_num_threads())
 8</code></pre>
-<h3 id="math-table-extensions"><span class="header-section-number">22.2.3</span> Math table extensions</h3>
-<h4 id="math.add"><span class="header-section-number">22.2.3.1</span> math.add</h4>
+<h3 id="math-table-extensions"><span class="header-section-number">22.2.4</span> Math table extensions</h3>
+<h4 id="math.add"><span class="header-section-number">22.2.4.1</span> math.add</h4>
 <p><code>number = math.add( a ,b )</code></p>
 <p>Returns the result of <code>a+b</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> math<span class="ot">.</span>add<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">5</span></code></pre>
-<h4 id="math.sub"><span class="header-section-number">22.2.3.2</span> math.sub</h4>
+<h4 id="math.sub"><span class="header-section-number">22.2.4.2</span> math.sub</h4>
 <p><code>number = math.sub( a, b )</code></p>
 <p>Returns the result of <code>a-b</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> math<span class="ot">.</span>sub<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="ot">-</span><span class="dv">1</span></code></pre>
-<h4 id="math.mul"><span class="header-section-number">22.2.3.3</span> math.mul</h4>
+<h4 id="math.mul"><span class="header-section-number">22.2.4.3</span> math.mul</h4>
 <p><code>number = math.mul( a, b )</code></p>
 <p>Returns the result of <code>a*b</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> math<span class="ot">.</span>mul<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">6</span></code></pre>
-<h4 id="math.div"><span class="header-section-number">22.2.3.4</span> math.div</h4>
+<h4 id="math.div"><span class="header-section-number">22.2.4.4</span> math.div</h4>
 <p><code>number = math.div( a, b )</code></p>
 <p>Returns the result of <code>a/b</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> math<span class="ot">.</span>div<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">0.66666666666667</span></code></pre>
-<h4 id="math.eq"><span class="header-section-number">22.2.3.5</span> math.eq</h4>
+<h4 id="math.eq"><span class="header-section-number">22.2.4.5</span> math.eq</h4>
 <p><code>number = math.eq( a, b )</code></p>
 <p>Returns the result of <code>a==b</code>.</p>
-<h4 id="math.lt"><span class="header-section-number">22.2.3.6</span> math.lt</h4>
+<h4 id="math.lt"><span class="header-section-number">22.2.4.6</span> math.lt</h4>
 <p><code>number = math.lt( a, b )</code></p>
 <p>Returns the result of <code>a&lt;b</code>.</p>
-<h4 id="math.le"><span class="header-section-number">22.2.3.7</span> math.le</h4>
+<h4 id="math.le"><span class="header-section-number">22.2.4.7</span> math.le</h4>
 <p><code>number = math.le( a, b )</code></p>
 <p>Returns the result of <code>a&lt;=b</code>.</p>
-<h4 id="math.gt"><span class="header-section-number">22.2.3.8</span> math.gt</h4>
+<h4 id="math.gt"><span class="header-section-number">22.2.4.8</span> math.gt</h4>
 <p><code>number = math.gt( a, b )</code></p>
 <p>Returns the result of <code>a&gt;b</code>.</p>
-<h4 id="math.ge"><span class="header-section-number">22.2.3.9</span> math.ge</h4>
+<h4 id="math.ge"><span class="header-section-number">22.2.4.9</span> math.ge</h4>
 <p><code>number = math.ge( a, b )</code></p>
 <p>Returns the result of <code>a&gt;=b</code>.</p>
-<h4 id="math.land"><span class="header-section-number">22.2.3.10</span> math.land</h4>
+<h4 id="math.land"><span class="header-section-number">22.2.4.10</span> math.land</h4>
 <p><code>number = math.land( a, b )</code></p>
 <p>Returns the result of <code>a and b</code>.</p>
-<h4 id="math.lor"><span class="header-section-number">22.2.3.11</span> math.lor</h4>
+<h4 id="math.lor"><span class="header-section-number">22.2.4.11</span> math.lor</h4>
 <p><code>number = math.lor( a, b )</code></p>
 <p>Returns the result of <code>a or b</code>.</p>
-<h4 id="math.lnot"><span class="header-section-number">22.2.3.12</span> math.lnot</h4>
+<h4 id="math.lnot"><span class="header-section-number">22.2.4.12</span> math.lnot</h4>
 <p><code>number = math.lnot( a )</code></p>
 <p>Returns the result of <code>not a</code>.</p>
-<h4 id="math.round"><span class="header-section-number">22.2.3.13</span> math.round</h4>
+<h4 id="math.round"><span class="header-section-number">22.2.4.13</span> math.round</h4>
 <p><code>number = math.round(number)</code></p>
 <p>Returns the rounding integer number for the given real number.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> math<span class="ot">.</span>round<span class="ot">(</span><span class="dv">4</span><span class="ot">/</span><span class="dv">3</span><span class="ot">)</span>
 <span class="dv">1</span></code></pre>
-<h4 id="math.clamp"><span class="header-section-number">22.2.3.14</span> math.clamp</h4>
+<h4 id="math.clamp"><span class="header-section-number">22.2.4.14</span> math.clamp</h4>
 <p><code>number = math.clamp(value,lower,upper)</code></p>
 <p>Clamp the given value to be between [lower,upper], if it is out of the range, it is forced to be at the limit.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>math<span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">15</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">6</span><span class="ot">),</span> math<span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">6</span><span class="ot">),</span> math<span class="ot">.</span>clamp<span class="ot">(</span><span class="dv">4</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">6</span><span class="ot">))</span>
 <span class="dv">6</span>        <span class="dv">3</span>        <span class="dv">4</span></code></pre>
-<h4 id="math.mean"><span class="header-section-number">22.2.3.15</span> math.mean</h4>
-<p><code>mean,total = math.mean(t, ini=1, fin=#t)</code></p>
-<p>Computes the mean, and returns the mean and the sum of all the elements of the given table <code>t</code> (an array).</p>
-<h4 id="math.std"><span class="header-section-number">22.2.3.16</span> math.std</h4>
-<p><code>stddev,total = math.std(t, ini=1, fin=#t)</code></p>
-<p>Computes the stddev, and returns the stddev and the sum of all the elements of the given table <code>t</code> (an array).</p>
-<h4 id="math.median"><span class="header-section-number">22.2.3.17</span> math.median</h4>
-<p><code>median = math.median(t, ini=1, fin=#t)</code></p>
-<p>Computes and returns the median of the given table <code>t</code> (an array). The table needs to be sorted.</p>
-<h3 id="string-table-extensions"><span class="header-section-number">22.2.4</span> String table extensions</h3>
-<h4 id="operator-1"><span class="header-section-number">22.2.4.1</span> Operator <code>%</code></h4>
+<h3 id="string-table-extensions"><span class="header-section-number">22.2.5</span> String table extensions</h3>
+<h4 id="operator-1"><span class="header-section-number">22.2.5.1</span> Operator <code>%</code></h4>
 <p>Inspired in penlight library, a Python-like operator <code>%</code> has been defined. It allows to produce formatted strings, and implements map-like substitutions:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="ot">=</span> <span class="st">&quot;$obj1 = %.4f</span><span class="ot">\n</span><span class="st">$obj2 = %.4f&quot;</span> % <span class="ot">{</span><span class="dv">20.4</span><span class="ot">,</span> <span class="dv">12.36</span><span class="ot">,</span> obj1<span class="ot">=</span><span class="st">&quot;cat&quot;</span><span class="ot">,</span> obj2<span class="ot">=</span><span class="st">&quot;dog&quot;</span><span class="ot">}</span>
 cat <span class="ot">=</span> <span class="dv">20.4000</span>
 dog <span class="ot">=</span> <span class="dv">12.3600</span></code></pre>
-<h4 id="truncate"><span class="header-section-number">22.2.4.2</span> truncate</h4>
+<h4 id="truncate"><span class="header-section-number">22.2.5.2</span> truncate</h4>
 <p><code>string = str:truncate(columns, prefix)</code></p>
-<h4 id="basename"><span class="header-section-number">22.2.4.3</span> basename</h4>
+<h4 id="basename"><span class="header-section-number">22.2.5.3</span> basename</h4>
 <p><code>string = path:basename()</code></p>
 <p>Returns the basename (the last filename) of a given path.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">((</span><span class="st">&quot;/a/path/to/my/file.txt&quot;</span><span class="ot">)</span>:basename<span class="ot">())</span>
 file<span class="ot">.</span>txt</code></pre>
-<h4 id="dirname"><span class="header-section-number">22.2.4.4</span> dirname</h4>
+<h4 id="dirname"><span class="header-section-number">22.2.5.4</span> dirname</h4>
 <p>Returns the path, removing the basename.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">((</span><span class="st">&quot;/a/path/to/my/file.txt&quot;</span><span class="ot">)</span>:dirname<span class="ot">())</span>
 <span class="ot">/</span>a<span class="ot">/</span>path<span class="ot">/</span>to<span class="ot">/</span>my<span class="ot">/</span></code></pre>
-<h4 id="remove_extension"><span class="header-section-number">22.2.4.5</span> remove_extension</h4>
+<h4 id="remove_extension"><span class="header-section-number">22.2.5.5</span> remove_extension</h4>
 <p><code>string,string = path:remove_extension()</code></p>
 <p>Removes the extension of the filename in the given path, and returns the path without the extension and the extension string.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">((</span><span class="st">&quot;/a/path/to/my/file.txt&quot;</span><span class="ot">)</span>:remove_extension<span class="ot">())</span>
 <span class="ot">/</span>a<span class="ot">/</span>path<span class="ot">/</span>to<span class="ot">/</span>my<span class="ot">/</span>file  txt</code></pre>
-<h4 id="get_extension"><span class="header-section-number">22.2.4.6</span> get_extension</h4>
+<h4 id="get_extension"><span class="header-section-number">22.2.5.6</span> get_extension</h4>
 <p><code>string = path:get_extension()</code></p>
 <p>Returns only the extension of the given path string.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">((</span><span class="st">&quot;/a/path/to/my/file.txt&quot;</span><span class="ot">)</span>:get_extension<span class="ot">())</span>
 txt</code></pre>
-<h4 id="get_path"><span class="header-section-number">22.2.4.7</span> get_path</h4>
+<h4 id="get_path"><span class="header-section-number">22.2.5.7</span> get_path</h4>
 <p><code>string = path_with_filename:get_path(sep)</code></p>
 <p>Synonim of <code>dirname()</code>.</p>
-<h4 id="lines_of"><span class="header-section-number">22.2.4.8</span> lines_of</h4>
+<h4 id="lines_of"><span class="header-section-number">22.2.5.8</span> lines_of</h4>
 <p><code>string = str:lines_of()</code></p>
 <p>Returns an iterator function which traverses the given string splited by newline character.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> line <span class="kw">in</span> <span class="ot">(</span><span class="st">&quot;one</span><span class="ot">\n</span><span class="st">two&quot;</span><span class="ot">)</span>:lines_of<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span>line<span class="ot">)</span> <span class="kw">end</span>
 one
 two</code></pre>
-<h4 id="chars_of"><span class="header-section-number">22.2.4.9</span> chars_of</h4>
+<h4 id="chars_of"><span class="header-section-number">22.2.5.9</span> chars_of</h4>
 <p><code>iterator = str:chars_of()</code></p>
 <p>Returns an iterator function which traverses the given string splited by chars.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> i<span class="ot">,</span>ch <span class="kw">in</span> <span class="ot">(</span><span class="st">&quot;one two&quot;</span><span class="ot">)</span>:chars_of<span class="ot">()</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span>i<span class="ot">,</span>ch<span class="ot">)</span> <span class="kw">end</span>
@@ -5071,7 +5014,7 @@ two</code></pre>
 <span class="dv">5</span>   t
 <span class="dv">6</span>   w
 <span class="dv">7</span>   o</code></pre>
-<h4 id="tokenize"><span class="header-section-number">22.2.4.10</span> tokenize</h4>
+<h4 id="tokenize"><span class="header-section-number">22.2.5.10</span> tokenize</h4>
 <p><code>table = str:tokenize(sep=' \t\n\r')</code></p>
 <p>Returns a table with the string tokenized using the given <code>sep</code> set of characters.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> i<span class="ot">,</span>token <span class="kw">in</span> <span class="fu">ipairs</span><span class="ot">((</span><span class="st">&quot; one</span><span class="ot">\n</span><span class="st">two</span><span class="ot">\t</span><span class="st">three four&quot;</span><span class="ot">)</span>:tokenize<span class="ot">(</span><span class="st">&quot;</span><span class="ot">\t\n</span><span class="st"> &quot;</span><span class="ot">))</span> <span class="kw">do</span> <span class="fu">print</span><span class="ot">(</span>i<span class="ot">,</span>token<span class="ot">)</span> <span class="kw">end</span>
@@ -5083,23 +5026,23 @@ two</code></pre>
 <span class="dv">1</span>   one
 <span class="dv">2</span>   two three
 <span class="dv">3</span>   four</code></pre>
-<h4 id="tokenize_width"><span class="header-section-number">22.2.4.11</span> tokenize_width</h4>
+<h4 id="tokenize_width"><span class="header-section-number">22.2.5.11</span> tokenize_width</h4>
 <p><code>table = str:tokenize_width(width=1)</code></p>
-<h4 id="join-2"><span class="header-section-number">22.2.4.12</span> join</h4>
+<h4 id="join-2"><span class="header-section-number">22.2.5.12</span> join</h4>
 <p>The <code>string.join</code> function is equivalent to Lua <code>table.concat</code> function.</p>
-<h3 id="table-table-extensions"><span class="header-section-number">22.2.5</span> Table table extensions</h3>
-<h4 id="table.insert"><span class="header-section-number">22.2.5.1</span> table.insert</h4>
+<h3 id="table-table-extensions"><span class="header-section-number">22.2.6</span> Table table extensions</h3>
+<h4 id="table.insert"><span class="header-section-number">22.2.6.1</span> table.insert</h4>
 <p><code>table = table.insert(table,value)</code></p>
 <p>The original <code>table.insert</code> function was replaced with a new one which returns the table given as first argument. It is combinable with <code>reduce</code> function.</p>
-<h4 id="table.luainsert"><span class="header-section-number">22.2.5.2</span> table.luainsert</h4>
+<h4 id="table.luainsert"><span class="header-section-number">22.2.6.2</span> table.luainsert</h4>
 <p><code>table.luainsert(table,value)</code></p>
 <p>The original Lua <code>table.insert</code> function.</p>
-<h4 id="table.clear"><span class="header-section-number">22.2.5.3</span> table.clear</h4>
+<h4 id="table.clear"><span class="header-section-number">22.2.6.3</span> table.clear</h4>
 <p><code>table.clear(table)</code></p>
 <p>Removes all the elements of a table, but it doesn't forces Lua to deallocate the memory. This function is useful if you want to reuse a table variable several times inside a loop, it is better to clear the table than to allocate a new one table.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> t <span class="ot">=</span> <span class="ot">{}</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> i<span class="ot">=</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1000</span> <span class="kw">do</span> table<span class="ot">.</span>clear<span class="ot">(</span>t<span class="ot">)</span> STUFF USING t <span class="kw">end</span></code></pre>
-<h4 id="table.unpack_on"><span class="header-section-number">22.2.5.4</span> table.unpack_on</h4>
+<h4 id="table.unpack_on"><span class="header-section-number">22.2.6.4</span> table.unpack_on</h4>
 <p><code>table.unpack_on(table, dest_table)</code></p>
 <p>This function puts the fields of the given table at the table <code>dest_table</code>. It is useful to put table fields on the global scope of Lua.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>a<span class="ot">,</span> b<span class="ot">,</span> c<span class="ot">)</span>
@@ -5108,7 +5051,7 @@ two</code></pre>
 <span class="ot">&gt;</span> table<span class="ot">.</span>unpack_on<span class="ot">(</span>t<span class="ot">,</span> _G<span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>a<span class="ot">,</span> b<span class="ot">,</span> c<span class="ot">)</span>
 <span class="dv">1</span>   <span class="dv">2</span>   <span class="dv">3</span></code></pre>
-<h4 id="table.invert"><span class="header-section-number">22.2.5.5</span> table.invert</h4>
+<h4 id="table.invert"><span class="header-section-number">22.2.6.5</span> table.invert</h4>
 <p><code>table = table.invert(table)</code></p>
 <p>Returns the table resulting from the inversion of key,value pairs of the given table argument.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> t <span class="ot">=</span> <span class="ot">{</span> <span class="st">&quot;a&quot;</span><span class="ot">,</span> <span class="st">&quot;b&quot;</span><span class="ot">,</span> <span class="st">&quot;c&quot;</span> <span class="ot">}</span>
@@ -5117,51 +5060,51 @@ two</code></pre>
 a   <span class="dv">1</span>
 c   <span class="dv">3</span>
 b   <span class="dv">2</span></code></pre>
-<h4 id="table.slice"><span class="header-section-number">22.2.5.6</span> table.slice</h4>
+<h4 id="table.slice"><span class="header-section-number">22.2.6.6</span> table.slice</h4>
 <p><code>table = table.slice(t, ini, fin)</code></p>
 <p>Returns from the given table the slice of elements starting at <code>ini</code> and finishing at <code>fin</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> t <span class="ot">=</span> <span class="ot">{</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">3</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">,</span> <span class="dv">5</span><span class="ot">,</span> <span class="dv">6</span><span class="ot">,</span> <span class="dv">7</span><span class="ot">,</span> <span class="dv">8</span><span class="ot">,</span> <span class="dv">9</span> <span class="ot">}</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">unpack</span><span class="ot">(</span>table<span class="ot">.</span>slice<span class="ot">(</span>t<span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="dv">4</span><span class="ot">)))</span>
 <span class="dv">2</span>   <span class="dv">3</span>   <span class="dv">4</span></code></pre>
-<h4 id="table.search_key_from_value"><span class="header-section-number">22.2.5.7</span> table.search_key_from_value</h4>
+<h4 id="table.search_key_from_value"><span class="header-section-number">22.2.6.7</span> table.search_key_from_value</h4>
 <p><code>key = table.search_key_from_value(table,value)</code></p>
 <p>This function searchs a value at the given table and returns its key. If the value is repeated (obviously using different keys), any of the possible keys will be returned, but it is not possible to determine which one.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span>table<span class="ot">.</span>search_key_from_value<span class="ot">({</span> a<span class="ot">=</span><span class="dv">15</span><span class="ot">,</span> b<span class="ot">=</span><span class="dv">12</span> <span class="ot">},</span> <span class="dv">12</span><span class="ot">))</span>
 b</code></pre>
-<h4 id="table.reduce"><span class="header-section-number">22.2.5.8</span> table.reduce</h4>
+<h4 id="table.reduce"><span class="header-section-number">22.2.6.8</span> table.reduce</h4>
 <p><code>whatever = table.reduce(table,function,initial_value)</code></p>
 <p>Equivalent to <code>reduce(function, initial_value, pairs(table))</code>.</p>
-<h4 id="table.imap"><span class="header-section-number">22.2.5.9</span> table.imap</h4>
+<h4 id="table.imap"><span class="header-section-number">22.2.6.9</span> table.imap</h4>
 <p><code>table = table.imap(table,function)</code></p>
 <p>Equivalent to <code>map(function, ipairs(table))</code>.</p>
-<h4 id="table.map"><span class="header-section-number">22.2.5.10</span> table.map</h4>
+<h4 id="table.map"><span class="header-section-number">22.2.6.10</span> table.map</h4>
 <p><code>table = table.map(table,function)</code></p>
 <p>Equivalent to <code>map(function, pairs(table))</code>.</p>
-<h4 id="table.imap2"><span class="header-section-number">22.2.5.11</span> table.imap2</h4>
+<h4 id="table.imap2"><span class="header-section-number">22.2.6.11</span> table.imap2</h4>
 <p><code>table = table.imap2(table,function)</code></p>
 <p>Equivalent to <code>map2(function, ipairs(table))</code>.</p>
-<h4 id="table.map2"><span class="header-section-number">22.2.5.12</span> table.map2</h4>
+<h4 id="table.map2"><span class="header-section-number">22.2.6.12</span> table.map2</h4>
 <p><code>table = function table.map2(table,function)</code></p>
 <p>Equivalent to <code>map2(function, pairs(table))</code>.</p>
-<h4 id="table.ifilter"><span class="header-section-number">22.2.5.13</span> table.ifilter</h4>
+<h4 id="table.ifilter"><span class="header-section-number">22.2.6.13</span> table.ifilter</h4>
 <p><code>table = table.ifilter(table,function)</code></p>
 <p>This functions traverses the given table as an array (using ipairs function), and returns a new table which contains only the elements where the given function returns true. The function is called passing the pair key,value as two arguments.</p>
-<h4 id="table.filter"><span class="header-section-number">22.2.5.14</span> table.filter</h4>
+<h4 id="table.filter"><span class="header-section-number">22.2.6.14</span> table.filter</h4>
 <p><code>table = table.filter(table,function)</code></p>
 <p>Idem as the previous one but for general tables (using pairs functions).</p>
-<h4 id="table.join"><span class="header-section-number">22.2.5.15</span> table.join</h4>
+<h4 id="table.join"><span class="header-section-number">22.2.6.15</span> table.join</h4>
 <p><code>table = table.join(t1,t2)</code></p>
 <p>Returns a table which is the concatenation of the two given tables.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> t <span class="ot">=</span> table<span class="ot">.</span>join<span class="ot">({</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">},</span> <span class="ot">{</span><span class="dv">10</span><span class="ot">,</span><span class="dv">11</span><span class="ot">,</span><span class="dv">12</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="fu">table.concat</span><span class="ot">(</span>t<span class="ot">,</span> <span class="st">&quot; &quot;</span><span class="ot">))</span>
 <span class="dv">1</span> <span class="dv">2</span> <span class="dv">3</span> <span class="dv">10</span> <span class="dv">11</span> <span class="dv">12</span></code></pre>
-<h4 id="table.deep_copy"><span class="header-section-number">22.2.5.16</span> table.deep_copy</h4>
+<h4 id="table.deep_copy"><span class="header-section-number">22.2.6.16</span> table.deep_copy</h4>
 <p><code>table = table.deep_copy(table)</code></p>
 <p>Returns a table which is a deep copy of the Lua data-values contained at the given table, and a shallow copy (copied by reference) of its C++ references.</p>
-<h4 id="table.linearize"><span class="header-section-number">22.2.5.17</span> table.linearize</h4>
+<h4 id="table.linearize"><span class="header-section-number">22.2.6.17</span> table.linearize</h4>
 <p><code>table = table.linearize(table)</code></p>
 <p>Converts an unsorted dictionary in an array, throwing away the keys. The order of the array is not determined.</p>
-<h4 id="table.tostring"><span class="header-section-number">22.2.5.18</span> table.tostring</h4>
+<h4 id="table.tostring"><span class="header-section-number">22.2.6.18</span> table.tostring</h4>
 <p><code>string = table.tostring(table)</code></p>
 <p>This function converts the given table to a string which contains the table values, and which could be loaded as a Lua chunk. It only works with tables which doesn't contain C++ references.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> t <span class="ot">=</span> <span class="ot">{</span> <span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> a<span class="ot">={</span> <span class="ot">[</span><span class="st">&quot;foo&quot;</span><span class="ot">]</span> <span class="ot">=</span> <span class="st">&quot;bar&quot;</span> <span class="ot">}</span> <span class="ot">}</span>
@@ -5172,20 +5115,20 @@ b</code></pre>
 <span class="ot">[</span><span class="st">&quot;foo&quot;</span><span class="ot">]=</span><span class="st">&quot;bar&quot;</span>
 <span class="ot">}</span>
 <span class="ot">}</span></code></pre>
-<h4 id="table.max"><span class="header-section-number">22.2.5.19</span> table.max</h4>
+<h4 id="table.max"><span class="header-section-number">22.2.6.19</span> table.max</h4>
 <p><code>number,index = table.max(table)</code></p>
 <p>This function returns the maximum value and the index of the key which contains it. The table is traversed using pairs function.</p>
-<h4 id="table.min"><span class="header-section-number">22.2.5.20</span> table.min</h4>
+<h4 id="table.min"><span class="header-section-number">22.2.6.20</span> table.min</h4>
 <p><code>number,index = table.min(table)</code></p>
 <p>This function returns the minimum value and the index of the key which contains it. The table is traversed using pairs function.</p>
-<h4 id="table.argmax"><span class="header-section-number">22.2.5.21</span> table.argmax</h4>
+<h4 id="table.argmax"><span class="header-section-number">22.2.6.21</span> table.argmax</h4>
 <p><code>index = table.argmax(table)</code></p>
 <p>This function is equivalent to <code>table.max</code> returning only the index.</p>
-<h4 id="table.argmin"><span class="header-section-number">22.2.5.22</span> table.argmin</h4>
+<h4 id="table.argmin"><span class="header-section-number">22.2.6.22</span> table.argmin</h4>
 <p><code>index = table.argmin(table)</code></p>
 <p>This function is equivalent to <code>table.min</code> returning only the index.</p>
-<h3 id="io-table-extensions"><span class="header-section-number">22.2.6</span> Io table extensions</h3>
-<h4 id="io.uncommented_lines"><span class="header-section-number">22.2.6.1</span> io.uncommented_lines</h4>
+<h3 id="io-table-extensions"><span class="header-section-number">22.2.7</span> Io table extensions</h3>
+<h4 id="io.uncommented_lines"><span class="header-section-number">22.2.7.1</span> io.uncommented_lines</h4>
 <p><code>iterator = io.uncommented_lines( [filename] )</code></p>
 <p>Returns a function iterator which traverses the given filename (if not given, it uses <code>io.stdin</code>), removing the lines which begins with <code>#</code> symbol.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">for</span> line io<span class="ot">.</span>uncommented_lines<span class="ot">()</span> <span class="kw">do</span> STUFF <span class="kw">end</span></code></pre>
@@ -5225,7 +5168,7 @@ b</code></pre>
 <p>This package is available with <code>require(&quot;aprilann.Image&quot;)</code>.</p>
 <p>Two globals are declared in this package: <code>Image</code> and <code>ImageRGB</code>. Both classes represent its internal data using floats, in the case of <code>Image</code> with one float, in the case of <code>ImageRGB</code> with 3 floats (Red, Green, Blue). So, usually 8 bits per color images will be transformed to be the color <code>0=0.0</code> and the color <code>255=1.0</code>.</p>
 <h2 id="serialization-and-deserialization"><span class="header-section-number">24.2</span> Serialization and deserialization</h2>
-<p>It is possible to load an <code>ImageRGB</code> by using the package <code>ImageIO</code>. In the same way, it is possible to store an <code>Image</code> or <code>ImageRGB</code> using the package <code>ImageIO</code>.</p>
+<p>Images <strong>cannot</strong> be serialized as a Lua object into a <code>.lua</code> filename using <code>util.serialize()</code> and <code>util.deserialize()</code> functions. Instead of that, it is possible to write images into <code>png</code>, <code>tiff</code> or <code>jpeg</code> files by using the package <code>ImageIO</code>. This package allows to write <code>Image</code> or <code>ImageRGB</code> images.</p>
 <h2 id="visualization"><span class="header-section-number">24.3</span> Visualization</h2>
 <p>A tool module has been deployed to facilitate visualization of images and matrices. It depends on <a href="https://github.com/pavouk/lgi"><strong>lgi</strong></a> binding library for Lua 5.2, and uses the GTK binding. In order to do the <code>require &quot;tools.lgi.gtk&quot;</code> you need to have the APRIL-ANN <em>ROOT</em> directory in your <code>package.path</code> Lua variable, or in your <code>LUA_PATH</code> environment variable. By default, the current directory is included, so if you execute the <code>require</code> being your working directory the APRIL-ANN GIT root directory, it will work. In any case, <strong>NEVER</strong> add the april_tools directory to the LUA_PATH, because the <em>lgi</em> module will collide with the <em>tools.lgi</em> module.</p>
 <pre><code>&gt; gtk = require &quot;tools.lgi.gtk&quot;

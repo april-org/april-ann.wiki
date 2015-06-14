@@ -5,7 +5,59 @@ Package `stats` could be loaded via the standalone binary, or in Lua with
 
 This package contains utilities for statistical purposes.
 
-## Mean and variance class
+## Matrix functions
+
+### stats.amean
+
+`result = stats.amean(m[, dim])`
+
+### stats.gmean
+
+`result = stats.gmean(m[, dim])`
+
+### stats.hmean
+
+`result = stats.hmean(m[, dim])`
+
+### stats.var
+
+`result = stats.var(m[, dim])`
+
+### stats.std
+
+`result = stats.std(m[, dim])`
+
+### stats.acf
+
+`result,lags = stats.acf(m[, { lag_max, lag_step, cor }])`
+
+### stats.cov
+
+`result = stats.cov(x[, y[, { centered, true_mean }]])`
+
+### stats.cor
+
+`result = stats.cor(x[, y[, { centered }]])`
+
+### stats.percentile
+
+`r1,r2,... = stats.percentile(m, p1, p2, ...)`
+
+### stats.center
+
+`result,center = stats.center(m[, center])`
+
+### stats.standardize
+
+`result,center,scale = stats.standardize(m[,{ center, scale }])`
+
+### stats.summary
+
+`tbl = stats.summary(m)`
+
+## Running measures
+
+### Mean and variance class
 
 stats.running.mean_var`
 
@@ -47,6 +99,16 @@ variance from all the calls to `add` method.
 > print(obj:size())
 8
 ```
+
+## Combinatorial
+
+### stats.comb
+
+`result = stats.comb(n,k)`
+
+### stats.log_comb
+
+`result = stats.log_comb(n,k)`
 
 ## Bootstrapping and confidence intervals
 

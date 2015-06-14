@@ -147,50 +147,12 @@ possibility is to deserialize a previously serialized `trainer`.
 
 ### Serialization/deserialization
 
-It is possible to save a `trainer` object, always in `built` state.
-
-#### save
-
-`trainer:save(filename [, format="binary"] )`
-
-Saves the current trainer state, which includes:
-
-- The ANN components structure.
-
-- The connection weight matrices.
-
-- The given bunch-size (if any).
-
-- The given loss function (if any).
-
-- The optimizer state.
-
-The `format` argument is **optional** and indicates which format must be used to
-save matrices, and it could be `"ascii"` or `"binary"`. By default is
-`"binary"`, because saves the matrices without precision loss.
+It is possible to save a `trainer` object, always in `built` state, using
+`util.serialize()` and `util.deserialize()` functions.
 
 ```Lua
-> trainer:save("mytrainer-binary.net")
-> trainer:save("mytrainer-ascii.net", "ascii")
-```
-
-#### load
-
-`trainer = trainable.supervised_trainer.load(filename, [...] )
-
-This function loads a previously saved trainer. It loads all the saved info,
-including bunch-size, loss function, weights, ANN components structure, and
-optimizer state. But it is possible to overwrite this info with the same
-additional arguments as the constructor:
-
-```Lua
-load(filename, [, loss_function [, bunch_size [, optimizer ] ] ] )
-```
-
-A loaded trainer is always in `built` state.
-
-```Lua
-> trainer = trainable.supervised_trainer("mytrainer-binary.net")
+> util.serialize(trainer, "mytrainer-binary.net")
+> trainer2 = util.deserialize("mytrainer-binary.net")
 ```
 
 ### Connection weight methods
@@ -879,35 +841,6 @@ purposes, with the following format:
                 state.train_improvement)
 ```
 
-#### to_lua_string
-
-`string = train_func:to_lua_string( [format='binary'] )`
-
-This method returns a string
-with a serialization of the object.
-  
-#### save
-
-`train_func:save(filename [, format='binary' [, extra=nil ] ])`
-
-This method saves the
-state of the object in the given filename, using the given
-format. Additionally, a table with extra data could be received, and it will
-be serialized together with the object. The `extra` table could contain any
-standard Lua data type, or objects which has implemented the
-`to_lua_string(format)` method. **Note** that this method saves the full state,
-including the last trained model returned in *epoch function*.
-  
-#### load
-
-`train_func,extra = trainable.train_wo_validation.load(filename)`
-
-This function loads a
-previously saved object at the given filename. Additionally, a table with
-extra data will be returned if it was saved previously. **Note** that this
-method loads the full state, including the last trained model returned in
-*epoch function*.
-
 #### Code example
 
 Finally, here is a code example showing how to use this class:
@@ -920,23 +853,23 @@ Finally, here is a code example showing how to use this class:
                return trainer,tr
              end) do
   print(train_func:get_state_string())
-  train_func:save("training.lua", "binary", { shuffle=training_data.shuffle })
+  util.serialize({ train_func, training_data.shuffle }, "training.lua")
 end
 ```
 
 The following is an example of loading previously saved object:
 
 ```Lua
-> train_func,extra      = trainable.train_wo_validation.load("training.lua")
+> train_func,shuffle    = util.deserialize("training.lua")
 > trainer               = train_func:get_state_table().last
 > thenet                = trainer:get_component()
-> training_data.shuffle = extra.shuffle
+> training_data.shuffle = shuffle
 > while train_func:execute(function()
                local tr = trainer:train_dataset(training_data)
                return trainer,tr
              end) do
   print(train_func:get_state_string())
-  train_func:save("training.lua", "binary", { shuffle=training_data.shuffle })
+  util.serialize({ train_func, training_data.shuffle }, "training.lua")
 end
 ```
 
@@ -1004,7 +937,7 @@ stopping criterion is satisfied or not.
   print(train_func:get_state_string())
   local state = train_func:get_state_table()
   if state.best_epoch == state.current_epoch then
-    train_func:save("training.lua", "binary", {shuffle=training_data.shuffle})
+    util.serialize({ train_func, training_data.shuffle }, "training.lua")
   end
 end
 ```
@@ -1067,39 +1000,6 @@ purposes, with the following format:
                 state.best_val_error)
 ```
 
-#### to_lua_string
-
-`string = train_func:to_lua_string( [format='binary'] )`
-
-This method returns a string
-with a serialization of the object.
-  
-#### save
-
-`train_func:save(filename [, format='binary' [, extra=nil ] ])`
-
-This method saves the
-state of the object in the given filename, using the given
-format. Additionally, a table with extra data could be received, and it will
-be serialized together with the object. The `extra` table could contain any
-standard Lua data type, or objects which has implemented the
-`to_lua_string(format)` method. **Note** that this method saves the full
-state, including the last trained model returned in *epoch function*, and the
-best trained model. **Note** that the `stopping_criterion` field is
-serialized by `save` method storing the function bytecode plus its upvalues,
-in order to `load` it in the same state.
-
-#### load
-
-`train_func,extra = trainable.train_holdout_validation.load(filename)`
-
-This function loads
-a previously saved object at the given filename. Additionally, a table with
-extra data will be returned if it was saved previously. **Note** that this
-method loads the full state, including the last trained model returned in
-*epoch function*, the best trained model, and the `stopping_criterion`
-function with its upvalues.
-
 #### Code example
 
 Finally, here is a code example showing how to use this class:
@@ -1119,7 +1019,7 @@ Finally, here is a code example showing how to use this class:
   print(train_func:get_state_string())
   local state = train_func:get_state_table()
   if state.best_epoch == state.current_epoch then
-    train_func:save("training.lua", "binary", {shuffle=training_data.shuffle})
+    util.serialize({ train_func, training_data.shuffle }, "training.lua")
   end
 end
 ```
