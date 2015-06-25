@@ -55,6 +55,22 @@ This package contains utilities for statistical purposes.
 
 `tbl = stats.summary(m)`
 
+## Statistical distributions
+
+### stats.dist.uniform
+
+### stats.dist.normal
+
+### stats.dist.lognormal
+
+### stats.dist.binomial
+
+### stats.dist.bernoulli
+
+### stats.dist.beta
+
+### stats.dist.exponential
+
 ## Running measures
 
 ### Mean and variance class
@@ -152,13 +168,11 @@ The following example takes `1000` random values and performs bootstrap
 resampling over them, computing the mean of the resampled population:
 
 ```Lua
-local rnd = random(567)
 -- the random population
-local errors = matrix(iterator(range(1,1000)):
-map(function()return rnd:randNorm(0.0,1.0)end):table())
--- executes the bootstrap resampling function
-local resampled_data = stats.boot{
-  data = errors, R = 1000, seed = 1234, k=2,
+> errors = stats.dist.normal():sample(random(567),1000)
+> -- executes the bootstrap resampling function
+> resampled_data = stats.boot{
+  size = errors:size(), R = 1000, seed = 1234, k=2,
   statistic = function(sample)
     local s = errors:index(1, sample)
     local var,mean = stats.var(s)
@@ -166,8 +180,10 @@ local resampled_data = stats.boot{
     return mean,var
   end,
 }
--- the 95% confidence interval is computed, being the range [a,b]
-local a,b = stats.boot.ci(resampled_data, 0.95, 1)
+> -- the 95% confidence interval is computed, being the range [a,b]
+> a,b = stats.boot.ci(resampled_data, 0.95, 1)
+> print(a,b)
+-0.073265952430665	0.051443199906498
 ```
 
 ### boot.ci

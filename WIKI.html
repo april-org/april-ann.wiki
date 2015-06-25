@@ -177,11 +177,12 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#stats-package"><span class="toc-section-number">19</span> <code>stats</code> package</a><ul>
 <li><a href="#introduction-13"><span class="toc-section-number">19.1</span> Introduction</a></li>
 <li><a href="#matrix-functions"><span class="toc-section-number">19.2</span> Matrix functions</a></li>
-<li><a href="#running-measures"><span class="toc-section-number">19.3</span> Running measures</a></li>
-<li><a href="#combinatorial"><span class="toc-section-number">19.4</span> Combinatorial</a></li>
-<li><a href="#bootstrapping-and-confidence-intervals"><span class="toc-section-number">19.5</span> Bootstrapping and confidence intervals</a></li>
-<li><a href="#principal-components-analysis"><span class="toc-section-number">19.6</span> Principal Components Analysis</a></li>
-<li><a href="#confusion_matrix"><span class="toc-section-number">19.7</span> confusion_matrix</a></li>
+<li><a href="#statistical-distributions"><span class="toc-section-number">19.3</span> Statistical distributions</a></li>
+<li><a href="#running-measures"><span class="toc-section-number">19.4</span> Running measures</a></li>
+<li><a href="#combinatorial"><span class="toc-section-number">19.5</span> Combinatorial</a></li>
+<li><a href="#bootstrapping-and-confidence-intervals"><span class="toc-section-number">19.6</span> Bootstrapping and confidence intervals</a></li>
+<li><a href="#principal-components-analysis"><span class="toc-section-number">19.7</span> Principal Components Analysis</a></li>
+<li><a href="#confusion_matrix"><span class="toc-section-number">19.8</span> confusion_matrix</a></li>
 </ul></li>
 <li><a href="#stats.mi-package"><span class="toc-section-number">20</span> <code>stats.MI</code> package</a><ul>
 <li><a href="#introduction-14"><span class="toc-section-number">20.1</span> Introduction</a></li>
@@ -4254,8 +4255,16 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <p><code>result,center,scale = stats.standardize(m[,{ center, scale }])</code></p>
 <h3 id="stats.summary"><a href="#stats.summary"><span class="header-section-number">19.2.12</span> stats.summary</a></h3>
 <p><code>tbl = stats.summary(m)</code></p>
-<h2 id="running-measures"><a href="#running-measures"><span class="header-section-number">19.3</span> Running measures</a></h2>
-<h3 id="mean-and-variance-class"><a href="#mean-and-variance-class"><span class="header-section-number">19.3.1</span> Mean and variance class</a></h3>
+<h2 id="statistical-distributions"><a href="#statistical-distributions"><span class="header-section-number">19.3</span> Statistical distributions</a></h2>
+<h3 id="stats.dist.uniform"><a href="#stats.dist.uniform"><span class="header-section-number">19.3.1</span> stats.dist.uniform</a></h3>
+<h3 id="stats.dist.normal"><a href="#stats.dist.normal"><span class="header-section-number">19.3.2</span> stats.dist.normal</a></h3>
+<h3 id="stats.dist.lognormal"><a href="#stats.dist.lognormal"><span class="header-section-number">19.3.3</span> stats.dist.lognormal</a></h3>
+<h3 id="stats.dist.binomial"><a href="#stats.dist.binomial"><span class="header-section-number">19.3.4</span> stats.dist.binomial</a></h3>
+<h3 id="stats.dist.bernoulli"><a href="#stats.dist.bernoulli"><span class="header-section-number">19.3.5</span> stats.dist.bernoulli</a></h3>
+<h3 id="stats.dist.beta"><a href="#stats.dist.beta"><span class="header-section-number">19.3.6</span> stats.dist.beta</a></h3>
+<h3 id="stats.dist.exponential"><a href="#stats.dist.exponential"><span class="header-section-number">19.3.7</span> stats.dist.exponential</a></h3>
+<h2 id="running-measures"><a href="#running-measures"><span class="header-section-number">19.4</span> Running measures</a></h2>
+<h3 id="mean-and-variance-class"><a href="#mean-and-variance-class"><span class="header-section-number">19.4.1</span> Mean and variance class</a></h3>
 <p>stats.running.mean_var`</p>
 <p>This class is useful to compute mean and variance over a large number of elements in an efficient way, following (this method)[http://www.johndcook.com/standard_deviation.html] to avoid instability. This class has the following methods:</p>
 <ul>
@@ -4280,13 +4289,13 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <span class="dv">8.25</span>    <span class="dv">50.785714285714</span>
 <span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">obj</span>:size<span class="ot">())</span>
 <span class="dv">8</span></code></pre>
-<h2 id="combinatorial"><a href="#combinatorial"><span class="header-section-number">19.4</span> Combinatorial</a></h2>
-<h3 id="stats.comb"><a href="#stats.comb"><span class="header-section-number">19.4.1</span> stats.comb</a></h3>
+<h2 id="combinatorial"><a href="#combinatorial"><span class="header-section-number">19.5</span> Combinatorial</a></h2>
+<h3 id="stats.comb"><a href="#stats.comb"><span class="header-section-number">19.5.1</span> stats.comb</a></h3>
 <p><code>result = stats.comb(n,k)</code></p>
-<h3 id="stats.log_comb"><a href="#stats.log_comb"><span class="header-section-number">19.4.2</span> stats.log_comb</a></h3>
+<h3 id="stats.log_comb"><a href="#stats.log_comb"><span class="header-section-number">19.5.2</span> stats.log_comb</a></h3>
 <p><code>result = stats.log_comb(n,k)</code></p>
-<h2 id="bootstrapping-and-confidence-intervals"><a href="#bootstrapping-and-confidence-intervals"><span class="header-section-number">19.5</span> Bootstrapping and confidence intervals</a></h2>
-<h3 id="boot"><a href="#boot"><span class="header-section-number">19.5.1</span> boot</a></h3>
+<h2 id="bootstrapping-and-confidence-intervals"><a href="#bootstrapping-and-confidence-intervals"><span class="header-section-number">19.6</span> Bootstrapping and confidence intervals</a></h2>
+<h3 id="boot"><a href="#boot"><span class="header-section-number">19.6.1</span> boot</a></h3>
 <p><code>table = stats.boot{ ... }</code></p>
 <p>This function receives a data sample, performs a random resampling of the data and gives it to a statistic function. The procedure is repeated several times (bootstrapping technique), and the function returns a matrix with the statistics computed for all the repetitions.</p>
 <p>The function receives a table with this fields:</p>
@@ -4301,13 +4310,11 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><p><code>ncores=1</code> an <strong>optional</strong> number indicating the number of CPU cores to use for the computation. It allows to speed-up large bootstraps. By default it is <code>1</code>.</p></li>
 </ul>
 <p>The following example takes <code>1000</code> random values and performs bootstrap resampling over them, computing the mean of the resampled population:</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">local</span> <span class="kw">rnd</span> <span class="ot">=</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">567</span><span class="ot">)</span>
-<span class="co">-- the random population</span>
-<span class="kw">local</span> <span class="kw">errors</span> <span class="ot">=</span> matrix<span class="ot">(</span>iterator<span class="ot">(</span>range<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1000</span><span class="ot">))</span>:
-map<span class="ot">(</span><span class="kw">function</span><span class="ot">()</span><span class="kw">return</span> <span class="kw">rnd</span>:randNorm<span class="ot">(</span><span class="dv">0.0</span><span class="ot">,</span><span class="dv">1.0</span><span class="ot">)</span><span class="kw">end</span><span class="ot">)</span>:table<span class="ot">())</span>
-<span class="co">-- executes the bootstrap resampling function</span>
-<span class="kw">local</span> <span class="kw">resampled_data</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>boot<span class="ot">{</span>
-  <span class="kw">data</span> <span class="ot">=</span> <span class="kw">errors</span><span class="ot">,</span> <span class="kw">R</span> <span class="ot">=</span> <span class="dv">1000</span><span class="ot">,</span> <span class="kw">seed</span> <span class="ot">=</span> <span class="dv">1234</span><span class="ot">,</span> <span class="kw">k</span><span class="ot">=</span><span class="dv">2</span><span class="ot">,</span>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- the random population</span>
+<span class="ot">&gt;</span> <span class="kw">errors</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span><span class="kw">dist</span><span class="ot">.</span>normal<span class="ot">()</span>:sample<span class="ot">(</span><span class="fu">random</span><span class="ot">(</span><span class="dv">567</span><span class="ot">),</span><span class="dv">1000</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="co">-- executes the bootstrap resampling function</span>
+<span class="ot">&gt;</span> <span class="kw">resampled_data</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>boot<span class="ot">{</span>
+  <span class="kw">size</span> <span class="ot">=</span> <span class="kw">errors</span>:size<span class="ot">(),</span> <span class="kw">R</span> <span class="ot">=</span> <span class="dv">1000</span><span class="ot">,</span> <span class="kw">seed</span> <span class="ot">=</span> <span class="dv">1234</span><span class="ot">,</span> <span class="kw">k</span><span class="ot">=</span><span class="dv">2</span><span class="ot">,</span>
   <span class="kw">statistic</span> <span class="ot">=</span> <span class="kw">function</span><span class="ot">(</span><span class="kw">sample</span><span class="ot">)</span>
     <span class="kw">local</span> <span class="kw">s</span> <span class="ot">=</span> <span class="kw">errors</span>:index<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span> <span class="kw">sample</span><span class="ot">)</span>
     <span class="kw">local</span> <span class="kw">var</span><span class="ot">,</span><span class="kw">mean</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>var<span class="ot">(</span><span class="kw">s</span><span class="ot">)</span>
@@ -4315,17 +4322,19 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
     <span class="kw">return</span> <span class="kw">mean</span><span class="ot">,</span><span class="kw">var</span>
   <span class="kw">end</span><span class="ot">,</span>
 <span class="ot">}</span>
-<span class="co">-- the 95% confidence interval is computed, being the range [a,b]</span>
-<span class="kw">local</span> <span class="kw">a</span><span class="ot">,</span><span class="kw">b</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span><span class="kw">boot</span><span class="ot">.</span>ci<span class="ot">(</span><span class="kw">resampled_data</span><span class="ot">,</span> <span class="dv">0.95</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">)</span></code></pre>
-<h3 id="boot.ci"><a href="#boot.ci"><span class="header-section-number">19.5.2</span> boot.ci</a></h3>
+<span class="ot">&gt;</span> <span class="co">-- the 95% confidence interval is computed, being the range [a,b]</span>
+<span class="ot">&gt;</span> <span class="kw">a</span><span class="ot">,</span><span class="kw">b</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span><span class="kw">boot</span><span class="ot">.</span>ci<span class="ot">(</span><span class="kw">resampled_data</span><span class="ot">,</span> <span class="dv">0.95</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">)</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">a</span><span class="ot">,</span><span class="kw">b</span><span class="ot">)</span>
+<span class="ot">-</span><span class="dv">0.073265952430665</span>  <span class="dv">0.051443199906498</span></code></pre>
+<h3 id="boot.ci"><a href="#boot.ci"><span class="header-section-number">19.6.2</span> boot.ci</a></h3>
 <p><code>a,b = stats.boot.ci(data [, confidence=0.95 [, pos=1 ]])</code></p>
 <p>This function receives a matrix with data computed by <code>stats.boot</code> and returns the confidence interval for the given <code>confidence</code> value and the given statistic function position. It returns two numbers, the left limit, and the right limit, being the interval <code>[a,b]</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="co">-- the 95% confidence interval [a,b] of sample mean</span>
 <span class="kw">local</span> <span class="kw">a</span><span class="ot">,</span><span class="kw">b</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span><span class="kw">boot</span><span class="ot">.</span>ci<span class="ot">(</span><span class="kw">resampled_data</span><span class="ot">,</span> <span class="dv">0.95</span><span class="ot">,</span> <span class="dv">1</span><span class="ot">)</span>
 <span class="co">-- the 95% confidence interval [a,b] of sample variance</span>
 <span class="kw">local</span> <span class="kw">a</span><span class="ot">,</span><span class="kw">b</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span><span class="kw">boot</span><span class="ot">.</span>ci<span class="ot">(</span><span class="kw">resampled_data</span><span class="ot">,</span> <span class="dv">0.95</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">)</span></code></pre>
-<h2 id="principal-components-analysis"><a href="#principal-components-analysis"><span class="header-section-number">19.6</span> Principal Components Analysis</a></h2>
-<h3 id="pca.center_by_pattern"><a href="#pca.center_by_pattern"><span class="header-section-number">19.6.1</span> pca.center_by_pattern</a></h3>
+<h2 id="principal-components-analysis"><a href="#principal-components-analysis"><span class="header-section-number">19.7</span> Principal Components Analysis</a></h2>
+<h3 id="pca.center_by_pattern"><a href="#pca.center_by_pattern"><span class="header-section-number">19.7.1</span> pca.center_by_pattern</a></h3>
 <p><code>matrix = stats.pca.center_by_pattern(matrix)</code></p>
 <p>This function modifies <strong>in-place</strong> the given <code>matrix</code>, centering all the patterns to have zero-mean. The patterns must be ordered by rows, and the features by columns. The function returns the same <code>matrix</code> as given.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- four patterns, 6 features</span>
@@ -4349,7 +4358,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="ot">-</span><span class="dv">1.19209e-07</span>
 <span class="ot">-</span><span class="dv">1.39078e-07</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">4</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x2519460</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x2491bd0</span><span class="ot">]</span></code></pre>
-<h3 id="pca"><a href="#pca"><span class="header-section-number">19.6.2</span> pca</a></h3>
+<h3 id="pca"><a href="#pca"><span class="header-section-number">19.7.2</span> pca</a></h3>
 <p><code>U,S,VT = stats.pca(matrix)</code></p>
 <p>This function implements standard PCA algorithm, based on covariance matrix computation, and Singular Values Decomposition (SVD). The function receives a <code>matrix</code>, where features are columns, and data samples are by rows, that is, for <code>M</code> patterns and <code>N</code> features, the <code>matrix</code> will be of <code>MxN</code> size. The function needs that input <code>matrix</code> was normalized, normally by centering the mean of each pattern (for example, using <code>stats.pca.center_by_pattern(...)</code> function, or other normalization depending in the task, see <a href="http://ufldl.stanford.edu/wiki/index.php/Data_Preprocessing">UFLDL Tutorial</a> for more information about data normalization).</p>
 <p>The function return three <code>matrix</code> objects, where:</p>
@@ -4362,7 +4371,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10000</span><span class="ot">,</span><span class="dv">100</span><span class="ot">)</span>:uniformf<span class="ot">(</span><span class="dv">1</span><span class="ot">,</span> <span class="dv">2</span><span class="ot">,</span> <span class="fu">random</span><span class="ot">(</span><span class="dv">1234</span><span class="ot">))</span>
 <span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span><span class="kw">pca</span><span class="ot">.</span>center_by_pattern<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">U</span><span class="ot">,</span><span class="kw">S</span><span class="ot">,</span><span class="kw">VT</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span>pca<span class="ot">(</span><span class="kw">m</span><span class="ot">)</span></code></pre>
-<h3 id="pca.threshold"><a href="#pca.threshold"><span class="header-section-number">19.6.3</span> pca.threshold</a></h3>
+<h3 id="pca.threshold"><a href="#pca.threshold"><span class="header-section-number">19.7.3</span> pca.threshold</a></h3>
 <p><code>i,s_i,s_mass = stats.pca.threshold(S [,mass=0.99] )</code></p>
 <p>This function computes the cutting threshold for a given <code>S</code> vector with the singular values sorted in decreasing order. It receives the matrix, and an <strong>optional</strong> number with the probability mass which you want to retain, by default it is <code>mass=0.99</code>. The function computes three values:</p>
 <ul>
@@ -4376,7 +4385,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="dv">65</span>  <span class="dv">0.079482264816761</span>   <span class="dv">0.69391569135546</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">stats</span><span class="ot">.</span><span class="kw">pca</span><span class="ot">.</span>threshold<span class="ot">(</span><span class="kw">S</span><span class="ot">)</span>
 <span class="dv">97</span>  <span class="dv">0.06935129314661</span>    <span class="dv">0.98337004707581</span></code></pre>
-<h3 id="pca.whitening"><a href="#pca.whitening"><span class="header-section-number">19.6.4</span> pca.whitening</a></h3>
+<h3 id="pca.whitening"><a href="#pca.whitening"><span class="header-section-number">19.7.4</span> pca.whitening</a></h3>
 <p><code>matrix = stats.pca.whitening(X, U, S [, epsilon=0.0] )</code></p>
 <p>This function implments <a href="http://ufldl.stanford.edu/wiki/index.php/Implementing_PCA/Whitening">PCA whitening</a>, given a data <code>matrix</code> <code>X</code> (patterns by rows, features by columns), the <code>U</code> and <code>S</code> <code>matrix</code> objects returned by <code>stats.pca(X)</code>, and an <strong>optional</strong> regularization value <code>epsilon</code> which by default is <code>epsilon=0.0</code>. The function returns a <strong>new allocated</strong> <code>matrix</code>, result of applying the whitening process.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- loading digits from TEST/digitos/digits.png</span>
@@ -4400,7 +4409,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="kw">Large</span> <span class="kw">matrix</span><span class="ot">,</span> <span class="kw">not</span> <span class="kw">printed</span> <span class="kw">to</span> <span class="kw">display</span>
 <span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">1000</span><span class="ot">,</span><span class="dv">100</span><span class="ot">]</span> <span class="ot">[</span><span class="dv">0xe5c070</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0xe5c140</span><span class="ot">]</span></code></pre>
 <p>See also documentation of <code>ann.components.pca_whitening</code> (when available).</p>
-<h3 id="zca.whitening"><a href="#zca.whitening"><span class="header-section-number">19.6.5</span> zca.whitening</a></h3>
+<h3 id="zca.whitening"><a href="#zca.whitening"><span class="header-section-number">19.7.5</span> zca.whitening</a></h3>
 <p><code>X = stats.zca.whitening(X,U,S,epsilon)</code></p>
 <p>This function receives the same arguments as <code>stats.pca.whitening</code>, but instead of do a PCA whitening, it computes a ZCA whitening. In this case, the output is the given <code>matrix</code> <code>X</code>, so, the computation is done <strong>in-place</strong>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- ZCA whitening</span>
@@ -4409,7 +4418,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <span class="ot">&gt;</span> <span class="kw">aux</span> <span class="ot">=</span> <span class="kw">data_whitened</span>:clone<span class="ot">(</span><span class="st">&quot;row_major&quot;</span><span class="ot">)</span>
 <span class="ot">&gt;</span> <span class="kw">for</span> <span class="kw">sw</span> <span class="kw">in</span> <span class="kw">aux</span>:sliding_window<span class="ot">()</span>:iterate<span class="ot">()</span> <span class="kw">do</span> <span class="kw">sw</span>:adjust_range<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span><span class="dv">1</span><span class="ot">)</span> <span class="kw">end</span>
 <span class="ot">&gt;</span> <span class="kw">ImageIO</span><span class="ot">.</span>write<span class="ot">(</span>Image<span class="ot">(</span><span class="kw">aux</span><span class="ot">),</span> <span class="st">&quot;digits-whitened.png&quot;</span><span class="ot">)</span></code></pre>
-<h3 id="pca.gs_pca"><a href="#pca.gs_pca"><span class="header-section-number">19.6.6</span> pca.gs_pca</a></h3>
+<h3 id="pca.gs_pca"><a href="#pca.gs_pca"><span class="header-section-number">19.7.6</span> pca.gs_pca</a></h3>
 <p><code>T,P,R = stats.pca.gs_pca{ ... }</code></p>
 <p><strong>WARNING</strong> this implementation is in experimental stage.</p>
 <p>Implementation of PCA-GS algorithm, an iterative efficient algorithm for PCA computation. This code is translated from GSL CBLAS implementation of the paper <em><a href="http://arxiv.org/pdf/0811.1081.pdf">Parallel GPU Implementation of Iterative PCA Algorithms, M. Andrecut</a></em>. The function receives a table with the following fields:</p>
@@ -4425,7 +4434,7 @@ map<span class="ot">(</span><span class="kw">function</span><span class="ot">()<
 <li><p>The <code>P</code> loads matrix, with size NxK.</p></li>
 <li><p>The <code>R</code> residuals matrix, with size MxN.</p></li>
 </ul>
-<h2 id="confusion_matrix"><a href="#confusion_matrix"><span class="header-section-number">19.7</span> confusion_matrix</a></h2>
+<h2 id="confusion_matrix"><a href="#confusion_matrix"><span class="header-section-number">19.8</span> confusion_matrix</a></h2>
 <p><code>stats.confusion_matrix</code></p>
 <h1 id="stats.mi-package"><a href="#stats.mi-package"><span class="header-section-number">20</span> <code>stats.MI</code> package</a></h1>
 <h2 id="introduction-14"><a href="#introduction-14"><span class="header-section-number">20.1</span> Introduction</a></h2>
