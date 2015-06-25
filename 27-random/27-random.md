@@ -87,25 +87,6 @@ Modifies the seed, see the constructor.
 
 Modifies the seed, see the constructor.
 
-### toTable
-
-`table = obj:toTable()`
-
-Serializes the object state to a table.
-
-### fromTable
-
-`obj:fromTable(table)`
-
-Loads the object state from the given table.
-
-### to_lua_string
-
-`string = obj:to_lua_string()`
-
-Returns a Lua string which when loaded is an instance of the current random
-object.
-
 ### clone
 
 `another = obj:clone()`

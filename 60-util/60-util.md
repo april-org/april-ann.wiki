@@ -12,6 +12,28 @@ List of utilities added to Lua for scripting purposes.
 Package `util` could be loaded via the standalone binary, or in Lua with
 `require("aprilann.util)`.
 
+### Serialization and deserialization of objects
+
+#### util.serialize
+
+`str = util.serialize(obj)`
+
+`util.serialize(obj, filename)`
+
+`util.serialize(obj, stream)`
+
+#### util.deserialize
+
+`obj = util.deserialize(str)`
+
+`obj = util.deserialize(filename)`
+
+`obj = util.deserialize(stream)`
+
+#### util.to_lua_string
+
+`str = util.to_lua_string(obj, format)`
+
 ### Functional programming extensions
 
 Lua ha been extended by the addition of new functions which works
@@ -779,27 +801,6 @@ be at the limit.
 > print(math.clamp(15,3,6), math.clamp(0,3,6), math.clamp(4,3,6))
 6        3        4
 ```
-
-#### math.mean
-
-`mean,total = math.mean(t, ini=1, fin=#t)`
-
-Computes the mean, and returns the mean and the sum of all the elements of the
-given table `t` (an array).
-
-#### math.std
-
-`stddev,total = math.std(t, ini=1, fin=#t)`
-
-Computes the stddev, and returns the stddev and the sum of all the elements of
-the given table `t` (an array).
-
-#### math.median
-
-`median = math.median(t, ini=1, fin=#t)`
-
-Computes and returns the median of the given table `t` (an array). The table
-needs to be sorted.
 
 ### String table extensions
 

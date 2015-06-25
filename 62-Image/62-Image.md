@@ -10,9 +10,10 @@ per color images will be transformed to be the color `0=0.0` and the color
 
 ## Serialization and deserialization
 
-It is possible to load an `ImageRGB` by using the package `ImageIO`. In the
-same way, it is possible to store an `Image` or `ImageRGB` using the package
-`ImageIO`.
+Images **cannot** be serialized as a Lua object into a `.lua` filename using
+`util.serialize()` and `util.deserialize()` functions. Instead of that, it is
+possible to write images into `png`, `tiff` or `jpeg` files by using the package
+`ImageIO`. This package allows to write `Image` or `ImageRGB` images.
 
 ## Visualization
 

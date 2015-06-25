@@ -5,7 +5,59 @@ Package `stats` could be loaded via the standalone binary, or in Lua with
 
 This package contains utilities for statistical purposes.
 
-## Mean and variance class
+## Matrix functions
+
+### stats.amean
+
+`result = stats.amean(m[, dim])`
+
+### stats.gmean
+
+`result = stats.gmean(m[, dim])`
+
+### stats.hmean
+
+`result = stats.hmean(m[, dim])`
+
+### stats.var
+
+`result = stats.var(m[, dim])`
+
+### stats.std
+
+`result = stats.std(m[, dim])`
+
+### stats.acf
+
+`result,lags = stats.acf(m[, { lag_max, lag_step, cor }])`
+
+### stats.cov
+
+`result = stats.cov(x[, y[, { centered, true_mean }]])`
+
+### stats.cor
+
+`result = stats.cor(x[, y[, { centered }]])`
+
+### stats.percentile
+
+`r1,r2,... = stats.percentile(m, p1, p2, ...)`
+
+### stats.center
+
+`result,center = stats.center(m[, center])`
+
+### stats.standardize
+
+`result,center,scale = stats.standardize(m[,{ center, scale }])`
+
+### stats.summary
+
+`tbl = stats.summary(m)`
+
+## Running measures
+
+### Mean and variance class
 
 stats.running.mean_var`
 
@@ -48,6 +100,16 @@ variance from all the calls to `add` method.
 8
 ```
 
+## Combinatorial
+
+### stats.comb
+
+`result = stats.comb(n,k)`
+
+### stats.log_comb
+
+`result = stats.log_comb(n,k)`
+
 ## Bootstrapping and confidence intervals
 
 ### boot
@@ -61,7 +123,8 @@ the statistics computed for all the repetitions.
 
 The function receives a table with this fields:
 
-- `data=table or matrix` the sample population.
+- `size=number or table` the sample population size, or a table with several
+  sample population sizes.
 
 - `R=number` the number of repetitions of the procedure.
 
@@ -91,17 +154,16 @@ resampling over them, computing the mean of the resampled population:
 ```Lua
 local rnd = random(567)
 -- the random population
-local errors = iterator(range(1,1000)):
-map(function()return rnd:randNorm(0.0,1.0)end):table()
-
+local errors = matrix(iterator(range(1,1000)):
+map(function()return rnd:randNorm(0.0,1.0)end):table())
 -- executes the bootstrap resampling function
 local resampled_data = stats.boot{
   data = errors, R = 1000, seed = 1234, k=2,
-  statistic = function(it)
-    local mv = stats.running.mean_var()
-    for k,v in it do mv:add(v) end
+  statistic = function(sample)
+    local s = errors:index(1, sample)
+    local var,mean = stats.var(s)
     -- this function returns two results, the mean and the variance (k=2)
-    return mv:compute()
+    return mean,var
   end,
 }
 -- the 95% confidence interval is computed, being the range [a,b]

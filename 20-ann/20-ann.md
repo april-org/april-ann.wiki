@@ -130,60 +130,6 @@ More info about `trainable.supervised_trainer` doing:
 april_help(trainable.supervised_trainer)
 ```
 
-### Load and save ###
-
-Two save/load schemes are implemented for all-all MLPs. The first is related to
-the component all-all (generated throught function `ann.mlp.all_all.generate`).
-The second is related to the `trainable.supervised_trainer` object, and will
-be detailed in following sections.
-
-#### All-All component save and load
-
-`ann.mlp.all_all.load` and `ann.mlp.all_all.save`
-
-This two functions can store and load from a file the component generated via
-`ann.mlp.all_all.generate` function. It only works with this kind of object.
-The save function has the precondition of a build component. The load function
-loads the weights and returns a built component.
-
-```Lua
--- saves weights using binary option and also keep weights
--- of previous iteration (for momentum term)
-ann.mlp.all_all.save(thenet, "net_filename.net", "binary")
--- saves weights using ascii option
-ann.mlp.all_all.save(thenet, "net_filename.net", "ascii")
-
--- loads weights from a filename, and returns a built component
-thenet = ann.mlp.all_all.load("net_filename.net")
-
--- in any case, it is possible to instantiate a trainer, with MSE loss function
--- asking the component for the number of output units, and with 32 bunch_size
--- parameter
-trainer = trainable.supervised_trainer(thenet,
-                                       ann.loss.mse(thenet:get_output_size()),
-                       32)
-```
-
-#### Save and load via trainable.supervised_trainer
-
-Save and load via `trainable` writes to disk the model, weights, loss function,
-and bunch size (note that this list could be larger in the future). The object
-must be at build state before save, and load returns a built `trainable` object:
-
-```Lua
-thenet  = any ann component (even an instance of ann.mlp.all_all)
-trainer = trainable.supervised_trainer(thenet, loss_function, bunch_size)
-trainer:build()
-
--- save method
-trainer:save("net_filename.net", "binary")
-
--- load method, loss function, bunch_size and optimizer could be overwritten
--- optionally. If not given the load method uses which objects saved at the
--- file.
-trainer = trainable.supervised_trainer.load("net_filename.net")
-```
-
 ### Loss functions: ann.loss
 
 The loss function is used to train the ANNs via gradient descent
@@ -533,27 +479,6 @@ w(i1,o2)  w(i2,o2)  w(i3,o2)  ...
 
 where `w(a,b)` is the weight which connects input `a` with output `b`. Be sure
 that your matrices has this format.
-
-### Save and load of components
-
-The best way to save a component is by using an instance of `trainable.supervised_trained`:
-
-```Lua
-> trainer = trainable.supervised_trainer(c):save("ann.net", "binary")
-> c = trainable.supervised_trainer.load("ann.net"):get_component()
-```
-
-However, it is possible to save the components *in their own* using the methods
-`to_lua_string()`, which return a Lua string with the composition necessary to
-construct the objects, and the method `c:copy_weights()` which returns the same
-weights_table as the `build` method. The Lua string and the weights could be
-stored at a file, and loaded after.
-
-The following functions implement this functionality:
-
-- `ann.save(component, filename)`
-
-- `component = ann.load(filename)`
 
 ## Components list
 
