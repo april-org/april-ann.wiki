@@ -56,7 +56,7 @@ variance from all the calls to `add` method.
 
 This function receives a data sample, performs a random resampling of
 the data and gives it to a statistic function. The procedure is repeated
-several times (bootstrapping technique), and the function returns a table with
+several times (bootstrapping technique), and the function returns a matrix with
 the statistics computed for all the repetitions.
 
 The function receives a table with this fields:
@@ -65,8 +65,12 @@ The function receives a table with this fields:
 
 - `R=number` the number of repetitions of the procedure.
 
-- `statistic=function` a function which receives an iterator to a resample of
-  data and computes k statistics (with k>=1). The function can return multiple results.
+- `k=number` the number of results returned by `statistic` function. **By
+  default** it is 1.
+
+- `statistic=function` a function which receives a `matrixInt32` with sample
+  indices resample of data and computes k statistics (with k>=1). The function
+  can return multiple results.
 
 - `verbose=false` an **optional** boolean indicating if you want or not a
   verbose output. By default it is `false`.
@@ -92,7 +96,7 @@ map(function()return rnd:randNorm(0.0,1.0)end):table()
 
 -- executes the bootstrap resampling function
 local resampled_data = stats.boot{
-  data = errors, R = 1000, seed = 1234,
+  data = errors, R = 1000, seed = 1234, k=2,
   statistic = function(it)
     local mv = stats.running.mean_var()
     for k,v in it do mv:add(v) end
@@ -108,7 +112,7 @@ local a,b = stats.boot.ci(resampled_data, 0.95, 1)
 
 `a,b = stats.boot.ci(data [, confidence=0.95 [, pos=1 ]])`
 
-This function receives a table with data computed by `stats.boot`
+This function receives a matrix with data computed by `stats.boot`
 and returns the confidence interval for the given `confidence` value and
 the given statistic function position.
 It returns two numbers, the left limit, and the right limit, being the
