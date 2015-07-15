@@ -47,8 +47,8 @@ code > span.er { color: #ff0000; font-weight: bold; }
 <li><a href="#introduction-1"><span class="toc-section-number">2.1</span> Introduction</a></li>
 <li><a href="#memory-block"><span class="toc-section-number">2.2</span> Memory block</a></li>
 <li><a href="#hints"><span class="toc-section-number">2.3</span> Hints</a></li>
-<li><a href="#mmapped-matrix"><span class="toc-section-number">2.4</span> MMapped matrix</a></li>
-<li><a href="#constructor"><span class="toc-section-number">2.5</span> Constructor</a></li>
+<li><a href="#constructor"><span class="toc-section-number">2.4</span> Constructor</a></li>
+<li><a href="#mmapped-matrix"><span class="toc-section-number">2.5</span> MMapped matrix</a></li>
 <li><a href="#basic-matrix-methods"><span class="toc-section-number">2.6</span> Basic <code>matrix</code> methods</a></li>
 <li><a href="#data-initialization-methods"><span class="toc-section-number">2.7</span> Data initialization methods</a></li>
 <li><a href="#matrix-serialization"><span class="toc-section-number">2.8</span> Matrix serialization</a></li>
@@ -559,15 +559,7 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <h2 id="hints"><a href="#hints"><span class="header-section-number">2.3</span> Hints</a></h2>
 <p><strong>NOTICE</strong>: Almost all matrix methods returns the caller matrix (when it is possible), allowing to chain transformation sequences.</p>
 <p><strong>NOTICE</strong>: In Lua the arrays start at 1 instead of 0, so, in the <code>matrix</code> methods the dimensions start at 1.</p>
-<h2 id="mmapped-matrix"><a href="#mmapped-matrix"><span class="header-section-number">2.4</span> MMapped matrix</a></h2>
-<p>It is possible to force the declaration of <code>matrix</code> memory as a mmapped anonymous file. First you need the package <code>require(&quot;aprilann.mathcore&quot;)</code>.</p>
-<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">mathcore</span><span class="ot">.</span>set_mmap_allocation<span class="ot">(</span><span class="kw">true</span><span class="ot">)</span>
-<span class="ot">&gt;</span> <span class="co">-- the following matrix will be allocated as mmapped memory</span>
-<span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
-<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
-<span class="ot">&gt;</span> <span class="kw">mathcore</span><span class="ot">.</span>set_mmap_allocation<span class="ot">(</span><span class="kw">false</span><span class="ot">)</span></code></pre>
-<p>Another way is to serialize a matrix in MMap format (see serialization section).</p>
-<h2 id="constructor"><a href="#constructor"><span class="header-section-number">2.5</span> Constructor</a></h2>
+<h2 id="constructor"><a href="#constructor"><span class="header-section-number">2.4</span> Constructor</a></h2>
 <p>There are different valid <code>matrix</code> constructors.</p>
 <ul>
 <li><code>m = matrix(d1, d2, ..., dn)</code> a list of dimension sizes.</li>
@@ -576,6 +568,17 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <li><code>m = matrix{ e1, e2, ..., en }</code> creates a one-dimensional <code>matrix</code> with the given data elements.</li>
 <li><code>m = matrix(block)</code> creates a one-dimensional <code>matrix</code> with the given float memory block as data.</li>
 </ul>
+<h2 id="mmapped-matrix"><a href="#mmapped-matrix"><span class="header-section-number">2.5</span> MMapped matrix</a></h2>
+<p><code>m = matrix.MMapped(...)</code></p>
+<p>It is possible to force the declaration of <code>matrix</code> memory as a mmapped anonymous file. This function receives exactly same arguments as the default <code>matrix</code> constructor.</p>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- the following matrix will be allocated as mmapped memory</span>
+<span class="ot">&gt;</span> <span class="co">-- shared when forking the process</span>
+<span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>MMapped<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+ <span class="dv">0</span>             <span class="dv">1</span>
+ <span class="dv">2</span>             <span class="dv">3</span>
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x14c1f50</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x14c2020</span><span class="ot">]</span></code></pre>
+<p>Another way is to serialize a matrix in MMap format (see serialization section).</p>
 <h2 id="basic-matrix-methods"><a href="#basic-matrix-methods"><span class="header-section-number">2.6</span> Basic <code>matrix</code> methods</a></h2>
 <h3 id="dim"><a href="#dim"><span class="header-section-number">2.6.1</span> dim</a></h3>
 <p><code>[table | number] = m:dim([number])</code></p>
@@ -1736,7 +1739,23 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <li><code>matrixInt32</code>: partial working matrix type, only allow structural methods (explained at MatFormat section).</li>
 <li><code>matrixChar</code>: partial working matrix type, only allow structural methods (explained at MatFormat section).</li>
 </ul>
-<p>In all cases, you could use <code>april_help</code> to ask which methods are available. Complex, Double and Int32 matrices implements a method <code>to_float()</code> which converts the given object to a standard <code>matrix</code> with float numeric precission. The matrixChar type implements a method <code>to_string_table</code>.</p>
+<p>In all cases, you could use <code>april_help</code> to ask which methods are available. Complex, MatrixChar type implements a method <code>to_string_table</code>.</p>
+<p>All matrices implement method <code>convert_to(type)</code> which receives a type string with one of these values: <code>&quot;float&quot;, &quot;double&quot;, &quot;complex&quot;, &quot;int32&quot;, &quot;bool&quot;, &quot;char&quot;</code>; allowing to convert a matrix of one type into a different type with a casting and precision loss in some cases.</p>
+<pre><code>&gt; m = matrix(5,5):uniformf(-10,10,random(12354))
+&gt; print(m)
+ 1.03926      -6.82017      -7.80579      -2.02109      -9.40496
+ 1.54086      -1.43963       7.11541       1.20382      -2.91477
+ 5.89334       9.04666      -0.688719     -9.25703      -3.0825
+ 5.4027       -3.25782      -0.7066       -5.90035      -8.35659
+-0.986174      8.1467       -7.01133      -9.03494       5.69565
+# Matrix of size [5,5] stride [5,1] ref [0x16d0410 data= 0x16d04e0]
+&gt; print(m:convert_to(&quot;int32&quot;))
+          1          -6          -7          -2          -9
+          1          -1           7           1          -2
+          5           9           0          -9          -3
+          5          -3           0          -5          -8
+          0           8          -7          -9           5
+# MatrixInt32 of size [5,5] stride [5,1] ref [0x187d2b0 data= 0x187d380]</code></pre>
 <h2 id="matrixcomplex"><a href="#matrixcomplex"><span class="header-section-number">4.1</span> matrixComplex</a></h2>
 <p>The constructor of a <code>matrixComplex</code> receives a table with complex numbers (see utils section). A complex number uses float single precission resolution for real and imaginary part:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- using strings which are converted to complex numbers (slow performance)</span>
@@ -1763,7 +1782,6 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 </ul>
 <h2 id="matrixdouble"><a href="#matrixdouble"><span class="header-section-number">4.2</span> matrixDouble</a></h2>
 <p><code>matrixDouble</code> is the type of matrices for double data. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
-<p>It is also possible to convert this matrix in an standard float <code>matrix</code> using the method <code>to_float()</code>, which returns the same matrix but casting the data to float.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrixDouble<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m</span>
           <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>
@@ -1771,7 +1789,6 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">#</span> <span class="kw">MatrixDouble</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="ot">[</span><span class="dv">0x2512c70</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x251ad70</span><span class="ot">]</span></code></pre>
 <h3 id="matrixint32"><a href="#matrixint32"><span class="header-section-number">4.2.1</span> matrixInt32</a></h3>
 <p><code>matrixInt32</code> is the type of matrices for integer data. This kind of matrices don't accept mathematical operations, but yes structural operations as <code>select</code>, <code>slice</code>, etc.</p>
-<p>It is also possible to convert this matrix in an standard float <code>matrix</code> using the method <code>to_float()</code>.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrixInt32<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,{</span><span class="dv">1</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">4</span><span class="ot">,</span><span class="dv">5</span><span class="ot">,</span><span class="dv">6</span><span class="ot">})</span>
 <span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">m</span>
           <span class="dv">1</span>           <span class="dv">2</span>           <span class="dv">3</span>

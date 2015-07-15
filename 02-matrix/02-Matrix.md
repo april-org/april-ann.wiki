@@ -164,21 +164,6 @@ possible), allowing to chain transformation sequences.
 **NOTICE**: In Lua the arrays start at 1 instead of 0, so, in the `matrix`
 methods the dimensions start at 1.
 
-## MMapped matrix
-
-It is possible to force the declaration of `matrix` memory as a mmapped
-anonymous file. First you need the package `require("aprilann.mathcore")`.
-
-```Lua
-> mathcore.set_mmap_allocation(true)
-> -- the following matrix will be allocated as mmapped memory
-> m = matrix(2,2):linear()
-> print(m)
-> mathcore.set_mmap_allocation(false)
-```
-
-Another way is to serialize a matrix in MMap format (see serialization section).
-
 ## Constructor
 
 There are different valid `matrix` constructors.
@@ -192,6 +177,26 @@ There are different valid `matrix` constructors.
   given data elements.
 - `m = matrix(block)` creates a one-dimensional `matrix` with the
   given float memory block as data.
+
+## MMapped matrix
+
+`m = matrix.MMapped(...)`
+
+It is possible to force the declaration of `matrix` memory as a mmapped
+anonymous file. This function receives exactly same arguments as the
+default `matrix` constructor.
+
+```Lua
+> -- the following matrix will be allocated as mmapped memory
+> -- shared when forking the process
+> m = matrix.MMapped(2,2):linear()
+> print(m)
+ 0             1
+ 2             3
+# Matrix of size [2,2] stride [2,1] ref [0x14c1f50 data= 0x14c2020]
+```
+
+Another way is to serialize a matrix in MMap format (see serialization section).
 
 ## Basic `matrix` methods
 
@@ -2148,8 +2153,30 @@ matrix structural methods, and some of them also support mathematical operations
 - `matrixChar`: partial working matrix type, only allow structural methods (explained at MatFormat section).
 
 In all cases, you could use `april_help` to ask which methods are available.
-Complex, Double and Int32 matrices implements a method `to_float()` which converts the given object to
-a standard `matrix` with float numeric precission. The matrixChar type implements a method `to_string_table`.
+Complex, MatrixChar type implements a method `to_string_table`.
+
+All matrices implement method `convert_to(type)` which receives a type string
+with one of these values: `"float", "double", "complex", "int32", "bool",
+"char"`; allowing to convert a matrix of one type into a different type with
+a casting and precision loss in some cases.
+
+```
+> m = matrix(5,5):uniformf(-10,10,random(12354))
+> print(m)
+ 1.03926      -6.82017      -7.80579      -2.02109      -9.40496
+ 1.54086      -1.43963       7.11541       1.20382      -2.91477
+ 5.89334       9.04666      -0.688719     -9.25703      -3.0825
+ 5.4027       -3.25782      -0.7066       -5.90035      -8.35659
+-0.986174      8.1467       -7.01133      -9.03494       5.69565
+# Matrix of size [5,5] stride [5,1] ref [0x16d0410 data= 0x16d04e0]
+> print(m:convert_to("int32"))
+          1          -6          -7          -2          -9
+          1          -1           7           1          -2
+          5           9           0          -9          -3
+          5          -3           0          -5          -8
+          0           8          -7          -9           5
+# MatrixInt32 of size [5,5] stride [5,1] ref [0x187d2b0 data= 0x187d380]
+```
 
 ## matrixComplex
 
@@ -2194,10 +2221,6 @@ same memory pointer.
 This kind of matrices don't accept mathematical operations, but yes structural
 operations as `select`, `slice`, etc.
 
-It is also possible to convert this matrix in an standard float `matrix` using
-the method `to_float()`, which returns the same matrix but casting the
-data to float.
-
 ```Lua
 > m = matrixDouble(2,3,{1,2,3,4,5,6})
 > = m
@@ -2211,9 +2234,6 @@ data to float.
 `matrixInt32` is the type of matrices for integer data.
 This kind of matrices don't accept mathematical operations, but yes structural
 operations as `select`, `slice`, etc.
-
-It is also possible to convert this matrix in an standard float `matrix` using
-the method `to_float()`.
 
 ```Lua
 > m = matrixInt32(2,3,{1,2,3,4,5,6})
