@@ -2160,7 +2160,7 @@ with one of these values: `"float", "double", "complex", "int32", "bool",
 "char"`; allowing to convert a matrix of one type into a different type with
 a casting and precision loss in some cases.
 
-```
+```Lua
 > m = matrix(5,5):uniformf(-10,10,random(12354))
 > print(m)
  1.03926      -6.82017      -7.80579      -2.02109      -9.40496

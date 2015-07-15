@@ -1741,21 +1741,21 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 </ul>
 <p>In all cases, you could use <code>april_help</code> to ask which methods are available. Complex, MatrixChar type implements a method <code>to_string_table</code>.</p>
 <p>All matrices implement method <code>convert_to(type)</code> which receives a type string with one of these values: <code>&quot;float&quot;, &quot;double&quot;, &quot;complex&quot;, &quot;int32&quot;, &quot;bool&quot;, &quot;char&quot;</code>; allowing to convert a matrix of one type into a different type with a casting and precision loss in some cases.</p>
-<pre><code>&gt; m = matrix(5,5):uniformf(-10,10,random(12354))
-&gt; print(m)
- 1.03926      -6.82017      -7.80579      -2.02109      -9.40496
- 1.54086      -1.43963       7.11541       1.20382      -2.91477
- 5.89334       9.04666      -0.688719     -9.25703      -3.0825
- 5.4027       -3.25782      -0.7066       -5.90035      -8.35659
--0.986174      8.1467       -7.01133      -9.03494       5.69565
-# Matrix of size [5,5] stride [5,1] ref [0x16d0410 data= 0x16d04e0]
-&gt; print(m:convert_to(&quot;int32&quot;))
-          1          -6          -7          -2          -9
-          1          -1           7           1          -2
-          5           9           0          -9          -3
-          5          -3           0          -5          -8
-          0           8          -7          -9           5
-# MatrixInt32 of size [5,5] stride [5,1] ref [0x187d2b0 data= 0x187d380]</code></pre>
+<pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">5</span><span class="ot">,</span><span class="dv">5</span><span class="ot">)</span>:uniformf<span class="ot">(-</span><span class="dv">10</span><span class="ot">,</span><span class="dv">10</span><span class="ot">,</span><span class="fu">random</span><span class="ot">(</span><span class="dv">12354</span><span class="ot">))</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span><span class="ot">)</span>
+ <span class="dv">1.03926</span>      <span class="ot">-</span><span class="dv">6.82017</span>      <span class="ot">-</span><span class="dv">7.80579</span>      <span class="ot">-</span><span class="dv">2.02109</span>      <span class="ot">-</span><span class="dv">9.40496</span>
+ <span class="dv">1.54086</span>      <span class="ot">-</span><span class="dv">1.43963</span>       <span class="dv">7.11541</span>       <span class="dv">1.20382</span>      <span class="ot">-</span><span class="dv">2.91477</span>
+ <span class="dv">5.89334</span>       <span class="dv">9.04666</span>      <span class="ot">-</span><span class="dv">0.688719</span>     <span class="ot">-</span><span class="dv">9.25703</span>      <span class="ot">-</span><span class="dv">3.0825</span>
+ <span class="dv">5.4027</span>       <span class="ot">-</span><span class="dv">3.25782</span>      <span class="ot">-</span><span class="dv">0.7066</span>       <span class="ot">-</span><span class="dv">5.90035</span>      <span class="ot">-</span><span class="dv">8.35659</span>
+<span class="ot">-</span><span class="dv">0.986174</span>      <span class="dv">8.1467</span>       <span class="ot">-</span><span class="dv">7.01133</span>      <span class="ot">-</span><span class="dv">9.03494</span>       <span class="dv">5.69565</span>
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x16d0410</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x16d04e0</span><span class="ot">]</span>
+<span class="ot">&gt;</span> <span class="fu">print</span><span class="ot">(</span><span class="kw">m</span>:convert_to<span class="ot">(</span><span class="st">&quot;int32&quot;</span><span class="ot">))</span>
+          <span class="dv">1</span>          <span class="ot">-</span><span class="dv">6</span>          <span class="ot">-</span><span class="dv">7</span>          <span class="ot">-</span><span class="dv">2</span>          <span class="ot">-</span><span class="dv">9</span>
+          <span class="dv">1</span>          <span class="ot">-</span><span class="dv">1</span>           <span class="dv">7</span>           <span class="dv">1</span>          <span class="ot">-</span><span class="dv">2</span>
+          <span class="dv">5</span>           <span class="dv">9</span>           <span class="dv">0</span>          <span class="ot">-</span><span class="dv">9</span>          <span class="ot">-</span><span class="dv">3</span>
+          <span class="dv">5</span>          <span class="ot">-</span><span class="dv">3</span>           <span class="dv">0</span>          <span class="ot">-</span><span class="dv">5</span>          <span class="ot">-</span><span class="dv">8</span>
+          <span class="dv">0</span>           <span class="dv">8</span>          <span class="ot">-</span><span class="dv">7</span>          <span class="ot">-</span><span class="dv">9</span>           <span class="dv">5</span>
+<span class="ot">#</span> <span class="kw">MatrixInt32</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">5</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x187d2b0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x187d380</span><span class="ot">]</span></code></pre>
 <h2 id="matrixcomplex"><a href="#matrixcomplex"><span class="header-section-number">4.1</span> matrixComplex</a></h2>
 <p>The constructor of a <code>matrixComplex</code> receives a table with complex numbers (see utils section). A complex number uses float single precission resolution for real and imaginary part:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="co">-- using strings which are converted to complex numbers (slow performance)</span>
