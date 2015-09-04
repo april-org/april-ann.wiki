@@ -548,7 +548,13 @@ Different cases depending in the type of `key` and the type of `value`.
 
 This function joins the given matrices by the given dimension. All the
 dimensions of the matrices must be the same, except the given dimension, which
-could differ. **Warning**, this method duplicates the memory needed, because all
+could differ. It is possible to add a new axis at left and join all matrices
+using the new added axis given a `dimension=0` parameter. Similarly, it is possible
+to add a new axis at right for joining all matrices using this new axis given a
+`dimension=num_dims+1`, being num_dim the number of dimensions of the given
+matrices.
+
+**Warning**, this method duplicates the memory needed, because all
 the matrices are copied to the destination matrix.
 
 ```Lua
@@ -567,6 +573,50 @@ the matrices are copied to the destination matrix.
  16          17          24          25          26        
  18          19          27          28          29        
 # Matrix of size [10,5] in row_major [0x1f9c100 data= 0x1f9c1c0]
+>
+> m1 = matrix(10,3):linear()
+> -- m2 remains the same
+> -- add new axis at left
+> = matrix.join(0, m1, m2)
+# pos [1,1,1]
+ 0             1             2           
+ 3             4             5           
+ 6             7             8           
+ 9             10            11          
+ 12            13            14          
+...
+ 27            28            29          
+
+# pos [2,1,1]
+ 0             1             2           
+ 3             4             5           
+ 6             7             8           
+ 9             10            11          
+ 12            13            14          
+...
+ 27            28            29          
+# Matrix of size [2,10,3] stride [30,3,1] ref [0x1940f90 data= 0x177c280]
+>
+> -- add new axis at right
+> = matrix.join(3, m1, m2)
+
+# pos [1,1,1]
+ 0             0           
+ 1             1           
+ 2             2           
+
+# pos [2,1,1]
+ 3             3           
+ 4             4           
+ 5             5           
+
+...
+
+# pos [10,1,1]
+ 27            27          
+ 28            28          
+ 29            29          
+# Matrix of size [10,3,2] stride [6,2,1] ref [0x1b42ef0 data= 0x1b42fe0]
 ```
 
 ### clamp
