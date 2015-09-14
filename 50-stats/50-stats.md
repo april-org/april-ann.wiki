@@ -147,9 +147,9 @@ The function receives a table with this fields:
 - `k=number` the number of results returned by `statistic` function. **By
   default** it is 1.
 
-- `statistic=function` a function which receives a `matrixInt32` with sample
-  indices resample of data and computes k statistics (with k>=1). The function
-  can return multiple results.
+- `statistic=function` a function which receives a `matrixInt32` with a list of
+  indices for resampling the data. The function can compute a number of k
+  statistics (with k>=1), being returned as multiple results.
 
 - `verbose=false` an **optional** boolean indicating if you want or not a
   verbose output. By default it is `false`.
@@ -158,7 +158,7 @@ The function receives a table with this fields:
   numbers, by default it is `1234`.
 
 - `random` an **optional** random number generator. Fields `seed`
-  and `random` are not forbidden together, only one can be indicated.
+  and `random` are forbidden together, only one can be indicated.
 
 - `ncores=1` an **optional** number indicating the number of CPU cores to use
   for the computation. It allows to speed-up large bootstraps. By default it

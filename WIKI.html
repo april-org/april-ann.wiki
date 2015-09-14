@@ -787,7 +787,8 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
 <span class="ot">&gt;</span> <span class="kw">m2</span><span class="ot">[{</span> <span class="st">':'</span><span class="ot">,</span> <span class="st">'2:3'</span> <span class="ot">}]</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="kw">m2</span>:dim<span class="ot">(</span><span class="dv">1</span><span class="ot">),</span><span class="dv">2</span><span class="ot">)</span>:linspace<span class="ot">()</span></code></pre>
 <h3 id="join"><a href="#join"><span class="header-section-number">2.6.16</span> join</a></h3>
 <p><code>matrix = matrix.join(dimension, m1, m2, ...)</code></p>
-<p>This function joins the given matrices by the given dimension. All the dimensions of the matrices must be the same, except the given dimension, which could differ. <strong>Warning</strong>, this method duplicates the memory needed, because all the matrices are copied to the destination matrix.</p>
+<p>This function joins the given matrices by the given dimension. All the dimensions of the matrices must be the same, except the given dimension, which could differ. It is possible to add a new axis at left and join all matrices using the new added axis given a <code>dimension=0</code> parameter. Similarly, it is possible to add a new axis at right for joining all matrices using this new axis given a <code>dimension=num_dims+1</code>, being num_dim the number of dimensions of the given matrices.</p>
+<p><strong>Warning</strong>, this method duplicates the memory needed, because all the matrices are copied to the destination matrix.</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="ot">&gt;</span> <span class="kw">m1</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">,</span><span class="dv">2</span><span class="ot">)</span>:linear<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">m2</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:linear<span class="ot">()</span>
 <span class="ot">&gt;</span> <span class="kw">outm</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>join<span class="ot">(</span><span class="dv">2</span><span class="ot">,</span> <span class="kw">m1</span><span class="ot">,</span> <span class="kw">m2</span><span class="ot">)</span>
@@ -802,7 +803,51 @@ printf<span class="ot">(</span><span class="st">&quot;# Validation error: %f&quo
  <span class="dv">14</span>          <span class="dv">15</span>          <span class="dv">21</span>          <span class="dv">22</span>          <span class="dv">23</span>        
  <span class="dv">16</span>          <span class="dv">17</span>          <span class="dv">24</span>          <span class="dv">25</span>          <span class="dv">26</span>        
  <span class="dv">18</span>          <span class="dv">19</span>          <span class="dv">27</span>          <span class="dv">28</span>          <span class="dv">29</span>        
-<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f9c100</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f9c1c0</span><span class="ot">]</span></code></pre>
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">5</span><span class="ot">]</span> <span class="kw">in</span> <span class="kw">row_major</span> <span class="ot">[</span><span class="dv">0x1f9c100</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1f9c1c0</span><span class="ot">]</span>
+<span class="ot">&gt;</span>
+<span class="ot">&gt;</span> <span class="kw">m1</span> <span class="ot">=</span> matrix<span class="ot">(</span><span class="dv">10</span><span class="ot">,</span><span class="dv">3</span><span class="ot">)</span>:linear<span class="ot">()</span>
+<span class="ot">&gt;</span> <span class="co">-- m2 remains the same</span>
+<span class="ot">&gt;</span> <span class="co">-- add new axis at left</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>join<span class="ot">(</span><span class="dv">0</span><span class="ot">,</span> <span class="kw">m1</span><span class="ot">,</span> <span class="kw">m2</span><span class="ot">)</span>
+<span class="ot">#</span> <span class="kw">pos</span> <span class="ot">[</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span>
+ <span class="dv">0</span>             <span class="dv">1</span>             <span class="dv">2</span>           
+ <span class="dv">3</span>             <span class="dv">4</span>             <span class="dv">5</span>           
+ <span class="dv">6</span>             <span class="dv">7</span>             <span class="dv">8</span>           
+ <span class="dv">9</span>             <span class="dv">10</span>            <span class="dv">11</span>          
+ <span class="dv">12</span>            <span class="dv">13</span>            <span class="dv">14</span>          
+<span class="ot">...</span>
+ <span class="dv">27</span>            <span class="dv">28</span>            <span class="dv">29</span>          
+
+<span class="ot">#</span> <span class="kw">pos</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span>
+ <span class="dv">0</span>             <span class="dv">1</span>             <span class="dv">2</span>           
+ <span class="dv">3</span>             <span class="dv">4</span>             <span class="dv">5</span>           
+ <span class="dv">6</span>             <span class="dv">7</span>             <span class="dv">8</span>           
+ <span class="dv">9</span>             <span class="dv">10</span>            <span class="dv">11</span>          
+ <span class="dv">12</span>            <span class="dv">13</span>            <span class="dv">14</span>          
+<span class="ot">...</span>
+ <span class="dv">27</span>            <span class="dv">28</span>            <span class="dv">29</span>          
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">10</span><span class="ot">,</span><span class="dv">3</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">30</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x1940f90</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x177c280</span><span class="ot">]</span>
+<span class="ot">&gt;</span>
+<span class="ot">&gt;</span> <span class="co">-- add new axis at right</span>
+<span class="ot">&gt;</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>join<span class="ot">(</span><span class="dv">3</span><span class="ot">,</span> <span class="kw">m1</span><span class="ot">,</span> <span class="kw">m2</span><span class="ot">)</span>
+
+<span class="ot">#</span> <span class="kw">pos</span> <span class="ot">[</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span>
+ <span class="dv">0</span>             <span class="dv">0</span>           
+ <span class="dv">1</span>             <span class="dv">1</span>           
+ <span class="dv">2</span>             <span class="dv">2</span>           
+
+<span class="ot">#</span> <span class="kw">pos</span> <span class="ot">[</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span>
+ <span class="dv">3</span>             <span class="dv">3</span>           
+ <span class="dv">4</span>             <span class="dv">4</span>           
+ <span class="dv">5</span>             <span class="dv">5</span>           
+
+<span class="ot">...</span>
+
+<span class="ot">#</span> <span class="kw">pos</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">1</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span>
+ <span class="dv">27</span>            <span class="dv">27</span>          
+ <span class="dv">28</span>            <span class="dv">28</span>          
+ <span class="dv">29</span>            <span class="dv">29</span>          
+<span class="ot">#</span> <span class="kw">Matrix</span> <span class="kw">of</span> <span class="kw">size</span> <span class="ot">[</span><span class="dv">10</span><span class="ot">,</span><span class="dv">3</span><span class="ot">,</span><span class="dv">2</span><span class="ot">]</span> <span class="kw">stride</span> <span class="ot">[</span><span class="dv">6</span><span class="ot">,</span><span class="dv">2</span><span class="ot">,</span><span class="dv">1</span><span class="ot">]</span> <span class="kw">ref</span> <span class="ot">[</span><span class="dv">0x1b42ef0</span> <span class="kw">data</span><span class="ot">=</span> <span class="dv">0x1b42fe0</span><span class="ot">]</span></code></pre>
 <h3 id="clamp"><a href="#clamp"><span class="header-section-number">2.6.17</span> clamp</a></h3>
 <p><code>matrix = m:clamp(lower, upper)</code></p>
 <p>This method clamps the matrix components to a given range [min,max], modifying the matrix <strong>in-place</strong>. The caller matrix instance is returned.</p>
@@ -4320,10 +4365,10 @@ step(i) = | step(i-1) * eta_plus,  iff sign(grad(w')/grad(L)) == sign(grad(w'')/
 <li><p><code>size=number or table</code> the sample population size, or a table with several sample population sizes.</p></li>
 <li><p><code>R=number</code> the number of repetitions of the procedure.</p></li>
 <li><p><code>k=number</code> the number of results returned by <code>statistic</code> function. <strong>By default</strong> it is 1.</p></li>
-<li><p><code>statistic=function</code> a function which receives a <code>matrixInt32</code> with sample indices resample of data and computes k statistics (with k&gt;=1). The function can return multiple results.</p></li>
+<li><p><code>statistic=function</code> a function which receives a <code>matrixInt32</code> with a list of indices for resampling the data. The function can compute a number of k statistics (with k&gt;=1), being returned as multiple results.</p></li>
 <li><p><code>verbose=false</code> an <strong>optional</strong> boolean indicating if you want or not a verbose output. By default it is <code>false</code>.</p></li>
 <li><p><code>seed=1234</code> an <strong>optional</strong> number indicating the initial seed for random numbers, by default it is <code>1234</code>.</p></li>
-<li><p><code>random</code> an <strong>optional</strong> random number generator. Fields <code>seed</code> and <code>random</code> are not forbidden together, only one can be indicated.</p></li>
+<li><p><code>random</code> an <strong>optional</strong> random number generator. Fields <code>seed</code> and <code>random</code> are forbidden together, only one can be indicated.</p></li>
 <li><p><code>ncores=1</code> an <strong>optional</strong> number indicating the number of CPU cores to use for the computation. It allows to speed-up large bootstraps. By default it is <code>1</code>.</p></li>
 </ul>
 <p>The following example takes <code>1000</code> random values and performs bootstrap resampling over them, computing the mean of the resampled population:</p>
