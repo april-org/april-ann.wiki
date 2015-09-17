@@ -250,11 +250,9 @@ object:
 trainer:build()
 trainer:set_option("learning_rate", number)
 trainer:set_option("momentum", number)
-trainer:set_option("weight_decay", number)
-trainer:set_option("max_norm_penalty", number)
 -- regularization is recommended to not be applied at bias connections
-trainer:set_layerwise_option("b.*", "weight_decay", 0.0)
-trainer:set_layerwise_option("b.*", "max_norm_penalty", -1.0)
+trainer:set_layerwise_option("w.*", "weight_decay", number)
+trainer:set_layerwise_option("w.*", "max_norm_penalty", number)
 
 -- for dropout (see dropout http://www.cs.toronto.edu/~nitish/msc_thesis.pdf)
 

@@ -146,8 +146,7 @@ The components has several learning parameters which needs to be configured:
 ```Lua
 trainer:set_option("learning_rate", 1.0)
 trainer:set_option("momentum",      0.5)
-trainer:set_option("weight_decay",  1e-05)
-trainer:set_layerwise_option("b.*", "weight_decay", 0.0)
+trainer:set_layerwise_option("w.*", "weight_decay",  1e-05)
 ```
 
 Data to train the ANN is defined using `matrix` and `dataset` objects. It is
@@ -302,8 +301,7 @@ trainer:randomize_weights{
 }
 trainer:set_option("learning_rate", 0.01)
 trainer:set_option("momentum",      0.01)
-trainer:set_option("weight_decay",  1e-05)
-trainer:set_layerwise_option("b.*", "weight_decay",  0.0)
+trainer:set_layerwise_option("w.*", "weight_decay",  1e-05)
 ```
 
 For training, it is needed to declare a table which contains the pair

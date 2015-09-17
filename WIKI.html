@@ -327,8 +327,7 @@ april_list<span class="ot">(...)</span></code></pre>
 <p>The components has several learning parameters which needs to be configured:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;learning_rate&quot;</span><span class="ot">,</span> <span class="dv">1.0</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;momentum&quot;</span><span class="ot">,</span>      <span class="dv">0.5</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span>  <span class="dv">1e-05</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span></code></pre>
+<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;w.*&quot;</span><span class="ot">,</span> <span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span>  <span class="dv">1e-05</span><span class="ot">)</span></code></pre>
 <p>Data to train the ANN is defined using <code>matrix</code> and <code>dataset</code> objects. It is possible to build XOR problem on a <code>matrix</code> and use it as training <code>datasets</code>:</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">m_xor</span> <span class="ot">=</span> <span class="kw">matrix</span><span class="ot">.</span>fromString<span class="st">[[</span>
 <span class="st">    4 3</span>
@@ -411,8 +410,7 @@ april_list<span class="ot">(...)</span></code></pre>
 <span class="ot">}</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;learning_rate&quot;</span><span class="ot">,</span> <span class="dv">0.01</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;momentum&quot;</span><span class="ot">,</span>      <span class="dv">0.01</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span>  <span class="dv">1e-05</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span>  <span class="dv">0.0</span><span class="ot">)</span></code></pre>
+<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;w.*&quot;</span><span class="ot">,</span> <span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span>  <span class="dv">1e-05</span><span class="ot">)</span></code></pre>
 <p>For training, it is needed to declare a table which contains the pair input/output datasets and some specific parameters (i.e. shuffle random object to train each epoch with a different permutation of patterns):</p>
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">training_data</span> <span class="ot">=</span> <span class="ot">{</span>
   <span class="kw">input_dataset</span>  <span class="ot">=</span> <span class="kw">train_input</span><span class="ot">,</span>
@@ -2336,11 +2334,9 @@ april_help<span class="ot">(</span><span class="kw">ann</span><span class="ot">.
 <pre class="sourceCode Lua"><code class="sourceCode lua"><span class="kw">trainer</span>:build<span class="ot">()</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;learning_rate&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;momentum&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;max_norm_penalty&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
 <span class="co">-- regularization is recommended to not be applied at bias connections</span>
-<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;max_norm_penalty&quot;</span><span class="ot">,</span> <span class="ot">-</span><span class="dv">1.0</span><span class="ot">)</span>
+<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;w.*&quot;</span><span class="ot">,</span> <span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
+<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;w.*&quot;</span><span class="ot">,</span> <span class="st">&quot;max_norm_penalty&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
 
 <span class="co">-- for dropout (see dropout http://www.cs.toronto.edu/~nitish/msc_thesis.pdf)</span>
 
@@ -2903,13 +2899,10 @@ J = \frac{ (1+b^2) h \cdot t }{ (\sum o) + b^2 (\sum t) }
 <span class="kw">trainer</span>:build<span class="ot">()</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;learning_rate&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
 <span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;momentum&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;max_norm_penalty&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_option<span class="ot">(</span><span class="st">&quot;L1_norm&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
 <span class="co">-- regularization is recommended to not be applied at bias connections</span>
-<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;L1_norm&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span>
-<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;b.*&quot;</span><span class="ot">,</span> <span class="st">&quot;max_norm_penalty&quot;</span><span class="ot">,</span> <span class="dv">0.0</span><span class="ot">)</span></code></pre>
+<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;w.*&quot;</span><span class="ot">,</span> <span class="st">&quot;weight_decay&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
+<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;w.*&quot;</span><span class="ot">,</span> <span class="st">&quot;max_norm_penalty&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span>
+<span class="kw">trainer</span>:set_layerwise_option<span class="ot">(</span><span class="st">&quot;w.*&quot;</span><span class="ot">,</span> <span class="st">&quot;L1_norm&quot;</span><span class="ot">,</span> <span class="kw">number</span><span class="ot">)</span></code></pre>
 <p>Doing this, when you call <code>trainer:train_dataset(...)</code> or <code>trainer:validate_dataset(...)</code>, the object implements a default <code>eval</code> function for the optimizer.</p>
 <h3 id="from-the-scratch"><a href="#from-the-scratch"><span class="header-section-number">11.2.2</span> From the <em>scratch</em></a></h3>
 <p>First, you need to construct the ANN component, the loss function and the optimizer instance, and the configuration of the optimizer.</p>

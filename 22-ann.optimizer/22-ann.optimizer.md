@@ -109,13 +109,10 @@ trainer = trainable.supervised_trainer(ann_component, ann.loss.mse(),
 trainer:build()
 trainer:set_option("learning_rate", number)
 trainer:set_option("momentum", number)
-trainer:set_option("weight_decay", number)
-trainer:set_option("max_norm_penalty", number)
-trainer:set_option("L1_norm", number)
 -- regularization is recommended to not be applied at bias connections
-trainer:set_layerwise_option("b.*", "weight_decay", 0.0)
-trainer:set_layerwise_option("b.*", "L1_norm", 0.0)
-trainer:set_layerwise_option("b.*", "max_norm_penalty", 0.0)
+trainer:set_layerwise_option("w.*", "weight_decay", number)
+trainer:set_layerwise_option("w.*", "max_norm_penalty", number)
+trainer:set_layerwise_option("w.*", "L1_norm", number)
 ```
 
 Doing this, when you call `trainer:train_dataset(...)` or
