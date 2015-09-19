@@ -1,3 +1,31 @@
+This documentation is structured as follows:
+
+- [Introduction](#introduction)
+- [Matrix basic methods](#basic-matrix-methods) like `dim()`, `get()`,
+`rewrap()`, `select()`, ...
+- [Data initialization methods](#data-initialization-methods) like `fill()`,
+`zeros()`, `linspace()`, ...
+- [Serialization](#matrix-serialization) as `toString()`, `toFilename()`, ...
+- [Low level access](#low-level-matrix-access) as `size()`, `stride()`,
+`offset()`, `data()`, ...
+- [Sliding window](#sliding-window-iterator)
+- [Math operations](#fast-mathematical-operations) using stndard operators.
+- [BLAS API](#blas-interface) as `axpy()`, `gemv()`, `gemm()`, ...
+- [LAPACK API](#lapack-interface) as `svd()`, `inv()`, ...
+- [Component-wise operations](#component-wise-operations) as `tan()`, `tanh()`,
+...
+- [Matrix level operations](#matrix-level-operations) as `min()`, `sum()`,
+`eq()`, ...
+- [Indexing and sorting](#indexing-and-sorting) as `index()`, `indexed_fill()`,
+`order()`, ...
+- [Matrix functions](#matrix-class-operations-no-instance-methods) as `repmat()`,
+`triu()`, ...
+- [Matrix extensions](#other-matrix-operations-extensions) as `real_fftwh()`,
+`iterate()`, `convolution()`.
+- [Sparse matrix](#sparse-matrix)
+- [Other matrix flavours](#other-kind-of-matrices)
+- [Matrix dictionaries](#matrix-dictionary-tools)
+
 ## Introduction
 
 Package `matrix` could be loaded via the standalone binary, or in Lua with
@@ -276,22 +304,6 @@ table must fit in `matrix` size. The caller `matrix` is returned.
 > a = matrix(2,3)
 > a:copy_from_table({1,2,3, 4,5,6})
 ```
-
-### indexed_fill
-
-`m:indexed_fill(dim, idx, value)`
-
-### indexed_copy
-
-`m:indexed_copy(dim, idx, value)`
-
-### masked_fill
-
-`m:masked_fill(mask, value)`
-
-### masked_copy
-
-`m:masked_copy(mask, value)`
 
 ### map
 
@@ -943,41 +955,6 @@ extension.
 ```Lua
 > a = matrix.fromTabFilename("a.mat")
 > a = matrix.fromTabFilename("a.mat.gz")
-```
-
-### toTabStream
-
-`m:toTabStream(file)`
-
-This method appends a matrix in a given file object, following the same format
-mas `m:toTabFilename(...)`. This method allows to append several matrices
-in the same file object (stream), which could be opened using `io.open`, and
-could be a standard text file or a gzipped file. The destination file must
-be opened for writing, otherwise the method will fail with error:
-
-```Lua
-stdin:1: calling 'toTabStream' on bad self (FILE* expected, got nil)
-```
-
-The following is an example of how this method works:
-
-```Lua
-> a = matrix(3,3)
-> b = matrix(4,3)
-> dest = io.open("dest.mat.gz", "w")
-> a:toTabStream(dest)
-> b:toTabStream(dest)
-> dest:close()
-> aux = matrix.fromTabFilename("dest.mat.gz")
-> = aux
- 1           2           3         
- 4           5           6         
- 7           8           9         
- 1           2           3         
- 4           5           6         
- 7           8           9         
- 10          11          12        
-# Matrix of size [7,3] in row_major [0x29e0240 data= 0x299e2a0]
 ```
 
 ### toMMap
@@ -1953,6 +1930,14 @@ different data types:
   into a `matrixInt32` instance.
 - A one-dimensional `matrixBool` were `true` value in the indices you want to
   keep.
+
+### masked_fill
+
+`m:masked_fill(mask, value)`
+
+### masked_copy
+
+`m:masked_copy(mask, value)`
 
 ### order
 
