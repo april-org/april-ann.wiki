@@ -7,6 +7,10 @@ This package contains utilities for statistical purposes.
 
 ## Matrix functions
 
+### stats.hist
+
+### stats.ihist
+
 ### stats.amean
 
 `result = stats.amean(m[, dim])`
